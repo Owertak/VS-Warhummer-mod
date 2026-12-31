@@ -1,0 +1,45 @@
+{
+ "code": "vaul_anvil",
+ "blockmaterial": "Metal",
+ "resistance": 8,
+ "sounds": {
+  "place": "game:block/anvil",
+  "break": "game:block/anvil",
+  "hit": "game:block/anvil",
+  "walk": "game:walk/stone"
+ },
+ "lightHsv": [
+  5,
+  5,
+  12
+ ],
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/vaul_anvil"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.125,
+   "x2": 1.0,
+   "y2": 0.8125,
+   "z2": 0.875
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "code": "shipyard_anchor",
+ "blockmaterial": "Wood",
+ "resistance": 4,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/shipyard_anchor"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.0938,
+   "y1": 0.0,
+   "z1": 0.0938,
+   "x2": 0.9062,
+   "y2": 1.0,
+   "z2": 0.9062
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "code": "witchfire_lantern",
+ "blockmaterial": "Metal",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/anvil",
+  "break": "game:block/anvil",
+  "hit": "game:block/anvil",
+  "walk": "game:walk/stone"
+ },
+ "lightHsv": [
+  18,
+  4,
+  12
+ ],
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/witchfire_lantern"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.2812,
+   "y1": 0.0,
+   "z1": 0.2812,
+   "x2": 0.7188,
+   "y2": 1.0,
+   "z2": 0.7188
+  }
+ ]
+}

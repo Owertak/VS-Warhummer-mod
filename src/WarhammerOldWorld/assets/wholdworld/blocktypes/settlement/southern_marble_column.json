@@ -1,0 +1,37 @@
+{
+ "code": "southern_marble_column",
+ "blockmaterial": "Stone",
+ "resistance": 5,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/southern_marble_column"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.125,
+   "y1": 0.0,
+   "z1": 0.125,
+   "x2": 0.875,
+   "y2": 1.0,
+   "z2": 0.875
+  }
+ ]
+}

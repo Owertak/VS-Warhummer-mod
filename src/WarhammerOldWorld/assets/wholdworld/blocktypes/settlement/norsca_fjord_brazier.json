@@ -1,0 +1,187 @@
+{
+ "code": "norsca_fjord_brazier",
+ "blockmaterial": "Metal",
+ "resistance": 3,
+ "sounds": {
+  "place": "game:block/anvil",
+  "break": "game:block/anvil",
+  "hit": "game:block/anvil",
+  "walk": "game:walk/stone"
+ },
+ "lightHsv": [
+  4,
+  5,
+  19
+ ],
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/norsca_fjord_brazier"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.125,
+   "y1": 0.0,
+   "z1": 0.125,
+   "x2": 0.875,
+   "y2": 0.6875,
+   "z2": 0.875
+  }
+ ],
+ "particleProperties": [
+  {
+   "hsvaColor": [
+    {
+     "avg": 20,
+     "var": 15
+    },
+    {
+     "avg": 255,
+     "var": 40
+    },
+    {
+     "avg": 255,
+     "var": 40
+    },
+    {
+     "avg": 255,
+     "var": 0
+    }
+   ],
+   "gravityEffect": {
+    "avg": -0.06,
+    "var": 0.2
+   },
+   "posOffset": [
+    {
+     "avg": 0,
+     "var": 0.18
+    },
+    {
+     "avg": 0.4,
+     "var": 0
+    },
+    {
+     "avg": 0,
+     "var": 0.18
+    }
+   ],
+   "velocity": [
+    {
+     "avg": 0,
+     "var": 0.15
+    },
+    {
+     "avg": 0.5,
+     "var": 0.15
+    },
+    {
+     "avg": 0,
+     "var": 0.15
+    }
+   ],
+   "quantity": {
+    "avg": 0.05
+   },
+   "size": {
+    "avg": 0.4,
+    "var": 0
+   },
+   "sizeEvolve": {
+    "transform": "quadratic",
+    "factor": -0.7
+   },
+   "lifeLength": {
+    "avg": 1.5
+   },
+   "vertexFlags": 128,
+   "windAffectednes": 0.2
+  },
+  {
+   "hsvaColor": [
+    {
+     "avg": 0,
+     "var": 0
+    },
+    {
+     "avg": 0,
+     "var": 0
+    },
+    {
+     "avg": 60,
+     "var": 25
+    },
+    {
+     "avg": 150,
+     "var": 30
+    }
+   ],
+   "opacityEvolve": {
+    "transform": "quadratic",
+    "factor": -16
+   },
+   "gravityEffect": {
+    "avg": -0.02,
+    "var": 0
+   },
+   "posOffset": [
+    {
+     "avg": 0,
+     "var": 0.12
+    },
+    {
+     "avg": 0.4,
+     "var": 0
+    },
+    {
+     "avg": 0,
+     "var": 0.12
+    }
+   ],
+   "velocity": [
+    {
+     "avg": 0,
+     "var": 0.05
+    },
+    {
+     "avg": 0.35,
+     "var": 0.1
+    },
+    {
+     "avg": 0,
+     "var": 0.05
+    }
+   ],
+   "quantity": {
+    "avg": 0.05
+   },
+   "size": {
+    "avg": 0.6,
+    "var": 0.2
+   },
+   "sizeEvolve": {
+    "transform": "linear",
+    "factor": 1.4
+   },
+   "lifeLength": {
+    "avg": 4
+   },
+   "particleModel": "Quad",
+   "windAffectednes": 0.8
+  }
+ ]
+}

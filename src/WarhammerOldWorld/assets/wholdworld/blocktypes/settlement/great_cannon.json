@@ -1,0 +1,104 @@
+{
+ "code": "great_cannon",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Metal",
+ "resistance": 6,
+ "sounds": {
+  "place": "game:block/anvil",
+  "break": "game:block/anvil",
+  "hit": "game:block/anvil",
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-south"
+  ],
+  "decorative": [
+   "*-south"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north": {
+   "base": "block/settlement/great_cannon",
+   "rotateY": 180
+  },
+  "*-east": {
+   "base": "block/settlement/great_cannon",
+   "rotateY": 90
+  },
+  "*-south": {
+   "base": "block/settlement/great_cannon",
+   "rotateY": 0
+  },
+  "*-west": {
+   "base": "block/settlement/great_cannon",
+   "rotateY": 270
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-north": [
+   {
+    "x1": 0.025,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.975,
+    "y2": 0.75,
+    "z2": 1.0,
+    "rotateY": 180
+   }
+  ],
+  "*-east": [
+   {
+    "x1": 0.025,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.975,
+    "y2": 0.75,
+    "z2": 1.0,
+    "rotateY": 90
+   }
+  ],
+  "*-south": [
+   {
+    "x1": 0.025,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.975,
+    "y2": 0.75,
+    "z2": 1.0
+   }
+  ],
+  "*-west": [
+   {
+    "x1": 0.025,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.975,
+    "y2": 0.75,
+    "z2": 1.0,
+    "rotateY": 270
+   }
+  ]
+ }
+}

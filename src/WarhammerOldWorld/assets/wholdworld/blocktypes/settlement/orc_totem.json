@@ -1,0 +1,104 @@
+{
+ "code": "orc_totem",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 3,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-south"
+  ],
+  "decorative": [
+   "*-south"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north": {
+   "base": "block/settlement/orc_totem",
+   "rotateY": 180
+  },
+  "*-east": {
+   "base": "block/settlement/orc_totem",
+   "rotateY": 90
+  },
+  "*-south": {
+   "base": "block/settlement/orc_totem",
+   "rotateY": 0
+  },
+  "*-west": {
+   "base": "block/settlement/orc_totem",
+   "rotateY": 270
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-north": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.5625,
+    "rotateY": 180
+   }
+  ],
+  "*-east": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.5625,
+    "rotateY": 90
+   }
+  ],
+  "*-south": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.5625
+   }
+  ],
+  "*-west": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.5625,
+    "rotateY": 270
+   }
+  ]
+ }
+}

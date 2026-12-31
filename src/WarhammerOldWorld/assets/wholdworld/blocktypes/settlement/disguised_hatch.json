@@ -1,0 +1,42 @@
+{
+ "code": "disguised_hatch",
+ "blockmaterial": "Wood",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/disguised_hatch"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "selectionBoxes": [
+  {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.0,
+   "x2": 1.0,
+   "y2": 0.1875,
+   "z2": 1.0
+  }
+ ],
+ "collisionbox": null,
+ "climbable": true
+}

@@ -1,0 +1,40 @@
+{
+ "code": "pier_post",
+ "blockmaterial": "Wood",
+ "resistance": 3,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/pier_post"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.25,
+   "y1": 0.0,
+   "z1": 0.25,
+   "x2": 0.75,
+   "y2": 0.9375,
+   "z2": 0.75
+  }
+ ]
+}

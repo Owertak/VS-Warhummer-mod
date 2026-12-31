@@ -1,0 +1,40 @@
+{
+ "code": "cargo_crate",
+ "blockmaterial": "Wood",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/cargo_crate"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.0625,
+   "y1": 0.0,
+   "z1": 0.0625,
+   "x2": 0.9375,
+   "y2": 0.875,
+   "z2": 0.9375
+  }
+ ]
+}

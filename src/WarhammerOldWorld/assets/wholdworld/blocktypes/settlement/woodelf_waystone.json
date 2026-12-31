@@ -1,0 +1,42 @@
+{
+ "code": "woodelf_waystone",
+ "blockmaterial": "Stone",
+ "resistance": 6,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "lightHsv": [
+  27,
+  4,
+  14
+ ],
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/woodelf_waystone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.1875,
+   "y1": 0.0,
+   "z1": 0.25,
+   "x2": 0.8125,
+   "y2": 1.0,
+   "z2": 0.75
+  }
+ ]
+}

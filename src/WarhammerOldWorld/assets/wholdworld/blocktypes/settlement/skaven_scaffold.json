@@ -1,0 +1,56 @@
+{
+ "code": "skaven_scaffold",
+ "blockmaterial": "Wood",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/skaven_scaffold"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.0,
+   "y1": 0.85,
+   "z1": 0.0,
+   "x2": 1.0,
+   "y2": 0.9625,
+   "z2": 1.0
+  },
+  {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.0,
+   "x2": 0.1875,
+   "y2": 0.875,
+   "z2": 0.1875
+  },
+  {
+   "x1": 0.8125,
+   "y1": 0.0,
+   "z1": 0.8125,
+   "x2": 1.0,
+   "y2": 0.875,
+   "z2": 1.0
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "code": "port_bollard",
+ "blockmaterial": "Metal",
+ "resistance": 3,
+ "sounds": {
+  "place": "game:block/anvil",
+  "break": "game:block/anvil",
+  "hit": "game:block/anvil",
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/port_bollard"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.1875,
+   "y1": 0.0,
+   "z1": 0.1875,
+   "x2": 0.8125,
+   "y2": 0.6625,
+   "z2": 0.8125
+  }
+ ]
+}

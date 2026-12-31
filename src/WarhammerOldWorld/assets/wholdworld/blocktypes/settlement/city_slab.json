@@ -1,0 +1,111 @@
+{
+ "code": "city_slab",
+ "variantgroups": [
+  {
+   "code": "city",
+   "states": [
+    "akendorf",
+    "altar_of_crimson_harvest",
+    "altdorf",
+    "averheim",
+    "barak_varr",
+    "bay_of_blades",
+    "bechafen",
+    "black_crag",
+    "bordeleaux",
+    "brass_keep",
+    "carcassonne",
+    "carroburg",
+    "couronne",
+    "drakenhof",
+    "erengrad",
+    "eschen",
+    "grunburg",
+    "hell_pit",
+    "helmgart",
+    "hergig",
+    "inevitable_city",
+    "karak_eight_peaks",
+    "karak_hirn",
+    "karak_izor",
+    "karak_kadrin",
+    "karak_norn",
+    "karak_ziflin",
+    "karaz_a_karak",
+    "kings_glade",
+    "kislev",
+    "kraka_drak",
+    "longship_graveyard",
+    "magritta",
+    "marienburg",
+    "middenheim",
+    "miragliano",
+    "myrmidens",
+    "nuln",
+    "oak_of_ages",
+    "parravon",
+    "pfeildorf",
+    "praag",
+    "salzenmund",
+    "sartosa",
+    "skavenblight",
+    "talabheim",
+    "templehof",
+    "tower_of_khrakk",
+    "ubersreik",
+    "vauls_anvil_athel",
+    "waldenhof",
+    "waterfall_palace",
+    "winter_pyre",
+    "wissenburg",
+    "wolfenburg",
+    "wurtbad",
+    "zhufbar"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "construction": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/city_slab"
+ },
+ "textures": {
+  "paving": {
+   "base": "block/city/{city}/paving"
+  },
+  "base": {
+   "base": "block/city/{city}/base"
+  }
+ },
+ "lightAbsorption": 99,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.0,
+   "x2": 1.0,
+   "y2": 0.5,
+   "z2": 1.0
+  }
+ ],
+ "attributes": {
+  "handbook": {
+   "groupBy": [
+    "city_slab-*"
+   ]
+  }
+ },
+ "sideSolidOpaqueAo": {
+  "all": false,
+  "down": true
+ }
+}

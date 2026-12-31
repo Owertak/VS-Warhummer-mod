@@ -24,8 +24,8 @@
       "bridge": "wholdworld:city_block-wall-{city}",
       "quay": "wholdworld:city_block-base-{city}",
       "road": "wholdworld:city_block-lane-{city}",
-      "door_low": "wholdworld:plank_door-{side}-lower-closed",
-      "door_high": "wholdworld:plank_door-{side}-upper-closed",
+      "door_low": "wholdworld:plank_door-{opposite}-down-closed-left",
+      "door_high": "wholdworld:plank_door-{opposite}-up-closed-left",
       "lamp": "wholdworld:street_lamp-oil",
       "ladder": "game:ladder-wood-oak-{side}",
       "table": "game:table-normal",
@@ -138,19 +138,15 @@
       "vaul": "wholdworld:vaul_anvil",
       "cart": "wholdworld:hay_cart-{side}",
       "comet": "wholdworld:comet_monument",
-      "board": "wholdworld:contract_board-reikland-standing-{side}"
+      "board": "wholdworld:contract_board-{side}"
     }
   },
   {"id": "empire_reikland", "house": "half_timbered", "blocks": {"dome": "wholdworld:material_block-gold_plate"}},
-  {
-    "id": "empire_nuln",
-    "house": "brick_townhouse",
-    "blocks": {"board": "wholdworld:contract_board-nuln-standing-{side}", "dome": "wholdworld:material_block-riveted_brass"}
-  },
+  {"id": "empire_nuln", "house": "brick_townhouse", "blocks": {"board": "wholdworld:contract_board-{side}", "dome": "wholdworld:material_block-riveted_brass"}},
   {
     "id": "empire_middenland",
     "house": "granite_house",
-    "blocks": {"board": "wholdworld:contract_board-middenland-standing-{side}", "dome": "wholdworld:material_block-dark_slate", "brazier": "wholdworld:wolf_brazier-{side}"}
+    "blocks": {"board": "wholdworld:contract_board-{side}", "dome": "wholdworld:material_block-dark_slate", "brazier": "wholdworld:wolf_brazier-{side}"}
   },
   {
     "id": "sylvania_von_carstein",

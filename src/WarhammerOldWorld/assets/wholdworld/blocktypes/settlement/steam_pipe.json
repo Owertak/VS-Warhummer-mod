@@ -1,0 +1,81 @@
+{
+ "code": "steam_pipe",
+ "variantgroups": [
+  {
+   "code": "kind",
+   "states": [
+    "ud",
+    "we",
+    "ns"
+   ]
+  }
+ ],
+ "blockmaterial": "Metal",
+ "resistance": 4,
+ "sounds": {
+  "place": "game:block/anvil",
+  "break": "game:block/anvil",
+  "hit": "game:block/anvil",
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "shapeByType": {
+  "*-ud": {
+   "base": "block/settlement/steam_pipe/ud"
+  },
+  "*-we": {
+   "base": "block/settlement/steam_pipe/we"
+  },
+  "*-ns": {
+   "base": "block/settlement/steam_pipe/we",
+   "rotateY": 90
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-ud": [
+   {
+    "x1": 0.1875,
+    "y1": 0.0,
+    "z1": 0.1875,
+    "x2": 0.8125,
+    "y2": 1.0,
+    "z2": 0.8125
+   }
+  ],
+  "*-we": [
+   {
+    "x1": 0.0,
+    "y1": 0.1875,
+    "z1": 0.1875,
+    "x2": 1.0,
+    "y2": 0.8125,
+    "z2": 0.8125
+   }
+  ],
+  "*-ns": [
+   {
+    "x1": 0.1875,
+    "y1": 0.1875,
+    "z1": 0.0,
+    "x2": 0.8125,
+    "y2": 0.8125,
+    "z2": 1.0
+   }
+  ]
+ }
+}

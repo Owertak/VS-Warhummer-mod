@@ -1,0 +1,171 @@
+{
+ "code": "norsca_mammoth_rib_arch",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-south"
+  ],
+  "decorative": [
+   "*-south"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north": {
+   "base": "block/settlement/norsca_mammoth_rib_arch",
+   "rotateY": 180
+  },
+  "*-east": {
+   "base": "block/settlement/norsca_mammoth_rib_arch",
+   "rotateY": 90
+  },
+  "*-south": {
+   "base": "block/settlement/norsca_mammoth_rib_arch",
+   "rotateY": 0
+  },
+  "*-west": {
+   "base": "block/settlement/norsca_mammoth_rib_arch",
+   "rotateY": 270
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-north": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 0.1875,
+    "y2": 0.75,
+    "z2": 0.75,
+    "rotateY": 180
+   },
+   {
+    "x1": 0.8125,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 1.0,
+    "y2": 0.75,
+    "z2": 0.75,
+    "rotateY": 180
+   },
+   {
+    "x1": 0.1875,
+    "y1": 0.75,
+    "z1": 0.25,
+    "x2": 0.8125,
+    "y2": 1.0,
+    "z2": 0.75,
+    "rotateY": 180
+   }
+  ],
+  "*-east": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 0.1875,
+    "y2": 0.75,
+    "z2": 0.75,
+    "rotateY": 90
+   },
+   {
+    "x1": 0.8125,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 1.0,
+    "y2": 0.75,
+    "z2": 0.75,
+    "rotateY": 90
+   },
+   {
+    "x1": 0.1875,
+    "y1": 0.75,
+    "z1": 0.25,
+    "x2": 0.8125,
+    "y2": 1.0,
+    "z2": 0.75,
+    "rotateY": 90
+   }
+  ],
+  "*-south": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 0.1875,
+    "y2": 0.75,
+    "z2": 0.75
+   },
+   {
+    "x1": 0.8125,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 1.0,
+    "y2": 0.75,
+    "z2": 0.75
+   },
+   {
+    "x1": 0.1875,
+    "y1": 0.75,
+    "z1": 0.25,
+    "x2": 0.8125,
+    "y2": 1.0,
+    "z2": 0.75
+   }
+  ],
+  "*-west": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 0.1875,
+    "y2": 0.75,
+    "z2": 0.75,
+    "rotateY": 270
+   },
+   {
+    "x1": 0.8125,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 1.0,
+    "y2": 0.75,
+    "z2": 0.75,
+    "rotateY": 270
+   },
+   {
+    "x1": 0.1875,
+    "y1": 0.75,
+    "z1": 0.25,
+    "x2": 0.8125,
+    "y2": 1.0,
+    "z2": 0.75,
+    "rotateY": 270
+   }
+  ]
+ }
+}

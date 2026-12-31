@@ -1,0 +1,42 @@
+{
+ "code": "rune_column",
+ "blockmaterial": "Stone",
+ "resistance": 6,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "lightHsv": [
+  27,
+  4,
+  6
+ ],
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/rune_column"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.0625,
+   "y1": 0.0,
+   "z1": 0.0625,
+   "x2": 0.9375,
+   "y2": 1.0,
+   "z2": 0.9375
+  }
+ ]
+}

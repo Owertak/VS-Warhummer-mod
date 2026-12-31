@@ -1,0 +1,146 @@
+{
+ "code": "city_window",
+ "variantgroups": [
+  {
+   "code": "axis",
+   "states": [
+    "ns",
+    "we"
+   ]
+  },
+  {
+   "code": "city",
+   "states": [
+    "akendorf",
+    "altar_of_crimson_harvest",
+    "altdorf",
+    "averheim",
+    "barak_varr",
+    "bay_of_blades",
+    "bechafen",
+    "black_crag",
+    "bordeleaux",
+    "brass_keep",
+    "carcassonne",
+    "carroburg",
+    "couronne",
+    "drakenhof",
+    "erengrad",
+    "eschen",
+    "grunburg",
+    "hell_pit",
+    "helmgart",
+    "hergig",
+    "inevitable_city",
+    "karak_eight_peaks",
+    "karak_hirn",
+    "karak_izor",
+    "karak_kadrin",
+    "karak_norn",
+    "karak_ziflin",
+    "karaz_a_karak",
+    "kings_glade",
+    "kislev",
+    "kraka_drak",
+    "longship_graveyard",
+    "magritta",
+    "marienburg",
+    "middenheim",
+    "miragliano",
+    "myrmidens",
+    "nuln",
+    "oak_of_ages",
+    "parravon",
+    "pfeildorf",
+    "praag",
+    "salzenmund",
+    "sartosa",
+    "skavenblight",
+    "talabheim",
+    "templehof",
+    "tower_of_khrakk",
+    "ubersreik",
+    "vauls_anvil_athel",
+    "waldenhof",
+    "waterfall_palace",
+    "winter_pyre",
+    "wissenburg",
+    "wolfenburg",
+    "wurtbad",
+    "zhufbar"
+   ]
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 4,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "construction": [
+   "*-ns-*"
+  ]
+ },
+ "shapeByType": {
+  "*-ns-*": {
+   "base": "block/settlement/city_window",
+   "rotateY": 0
+  },
+  "*-we-*": {
+   "base": "block/settlement/city_window",
+   "rotateY": 90
+  }
+ },
+ "textures": {
+  "window": {
+   "base": "block/city/{city}/window"
+  },
+  "frame": {
+   "base": "block/city/{city}/frame"
+  },
+  "trim": {
+   "base": "block/city/{city}/trim"
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-ns-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.75
+   }
+  ],
+  "*-we-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.75,
+    "rotateY": 90
+   }
+  ]
+ },
+ "attributes": {
+  "handbook": {
+   "groupBy": [
+    "city_window-*"
+   ]
+  }
+ }
+}

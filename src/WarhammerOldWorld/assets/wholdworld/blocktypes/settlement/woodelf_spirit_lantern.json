@@ -1,0 +1,45 @@
+{
+ "code": "woodelf_spirit_lantern",
+ "blockmaterial": "Wood",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "lightHsv": [
+  27,
+  4,
+  14
+ ],
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/woodelf_spirit_lantern"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.25,
+   "y1": 0.0,
+   "z1": 0.25,
+   "x2": 0.75,
+   "y2": 1.0,
+   "z2": 0.75
+  }
+ ]
+}

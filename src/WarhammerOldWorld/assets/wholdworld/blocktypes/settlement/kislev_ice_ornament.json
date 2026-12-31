@@ -1,0 +1,45 @@
+{
+ "code": "kislev_ice_ornament",
+ "blockmaterial": "Ice",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/glass",
+  "break": "game:block/glass",
+  "hit": "game:block/glass",
+  "walk": "game:walk/stone"
+ },
+ "lightHsv": [
+  33,
+  3,
+  6
+ ],
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/kislev_ice_ornament"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.2188,
+   "y1": 0.0,
+   "z1": 0.2188,
+   "x2": 0.7812,
+   "y2": 0.9375,
+   "z2": 0.7812
+  }
+ ]
+}

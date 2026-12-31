@@ -1,0 +1,226 @@
+{
+ "code": "city_step",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  },
+  {
+   "code": "city",
+   "states": [
+    "akendorf",
+    "altar_of_crimson_harvest",
+    "altdorf",
+    "averheim",
+    "barak_varr",
+    "bay_of_blades",
+    "bechafen",
+    "black_crag",
+    "bordeleaux",
+    "brass_keep",
+    "carcassonne",
+    "carroburg",
+    "couronne",
+    "drakenhof",
+    "erengrad",
+    "eschen",
+    "grunburg",
+    "hell_pit",
+    "helmgart",
+    "hergig",
+    "inevitable_city",
+    "karak_eight_peaks",
+    "karak_hirn",
+    "karak_izor",
+    "karak_kadrin",
+    "karak_norn",
+    "karak_ziflin",
+    "karaz_a_karak",
+    "kings_glade",
+    "kislev",
+    "kraka_drak",
+    "longship_graveyard",
+    "magritta",
+    "marienburg",
+    "middenheim",
+    "miragliano",
+    "myrmidens",
+    "nuln",
+    "oak_of_ages",
+    "parravon",
+    "pfeildorf",
+    "praag",
+    "salzenmund",
+    "sartosa",
+    "skavenblight",
+    "talabheim",
+    "templehof",
+    "tower_of_khrakk",
+    "ubersreik",
+    "vauls_anvil_athel",
+    "waldenhof",
+    "waterfall_palace",
+    "winter_pyre",
+    "wissenburg",
+    "wolfenburg",
+    "wurtbad",
+    "zhufbar"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "construction": [
+   "*-north-*"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north-*": {
+   "base": "block/settlement/city_step",
+   "rotateY": 0
+  },
+  "*-west-*": {
+   "base": "block/settlement/city_step",
+   "rotateY": 90
+  },
+  "*-south-*": {
+   "base": "block/settlement/city_step",
+   "rotateY": 180
+  },
+  "*-east-*": {
+   "base": "block/settlement/city_step",
+   "rotateY": 270
+  }
+ },
+ "textures": {
+  "paving": {
+   "base": "block/city/{city}/paving"
+  },
+  "base": {
+   "base": "block/city/{city}/base"
+  }
+ },
+ "lightAbsorption": 99,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-north-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.5,
+    "z2": 1.0
+   },
+   {
+    "x1": 0.0,
+    "y1": 0.5,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.5
+   }
+  ],
+  "*-west-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.5,
+    "z2": 1.0,
+    "rotateY": 90
+   },
+   {
+    "x1": 0.0,
+    "y1": 0.5,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.5,
+    "rotateY": 90
+   }
+  ],
+  "*-south-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.5,
+    "z2": 1.0,
+    "rotateY": 180
+   },
+   {
+    "x1": 0.0,
+    "y1": 0.5,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.5,
+    "rotateY": 180
+   }
+  ],
+  "*-east-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.5,
+    "z2": 1.0,
+    "rotateY": 270
+   },
+   {
+    "x1": 0.0,
+    "y1": 0.5,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.5,
+    "rotateY": 270
+   }
+  ]
+ },
+ "attributes": {
+  "handbook": {
+   "groupBy": [
+    "city_step-*"
+   ]
+  }
+ },
+ "sideSolidOpaqueAoByType": {
+  "*-north-*": {
+   "all": false,
+   "down": true,
+   "north": true
+  },
+  "*-west-*": {
+   "all": false,
+   "down": true,
+   "west": true
+  },
+  "*-south-*": {
+   "all": false,
+   "down": true,
+   "south": true
+  },
+  "*-east-*": {
+   "all": false,
+   "down": true,
+   "east": true
+  }
+ }
+}

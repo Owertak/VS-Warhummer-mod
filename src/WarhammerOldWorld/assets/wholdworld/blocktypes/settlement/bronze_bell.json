@@ -1,0 +1,40 @@
+{
+ "code": "bronze_bell",
+ "blockmaterial": "Metal",
+ "resistance": 4,
+ "sounds": {
+  "place": "game:block/anvil",
+  "break": "game:block/anvil",
+  "hit": "game:block/anvil",
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/bronze_bell"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.125,
+   "y1": 0.0625,
+   "z1": 0.125,
+   "x2": 0.875,
+   "y2": 1.0,
+   "z2": 0.875
+  }
+ ]
+}

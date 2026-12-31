@@ -619,7 +619,9 @@ def shapes() -> dict[str, Shape]:
 
 
 def main() -> int:
-    generated = shapes()
+    import settlement_blocks  # тут, бо цей модуль сам бере звідси Shape
+
+    generated = shapes() | settlement_blocks.shapes()
     for name, shape in generated.items():
         target = OUTPUT / f"{name}.json"
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -627,6 +629,7 @@ def main() -> int:
         # Один елемент на рядок: файл компактний, а git показує, яка саме деталь змінилася.
         text = text.replace('{"name":', '\n{"name":').replace('],"elements":', '],\n"elements":')
         target.write_text(text + "\n", encoding="utf-8", newline="\n")
+    print(f"Згенеровано родин блоків поселень: {settlement_blocks.save_blocktypes()}")
     print(f"Згенеровано моделей: {len(generated)}, кубоїдів: {sum(len(s.elements) for s in generated.values())}")
     return 0
 

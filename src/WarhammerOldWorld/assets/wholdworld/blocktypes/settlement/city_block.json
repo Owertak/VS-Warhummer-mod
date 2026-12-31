@@ -1,0 +1,149 @@
+{
+ "code": "city_block",
+ "variantgroups": [
+  {
+   "code": "part",
+   "states": [
+    "wall",
+    "trim",
+    "paving",
+    "lane",
+    "facade",
+    "frame",
+    "base",
+    "floor",
+    "loophole",
+    "roof"
+   ]
+  },
+  {
+   "code": "city",
+   "states": [
+    "akendorf",
+    "altar_of_crimson_harvest",
+    "altdorf",
+    "averheim",
+    "barak_varr",
+    "bay_of_blades",
+    "bechafen",
+    "black_crag",
+    "bordeleaux",
+    "brass_keep",
+    "carcassonne",
+    "carroburg",
+    "couronne",
+    "drakenhof",
+    "erengrad",
+    "eschen",
+    "grunburg",
+    "hell_pit",
+    "helmgart",
+    "hergig",
+    "inevitable_city",
+    "karak_eight_peaks",
+    "karak_hirn",
+    "karak_izor",
+    "karak_kadrin",
+    "karak_norn",
+    "karak_ziflin",
+    "karaz_a_karak",
+    "kings_glade",
+    "kislev",
+    "kraka_drak",
+    "longship_graveyard",
+    "magritta",
+    "marienburg",
+    "middenheim",
+    "miragliano",
+    "myrmidens",
+    "nuln",
+    "oak_of_ages",
+    "parravon",
+    "pfeildorf",
+    "praag",
+    "salzenmund",
+    "sartosa",
+    "skavenblight",
+    "talabheim",
+    "templehof",
+    "tower_of_khrakk",
+    "ubersreik",
+    "vauls_anvil_athel",
+    "waldenhof",
+    "waterfall_palace",
+    "winter_pyre",
+    "wissenburg",
+    "wolfenburg",
+    "wurtbad",
+    "zhufbar"
+   ]
+  }
+ ],
+ "creativeinventory": {
+  "construction": [
+   "*"
+  ]
+ },
+ "blockmaterialByType": {
+  "*-facade-*": "Wood",
+  "*-frame-*": "Wood",
+  "*-floor-*": "Wood",
+  "*": "Stone"
+ },
+ "resistanceByType": {
+  "*-facade-*": 3,
+  "*-frame-*": 3,
+  "*-floor-*": 3,
+  "*": 5
+ },
+ "soundsByType": {
+  "*-facade-*": {
+   "place": "game:block/planks",
+   "break": "game:block/planks",
+   "hit": "game:block/planks",
+   "walk": "game:walk/wood"
+  },
+  "*-frame-*": {
+   "place": "game:block/planks",
+   "break": "game:block/planks",
+   "hit": "game:block/planks",
+   "walk": "game:walk/wood"
+  },
+  "*-floor-*": {
+   "place": "game:block/planks",
+   "break": "game:block/planks",
+   "hit": "game:block/planks",
+   "walk": "game:walk/wood"
+  },
+  "*": {
+   "walk": "game:walk/stone"
+  }
+ },
+ "shape": {
+  "base": "game:block/basic/cube"
+ },
+ "drawtype": "Cube",
+ "replaceable": 200,
+ "lightAbsorption": 99,
+ "textures": {
+  "all": {
+   "base": "block/city/{city}/{part}"
+  }
+ },
+ "attributes": {
+  "handbook": {
+   "groupBy": [
+    "city_block-wall-*",
+    "city_block-trim-*",
+    "city_block-paving-*",
+    "city_block-lane-*",
+    "city_block-facade-*",
+    "city_block-frame-*",
+    "city_block-base-*",
+    "city_block-floor-*",
+    "city_block-loophole-*",
+    "city_block-roof-*"
+   ]
+  }
+ }
+}

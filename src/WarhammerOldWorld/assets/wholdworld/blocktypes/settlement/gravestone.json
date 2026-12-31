@@ -1,0 +1,108 @@
+{
+ "code": "gravestone",
+ "variantgroups": [
+  {
+   "code": "kind",
+   "states": [
+    "cross",
+    "slab"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-south"
+  ],
+  "decorative": [
+   "*-south"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north": {
+   "base": "block/settlement/gravestone/{kind}",
+   "rotateY": 180
+  },
+  "*-east": {
+   "base": "block/settlement/gravestone/{kind}",
+   "rotateY": 90
+  },
+  "*-south": {
+   "base": "block/settlement/gravestone/{kind}",
+   "rotateY": 0
+  },
+  "*-west": {
+   "base": "block/settlement/gravestone/{kind}",
+   "rotateY": 270
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-north": [
+   {
+    "x1": 0.1875,
+    "y1": 0.0,
+    "z1": 0.0875,
+    "x2": 0.8125,
+    "y2": 0.8125,
+    "z2": 0.3125,
+    "rotateY": 180
+   }
+  ],
+  "*-east": [
+   {
+    "x1": 0.1875,
+    "y1": 0.0,
+    "z1": 0.0875,
+    "x2": 0.8125,
+    "y2": 0.8125,
+    "z2": 0.3125,
+    "rotateY": 90
+   }
+  ],
+  "*-south": [
+   {
+    "x1": 0.1875,
+    "y1": 0.0,
+    "z1": 0.0875,
+    "x2": 0.8125,
+    "y2": 0.8125,
+    "z2": 0.3125
+   }
+  ],
+  "*-west": [
+   {
+    "x1": 0.1875,
+    "y1": 0.0,
+    "z1": 0.0875,
+    "x2": 0.8125,
+    "y2": 0.8125,
+    "z2": 0.3125,
+    "rotateY": 270
+   }
+  ]
+ }
+}

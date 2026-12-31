@@ -1,0 +1,45 @@
+{
+ "code": "sartosa_pirate_lantern",
+ "blockmaterial": "Wood",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "lightHsv": [
+  6,
+  4,
+  16
+ ],
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/sartosa_pirate_lantern"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.3125,
+   "y1": 0.0,
+   "z1": 0.125,
+   "x2": 0.6875,
+   "y2": 1.0,
+   "z2": 0.75
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "code": "portcullis",
+ "variantgroups": [
+  {
+   "code": "axis",
+   "states": [
+    "ns",
+    "we"
+   ]
+  }
+ ],
+ "blockmaterial": "Metal",
+ "resistance": 7,
+ "sounds": {
+  "place": "game:block/anvil",
+  "break": "game:block/anvil",
+  "hit": "game:block/anvil",
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-ns"
+  ],
+  "decorative": [
+   "*-ns"
+  ]
+ },
+ "shapeByType": {
+  "*-ns": {
+   "base": "block/settlement/portcullis",
+   "rotateY": 0
+  },
+  "*-we": {
+   "base": "block/settlement/portcullis",
+   "rotateY": 90
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-ns": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.4062,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.5938
+   }
+  ],
+  "*-we": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.4062,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.5938,
+    "rotateY": 90
+   }
+  ]
+ }
+}

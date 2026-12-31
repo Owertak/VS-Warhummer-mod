@@ -1,0 +1,339 @@
+{
+ "code": "plank_door",
+ "variantgroups": [
+  {
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  },
+  {
+   "code": "part",
+   "states": [
+    "down",
+    "up"
+   ]
+  },
+  {
+   "code": "state",
+   "states": [
+    "closed",
+    "opened"
+   ]
+  },
+  {
+   "code": "knobOrientation",
+   "states": [
+    "left",
+    "right"
+   ]
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 3,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-north-down-closed-left"
+  ],
+  "decorative": [
+   "*-north-down-closed-left"
+  ]
+ },
+ "class": "BlockDoor",
+ "behaviors": [
+  {
+   "name": "Lockable"
+  }
+ ],
+ "shapeByType": {
+  "*-north-down-closed-left": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 0
+  },
+  "*-north-down-closed-right": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 0
+  },
+  "*-north-down-opened-left": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 90
+  },
+  "*-north-down-opened-right": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 270
+  },
+  "*-west-down-closed-left": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 90
+  },
+  "*-west-down-closed-right": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 90
+  },
+  "*-west-down-opened-left": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 180
+  },
+  "*-west-down-opened-right": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 0
+  },
+  "*-south-down-closed-left": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 180
+  },
+  "*-south-down-closed-right": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 180
+  },
+  "*-south-down-opened-left": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 270
+  },
+  "*-south-down-opened-right": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 90
+  },
+  "*-east-down-closed-left": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 270
+  },
+  "*-east-down-closed-right": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 270
+  },
+  "*-east-down-opened-left": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 0
+  },
+  "*-east-down-opened-right": {
+   "base": "block/settlement/plank_door/down",
+   "rotateY": 180
+  },
+  "*-north-up-closed-left": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 0
+  },
+  "*-north-up-closed-right": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 0
+  },
+  "*-north-up-opened-left": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 90
+  },
+  "*-north-up-opened-right": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 270
+  },
+  "*-west-up-closed-left": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 90
+  },
+  "*-west-up-closed-right": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 90
+  },
+  "*-west-up-opened-left": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 180
+  },
+  "*-west-up-opened-right": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 0
+  },
+  "*-south-up-closed-left": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 180
+  },
+  "*-south-up-closed-right": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 180
+  },
+  "*-south-up-opened-left": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 270
+  },
+  "*-south-up-opened-right": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 90
+  },
+  "*-east-up-closed-left": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 270
+  },
+  "*-east-up-closed-right": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 270
+  },
+  "*-east-up-opened-left": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 0
+  },
+  "*-east-up-opened-right": {
+   "base": "block/settlement/plank_door/up",
+   "rotateY": 180
+  }
+ },
+ "attributes": {
+  "triggerSound": "game:sounds/block/door",
+  "handbook": {
+   "groupBy": [
+    "plank_door-*"
+   ]
+  }
+ },
+ "collisionSelectionBoxByType": {
+  "*-north-*-closed-left": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0
+  },
+  "*-north-*-closed-right": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0
+  },
+  "*-north-*-opened-left": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0,
+   "rotateY": 90
+  },
+  "*-north-*-opened-right": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0,
+   "rotateY": 270
+  },
+  "*-west-*-closed-left": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0,
+   "rotateY": 90
+  },
+  "*-west-*-closed-right": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0,
+   "rotateY": 90
+  },
+  "*-west-*-opened-left": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0,
+   "rotateY": 180
+  },
+  "*-west-*-opened-right": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0
+  },
+  "*-south-*-closed-left": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0,
+   "rotateY": 180
+  },
+  "*-south-*-closed-right": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0,
+   "rotateY": 180
+  },
+  "*-south-*-opened-left": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0,
+   "rotateY": 270
+  },
+  "*-south-*-opened-right": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0,
+   "rotateY": 90
+  },
+  "*-east-*-closed-left": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0,
+   "rotateY": 270
+  },
+  "*-east-*-closed-right": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0,
+   "rotateY": 270
+  },
+  "*-east-*-opened-left": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0
+  },
+  "*-east-*-opened-right": {
+   "x1": 0.0,
+   "y1": 0.0,
+   "z1": 0.875,
+   "x2": 1.0,
+   "y2": 1.0,
+   "z2": 1.0,
+   "rotateY": 180
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull"
+}

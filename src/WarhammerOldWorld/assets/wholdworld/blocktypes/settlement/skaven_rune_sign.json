@@ -1,0 +1,105 @@
+{
+ "code": "skaven_rune_sign",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-south"
+  ],
+  "decorative": [
+   "*-south"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north": {
+   "base": "block/settlement/skaven_rune_sign",
+   "rotateY": 180
+  },
+  "*-east": {
+   "base": "block/settlement/skaven_rune_sign",
+   "rotateY": 90
+  },
+  "*-south": {
+   "base": "block/settlement/skaven_rune_sign",
+   "rotateY": 0
+  },
+  "*-west": {
+   "base": "block/settlement/skaven_rune_sign",
+   "rotateY": 270
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "selectionBoxesByType": {
+  "*-north": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.25,
+    "rotateY": 180
+   }
+  ],
+  "*-east": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.25,
+    "rotateY": 90
+   }
+  ],
+  "*-south": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.25
+   }
+  ],
+  "*-west": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.25,
+    "rotateY": 270
+   }
+  ]
+ },
+ "collisionbox": null
+}

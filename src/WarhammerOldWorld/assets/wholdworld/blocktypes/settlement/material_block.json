@@ -1,0 +1,258 @@
+{
+ "code": "material_block",
+ "variantgroups": [
+  {
+   "code": "kind",
+   "states": [
+    "patina_copper",
+    "gold_plate",
+    "riveted_iron",
+    "riveted_brass",
+    "rusty_iron",
+    "white_marble",
+    "cream_marble",
+    "obsidian",
+    "bleached_bone",
+    "blood_stone",
+    "ember_ground",
+    "dark_slate",
+    "dome_blue",
+    "dome_leaf",
+    "dome_terracotta",
+    "chaos_rune_obsidian",
+    "warp_vein_stone",
+    "frost_logs",
+    "elf_bark",
+    "elf_wood",
+    "skaven_planks",
+    "cloth_red",
+    "cloth_blue",
+    "cloth_green",
+    "cloth_white",
+    "cloth_purple",
+    "cloth_yellow",
+    "hide",
+    "hide_red",
+    "furrow",
+    "elf_moss",
+    "black_ice"
+   ]
+  }
+ ],
+ "resistance": 5,
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "blockmaterialByType": {
+  "*-patina_copper": "Metal",
+  "*-gold_plate": "Metal",
+  "*-riveted_iron": "Metal",
+  "*-riveted_brass": "Metal",
+  "*-rusty_iron": "Metal",
+  "*-white_marble": "Stone",
+  "*-cream_marble": "Stone",
+  "*-obsidian": "Stone",
+  "*-bleached_bone": "Stone",
+  "*-blood_stone": "Stone",
+  "*-ember_ground": "Stone",
+  "*-dark_slate": "Stone",
+  "*-dome_blue": "Stone",
+  "*-dome_leaf": "Stone",
+  "*-dome_terracotta": "Stone",
+  "*-chaos_rune_obsidian": "Stone",
+  "*-warp_vein_stone": "Stone",
+  "*-frost_logs": "Wood",
+  "*-elf_bark": "Wood",
+  "*-elf_wood": "Wood",
+  "*-skaven_planks": "Wood",
+  "*-cloth_red": "Cloth",
+  "*-cloth_blue": "Cloth",
+  "*-cloth_green": "Cloth",
+  "*-cloth_white": "Cloth",
+  "*-cloth_purple": "Cloth",
+  "*-cloth_yellow": "Cloth",
+  "*-hide": "Cloth",
+  "*-hide_red": "Cloth",
+  "*-furrow": "Soil",
+  "*-elf_moss": "Soil",
+  "*-black_ice": "Ice"
+ },
+ "soundsByType": {
+  "*-patina_copper": {
+   "place": "game:block/anvil",
+   "break": "game:block/anvil",
+   "hit": "game:block/anvil",
+   "walk": "game:walk/stone"
+  },
+  "*-gold_plate": {
+   "place": "game:block/anvil",
+   "break": "game:block/anvil",
+   "hit": "game:block/anvil",
+   "walk": "game:walk/stone"
+  },
+  "*-riveted_iron": {
+   "place": "game:block/anvil",
+   "break": "game:block/anvil",
+   "hit": "game:block/anvil",
+   "walk": "game:walk/stone"
+  },
+  "*-riveted_brass": {
+   "place": "game:block/anvil",
+   "break": "game:block/anvil",
+   "hit": "game:block/anvil",
+   "walk": "game:walk/stone"
+  },
+  "*-rusty_iron": {
+   "place": "game:block/anvil",
+   "break": "game:block/anvil",
+   "hit": "game:block/anvil",
+   "walk": "game:walk/stone"
+  },
+  "*-white_marble": {
+   "walk": "game:walk/stone"
+  },
+  "*-cream_marble": {
+   "walk": "game:walk/stone"
+  },
+  "*-obsidian": {
+   "walk": "game:walk/stone"
+  },
+  "*-bleached_bone": {
+   "walk": "game:walk/stone"
+  },
+  "*-blood_stone": {
+   "walk": "game:walk/stone"
+  },
+  "*-ember_ground": {
+   "walk": "game:walk/stone"
+  },
+  "*-dark_slate": {
+   "walk": "game:walk/stone"
+  },
+  "*-dome_blue": {
+   "walk": "game:walk/stone"
+  },
+  "*-dome_leaf": {
+   "walk": "game:walk/stone"
+  },
+  "*-dome_terracotta": {
+   "walk": "game:walk/stone"
+  },
+  "*-chaos_rune_obsidian": {
+   "walk": "game:walk/stone"
+  },
+  "*-warp_vein_stone": {
+   "walk": "game:walk/stone"
+  },
+  "*-frost_logs": {
+   "place": "game:block/planks",
+   "break": "game:block/planks",
+   "hit": "game:block/planks",
+   "walk": "game:walk/wood"
+  },
+  "*-elf_bark": {
+   "place": "game:block/planks",
+   "break": "game:block/planks",
+   "hit": "game:block/planks",
+   "walk": "game:walk/wood"
+  },
+  "*-elf_wood": {
+   "place": "game:block/planks",
+   "break": "game:block/planks",
+   "hit": "game:block/planks",
+   "walk": "game:walk/wood"
+  },
+  "*-skaven_planks": {
+   "place": "game:block/planks",
+   "break": "game:block/planks",
+   "hit": "game:block/planks",
+   "walk": "game:walk/wood"
+  },
+  "*-cloth_red": {
+   "place": "game:block/cloth",
+   "break": "game:block/cloth",
+   "hit": "game:block/cloth"
+  },
+  "*-cloth_blue": {
+   "place": "game:block/cloth",
+   "break": "game:block/cloth",
+   "hit": "game:block/cloth"
+  },
+  "*-cloth_green": {
+   "place": "game:block/cloth",
+   "break": "game:block/cloth",
+   "hit": "game:block/cloth"
+  },
+  "*-cloth_white": {
+   "place": "game:block/cloth",
+   "break": "game:block/cloth",
+   "hit": "game:block/cloth"
+  },
+  "*-cloth_purple": {
+   "place": "game:block/cloth",
+   "break": "game:block/cloth",
+   "hit": "game:block/cloth"
+  },
+  "*-cloth_yellow": {
+   "place": "game:block/cloth",
+   "break": "game:block/cloth",
+   "hit": "game:block/cloth"
+  },
+  "*-hide": {
+   "place": "game:block/cloth",
+   "break": "game:block/cloth",
+   "hit": "game:block/cloth"
+  },
+  "*-hide_red": {
+   "place": "game:block/cloth",
+   "break": "game:block/cloth",
+   "hit": "game:block/cloth"
+  },
+  "*-furrow": {
+   "place": "game:block/dirt",
+   "break": "game:block/dirt",
+   "hit": "game:block/dirt"
+  },
+  "*-elf_moss": {
+   "place": "game:block/dirt",
+   "break": "game:block/dirt",
+   "hit": "game:block/dirt"
+  },
+  "*-black_ice": {
+   "place": "game:block/glass",
+   "break": "game:block/glass",
+   "hit": "game:block/glass",
+   "walk": "game:walk/stone"
+  }
+ },
+ "shape": {
+  "base": "game:block/basic/cube"
+ },
+ "drawtype": "Cube",
+ "replaceable": 200,
+ "lightAbsorption": 99,
+ "textures": {
+  "all": {
+   "base": "block/material/{kind}"
+  }
+ },
+ "vertexFlagsByType": {
+  "*-ember_ground": {
+   "glowLevel": 90
+  },
+  "*-chaos_rune_obsidian": {
+   "glowLevel": 48
+  },
+  "*-warp_vein_stone": {
+   "glowLevel": 64
+  },
+  "*-elf_moss": {
+   "glowLevel": 14
+  }
+ }
+}

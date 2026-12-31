@@ -1,0 +1,101 @@
+{
+ "code": "gargoyle",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 5,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-south"
+  ],
+  "decorative": [
+   "*-south"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north": {
+   "base": "block/settlement/gargoyle",
+   "rotateY": 180
+  },
+  "*-east": {
+   "base": "block/settlement/gargoyle",
+   "rotateY": 90
+  },
+  "*-south": {
+   "base": "block/settlement/gargoyle",
+   "rotateY": 0
+  },
+  "*-west": {
+   "base": "block/settlement/gargoyle",
+   "rotateY": 270
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-north": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.875,
+    "y2": 0.875,
+    "z2": 0.8125,
+    "rotateY": 180
+   }
+  ],
+  "*-east": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.875,
+    "y2": 0.875,
+    "z2": 0.8125,
+    "rotateY": 90
+   }
+  ],
+  "*-south": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.875,
+    "y2": 0.875,
+    "z2": 0.8125
+   }
+  ],
+  "*-west": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.875,
+    "y2": 0.875,
+    "z2": 0.8125,
+    "rotateY": 270
+   }
+  ]
+ }
+}

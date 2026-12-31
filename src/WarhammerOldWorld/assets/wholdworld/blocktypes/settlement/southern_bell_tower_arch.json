@@ -1,0 +1,100 @@
+{
+ "code": "southern_bell_tower_arch",
+ "variantgroups": [
+  {
+   "code": "axis",
+   "states": [
+    "ns",
+    "we"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 5,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-ns"
+  ],
+  "decorative": [
+   "*-ns"
+  ]
+ },
+ "shapeByType": {
+  "*-ns": {
+   "base": "block/settlement/southern_bell_tower_arch",
+   "rotateY": 0
+  },
+  "*-we": {
+   "base": "block/settlement/southern_bell_tower_arch",
+   "rotateY": 90
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-ns": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.1875,
+    "y2": 1.0,
+    "z2": 0.875
+   },
+   {
+    "x1": 0.8125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.875
+   },
+   {
+    "x1": 0.1875,
+    "y1": 0.8125,
+    "z1": 0.125,
+    "x2": 0.8125,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ],
+  "*-we": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.1875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   },
+   {
+    "x1": 0.8125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   },
+   {
+    "x1": 0.1875,
+    "y1": 0.8125,
+    "z1": 0.125,
+    "x2": 0.8125,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   }
+  ]
+ }
+}

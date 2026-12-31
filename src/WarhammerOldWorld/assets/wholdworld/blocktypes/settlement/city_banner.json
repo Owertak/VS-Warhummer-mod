@@ -1,0 +1,175 @@
+{
+ "code": "city_banner",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  },
+  {
+   "code": "city",
+   "states": [
+    "akendorf",
+    "altar_of_crimson_harvest",
+    "altdorf",
+    "averheim",
+    "barak_varr",
+    "bay_of_blades",
+    "bechafen",
+    "black_crag",
+    "bordeleaux",
+    "brass_keep",
+    "carcassonne",
+    "carroburg",
+    "couronne",
+    "drakenhof",
+    "erengrad",
+    "eschen",
+    "grunburg",
+    "hell_pit",
+    "helmgart",
+    "hergig",
+    "inevitable_city",
+    "karak_eight_peaks",
+    "karak_hirn",
+    "karak_izor",
+    "karak_kadrin",
+    "karak_norn",
+    "karak_ziflin",
+    "karaz_a_karak",
+    "kings_glade",
+    "kislev",
+    "kraka_drak",
+    "longship_graveyard",
+    "magritta",
+    "marienburg",
+    "middenheim",
+    "miragliano",
+    "myrmidens",
+    "nuln",
+    "oak_of_ages",
+    "parravon",
+    "pfeildorf",
+    "praag",
+    "salzenmund",
+    "sartosa",
+    "skavenblight",
+    "talabheim",
+    "templehof",
+    "tower_of_khrakk",
+    "ubersreik",
+    "vauls_anvil_athel",
+    "waldenhof",
+    "waterfall_palace",
+    "winter_pyre",
+    "wissenburg",
+    "wolfenburg",
+    "wurtbad",
+    "zhufbar"
+   ]
+  }
+ ],
+ "blockmaterial": "Cloth",
+ "resistance": 4,
+ "sounds": {
+  "place": "game:block/cloth",
+  "break": "game:block/cloth",
+  "hit": "game:block/cloth"
+ },
+ "creativeinventory": {
+  "construction": [
+   "*-north-*"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north-*": {
+   "base": "block/settlement/city_banner",
+   "rotateY": 180
+  },
+  "*-east-*": {
+   "base": "block/settlement/city_banner",
+   "rotateY": 90
+  },
+  "*-south-*": {
+   "base": "block/settlement/city_banner",
+   "rotateY": 0
+  },
+  "*-west-*": {
+   "base": "block/settlement/city_banner",
+   "rotateY": 270
+  }
+ },
+ "textures": {
+  "banner": {
+   "base": "block/city/{city}/banner"
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "selectionBoxesByType": {
+  "*-north-*": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.15,
+    "rotateY": 180
+   }
+  ],
+  "*-east-*": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.15,
+    "rotateY": 90
+   }
+  ],
+  "*-south-*": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.15
+   }
+  ],
+  "*-west-*": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.15,
+    "rotateY": 270
+   }
+  ]
+ },
+ "collisionbox": null,
+ "attributes": {
+  "handbook": {
+   "groupBy": [
+    "city_banner-*"
+   ]
+  }
+ }
+}

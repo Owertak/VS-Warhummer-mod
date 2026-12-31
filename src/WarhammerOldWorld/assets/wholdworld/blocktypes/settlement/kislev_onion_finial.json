@@ -1,0 +1,40 @@
+{
+ "code": "kislev_onion_finial",
+ "blockmaterial": "Metal",
+ "resistance": 3,
+ "sounds": {
+  "place": "game:block/anvil",
+  "break": "game:block/anvil",
+  "hit": "game:block/anvil",
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/kislev_onion_finial"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.3125,
+   "y1": 0.0,
+   "z1": 0.3125,
+   "x2": 0.6875,
+   "y2": 1.0,
+   "z2": 0.6875
+  }
+ ]
+}

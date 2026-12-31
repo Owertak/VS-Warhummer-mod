@@ -1,0 +1,45 @@
+{
+ "code": "dwarf_rune_lamp",
+ "blockmaterial": "Metal",
+ "resistance": 3,
+ "sounds": {
+  "place": "game:block/anvil",
+  "break": "game:block/anvil",
+  "hit": "game:block/anvil",
+  "walk": "game:walk/stone"
+ },
+ "lightHsv": [
+  7,
+  5,
+  15
+ ],
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "block/settlement/dwarf_rune_lamp"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.1875,
+   "y1": 0.0,
+   "z1": 0.1875,
+   "x2": 0.8125,
+   "y2": 1.0,
+   "z2": 0.8125
+  }
+ ]
+}

@@ -13,6 +13,8 @@ import sys
 import zlib
 from pathlib import Path
 
+import settlement_textures
+
 ROOT = Path(__file__).resolve().parent.parent
 MOD = ROOT / "src" / "WarhammerOldWorld"
 OUTPUT = MOD / "assets" / "wholdworld" / "textures"
@@ -373,7 +375,8 @@ def main() -> int:
         target = OUTPUT / f"{name}.png"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(encode_png(pixels))
-    print(f"Згенеровано текстур: {len(generated)}")
+    settlement = settlement_textures.save_all(OUTPUT)
+    print(f"Згенеровано текстур: {len(generated)}, для поселень: {settlement}")
     return 0
 
 

@@ -1,0 +1,69 @@
+{
+ "code": "woodelf_canopy_bridge",
+ "variantgroups": [
+  {
+   "code": "axis",
+   "states": [
+    "we",
+    "ns"
+   ]
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 3,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-we"
+  ],
+  "decorative": [
+   "*-we"
+  ]
+ },
+ "shapeByType": {
+  "*-we": {
+   "base": "block/settlement/woodelf_canopy_bridge",
+   "rotateY": 0
+  },
+  "*-ns": {
+   "base": "block/settlement/woodelf_canopy_bridge",
+   "rotateY": 90
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-we": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.35,
+    "x2": 1.0,
+    "y2": 0.8125,
+    "z2": 0.6
+   }
+  ],
+  "*-ns": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.35,
+    "x2": 1.0,
+    "y2": 0.8125,
+    "z2": 0.6,
+    "rotateY": 90
+   }
+  ]
+ }
+}

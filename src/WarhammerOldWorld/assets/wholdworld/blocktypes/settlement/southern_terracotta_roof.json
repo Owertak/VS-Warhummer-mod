@@ -1,0 +1,187 @@
+{
+ "code": "southern_terracotta_roof",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north": {
+   "base": "block/settlement/southern_terracotta_roof",
+   "rotateY": 0
+  },
+  "*-west": {
+   "base": "block/settlement/southern_terracotta_roof",
+   "rotateY": 90
+  },
+  "*-south": {
+   "base": "block/settlement/southern_terracotta_roof",
+   "rotateY": 180
+  },
+  "*-east": {
+   "base": "block/settlement/southern_terracotta_roof",
+   "rotateY": 270
+  }
+ },
+ "lightAbsorption": 99,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-north": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.3125,
+    "z2": 1.0
+   },
+   {
+    "x1": 0.0,
+    "y1": 0.3125,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.6562,
+    "z2": 0.6562
+   },
+   {
+    "x1": 0.0,
+    "y1": 0.6562,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.3125
+   }
+  ],
+  "*-west": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.3125,
+    "z2": 1.0,
+    "rotateY": 90
+   },
+   {
+    "x1": 0.0,
+    "y1": 0.3125,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.6562,
+    "z2": 0.6562,
+    "rotateY": 90
+   },
+   {
+    "x1": 0.0,
+    "y1": 0.6562,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.3125,
+    "rotateY": 90
+   }
+  ],
+  "*-south": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.3125,
+    "z2": 1.0,
+    "rotateY": 180
+   },
+   {
+    "x1": 0.0,
+    "y1": 0.3125,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.6562,
+    "z2": 0.6562,
+    "rotateY": 180
+   },
+   {
+    "x1": 0.0,
+    "y1": 0.6562,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.3125,
+    "rotateY": 180
+   }
+  ],
+  "*-east": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.3125,
+    "z2": 1.0,
+    "rotateY": 270
+   },
+   {
+    "x1": 0.0,
+    "y1": 0.3125,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 0.6562,
+    "z2": 0.6562,
+    "rotateY": 270
+   },
+   {
+    "x1": 0.0,
+    "y1": 0.6562,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.3125,
+    "rotateY": 270
+   }
+  ]
+ },
+ "sideSolidOpaqueAoByType": {
+  "*-north": {
+   "all": false,
+   "down": true,
+   "north": true
+  },
+  "*-west": {
+   "all": false,
+   "down": true,
+   "west": true
+  },
+  "*-south": {
+   "all": false,
+   "down": true,
+   "south": true
+  },
+  "*-east": {
+   "all": false,
+   "down": true,
+   "east": true
+  }
+ }
+}
