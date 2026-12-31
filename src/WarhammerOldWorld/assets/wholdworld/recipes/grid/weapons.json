@@ -1,0 +1,66 @@
+[
+  {
+    "ingredientPattern": "BBI,WWF,_HL",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "B": { "type": "item", "code": "game:metalplate-brass" },
+      "I": { "type": "item", "code": "game:metalplate-iron" },
+      "W": { "type": "item", "code": "game:plank-*", "quantity": 2 },
+      "F": { "type": "item", "code": "game:flint" },
+      "H": { "type": "item", "code": "game:hammer-*", "isTool": true },
+      "L": { "type": "item", "code": "game:leather-normal-plain" }
+    },
+    "output": { "type": "item", "code": "wholdworld:nuln_handgun", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "SBF,_WL,_H_",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "S": { "type": "item", "code": "game:metalplate-steel" },
+      "B": { "type": "item", "code": "game:ingot-brass" },
+      "F": { "type": "item", "code": "game:flint" },
+      "W": { "type": "item", "code": "game:plank-*", "quantity": 2 },
+      "L": { "type": "item", "code": "game:leather-normal-plain" },
+      "H": { "type": "item", "code": "game:hammer-*", "isTool": true }
+    },
+    "output": { "type": "item", "code": "wholdworld:reikland_flintlock_pistol", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "__S,BS_,LBH",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "S": { "type": "item", "code": "game:metalplate-steel" },
+      "B": { "type": "item", "code": "game:ingot-brass" },
+      "L": { "type": "item", "code": "game:leather-normal-plain" },
+      "H": { "type": "item", "code": "game:hammer-*", "isTool": true }
+    },
+    "output": { "type": "item", "code": "wholdworld:reikland_greatsword", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "SS_,SP_,LPH",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "S": { "type": "item", "code": "game:metalplate-steel" },
+      "P": { "type": "item", "code": "game:plank-*", "quantity": 2 },
+      "L": { "type": "item", "code": "game:hide-pelt-small" },
+      "H": { "type": "item", "code": "game:hammer-*", "isTool": true }
+    },
+    "output": { "type": "item", "code": "wholdworld:middenland_ulric_axe", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "__S,IS_,LIH",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "S": { "type": "item", "code": "wholdworld:silvered_ingot" },
+      "I": { "type": "item", "code": "game:metalplate-iron" },
+      "L": { "type": "item", "code": "game:leather-normal-plain" },
+      "H": { "type": "item", "code": "game:hammer-*", "isTool": true }
+    },
+    "output": { "type": "item", "code": "wholdworld:witchhunter_silver_rapier", "quantity": 1 }
+  }
+]

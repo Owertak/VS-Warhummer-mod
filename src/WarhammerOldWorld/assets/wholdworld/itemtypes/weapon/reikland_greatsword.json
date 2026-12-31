@@ -1,0 +1,40 @@
+{
+  "code": "reikland_greatsword",
+  "class": "ItemStateWeapon",
+  "tags": ["weapon", "weapon-melee", "weapon-sword"],
+  "maxstacksize": 1,
+  "shape": { "base": "item/weapon/reikland_greatsword" },
+  "damagedby": ["attacking"],
+  "durability": 1400,
+  "tooltier": 4,
+  "attackpower": 5.75,
+  "attackRange": 3.1,
+  "heldTpHitAnimation": "falx",
+  "behaviors": [{"name": "AnimationAuthoritative"}],
+  "attributes": { "heldItemPitchFollow": 0.9 },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": -78, "y": 45, "z": -8 },
+    "origin": { "x": 0.55, "y": 0.06, "z": 0.499 },
+    "scale": 0.61
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1.025, "y": -0.009, "z": -0.523 },
+    "rotation": { "x": -90, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.85
+  },
+  "fpHandTransform": {
+    "translation": { "x": -1.025, "y": -0.009, "z": -0.523 },
+    "rotation": { "x": -90, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.85
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 3.2
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

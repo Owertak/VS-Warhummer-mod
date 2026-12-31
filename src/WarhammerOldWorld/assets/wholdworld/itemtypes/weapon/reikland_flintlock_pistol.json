@@ -1,0 +1,36 @@
+{
+  "code": "reikland_flintlock_pistol",
+  "class": "ItemBlackpowderWeapon",
+  "tags": ["weapon", "weapon-ranged"],
+  "maxstacksize": 1,
+  "shape": { "base": "item/weapon/reikland_flintlock_pistol" },
+  "damagedby": ["attacking"],
+  "durability": 360,
+  "attackpower": 1.5,
+  "attributes": { "heldItemPitchFollow": 0.9 },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 195, "y": 195, "z": 25 },
+    "origin": { "x": 0.366, "y": -0.09, "z": 0.503 },
+    "scale": 1.39
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1.128, "y": 0.064, "z": -0.664 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.75
+  },
+  "fpHandTransform": {
+    "translation": { "x": -1.128, "y": 0.064, "z": -0.664 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.75
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 3.2
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "code": "nuln_handgun",
+    "stateId": "empire_nuln",
+    "damage": 13,
+    "damageTier": 4,
+    "muzzleSpeed": 2.4,
+    "powderSeconds": 2.2,
+    "ballSeconds": 1.8,
+    "primeSeconds": 2.4,
+    "cartridgeSeconds": 4.0,
+    "aimSeconds": 1.4,
+    "spread": 0.006,
+    "hipSpread": 0.09,
+    "movingSpread": 0.05,
+    "dryMisfireChance": 0.01,
+    "rainMisfireChance": 0.12,
+    "noiseRadius": 48,
+    "longGun": true
+  },
+  {
+    "code": "reikland_flintlock_pistol",
+    "stateId": "empire_reikland",
+    "damage": 8,
+    "damageTier": 3,
+    "muzzleSpeed": 1.9,
+    "powderSeconds": 1.4,
+    "ballSeconds": 1.1,
+    "primeSeconds": 1.5,
+    "cartridgeSeconds": 2.4,
+    "aimSeconds": 0.7,
+    "spread": 0.018,
+    "hipSpread": 0.08,
+    "movingSpread": 0.015,
+    "dryMisfireChance": 0.02,
+    "rainMisfireChance": 0.3,
+    "noiseRadius": 36,
+    "longGun": false
+  }
+]

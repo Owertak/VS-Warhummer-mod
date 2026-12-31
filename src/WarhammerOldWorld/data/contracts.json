@@ -1,0 +1,57 @@
+[
+  {
+    "id": "hunt_undead",
+    "kind": "Hunt",
+    "titleKey": "wholdworld:contract-hunt-undead-title",
+    "descriptionKey": "wholdworld:contract-hunt-undead-desc",
+    "issuerStateIds": ["empire_reikland", "empire_nuln", "empire_middenland"],
+    "amount": 6,
+    "itemCode": null,
+    "reward": { "crowns": 1, "shillings": 10, "favour": 8, "fame": 12 },
+    "requiredFeature": null
+  },
+  {
+    "id": "scout_border",
+    "kind": "Scout",
+    "titleKey": "wholdworld:contract-scout-border-title",
+    "descriptionKey": "wholdworld:contract-scout-border-desc",
+    "issuerStateIds": ["empire_reikland", "empire_nuln", "empire_middenland"],
+    "amount": 1,
+    "itemCode": null,
+    "reward": { "crowns": 2, "shillings": 0, "favour": 10, "fame": 15 },
+    "requiredFeature": null
+  },
+  {
+    "id": "supply_blackpowder",
+    "kind": "Supply",
+    "titleKey": "wholdworld:contract-supply-blackpowder-title",
+    "descriptionKey": "wholdworld:contract-supply-blackpowder-desc",
+    "issuerStateIds": ["empire_nuln", "empire_reikland"],
+    "amount": 24,
+    "itemCode": "wholdworld:blackpowder",
+    "reward": { "crowns": 1, "shillings": 5, "favour": 7, "fame": 5 },
+    "requiredFeature": null
+  },
+  {
+    "id": "supply_silver",
+    "kind": "Supply",
+    "titleKey": "wholdworld:contract-supply-silver-title",
+    "descriptionKey": "wholdworld:contract-supply-silver-desc",
+    "issuerStateIds": ["empire_reikland", "empire_middenland"],
+    "amount": 4,
+    "itemCode": "wholdworld:silvered_ingot",
+    "reward": { "crowns": 2, "shillings": 0, "favour": 9, "fame": 6 },
+    "requiredFeature": null
+  },
+  {
+    "id": "cleanse_crypt",
+    "kind": "Cleanse",
+    "titleKey": "wholdworld:contract-cleanse-crypt-title",
+    "descriptionKey": "wholdworld:contract-cleanse-crypt-desc",
+    "issuerStateIds": ["empire_reikland", "empire_middenland"],
+    "amount": 1,
+    "itemCode": null,
+    "reward": { "crowns": 6, "shillings": 0, "favour": 25, "fame": 40 },
+    "requiredFeature": "sylvania_crypt"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "op": "add",
+    "path": "/attributes/wholdworld",
+    "value": { "traits": ["Undead"], "hostile": true },
+    "file": "game:entities/lore/drifter.json"
+  },
+  {
+    "op": "add",
+    "path": "/attributes/wholdworld",
+    "value": { "traits": ["Undead"], "hostile": true },
+    "file": "game:entities/lore/shiver.json"
+  },
+  {
+    "op": "add",
+    "path": "/attributes/wholdworld",
+    "value": { "traits": ["Undead"], "hostile": true },
+    "file": "game:entities/lore/bowtorn.json"
+  },
+  {
+    "op": "add",
+    "path": "/attributes/wholdworld",
+    "value": { "hostile": true },
+    "file": "game:entities/lore/locust.json"
+  },
+  {
+    "op": "add",
+    "path": "/attributes/wholdworld",
+    "value": { "hostile": true },
+    "file": "game:entities/animal/mammal/wolf-adult.json"
+  },
+  {
+    "op": "add",
+    "path": "/attributes/wholdworld",
+    "value": { "hostile": true },
+    "file": "game:entities/animal/mammal/hyena-adult.json"
+  },
+  {
+    "op": "add",
+    "path": "/attributes/wholdworld",
+    "value": { "hostile": true },
+    "file": "game:entities/animal/mammal/bear-adult.json"
+  }
+]

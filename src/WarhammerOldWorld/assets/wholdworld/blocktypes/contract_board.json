@@ -1,0 +1,39 @@
+{
+  "code": "contract_board",
+  "class": "BlockContractBoard",
+  "entityClass": "BEContractBoard",
+  "behaviors": [
+    { "name": "HorizontalOrientable", "properties": {"dropBlockFace": "north"} },
+    {
+      "name": "Multiblock",
+      "properties": { "sizex": 1, "sizey": 2, "sizez": 1, "cposition": {"x": 0, "y": 0, "z": 0} }
+    }
+  ],
+  "variantgroups": [{"code": "side", "loadFromProperties": "game:abstract/horizontalorientation"}],
+  "shapeByType": {
+    "*-north": { "base": "block/contract_board", "rotateY": 180 },
+    "*-east": { "base": "block/contract_board", "rotateY": 90 },
+    "*-south": { "base": "block/contract_board", "rotateY": 0 },
+    "*-west": { "base": "block/contract_board", "rotateY": 270 }
+  },
+  "blockmaterial": "Wood",
+  "resistance": 2.5,
+  "sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" },
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "lightAbsorption": 0,
+  "faceCullMode": "NeverCull",
+  "collisionSelectionBoxesByType": {
+    "*-north": [{"x1": 0, "y1": 0, "z1": 0.35, "x2": 1, "y2": 2, "z2": 0.6, "rotateY": 180}],
+    "*-east": [{"x1": 0, "y1": 0, "z1": 0.35, "x2": 1, "y2": 2, "z2": 0.6, "rotateY": 90}],
+    "*-south": [{"x1": 0, "y1": 0, "z1": 0.35, "x2": 1, "y2": 2, "z2": 0.6, "rotateY": 0}],
+    "*-west": [{"x1": 0, "y1": 0, "z1": 0.35, "x2": 1, "y2": 2, "z2": 0.6, "rotateY": 270}]
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": -15, "y": 25, "z": 0 },
+    "origin": { "x": 0.518, "y": 0.974, "z": 0.412 },
+    "scale": 0.59
+  },
+  "creativeinventory": { "general": ["*-north"], "decorative": ["*-north"] }
+}
