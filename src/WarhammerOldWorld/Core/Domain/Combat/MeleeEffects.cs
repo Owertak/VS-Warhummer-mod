@@ -23,6 +23,14 @@ public static class StaggerCalculator
     }
 }
 
+/// <summary>Таранний удар вершника списом.</summary>
+public static class MountedCharge
+{
+    /// <summary>Додаткова шкода понад звичайний удар.</summary>
+    public static float Bonus(float damage, float multiplier, bool mounted)
+        => mounted && multiplier > 1 ? Math.Max(0, damage) * (multiplier - 1) : 0;
+}
+
 /// <summary>Дуга 120 градусів перед бійцем, у яку потрапляє розмах дворучного меча.</summary>
 public static class SweepArc
 {

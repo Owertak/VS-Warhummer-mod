@@ -89,8 +89,24 @@ class Shape:
                      texture, ry=turn * 45, fit=fit)
         return self
 
+    def pivot(self, name: str, origin: Point, rz: float = 0) -> "Shape":
+        """Рухома частина: її деталі мають звичайні координати моделі, а код гри повертає всю групу навколо origin."""
+        group = Shape()
+        group.textures = self.textures
+        element = {"name": name, "from": [0, 0, 0], "to": [0, 0, 0], "rotationOrigin": rounded(origin)}
+        if rz:
+            element["rotationZ"] = rz
+        self.elements.append(element | {"faces": {}, "children": group.elements})
+        return group
+
+    def every(self):
+        """Усі елементи разом із вкладеними."""
+        for element in self.elements:
+            yield element
+            yield from element.get("children", [])
+
     def build(self) -> dict:
-        names = [element["name"] for element in self.elements]
+        names = [element["name"] for element in self.every()]
         if len(names) != len(set(names)):
             raise ValueError("назви елементів повторюються")
         return {
@@ -113,7 +129,7 @@ def state(folder: str, **extra: str) -> dict[str, str]:
 
 
 def only_used(shape: Shape) -> Shape:
-    used = {face["texture"][1:] for element in shape.elements for face in element["faces"].values()}
+    used = {face["texture"][1:] for element in shape.every() for face in element["faces"].values()}
     shape.textures = {code: path for code, path in shape.textures.items() if code in used}
     return shape
 
@@ -405,9 +421,9 @@ def coins(face: str, count: int) -> Shape:
 def blackpowder_shot() -> Shape:
     """Куля в польоті зі світлим слідом позаду."""
     s = Shape(lead="material/lead", ember="material/ember")
-    ball(s, "ball", (8, 8, 8), 1.0, "lead")
-    s.box("tracer_hot", (4.6, 7.8, 7.8), (7.6, 8.2, 8.2), "ember", glow=200)
-    s.box("tracer_tail", (0.5, 7.9, 7.9), (4.6, 8.1, 8.1), "ember", glow=120)
+    ball(s, "ball", (8, 0.8, 8), 1.0, "lead")
+    s.box("tracer_hot", (4.6, 0.6, 7.8), (7.6, 1.0, 8.2), "ember", glow=200)
+    s.box("tracer_tail", (0.5, 0.7, 7.9), (4.6, 0.9, 8.1), "ember", glow=120)
     return s
 
 
@@ -615,6 +631,9 @@ def shapes() -> dict[str, Shape]:
             result[f"block/heraldic_banner/{folder}-{placement}"] = heraldic_banner(folder, placement)
     for placement in ("ground", "ceiling", "wall"):
         result[f"block/imperial_lantern/{placement}"] = imperial_lantern(placement)
+
+    from arsenal_shapes import arsenal  # тут, бо арсенал сам бере Shape із цього файлу
+    result |= arsenal()
     return result
 
 
@@ -627,7 +646,7 @@ def main() -> int:
         # Один елемент на рядок: файл компактний, а git показує, яка саме деталь змінилася.
         text = text.replace('{"name":', '\n{"name":').replace('],"elements":', '],\n"elements":')
         target.write_text(text + "\n", encoding="utf-8", newline="\n")
-    print(f"Згенеровано моделей: {len(generated)}, кубоїдів: {sum(len(s.elements) for s in generated.values())}")
+    print(f"Згенеровано моделей: {len(generated)}, кубоїдів: {sum(len(list(s.every())) for s in generated.values())}")
     return 0
 
 

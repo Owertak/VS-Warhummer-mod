@@ -1,0 +1,11 @@
+{
+  "ingredient": { "type": "item", "code": "game:ingot-steel" },
+  "pattern": [
+    ["################", "################", "################"],
+    ["################", "################", "################"],
+    ["################", "________________", "________________"]
+  ],
+  "name": "wholdworld:steel_rifle_barrel",
+  "code": "wholdworld:steel_rifle_barrel",
+  "output": { "type": "item", "code": "wholdworld:steel_rifle_barrel", "quantity": 1 }
+}

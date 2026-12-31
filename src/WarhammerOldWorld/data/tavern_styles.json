@@ -27,7 +27,8 @@
       "WallLantern": "wholdworld:imperial_lantern-{side}",
       "Sign": "wholdworld:tavern_sign_reikland-{side}",
       "Banner": "wholdworld:heraldic_banner-reikland-wall-{side}",
-      "ContractBoard": "wholdworld:contract_board-{side}"
+      "ContractBoard": "wholdworld:contract_board-{side}",
+      "ArmsStall": "wholdworld:arms_stall-{side}"
     }
   },
   {
@@ -58,7 +59,8 @@
       "WallLantern": "wholdworld:imperial_lantern-{side}",
       "Sign": "wholdworld:tavern_sign_nuln-{side}",
       "Banner": "wholdworld:heraldic_banner-nuln-wall-{side}",
-      "ContractBoard": "wholdworld:contract_board-{side}"
+      "ContractBoard": "wholdworld:contract_board-{side}",
+      "ArmsStall": "wholdworld:arms_stall-{side}"
     }
   },
   {
@@ -89,7 +91,8 @@
       "WallLantern": "wholdworld:imperial_lantern-{side}",
       "Sign": "wholdworld:tavern_sign_middenland-{side}",
       "Banner": "wholdworld:heraldic_banner-middenland-wall-{side}",
-      "ContractBoard": "wholdworld:contract_board-{side}"
+      "ContractBoard": "wholdworld:contract_board-{side}",
+      "ArmsStall": "wholdworld:arms_stall-{side}"
     }
   }
 ]

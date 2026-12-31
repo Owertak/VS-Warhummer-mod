@@ -1,0 +1,27 @@
+{
+  "code": "armourers_bench",
+  "class": "BlockArmourersBench",
+  "behaviors": [{"name": "HorizontalOrientable", "properties": {"dropBlockFace": "north"}}],
+  "variantgroups": [{"code": "side", "loadFromProperties": "game:abstract/horizontalorientation"}],
+  "shapeByType": {
+    "*-north": { "base": "block/armourers_bench", "rotateY": 180 },
+    "*-east": { "base": "block/armourers_bench", "rotateY": 90 },
+    "*-south": { "base": "block/armourers_bench", "rotateY": 0 },
+    "*-west": { "base": "block/armourers_bench", "rotateY": 270 }
+  },
+  "blockmaterial": "Wood",
+  "resistance": 2.5,
+  "sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" },
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "lightAbsorption": 0,
+  "faceCullMode": "NeverCull",
+  "collisionSelectionBox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 1, "z2": 1 },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": -22, "y": -45, "z": 0 },
+    "origin": { "x": 0.545, "y": 0.768, "z": 0.545 },
+    "scale": 0.59
+  },
+  "creativeinventory": { "general": ["*-north"], "decorative": ["*-north"] }
+}

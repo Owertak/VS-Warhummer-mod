@@ -1,0 +1,27 @@
+[
+  {
+    "ingredientPattern": "SVH,PPP,PNP",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "S": { "type": "item", "code": "game:saw-*", "isTool": true },
+      "H": { "type": "item", "code": "game:hammer-*", "isTool": true },
+      "V": { "type": "item", "code": "game:metalplate-iron" },
+      "P": { "type": "item", "code": "game:plank-*", "quantity": 4 },
+      "N": { "type": "item", "code": "game:metalnailsandstrips-iron", "quantity": 4 }
+    },
+    "output": { "type": "block", "code": "wholdworld:armourers_bench-north", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "CBC,PPP,PNP",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "C": { "type": "item", "code": "game:cloth-red" },
+      "B": { "type": "item", "code": "wholdworld:brass_fittings" },
+      "P": { "type": "item", "code": "game:plank-*", "quantity": 4 },
+      "N": { "type": "item", "code": "game:metalnailsandstrips-iron", "quantity": 2 }
+    },
+    "output": { "type": "block", "code": "wholdworld:arms_stall-north", "quantity": 1 }
+  }
+]

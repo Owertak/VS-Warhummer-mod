@@ -1,0 +1,31 @@
+{
+  "code": "arms_stall",
+  "class": "BlockArmsStall",
+  "entityClass": "BEArmsStall",
+  "behaviors": [{"name": "HorizontalOrientable", "properties": {"dropBlockFace": "north"}}],
+  "variantgroups": [{"code": "side", "loadFromProperties": "game:abstract/horizontalorientation"}],
+  "shapeByType": {
+    "*-north": { "base": "block/arms_stall", "rotateY": 180 },
+    "*-east": { "base": "block/arms_stall", "rotateY": 90 },
+    "*-south": { "base": "block/arms_stall", "rotateY": 0 },
+    "*-west": { "base": "block/arms_stall", "rotateY": 270 }
+  },
+  "blockmaterial": "Wood",
+  "resistance": 2.5,
+  "sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" },
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "lightAbsorption": 0,
+  "faceCullMode": "NeverCull",
+  "collisionSelectionBox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 0.95, "z2": 1 },
+  "attributes": {
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-stall-title", "text": "wholdworld:handbook-stall-text"}] }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": -22, "y": -45, "z": 0 },
+    "origin": { "x": 0.514, "y": 0.575, "z": 0.526 },
+    "scale": 0.74
+  },
+  "creativeinventory": { "general": ["*-north"], "decorative": ["*-north"] }
+}

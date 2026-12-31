@@ -9,7 +9,7 @@ public static class PlayerItems
 {
     private static readonly string[] Inventories = [GlobalConstants.hotBarInvClassName, GlobalConstants.backpackInvClassName];
 
-    public static int Count(IServerPlayer player, AssetLocation code) => Slots(player, code).Sum(slot => slot.StackSize);
+    public static int Count(IPlayer player, AssetLocation code) => Slots(player, code).Sum(slot => slot.StackSize);
 
     /// <summary>Забирає рівно стільки предметів або не чіпає нічого.</summary>
     public static bool TryRemove(IServerPlayer player, AssetLocation code, int amount)
@@ -41,7 +41,8 @@ public static class PlayerItems
         }
     }
 
-    private static IEnumerable<ItemSlot> Slots(IServerPlayer player, AssetLocation code)
+    /// <summary>Комірки з цим предметом.</summary>
+    public static IEnumerable<ItemSlot> Slots(IPlayer player, AssetLocation code)
         => Inventories
             .Select(name => player.InventoryManager.GetOwnInventory(name))
             .Where(inventory => inventory is not null)

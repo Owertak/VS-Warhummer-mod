@@ -1,0 +1,14 @@
+{
+  "code": "great_cannon",
+  "class": "EntityFieldGun",
+  "tags": ["inanimate"],
+  "hitboxSize": { "x": 1.7, "y": 1.2 },
+  "client": {
+    "size": 1,
+    "renderer": "Shape",
+    "shape": { "base": "entity/artillery/great_cannon", "rotateY": 180 },
+    "behaviors": [{"code": "passivephysics"}, {"code": "interpolateposition"}]
+  },
+  "server": { "behaviors": [{"code": "passivephysics"}] },
+  "sounds": {}
+}

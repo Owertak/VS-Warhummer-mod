@@ -11,6 +11,7 @@ public static class BlackpowderMisfireCalculator
 
     public static float GetChance(FirearmSpec spec, FiringConditions conditions)
     {
+        if (spec.Mechanism == WeaponMechanism.Crossbow) return 0;
         if (conditions.Submerged) return 1;
         float wetness = Math.Clamp(conditions.Rain / SoakingRain, 0, 1);
         return spec.DryMisfireChance + (spec.RainMisfireChance - spec.DryMisfireChance) * wetness;

@@ -1,0 +1,7 @@
+{
+  "ingredient": { "type": "item", "code": "game:ingot-iron" },
+  "pattern": [["_###_", "#####", "#####", "#####", "_###_"], ["_____", "_###_", "_###_", "_###_", "_____"]],
+  "name": "wholdworld:iron_bomb_shell",
+  "code": "wholdworld:iron_bomb_shell",
+  "output": { "type": "item", "code": "wholdworld:iron_bomb_shell", "quantity": 2 }
+}

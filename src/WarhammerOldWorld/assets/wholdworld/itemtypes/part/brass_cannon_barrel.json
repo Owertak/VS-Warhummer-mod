@@ -1,0 +1,33 @@
+{
+  "code": "brass_cannon_barrel",
+  "maxstacksize": 1,
+  "shape": { "base": "item/part/brass_cannon_barrel" },
+  "attributes": {
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-part-title", "text": "wholdworld:handbook-part-text"}] }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": -78, "y": 45, "z": -8 },
+    "origin": { "x": 0.987, "y": 1.007, "z": 0.5 },
+    "scale": 0.49
+  },
+  "tpHandTransform": {
+    "translation": { "x": -0.9, "y": -0.1, "z": -0.6 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.3
+  },
+  "fpHandTransform": {
+    "translation": { "x": -0.9, "y": -0.1, "z": -0.6 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.3
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 2.5
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

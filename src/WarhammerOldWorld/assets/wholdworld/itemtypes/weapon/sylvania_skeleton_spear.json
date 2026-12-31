@@ -1,0 +1,40 @@
+{
+  "code": "sylvania_skeleton_spear",
+  "class": "ItemStateWeapon",
+  "tags": ["weapon", "weapon-melee"],
+  "maxstacksize": 1,
+  "shape": { "base": "item/weapon/sylvania_skeleton_spear" },
+  "damagedby": ["attacking"],
+  "durability": 320,
+  "tooltier": 4,
+  "attackpower": 3.75,
+  "attackRange": 3.7,
+  "heldTpHitAnimation": "spearhit",
+  "behaviors": [{"name": "AnimationAuthoritative"}],
+  "attributes": { "heldItemPitchFollow": 0.9 },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": -78, "y": 45, "z": -8 },
+    "origin": { "x": 0.531, "y": 0.022, "z": 0.51 },
+    "scale": 0.51
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1.105, "y": -0.01, "z": -0.56 },
+    "rotation": { "x": -90, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.8
+  },
+  "fpHandTransform": {
+    "translation": { "x": -1.105, "y": -0.01, "z": -0.56 },
+    "rotation": { "x": -90, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.8
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 3.2
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

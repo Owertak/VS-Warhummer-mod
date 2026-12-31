@@ -1,0 +1,11 @@
+{
+  "ingredientPattern": "H,F,L",
+  "width": 1,
+  "height": 3,
+  "ingredients": {
+    "H": { "type": "item", "code": "game:hammer-*", "isTool": true },
+    "F": { "type": "item", "code": "game:flint" },
+    "L": { "type": "item", "code": "wholdworld:iron_lock_plate" }
+  },
+  "output": { "type": "item", "code": "wholdworld:flintlock_mechanism", "quantity": 1 }
+}

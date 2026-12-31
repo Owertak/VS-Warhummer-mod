@@ -1,0 +1,11 @@
+{
+  "ingredientPattern": "T,P,S",
+  "width": 1,
+  "height": 3,
+  "ingredients": {
+    "T": { "type": "item", "code": "game:flaxtwine", "quantity": 1 },
+    "P": { "type": "item", "code": "wholdworld:blackpowder", "quantity": 3 },
+    "S": { "type": "item", "code": "wholdworld:iron_bomb_shell" }
+  },
+  "output": { "type": "item", "code": "wholdworld:blackpowder_grenade", "quantity": 1 }
+}

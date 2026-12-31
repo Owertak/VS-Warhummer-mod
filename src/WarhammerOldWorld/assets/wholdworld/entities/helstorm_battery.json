@@ -1,0 +1,14 @@
+{
+  "code": "helstorm_battery",
+  "class": "EntityFieldGun",
+  "tags": ["inanimate"],
+  "hitboxSize": { "x": 1.6, "y": 1.2 },
+  "client": {
+    "size": 1,
+    "renderer": "Shape",
+    "shape": { "base": "entity/artillery/helstorm_battery", "rotateY": 180 },
+    "behaviors": [{"code": "passivephysics"}, {"code": "interpolateposition"}]
+  },
+  "server": { "behaviors": [{"code": "passivephysics"}] },
+  "sounds": {}
+}

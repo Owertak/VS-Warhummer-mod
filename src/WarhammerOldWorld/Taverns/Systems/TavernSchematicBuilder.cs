@@ -2,6 +2,7 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
+using WarhammerOldWorld.Armoury.Blocks;
 using WarhammerOldWorld.Contracts.Blocks;
 using WarhammerOldWorld.Taverns.Domain;
 
@@ -16,7 +17,7 @@ public sealed class TavernSchematicBuilder(IWorldAccessor world)
     private static readonly HashSet<TavernRole> SecondPass =
     [
         TavernRole.Door, TavernRole.Hearth, TavernRole.Barrel, TavernRole.HangingLantern, TavernRole.WallLantern,
-        TavernRole.Sign, TavernRole.Banner, TavernRole.ContractBoard
+        TavernRole.Sign, TavernRole.Banner, TavernRole.ContractBoard, TavernRole.ArmsStall
     ];
 
     /// <summary>Коди блоків стилю, яких немає у грі. Порожньо, якщо таверну можна будувати.</summary>
@@ -95,6 +96,9 @@ public sealed class TavernSchematicBuilder(IWorldAccessor world)
                 break;
             case TavernRole.ContractBoard:
                 (world.BlockAccessor.GetBlockEntity(pos) as BEContractBoard)?.SetState(style.StateId);
+                break;
+            case TavernRole.ArmsStall:
+                (world.BlockAccessor.GetBlockEntity(pos) as BEArmsStall)?.SetState(style.StateId);
                 break;
         }
     }

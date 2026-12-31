@@ -1,0 +1,11 @@
+{
+  "ingredientPattern": "SK,P_,P_",
+  "width": 2,
+  "height": 3,
+  "ingredients": {
+    "S": { "type": "item", "code": "game:saw-*", "isTool": true },
+    "K": { "type": "item", "code": "game:knife-*", "isTool": true },
+    "P": { "type": "item", "code": "game:plank-*", "quantity": 1 }
+  },
+  "output": { "type": "item", "code": "wholdworld:long_shaft", "quantity": 2 }
+}

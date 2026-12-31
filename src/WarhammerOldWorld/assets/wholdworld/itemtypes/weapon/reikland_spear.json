@@ -1,0 +1,43 @@
+{
+  "code": "reikland_spear",
+  "class": "ItemStateWeapon",
+  "tags": ["weapon", "weapon-melee"],
+  "maxstacksize": 1,
+  "shape": { "base": "item/weapon/reikland_spear" },
+  "damagedby": ["attacking"],
+  "durability": 800,
+  "tooltier": 4,
+  "attackpower": 4.75,
+  "attackRange": 3.8,
+  "heldTpHitAnimation": "spearhit",
+  "behaviors": [{"name": "AnimationAuthoritative"}],
+  "attributes": {
+    "heldItemPitchFollow": 0.9,
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-bench-title", "text": "wholdworld:handbook-bench-text"}] }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": -78, "y": 45, "z": -8 },
+    "origin": { "x": 0.542, "y": 0.033, "z": 0.504 },
+    "scale": 0.46
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1.105, "y": -0.01, "z": -0.56 },
+    "rotation": { "x": -90, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.8
+  },
+  "fpHandTransform": {
+    "translation": { "x": -1.105, "y": -0.01, "z": -0.56 },
+    "rotation": { "x": -90, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.8
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 3.2
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

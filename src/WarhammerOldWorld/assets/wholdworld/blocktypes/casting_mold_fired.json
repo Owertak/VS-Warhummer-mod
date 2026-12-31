@@ -1,0 +1,129 @@
+{
+  "code": "casting_mold",
+  "class": "BlockToolMold",
+  "entityClass": "ToolMold",
+  "behaviors": [{"name": "Lockable"}, {"name": "UnstableFalling"}],
+  "entityBehaviors": [{"name": "TemperatureSensitive"}],
+  "variantgroups": [
+    { "code": "materialtype", "states": ["fired"] },
+    { "code": "tooltype", "states": ["cannon_barrel", "mortar_barrel", "bell_barrel", "fittings", "shot"] }
+  ],
+  "shape": { "base": "block/casting_mold/{tooltype}-fired" },
+  "attributes": {
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-mold-title", "text": "wholdworld:handbook-mold-text"}] },
+    "shatteredShape": { "base": "game:block/clay/mold/shattered-ingot" }
+  },
+  "attributesByType": {
+    "*-cannon_barrel": {
+      "requiredUnits": 900,
+      "fillHeight": 6,
+      "fillQuadsByLevel": [
+        { "x1": 1.0, "z1": 3.0, "x2": 15.0, "z2": 13.0 },
+        { "x1": 1.0, "z1": 3.0, "x2": 15.0, "z2": 13.0 },
+        { "x1": 1.0, "z1": 3.0, "x2": 15.0, "z2": 13.0 },
+        { "x1": 1.0, "z1": 3.0, "x2": 15.0, "z2": 13.0 },
+        { "x1": 1.0, "z1": 3.0, "x2": 15.0, "z2": 13.0 },
+        { "x1": 1.0, "z1": 3.0, "x2": 15.0, "z2": 13.0 }
+      ],
+      "drop": { "type": "item", "code": "wholdworld:{metal}_cannon_barrel", "quantity": 1 },
+      "breaksWhenFilled": true
+    },
+    "*-mortar_barrel": {
+      "requiredUnits": 600,
+      "fillHeight": 6,
+      "fillQuadsByLevel": [
+        { "x1": 1.0, "z1": 2.0, "x2": 15.0, "z2": 14.0 },
+        { "x1": 1.0, "z1": 2.0, "x2": 15.0, "z2": 14.0 },
+        { "x1": 1.0, "z1": 2.0, "x2": 15.0, "z2": 14.0 },
+        { "x1": 1.0, "z1": 2.0, "x2": 15.0, "z2": 14.0 },
+        { "x1": 1.0, "z1": 2.0, "x2": 15.0, "z2": 14.0 },
+        { "x1": 1.0, "z1": 2.0, "x2": 15.0, "z2": 14.0 }
+      ],
+      "drop": { "type": "item", "code": "wholdworld:{metal}_mortar_barrel", "quantity": 1 },
+      "breaksWhenFilled": true
+    },
+    "*-bell_barrel": {
+      "requiredUnits": 200,
+      "fillHeight": 3,
+      "fillQuadsByLevel": [
+        { "x1": 1.0, "z1": 3.0, "x2": 15.0, "z2": 13.0 },
+        { "x1": 1.0, "z1": 3.0, "x2": 15.0, "z2": 13.0 },
+        { "x1": 1.0, "z1": 3.0, "x2": 15.0, "z2": 13.0 }
+      ],
+      "drop": { "type": "item", "code": "wholdworld:{metal}_bell_barrel", "quantity": 1 },
+      "breaksWhenFilled": true
+    },
+    "*-fittings": {
+      "requiredUnits": 100,
+      "fillHeight": 1,
+      "fillQuadsByLevel": [{"x1": 2.0, "z1": 4.0, "x2": 14.0, "z2": 13.0}],
+      "drop": { "type": "item", "code": "wholdworld:{metal}_fittings", "quantity": 2 }
+    },
+    "*-shot": {
+      "requiredUnits": 100,
+      "fillHeight": 1,
+      "fillQuadsByLevel": [{"x1": 2.5, "z1": 2.5, "x2": 13.5, "z2": 13.5}],
+      "drop": { "type": "item", "code": "wholdworld:{metal}_shot", "quantity": 16 }
+    }
+  },
+  "blockmaterial": "Ceramic",
+  "creativeinventory": { "general": ["*"], "decorative": ["*"] },
+  "replaceable": 700,
+  "resistance": 1.5,
+  "maxStackSize": 4,
+  "sounds": { "walk": "game:walk/stone" },
+  "lightAbsorption": 0,
+  "sideopaque": { "all": false },
+  "sidesolid": { "all": false },
+  "collisionSelectionBoxByType": {
+    "*-cannon_barrel": { "x1": 0.0, "y1": 0, "z1": 0.0625, "x2": 1.0, "y2": 0.4375, "z2": 0.9375 },
+    "*-mortar_barrel": { "x1": 0.0, "y1": 0, "z1": 0.0625, "x2": 1.0, "y2": 0.4375, "z2": 0.9375 },
+    "*-bell_barrel": { "x1": 0.0, "y1": 0, "z1": 0.125, "x2": 1.0, "y2": 0.25, "z2": 0.875 },
+    "*-fittings": { "x1": 0.0625, "y1": 0, "z1": 0.125, "x2": 0.9375, "y2": 0.125, "z2": 0.875 },
+    "*-shot": { "x1": 0.09375, "y1": 0, "z1": 0.09375, "x2": 0.90625, "y2": 0.125, "z2": 0.90625 }
+  },
+  "guiTransformByType": {
+    "*-cannon_barrel": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -28, "y": 45, "z": 0 },
+      "origin": { "x": 0.5, "y": 0.219, "z": 0.5 },
+      "scale": 0.87
+    },
+    "*-mortar_barrel": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -28, "y": 45, "z": 0 },
+      "origin": { "x": 0.5, "y": 0.219, "z": 0.5 },
+      "scale": 0.87
+    },
+    "*-bell_barrel": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -28, "y": 45, "z": 0 },
+      "origin": { "x": 0.5, "y": 0.125, "z": 0.5 },
+      "scale": 0.93
+    },
+    "*-fittings": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -28, "y": 45, "z": 0 },
+      "origin": { "x": 0.5, "y": 0.062, "z": 0.5 },
+      "scale": 1.0
+    },
+    "*-shot": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -28, "y": 45, "z": 0 },
+      "origin": { "x": 0.5, "y": 0.062, "z": 0.5 },
+      "scale": 1.0
+    }
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1, "y": -0.6, "z": -1.05 },
+    "rotation": { "x": -87, "y": 9, "z": 4 },
+    "origin": { "x": 0.5, "y": 0.125, "z": 0.5 },
+    "scale": 0.5
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": -45, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 2.2
+  }
+}

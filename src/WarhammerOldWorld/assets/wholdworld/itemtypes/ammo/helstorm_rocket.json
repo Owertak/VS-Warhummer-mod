@@ -1,0 +1,30 @@
+{
+  "code": "helstorm_rocket",
+  "maxstacksize": 16,
+  "shape": { "base": "item/ammo/helstorm_rocket" },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 145, "y": 35, "z": 0 },
+    "origin": { "x": 0.299, "y": 0.053, "z": 0.49 },
+    "scale": 0.85
+  },
+  "tpHandTransform": {
+    "translation": { "x": -0.9, "y": -0.1, "z": -0.6 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.45
+  },
+  "fpHandTransform": {
+    "translation": { "x": -0.9, "y": -0.1, "z": -0.6 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.45
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 2.5
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

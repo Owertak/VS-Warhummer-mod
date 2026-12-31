@@ -1,0 +1,476 @@
+[
+  {
+    "output": "wholdworld:reikland_arming_sword",
+    "category": "Melee",
+    "parts": [
+      {
+        "code": "wholdworld:steel_sword_blade"
+      },
+      {
+        "code": "wholdworld:brass_fittings"
+      },
+      {
+        "code": "game:leather-normal-plain"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:reikland_greatsword",
+    "category": "Melee",
+    "parts": [
+      {
+        "code": "wholdworld:steel_great_blade"
+      },
+      {
+        "code": "wholdworld:brass_fittings",
+        "quantity": 2
+      },
+      {
+        "code": "game:leather-normal-plain",
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:witchhunter_silver_rapier",
+    "category": "Melee",
+    "parts": [
+      {
+        "code": "wholdworld:steel_rapier_blade"
+      },
+      {
+        "code": "wholdworld:silvered_ingot"
+      },
+      {
+        "code": "wholdworld:brass_fittings"
+      },
+      {
+        "code": "game:leather-normal-plain"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:reikland_spear",
+    "category": "Melee",
+    "parts": [
+      {
+        "code": "wholdworld:steel_spear_point"
+      },
+      {
+        "code": "wholdworld:long_shaft"
+      },
+      {
+        "code": "game:cloth-red"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:reikland_halberd",
+    "category": "Melee",
+    "parts": [
+      {
+        "code": "wholdworld:steel_halberd_head"
+      },
+      {
+        "code": "wholdworld:long_shaft"
+      },
+      {
+        "code": "game:metalnailsandstrips-iron",
+        "quantity": 2
+      },
+      {
+        "code": "game:leather-normal-plain"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:reikland_flail",
+    "category": "Melee",
+    "parts": [
+      {
+        "code": "wholdworld:iron_flail_head",
+        "quantity": 2
+      },
+      {
+        "code": "wholdworld:long_shaft"
+      },
+      {
+        "code": "game:metalnailsandstrips-iron",
+        "quantity": 2
+      },
+      {
+        "code": "game:paper-parchment"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:reikland_warhammer",
+    "category": "Melee",
+    "parts": [
+      {
+        "code": "wholdworld:steel_hammer_head"
+      },
+      {
+        "code": "wholdworld:long_shaft"
+      },
+      {
+        "code": "wholdworld:brass_fittings",
+        "quantity": 2
+      },
+      {
+        "code": "game:leather-normal-plain"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:reikland_lance",
+    "category": "Melee",
+    "parts": [
+      {
+        "code": "wholdworld:steel_spear_point"
+      },
+      {
+        "code": "wholdworld:long_shaft",
+        "quantity": 2
+      },
+      {
+        "code": "wholdworld:brass_fittings"
+      },
+      {
+        "code": "game:cloth-red"
+      },
+      {
+        "code": "game:cloth-white"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:middenland_ulric_axe",
+    "category": "Melee",
+    "parts": [
+      {
+        "code": "wholdworld:steel_axe_head"
+      },
+      {
+        "code": "wholdworld:long_shaft"
+      },
+      {
+        "code": "game:hide-pelt-small"
+      },
+      {
+        "code": "game:leather-normal-plain"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:middenland_wolf_hammer",
+    "category": "Melee",
+    "parts": [
+      {
+        "code": "wholdworld:steel_hammer_head"
+      },
+      {
+        "code": "wholdworld:long_shaft"
+      },
+      {
+        "code": "game:metalnailsandstrips-iron",
+        "quantity": 2
+      },
+      {
+        "code": "game:hide-pelt-small",
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:reikland_shield",
+    "category": "Melee",
+    "parts": [
+      {
+        "code": "wholdworld:iron_shield_rim"
+      },
+      {
+        "code": "game:plank-oak",
+        "quantity": 6
+      },
+      {
+        "code": "game:cloth-red"
+      },
+      {
+        "code": "game:cloth-white"
+      },
+      {
+        "code": "game:leather-normal-plain"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:middenland_shield",
+    "category": "Melee",
+    "parts": [
+      {
+        "code": "wholdworld:iron_shield_rim"
+      },
+      {
+        "code": "game:plank-oak",
+        "quantity": 6
+      },
+      {
+        "code": "game:cloth-blue"
+      },
+      {
+        "code": "game:hide-pelt-small"
+      },
+      {
+        "code": "game:leather-normal-plain"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:reikland_crossbow",
+    "category": "Ranged",
+    "parts": [
+      {
+        "code": "wholdworld:steel_crossbow_prod"
+      },
+      {
+        "code": "wholdworld:gun_stock"
+      },
+      {
+        "code": "wholdworld:brass_fittings"
+      },
+      {
+        "code": "game:flaxtwine",
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:reikland_flintlock_pistol",
+    "category": "Ranged",
+    "parts": [
+      {
+        "code": "wholdworld:iron_pistol_barrel"
+      },
+      {
+        "code": "wholdworld:pistol_stock"
+      },
+      {
+        "code": "wholdworld:flintlock_mechanism"
+      },
+      {
+        "code": "wholdworld:brass_fittings"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:reikland_repeater_pistol",
+    "category": "Ranged",
+    "parts": [
+      {
+        "code": "wholdworld:iron_pistol_barrel",
+        "quantity": 3
+      },
+      {
+        "code": "wholdworld:pistol_stock"
+      },
+      {
+        "code": "wholdworld:flintlock_mechanism"
+      },
+      {
+        "code": "wholdworld:brass_fittings",
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:reikland_blunderbuss",
+    "category": "Ranged",
+    "parts": [
+      {
+        "code": "wholdworld:brass_bell_barrel"
+      },
+      {
+        "code": "wholdworld:gun_stock"
+      },
+      {
+        "code": "wholdworld:flintlock_mechanism"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:nuln_handgun",
+    "category": "Ranged",
+    "parts": [
+      {
+        "code": "wholdworld:iron_gun_barrel"
+      },
+      {
+        "code": "wholdworld:gun_stock"
+      },
+      {
+        "code": "wholdworld:flintlock_mechanism"
+      },
+      {
+        "code": "wholdworld:brass_fittings"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:nuln_repeater_handgun",
+    "category": "Ranged",
+    "parts": [
+      {
+        "code": "wholdworld:iron_pistol_barrel",
+        "quantity": 6
+      },
+      {
+        "code": "wholdworld:gun_stock"
+      },
+      {
+        "code": "wholdworld:flintlock_mechanism"
+      },
+      {
+        "code": "wholdworld:brass_fittings",
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:nuln_grenade_launcher",
+    "category": "Ranged",
+    "parts": [
+      {
+        "code": "wholdworld:brass_bell_barrel"
+      },
+      {
+        "code": "wholdworld:gun_stock"
+      },
+      {
+        "code": "wholdworld:flintlock_mechanism"
+      },
+      {
+        "code": "wholdworld:brass_fittings"
+      },
+      {
+        "code": "game:metalnailsandstrips-iron",
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:middenland_long_rifle",
+    "category": "Ranged",
+    "parts": [
+      {
+        "code": "wholdworld:steel_rifle_barrel"
+      },
+      {
+        "code": "wholdworld:gun_stock"
+      },
+      {
+        "code": "wholdworld:flintlock_mechanism"
+      },
+      {
+        "code": "wholdworld:brass_fittings",
+        "quantity": 2
+      },
+      {
+        "code": "game:hide-pelt-small"
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:great_cannon",
+    "category": "Artillery",
+    "parts": [
+      {
+        "code": "wholdworld:brass_cannon_barrel"
+      },
+      {
+        "code": "wholdworld:gun_carriage"
+      },
+      {
+        "code": "wholdworld:brass_fittings",
+        "quantity": 2
+      },
+      {
+        "code": "game:metalnailsandstrips-iron",
+        "quantity": 4
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:empire_mortar",
+    "category": "Artillery",
+    "parts": [
+      {
+        "code": "wholdworld:brass_mortar_barrel"
+      },
+      {
+        "code": "wholdworld:mortar_bed"
+      },
+      {
+        "code": "game:metalnailsandstrips-iron",
+        "quantity": 4
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:helblaster",
+    "category": "Artillery",
+    "parts": [
+      {
+        "code": "wholdworld:iron_gun_barrel",
+        "quantity": 9
+      },
+      {
+        "code": "wholdworld:gun_carriage"
+      },
+      {
+        "code": "wholdworld:flintlock_mechanism"
+      },
+      {
+        "code": "wholdworld:brass_fittings",
+        "quantity": 4
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:helstorm_battery",
+    "category": "Artillery",
+    "parts": [
+      {
+        "code": "wholdworld:gun_carriage"
+      },
+      {
+        "code": "game:plank-oak",
+        "quantity": 16
+      },
+      {
+        "code": "wholdworld:brass_fittings",
+        "quantity": 2
+      },
+      {
+        "code": "game:metalnailsandstrips-iron",
+        "quantity": 8
+      }
+    ]
+  },
+  {
+    "output": "wholdworld:gunners_quadrant",
+    "category": "Artillery",
+    "parts": [
+      {
+        "code": "wholdworld:brass_fittings",
+        "quantity": 2
+      },
+      {
+        "code": "game:flaxtwine"
+      },
+      {
+        "code": "wholdworld:lead_shot"
+      }
+    ]
+  }
+]
