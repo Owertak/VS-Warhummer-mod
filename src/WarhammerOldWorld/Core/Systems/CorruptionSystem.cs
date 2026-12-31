@@ -70,7 +70,7 @@ public sealed class CorruptionSystem
             ProvinceDefinition province = map.GetProvinceAt(player.Entity.Pos);
             var exposure = new CorruptionExposure(
                 province.BaseCorruptionType,
-                province.BaseCorruptionRate,
+                map.GetCorruptionRateAt(player.Entity.Pos),
                 province.IsClean,
                 player.Entity.Stats.GetBlended(ResistanceStat) - 1,
                 elapsedSeconds).WithCarriedSource(CorruptionType.Vampiric, CarriedRate(player));

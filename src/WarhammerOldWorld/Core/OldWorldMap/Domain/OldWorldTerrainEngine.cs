@@ -67,15 +67,8 @@ public sealed class OldWorldTerrainEngine
         double height = Natural(x, z);
         SettlementGround? site = SettlementAt(x, z);
         double weight = site?.WeightAt(x, z) ?? 0;
-        if (weight > 0) height = Noise.Lerp(height, site!.BaseHeight, weight);
-        height = Hydrology.Carve(x, z, height);
-        if (weight > 0 && site!.Ops.Count > 0)
-        {
-            double shaped = height;
-            foreach (GroundOp op in site.Ops) shaped = op.Apply(x - site.X, z - site.Z, shaped, site.BaseHeight);
-            height = Noise.Lerp(height, shaped, weight);
-        }
-
+        height = Hydrology.Carve(x, z, site?.Level(x, z, height) ?? height);
+        height = site?.Shape(x, z, height) ?? height;
         if (roads?.DeckNear(x, z) is { } road && road.Weight > 0) height = Noise.Lerp(height, road.Deck, road.Weight * (1 - weight));
         return Math.Min(height, MaxHeight);
     }

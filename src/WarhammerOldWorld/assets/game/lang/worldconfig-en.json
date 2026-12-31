@@ -1,4 +1,10 @@
 {
   "playstyle-wholdworld-oldworld": "Warhammer: The Old World",
-  "playstyle-desc-wholdworld-oldworld": "Survival in the Old World of Warhammer Fantasy. You start in Reikland, near Altdorf. Sylvania waits in the east and the Chaos Wastes in the north. Standard survival difficulty, hostile creatures attack on sight."
+  "playstyle-desc-wholdworld-oldworld": "Survival on the map of the Warhammer Fantasy Old World: from Erengrad to Sartosa, from Norsca to the Badlands. You start in Reikland, near Altdorf. Sylvania waits in the east, the Chaos Wastes in the north. Normal survival difficulty, hostile creatures attack on sight.",
+  "worldattribute-wholdworldMapSize": "Old World map",
+  "worldattribute-wholdworldMapSize-desc": "Land, rivers, cities and roads after the Warhammer Fantasy map. The size cannot be changed once the world exists.",
+  "worldconfig-wholdworldMapSize-off": "No map, normal game terrain",
+  "worldconfig-wholdworldMapSize-compact": "Compact, 12,000 blocks",
+  "worldconfig-wholdworldMapSize-campaign": "Campaign, 24,000 blocks",
+  "worldconfig-wholdworldMapSize-grand": "Grand, 40,000 blocks"
 }

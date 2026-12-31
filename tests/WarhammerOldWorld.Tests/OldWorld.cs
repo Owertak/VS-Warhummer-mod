@@ -1,5 +1,7 @@
+using System.Collections.Concurrent;
 using System.Reflection;
 using WarhammerOldWorld.Core.OldWorldMap.Domain;
+using WarhammerOldWorld.Core.Settlements.Domain;
 
 namespace WarhammerOldWorld.Tests;
 
@@ -11,12 +13,20 @@ internal static class OldWorld
     private static readonly Lazy<OldWorldRasters> LazyRasters = new(() => OldWorldRasters.Load(name => Read(Folder + name)));
     private static readonly Lazy<OldWorldTerrainEngine> LazyNatural = new(() => CreateTerrain(MapSize.Campaign));
 
+    private static readonly ConcurrentDictionary<MapSize, Lazy<WarhammerWorld>> Worlds = new();
+
     public static OldWorldAtlas Atlas => OldWorldAtlas.BuiltIn;
 
     public static OldWorldRasters Rasters => LazyRasters.Value;
 
     /// <summary>Рельєф кампанії без поселень.</summary>
     public static OldWorldTerrainEngine Natural => LazyNatural.Value;
+
+    /// <summary>Увесь світ кампанії: рельєф, міста, тракти, клімат і породи.</summary>
+    public static WarhammerWorld World => At(MapSize.Campaign);
+
+    public static WarhammerWorld At(MapSize size)
+        => Worlds.GetOrAdd(size, s => new Lazy<WarhammerWorld>(() => WarhammerWorld.Load(Read, List, s))).Value;
 
     public static OldWorldTerrainEngine CreateTerrain(MapSize size)
     {

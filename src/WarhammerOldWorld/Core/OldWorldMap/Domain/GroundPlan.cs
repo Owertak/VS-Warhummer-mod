@@ -83,6 +83,19 @@ public sealed record SettlementGround(string Id, int X, int Z, double Radius, do
     /// <summary>Частка міського ґрунту в точці: 1 у місті, 0 за околицею.</summary>
     public double WeightAt(double x, double z)
         => 1 - Noise.Smooth(Radius, Reach, Math.Sqrt((x - X) * (x - X) + (z - Z) * (z - Z)));
+
+    /// <summary>Перший крок: природний рельєф вирівняно під майданчик.</summary>
+    public double Level(double x, double z, double height) => Noise.Lerp(height, BaseHeight, WeightAt(x, z));
+
+    /// <summary>Другий крок, після річок: скелі, тераси, канали й рови самого міста.</summary>
+    public double Shape(double x, double z, double height)
+    {
+        double weight = WeightAt(x, z);
+        if (weight <= 0 || Ops.Count == 0) return height;
+        double shaped = height;
+        foreach (GroundOp op in Ops) shaped = op.Apply(x - X, z - Z, shaped, BaseHeight);
+        return Noise.Lerp(height, shaped, weight);
+    }
 }
 
 /// <summary>Дрібна плоска геометрія для міст і доріг.</summary>

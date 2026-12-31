@@ -27,9 +27,21 @@
         "temporalStormSleeping": "0",
         "clutterObtainable": "ifrepaired",
         "spawnRadius": "50",
-        "creatureHostility": "aggressive"
+        "creatureHostility": "aggressive",
+        "loreContent": "false",
+        "wholdworldMapSize": "campaign"
       }
     }
   ],
-  "worldConfigAttributes": []
+  "worldConfigAttributes": [
+    {
+      "category": "worldgen",
+      "code": "wholdworldMapSize",
+      "dataType": "dropdown",
+      "values": ["off", "compact", "campaign", "grand"],
+      "names": ["off", "compact", "campaign", "grand"],
+      "default": "off",
+      "onlyDuringWorldCreate": true
+    }
+  ]
 }

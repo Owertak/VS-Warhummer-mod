@@ -1164,7 +1164,7 @@
     {"id": "estalian_villa", "nameKey": "wholdworld:settlement-estalian-villa", "parent": "magritta", "archetype": "Villa", "bearing": 8, "distance": 300, "tier": 2, "styleId": "southern_realms"},
     {"id": "magritta_lighthouse", "nameKey": "wholdworld:settlement-magritta-lighthouse", "parent": "magritta", "archetype": "Lighthouse", "bearing": 135, "distance": 300, "tier": 2, "styleId": "southern_realms"},
     {"id": "estalian_olive_groves", "nameKey": "wholdworld:settlement-estalian-olive-groves", "parent": "magritta", "archetype": "OliveGrove", "bearing": 192, "distance": 300, "tier": 2, "styleId": "southern_realms"},
-    {"id": "smugglers_cove", "nameKey": "wholdworld:settlement-smugglers-cove", "parent": "sartosa", "archetype": "Fishing", "bearing": 179, "distance": 300, "tier": 2, "styleId": "southern_realms"},
+    {"id": "smugglers_cove", "nameKey": "wholdworld:settlement-smugglers-cove", "parent": "sartosa", "archetype": "Fishing", "bearing": 70, "distance": 300, "tier": 2, "styleId": "southern_realms"},
     {"id": "sartosa_lighthouse", "nameKey": "wholdworld:settlement-sartosa-lighthouse", "parent": "sartosa", "archetype": "Lighthouse", "bearing": 246, "distance": 300, "tier": 2, "styleId": "southern_realms"},
     {"id": "border_watch", "nameKey": "wholdworld:settlement-border-watch", "parent": "myrmidens", "archetype": "Watchtower", "bearing": 88, "distance": 300, "tier": 2, "styleId": "southern_realms"},
     {"id": "myrmidens_farms", "nameKey": "wholdworld:settlement-myrmidens-farms", "parent": "myrmidens", "archetype": "Farm", "bearing": 275, "distance": 300, "tier": 2, "styleId": "southern_realms"},

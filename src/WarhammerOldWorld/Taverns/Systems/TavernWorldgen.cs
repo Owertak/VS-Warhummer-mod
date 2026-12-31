@@ -17,6 +17,7 @@ public sealed class TavernWorldgen
 {
     private const string SaveKey = "wholdworld:tavern_sites";
     private const int CheckIntervalMs = 3000;
+    private const double SettlementMargin = 40;
 
     // Де ще спробувати, якщо в самій точці вода або схил. Усі зміщення лишаються в сусідніх чанках.
     private static readonly (int X, int Z)[] Offsets = [(0, 0), (14, 0), (-14, 0), (0, 14), (0, -14), (14, 14), (-14, -14), (14, -14), (-14, 14)];
@@ -52,6 +53,8 @@ public sealed class TavernWorldgen
         saved = api.WorldManager.SaveGame.GetData<SavedSites?>(SaveKey) ?? new SavedSites();
         foreach (TavernSite site in TavernSitePlanner.Plan(map.Registry, api.World.Seed))
         {
+            // Міста на карті вже мають власні таверни, а посеред тракту будівлі не місце.
+            if (map.World is { } world && (world.SettlementAt(site.X, site.Z, SettlementMargin) is not null || world.IsRoad(site.X, site.Z))) continue;
             (double x, double z) = map.ToWorldCoordinates(site.X, site.Z);
             sitesByChunk[ChunkOf((int)x, (int)z)] = site;
         }

@@ -8,6 +8,8 @@ using WarhammerOldWorld.Core.Domain.Factions;
 using WarhammerOldWorld.Core.Domain.Map;
 using WarhammerOldWorld.Core.Items;
 using WarhammerOldWorld.Core.Network;
+using WarhammerOldWorld.Core.OldWorldMap.Systems;
+using WarhammerOldWorld.Core.Settlements.Systems;
 using WarhammerOldWorld.Core.Systems;
 
 namespace WarhammerOldWorld.Core;
@@ -45,6 +47,7 @@ public sealed class WarhammerCoreModSystem : ModSystem
     public override void Start(ICoreAPI api)
     {
         api.RegisterItemClass(nameof(ItemStateWeapon), typeof(ItemStateWeapon));
+        api.RegisterBlockClass(nameof(BlockWaySign), typeof(BlockWaySign));
         api.Network.RegisterChannel(WarhammerChannel.Name)
             .RegisterMessageType<CorruptionTierPacket>()
             .RegisterMessageType<ReputationPacket>();
@@ -59,7 +62,11 @@ public sealed class WarhammerCoreModSystem : ModSystem
         Reputation = new ReputationSystem();
         _ = new ServerSync(api, Corruption, Reputation);
 
+        OldWorldWorldgen.Start(api, Map);
+        SelfTests.AddRange(new AtlasSelfTest(api, Map).Checks);
+
         var selfTest = new SelfTest(api, Mod.Logger, Map, Factions, Config, SelfTests);
+        new AtlasCommands(api, Map, new SettlementSpawner(api, Map)).Register();
         new WarhammerCommands(Map, Corruption, Reputation, Factions, selfTest).Register(api);
     }
 

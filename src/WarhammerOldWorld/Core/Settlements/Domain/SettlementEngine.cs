@@ -28,6 +28,8 @@ public sealed class SettlementEngine
     /// <summary>Скільки готових міст тримати в пам'яті.</summary>
     private const int CacheSize = 8;
 
+    public const string ShipyardAnchor = "ShipyardAnchor";
+
     private const double PortHeight = 4, MinHeight = 3, MaxBase = 62;
     private readonly Dictionary<string, SettlementSite> byId;
     private readonly LinkedList<(string Key, Lazy<SettlementBlueprint> Blueprint)> cache = [];
@@ -102,11 +104,34 @@ public sealed class SettlementEngine
         return blueprint.Value;
     }
 
+    /// <summary>Місця для верфі в поселенні. Їх використає корабельний етап.</summary>
+    public SettlementAnchor[] ShipyardsOf(SettlementSite site) => [.. Blueprint(site).Anchors.Where(a => a.Type == ShipyardAnchor)];
+
+    /// <summary>Чи стоїть точка на воді. Гавань Барак-Варра лежить під скелею, тому дивимось і на блоки креслення.</summary>
+    public bool IsAfloat(SettlementSite site, SettlementAnchor anchor)
+        => Terrain.HeightAt(site.X + anchor.X, site.Z + anchor.Z) < 0
+           || Enumerable.Range(-2, 3).Any(y => Blueprint(site).Canvas.CodeAt(anchor.X, y, anchor.Z).Contains("water-", StringComparison.Ordinal));
+
     public MaterialSet MaterialsOf(SettlementSite site) => new(Catalog.Style(site.StyleId), site.MaterialCity);
 
-    private SettlementBlueprint Build(SettlementSite site, int tier)
-        => SettlementBuilder.Build(site.Id, site.X, site.Z, site.Plan, Catalog, MaterialsOf(site),
-            (x, z) => Terrain.HeightAt(site.X + x, site.Z + z), site.Ground.BaseHeight, tier);
+    /// <summary>
+    /// Ґрунт поселення, перенесеного в чужий край: у місті справжні скелі, рови й річка, а за околицею місцева земля.
+    /// </summary>
+    /// <param name="local">Висота місцевої землі, відлік той самий, що в кресленні.</param>
+    public Func<int, int, double> TransplantedGround(SettlementSite site, Func<int, int, double> local) => (x, z) =>
+    {
+        int realX = site.X + x, realZ = site.Z + z;
+        double native = local(x, z), weight = site.Ground.WeightAt(realX, realZ);
+        if (weight <= 0) return native;
+        double river = Terrain.Hydrology.Carve(realX, realZ, site.Ground.BaseHeight);
+        return Noise.Lerp(native, site.Ground.Shape(realX, realZ, river), weight);
+    };
+
+    /// <summary>Креслення на довільному ґрунті, повз кеш: для команди адміністратора.</summary>
+    public SettlementBlueprint BuildOn(SettlementSite site, int tier, Func<int, int, double> ground)
+        => SettlementBuilder.Build(site.Id, site.X, site.Z, site.Plan, Catalog, MaterialsOf(site), ground, site.Ground.BaseHeight, Math.Clamp(tier, 1, 3));
+
+    private SettlementBlueprint Build(SettlementSite site, int tier) => BuildOn(site, tier, (x, z) => Terrain.HeightAt(site.X + x, site.Z + z));
 
     private static SettlementGround GroundOf(OldWorldTerrainEngine natural, string id, int x, int z, SettlementPlan plan, bool port)
     {

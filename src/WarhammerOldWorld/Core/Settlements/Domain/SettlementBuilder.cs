@@ -337,7 +337,7 @@ public sealed class SettlementBuilder
                 (int x, int z) = (harbour.From[0] + lx * along + wx * d, harbour.From[1] + lz * along + wz * d);
                 if (!Inside(x, z) || GroundAt(x, z) > -3 || canvas[x, 0, z] != BlockCanvas.Untouched) continue;
                 canvas.Set(x, 1, z, Code("shipyard_anchor"));
-                painter.Anchors.Add(new SettlementAnchor("ShipyardAnchor", x, 0, z));
+                painter.Anchors.Add(new SettlementAnchor(SettlementEngine.ShipyardAnchor, x, 0, z));
                 break;
             }
         }

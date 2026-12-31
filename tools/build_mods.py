@@ -21,7 +21,8 @@ ASSEMBLY = "WarhammerOldWorld"
 STAGE_0_MODS = ("whcore", "whempire", "whsylvania")
 
 # Сліди машини, на якій збирали мод: у UTF-8 (JSON, PDB) та UTF-16 (рядки всередині DLL).
-LOCAL_PATH = re.compile(rb"[A-Za-z]:\\(?:\w|\\)|\\Users\\|/home/|/Users/|/root/")
+# Після диска чекаємо папку щонайменше з трьох літер: стиснений PDB випадково містить і «U:\U».
+LOCAL_PATH = re.compile(rb"[A-Za-z]:\\+[\w\x80-\xff .-]{3,}\\|\\Users\\|/home/|/Users/|/root/")
 
 
 def packed_files(output: Path) -> list[Path]:

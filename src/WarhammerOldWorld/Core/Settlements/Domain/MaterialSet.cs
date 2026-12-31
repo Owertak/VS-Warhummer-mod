@@ -1,10 +1,12 @@
+using System.Collections.Concurrent;
+
 namespace WarhammerOldWorld.Core.Settlements.Domain;
 
 /// <summary>Перекладає ролі матеріалів на коди блоків: спершу стиль культури, потім підстановка міста й сторони.</summary>
 public sealed class MaterialSet(SettlementStyle style, string cityId)
 {
     private static readonly string[] Sides = ["north", "east", "south", "west"];
-    private readonly Dictionary<(string, int), string> cache = [];
+    private readonly ConcurrentDictionary<(string, int), string> cache = [];
 
     public string CityId => cityId;
 

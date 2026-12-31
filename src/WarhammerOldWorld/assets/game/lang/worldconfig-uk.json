@@ -1,4 +1,10 @@
 {
   "playstyle-wholdworld-oldworld": "Старий Світ Warhammer",
-  "playstyle-desc-wholdworld-oldworld": "Виживання у Старому Світі Warhammer Fantasy. Ви починаєте в Рейкланді, біля Альтдорфа. На сході чекає Сільванія, на півночі Пустки Хаосу. Звичайна складність виживання, ворожі істоти нападають першими."
+  "playstyle-desc-wholdworld-oldworld": "Виживання на карті Старого Світу Warhammer Fantasy: від Еренграда до Сартози, від Норски до Безплідних Земель. Ви починаєте в Рейкланді, біля Альтдорфа. На сході чекає Сільванія, на півночі Пустки Хаосу. Звичайна складність виживання, ворожі істоти нападають першими.",
+  "worldattribute-wholdworldMapSize": "Карта Старого Світу",
+  "worldattribute-wholdworldMapSize-desc": "Земля, річки, міста й дороги за картою Warhammer Fantasy. Розмір змінити після створення світу не можна.",
+  "worldconfig-wholdworldMapSize-off": "Без карти, звичайна земля гри",
+  "worldconfig-wholdworldMapSize-compact": "Компактна, 12 000 блоків",
+  "worldconfig-wholdworldMapSize-campaign": "Кампанія, 24 000 блоків",
+  "worldconfig-wholdworldMapSize-grand": "Велика, 40 000 блоків"
 }
