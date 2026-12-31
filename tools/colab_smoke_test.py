@@ -8,8 +8,11 @@
 
     %run tools/colab_smoke_test.py
 
-Скрипт завантажує сервер, підкладає моди, будує три таверни (/wh_spawn_tavern), виконує /wh_selftest і /stop та читає server-main.log.
-Код виходу 0: є [WH_SELFTEST_PASS], стоять усі три таверни і немає помилок від наших модів.
+Скрипт завантажує сервер, підкладає моди, створює світ на карті Старого Світу, будує три таверни
+(/wh_spawn_tavern) і поселення (/wh_spawn_settlement), виконує /wh_selftest і /stop та читає server-main.log.
+Код виходу 0: є [WH_SELFTEST_PASS], усе збудовано і немає помилок від наших модів.
+
+    --map off    звичайний світ гри, щоб перевірити мод без нашої карти
 """
 import argparse
 import json
@@ -33,6 +36,9 @@ DOTNET_INSTALL_URL = "https://dot.net/v1/dotnet-install.sh"
 PASS_MARKER = "[WH_SELFTEST_PASS]"
 FAIL_MARKER = "[WH_SELFTEST_FAIL]"
 TAVERN_STATES = {"reikland": "empire_reikland", "nuln": "empire_nuln", "middenland": "empire_middenland"}
+MAP_SIZES = ("compact", "campaign", "grand", "off")
+SETTLEMENT = "averheim"
+SETTLEMENT_MARKER = f"[WH_SETTLEMENT] id={SETTLEMENT} "
 READY_TEXT = "Dedicated Server now running"
 OUR_MODS = re.compile(r"wholdworld|WarhammerOldWorld", re.IGNORECASE)
 MIN_RAM_GB = 16  # звичайне середовище Colab має близько 12 ГБ, High-RAM від 25
@@ -132,14 +138,15 @@ def tavern_marker(name: str) -> str:
     return f"[WH_TAVERN] state={TAVERN_STATES[name]} "
 
 
-def run_server(dotnet: str, server: Path, data: Path, timeout: int) -> None:
+def run_server(dotnet: str, server: Path, data: Path, timeout: int, map_size: str) -> None:
     """Запускає сервер, чекає готовності, виконує самоперевірку та зупиняє його."""
     environment = {**os.environ, "DOTNET_ROOT": str(Path(dotnet).resolve().parent)}
+    config = {"WorldConfig": {"WorldConfiguration": {"wholdworldMapSize": map_size, "loreContent": "false" if map_size != "off" else "true"}}}
     process = subprocess.Popen(
-        [dotnet, str(server / "VintagestoryServer.dll"), "--dataPath", str(data)],
+        [dotnet, str(server / "VintagestoryServer.dll"), "--dataPath", str(data), "--withconfig", json.dumps(config)],
         cwd=server, env=environment, text=True, encoding="utf-8", errors="replace",
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    ready, tested = threading.Event(), threading.Event()
+    ready, tested, settled = threading.Event(), threading.Event(), threading.Event()
     built = {name: threading.Event() for name in TAVERN_STATES}
 
     def pump() -> None:
@@ -149,6 +156,8 @@ def run_server(dotnet: str, server: Path, data: Path, timeout: int) -> None:
                 ready.set()
             if PASS_MARKER in line or FAIL_MARKER in line:
                 tested.set()
+            if SETTLEMENT_MARKER in line:
+                settled.set()
             for name, event in built.items():
                 if tavern_marker(name) in line:
                     event.set()
@@ -174,6 +183,8 @@ def run_server(dotnet: str, server: Path, data: Path, timeout: int) -> None:
         for name, event in built.items():
             send(f"/wh_spawn_tavern {name}")
             wait(event, f"таверни {name}")
+        send(f"/wh_spawn_settlement {SETTLEMENT} tier1")
+        wait(settled, f"поселення {SETTLEMENT}")
         send("/wh_selftest")
         wait(tested, "результату /wh_selftest")
         send("/stop")
@@ -207,6 +218,7 @@ def run_smoke_test() -> int:
     parser.add_argument("--mods", type=Path, default=ROOT / "dist" / "Mods", help="папка зі зібраними модами")
     parser.add_argument("--work", type=Path, default=Path.home() / ".cache" / "wh-smoke", help="кеш сервера")
     parser.add_argument("--timeout", type=int, default=300, help="ліміт очікування кожного кроку, с")
+    parser.add_argument("--map", choices=MAP_SIZES, default="compact", help="розмір карти Старого Світу")
     args = parser.parse_args()
 
     require_cpu_high_ram()
@@ -215,7 +227,7 @@ def run_smoke_test() -> int:
     install_mods(args.mods, data)
     server = prepare_server(args.work)
     dotnet = prepare_dotnet(server, args.work)
-    run_server(dotnet, server, data, args.timeout)
+    run_server(dotnet, server, data, args.timeout, args.map)
 
     log = (data / "Logs" / "server-main.log").read_text(encoding="utf-8", errors="replace")
     errors = find_mod_errors(log)
@@ -223,9 +235,12 @@ def run_smoke_test() -> int:
     for error in errors:
         print(f"ПОМИЛКА МОДА  {error}")
     missing = [name for name in TAVERN_STATES if tavern_marker(name) not in log]
+    # У разі невдачі команда пише blocks=-1.
+    settled = SETTLEMENT_MARKER in log and f"{SETTLEMENT_MARKER}tier=1 blocks=-1" not in log
     print(f"Самоперевірка: {'PASS' if passed else 'FAIL'}, помилок від наших модів: {len(errors)}, "
-          f"таверн збудовано: {len(TAVERN_STATES) - len(missing)}/{len(TAVERN_STATES)}")
-    return 0 if passed and not errors and not missing else 1
+          f"таверн збудовано: {len(TAVERN_STATES) - len(missing)}/{len(TAVERN_STATES)}, "
+          f"поселення {SETTLEMENT}: {'є' if settled else 'немає'}")
+    return 0 if passed and not errors and not missing and settled else 1
 
 
 def main() -> int:

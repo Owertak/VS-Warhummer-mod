@@ -6,6 +6,23 @@
 param([switch]$InstallLocal)
 
 $ErrorActionPreference = 'Stop'
+
+# Vintage Story 1.22 runs on .NET 10, an older SDK cannot build the mod.
+$sdks = @()
+if (Get-Command dotnet -ErrorAction SilentlyContinue) { $sdks = @(dotnet --list-sdks) }
+if (-not ($sdks -match '^10\.')) {
+    # Ukrainian hint in UTF-8 Base64, because this file must stay ASCII:
+    # ".NET 10 SDK is missing. Install it with: winget install Microsoft.DotNet.SDK.10, then open a new window."
+    $hint = @(
+        '0J/QvtGC0YDRltCx0LXQvSAuTkVUIDEwIFNESywg0LAg0LnQvtCz0L4g0L3QtSDQt9C90LDQudC00LXQvdC+LiDQktGB0YLQsNC9',
+        '0L7QstGW0YLRjCDQudC+0LPQviDQutC+0LzQsNC90LTQvtGOOgoKICAgIHdpbmdldCBpbnN0YWxsIE1pY3Jvc29mdC5Eb3ROZXQu',
+        'U0RLLjEwCgrQn9C+0YLRltC8INC30LDQutGA0LjQudGC0LUg0YbQtSDQstGW0LrQvdC+IFBvd2VyU2hlbGwsINCy0ZbQtNC60YDQ',
+        'uNC50YLQtSDQvdC+0LLQtSDQuSDQt9Cw0L/Rg9GB0YLRltGC0Ywg0YHQutGA0LjQv9GCINGJ0LUg0YDQsNC3Lg=='
+    ) -join ''
+    [Console]::OutputEncoding = [Text.Encoding]::UTF8
+    Write-Host ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($hint))) -ForegroundColor Yellow
+    exit 1
+}
 $arguments = @((Join-Path $PSScriptRoot 'build_mods.py'))
 if ($InstallLocal) { $arguments += '--install-local' }
 
