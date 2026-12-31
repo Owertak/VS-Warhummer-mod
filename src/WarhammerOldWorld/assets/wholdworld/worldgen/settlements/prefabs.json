@@ -411,6 +411,8 @@
       {"kind": "Box", "at": [-8, 2, 8], "size": [1, 1, 1], "block": "barrel", "foot": false},
       {"kind": "Box", "at": [7, 1, 8], "size": [1, 1, 1], "block": "table", "foot": false},
       {"kind": "Box", "at": [8, 1, 8], "size": [1, 1, 1], "block": "chair", "foot": false},
+      {"kind": "Box", "at": [-5, 1, 8], "size": [1, 1, 1], "block": "arms_stall", "dir": 2, "foot": false},
+      {"kind": "Box", "at": [-4, 1, 8], "size": [1, 1, 1], "block": "bench", "dir": 2, "foot": false},
       {"kind": "Box", "at": [5, 1, 9], "size": [1, 1, 1], "block": "board", "dir": 2, "foot": false},
       {"kind": "Anchor", "at": [5, 1, 9], "id": "ContractBoard"},
       {"kind": "Box", "at": [-3, 4, 8], "size": [1, 1, 1], "block": "lamp", "foot": false},
@@ -430,6 +432,7 @@
       {"kind": "Box", "at": [0, 6, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
       {"kind": "Box", "at": [8, 6, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
       {"kind": "Box", "at": [-9, 1, 7], "size": [1, 1, 1], "block": "cannon", "dir": 2, "foot": false, "n": 2, "step": [18, 0, 0]},
+      {"kind": "Box", "at": [6, 1, 7], "size": [1, 1, 1], "block": "bench", "dir": 2, "foot": false},
       {"kind": "Box", "at": [-10, 0, 6], "size": [21, 1, 13], "block": "earth", "foot": false},
       {"kind": "Box", "at": [-6, 1, 12], "size": [1, 1, 1], "block": "timber", "foot": false, "n": 4, "step": [4, 0, 0]},
       {"kind": "Box", "at": [-6, 2, 12], "size": [1, 1, 1], "block": "hay", "foot": false, "n": 4, "step": [4, 0, 0]}
@@ -455,6 +458,7 @@
       {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "game:anvil-iron", "foot": false},
       {"kind": "Box", "at": [2, 1, -2], "size": [1, 1, 1], "block": "ember", "foot": false},
       {"kind": "Box", "at": [-4, 1, -3], "size": [1, 1, 1], "block": "barrel", "foot": false},
+      {"kind": "Box", "at": [4, 1, 2], "size": [1, 1, 1], "block": "bench", "dir": 3, "foot": false},
       {"kind": "Box", "at": [-7, 1, 3], "size": [1, 1, 1], "block": "crate", "foot": false}
     ]
   },
@@ -475,7 +479,8 @@
       {"kind": "Box", "at": [14, 1, -4], "size": [1, 9, 1], "block": "pipe", "n": 3, "step": [0, 0, 4], "foot": false},
       {"kind": "Line", "at": [-20, 1, 11], "to": [40, 0, 0], "block": "iron"},
       {"kind": "Line", "at": [-20, 1, 13], "to": [40, 0, 0], "block": "iron"},
-      {"kind": "Box", "at": [-14, 1, 15], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 5, "step": [2, 0, 0]}
+      {"kind": "Box", "at": [-14, 1, 15], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 5, "step": [2, 0, 0]},
+      {"kind": "Box", "at": [-11, 1, 4], "size": [1, 1, 1], "block": "bench", "dir": 1, "foot": false}
     ]
   },
   {

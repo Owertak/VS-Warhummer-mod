@@ -13,6 +13,7 @@ from generate_shapes import Shape, only_used
 
 ASSETS = Path(__file__).resolve().parent.parent / "src" / "WarhammerOldWorld" / "assets" / "wholdworld"
 MATERIAL = "block/material/"
+GUN_KINDS = ["great_cannon", "empire_mortar", "helblaster", "helstorm_battery"]
 FACING = {"north": 180, "east": 90, "south": 0, "west": 270}
 RISING = {"north": 0, "west": 90, "south": 180, "east": 270}
 WALL_PARTS = ("wall", "trim", "paving", "lane", "facade", "frame", "base", "floor", "loophole", "roof")
@@ -669,6 +670,18 @@ def shaped(code: str, material: str, resistance: float, boxes, *, kinds=None, tu
     return out | (extra or {})
 
 
+def garrison_guns() -> dict:
+    """Гармати гарнізону: ті самі моделі, що й у справжніх гармат. Ствол моделі дивиться на схід."""
+    turns = {"north": 90, "east": 0, "south": 270, "west": 180}
+    out = base("garrison_gun", "Metal", 6, groups=[{"code": "kind", "states": GUN_KINDS}, SIDE], creative=["*-north"])
+    return out | NON_SOLID | {
+        "class": "BlockGarrisonGun",
+        "behaviors": [{"name": "HorizontalOrientable", "properties": {"drop": {"type": "item", "code": "wholdworld:{kind}"}}}],
+        "shapeByType": {f"*-{side}": {"base": "entity/artillery/{kind}", "rotateY": angle} for side, angle in turns.items()},
+        "collisionSelectionBoxesByType": {f"*-{side}": [box(-4, 0, 0, 20, 16, 16, angle)] for side, angle in turns.items()},
+        "guiTransform": {"translation": {"x": 0, "y": 0, "z": 0}, "rotation": {"x": -22.6, "y": -45.3, "z": 0}, "origin": {"x": 0.5, "y": 0.6, "z": 0.5}, "scale": 0.5}}
+
+
 def city_family(code: str, cities: list[str], parts: tuple[str, ...], material: str, boxes, *, turn=None, axis=None, walk=False, extra=None) -> dict:
     groups = ([SIDE] if turn else []) + ([{"code": "axis", "states": list(axis)}] if axis else []) + [{"code": "city", "states": cities}]
     out = base(code, material, 4, groups=groups)
@@ -786,6 +799,7 @@ def unique_blocks() -> tuple[dict[str, dict], dict[str, Shape]]:
     add("port_crane", port_crane, "Wood", 3, (2, 0, 2, 14, 16, 14), turn=FACING)
     add("hay_cart", hay_cart, "Wood", 2, (0.4, 0, 0, 15.6, 12, 14), turn=FACING)
     add("great_cannon", great_cannon, "Metal", 6, (0.4, 0, 0, 15.6, 12, 16), turn=FACING)
+    blocks["garrison_gun"] = garrison_guns()
     add("comet_monument", comet_monument, "Stone", 5, (1, 0, 1, 15, 16, 15))
     add("rune_column", rune_column, "Stone", 6, (1, 0, 1, 15, 16, 15), light=[27, 4, 6])
     add("dwarf_ancestor_head", ancestor_head, "Stone", 6, (1, 0, 0, 15, 16, 9), turn=FACING)

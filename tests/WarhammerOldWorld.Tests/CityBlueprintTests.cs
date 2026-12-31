@@ -10,6 +10,10 @@ public abstract class CityBlueprintTests
     private static readonly string[] EnemyLairs =
         ["altar_of_crimson_harvest", "black_crag", "brass_keep", "hell_pit", "inevitable_city", "skavenblight", "tower_of_khrakk"];
 
+    /// <summary>Лісові ельфи не торгують імперською зброєю, а Карак-Вісім-Піків лежить у руїнах.</summary>
+    private static readonly string[] NoImperialTrade =
+        ["karak_eight_peaks", "kings_glade", "oak_of_ages", "vauls_anvil_athel", "waterfall_palace"];
+
     private static SettlementEngine Engine => OldWorld.World.Home.Settlements;
 
     /// <summary>Частини списку міст рахуються паралельно.</summary>
@@ -22,6 +26,13 @@ public abstract class CityBlueprintTests
         SettlementBlueprint blueprint = Engine.Blueprint(site);
         Assert.True(blueprint.Canvas.Count > 3000, $"{id} has only {blueprint.Canvas.Count} blocks");
         Assert.Equal(!EnemyLairs.Contains(id), blueprint.Anchors.Any(a => a.Type == "ContractBoard"));
+        string[] codes = [.. blueprint.Canvas.Cells().Select(c => c.Block).Distinct().Select(n => blueprint.Canvas.Palette[n])];
+        if (!NoImperialTrade.Contains(id) && !EnemyLairs.Contains(id))
+        {
+            Assert.Contains(codes, c => c.StartsWith("wholdworld:arms_stall-"));
+            Assert.Contains(codes, c => c.StartsWith("wholdworld:armourers_bench-"));
+        }
+
         if (city.PortSide is null) return;
 
         SettlementAnchor[] shipyards = Engine.ShipyardsOf(site);
@@ -36,7 +47,7 @@ public sealed class CityBlueprintFirstPart : CityBlueprintTests
 
     [Theory]
     [MemberData(nameof(Cities))]
-    public void City_has_a_tavern_board_and_its_port_floats(string id) => Check(id);
+    public void City_has_a_tavern_an_arms_stall_a_bench_and_its_port_floats(string id) => Check(id);
 }
 
 public sealed class CityBlueprintSecondPart : CityBlueprintTests
@@ -45,7 +56,7 @@ public sealed class CityBlueprintSecondPart : CityBlueprintTests
 
     [Theory]
     [MemberData(nameof(Cities))]
-    public void City_has_a_tavern_board_and_its_port_floats(string id) => Check(id);
+    public void City_has_a_tavern_an_arms_stall_a_bench_and_its_port_floats(string id) => Check(id);
 }
 
 public sealed class CityBlueprintThirdPart : CityBlueprintTests
@@ -54,5 +65,5 @@ public sealed class CityBlueprintThirdPart : CityBlueprintTests
 
     [Theory]
     [MemberData(nameof(Cities))]
-    public void City_has_a_tavern_board_and_its_port_floats(string id) => Check(id);
+    public void City_has_a_tavern_an_arms_stall_a_bench_and_its_port_floats(string id) => Check(id);
 }

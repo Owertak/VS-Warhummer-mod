@@ -88,6 +88,9 @@ public static class GunLaying
         return Normalize(current + Math.Clamp(difference, -limit, limit));
     }
 
+    /// <summary>Кут повороту в радіанах, за якого ствол дивиться вздовж (<paramref name="x"/>, <paramref name="z"/>).</summary>
+    public static float YawToward(double x, double z) => (float)Math.Atan2(x, z);
+
     public static GunSolution Lay(ArtilleryPieceSpec piece, double distance, double height)
     {
         if (BallisticArcCalculator.Aim(piece, distance, height) is { } angle) return new GunSolution(angle, true);

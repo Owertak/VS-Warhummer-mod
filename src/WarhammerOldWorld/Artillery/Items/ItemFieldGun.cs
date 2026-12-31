@@ -1,7 +1,6 @@
 using System.Text;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
-using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Util;
@@ -20,11 +19,7 @@ public sealed class ItemFieldGun : Item
         IWorldAccessor world = byEntity.World;
         if (world.Side != EnumAppSide.Server || !world.Claims.TryAccess(player, blockSel.Position, EnumBlockAccessFlags.BuildOrBreak)) return;
 
-        Entity gun = world.ClassRegistry.CreateEntity(world.GetEntityType(Code));
-        gun.Pos.SetPosWithDimension(blockSel.FullPosition);
-        gun.Pos.Yaw = byEntity.Pos.Yaw;
-        gun.PositionBeforeFalling.Set(gun.Pos.XYZ);
-        world.SpawnEntity(gun);
+        EntityFieldGun.Spawn(world, Code, blockSel.FullPosition, byEntity.Pos.Yaw);
         if (player.WorldData.CurrentGameMode == EnumGameMode.Creative) return;
         slot.TakeOut(1);
         slot.MarkDirty();

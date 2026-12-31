@@ -168,6 +168,16 @@ public sealed class EntityFieldGun : Entity
     private void TurnTo(double yawDegrees, double limit)
         => Pos.Yaw = (float)(GunLaying.Turn(Pos.Yaw * GameMath.RAD2DEG, yawDegrees, limit) * GameMath.DEG2RAD);
 
+    /// <summary>Ставить гармату на землю. Кут у радіанах, як у <c>EntityPos.Yaw</c>.</summary>
+    public static void Spawn(IWorldAccessor world, AssetLocation code, Vec3d at, float yaw)
+    {
+        Entity gun = world.ClassRegistry.CreateEntity(world.GetEntityType(code));
+        gun.Pos.SetPosWithDimension(at);
+        gun.Pos.Yaw = yaw;
+        gun.PositionBeforeFalling.Set(gun.Pos.XYZ);
+        world.SpawnEntity(gun);
+    }
+
     private void PickUp(IServerPlayer player)
     {
         if (Stage != GunLoadStage.Empty)

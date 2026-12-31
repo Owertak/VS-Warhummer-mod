@@ -60,4 +60,12 @@ public class ArtilleryTests
         Assert.Null(BallisticArcCalculator.Aim(mortar, 1, 0));
         Assert.Null(BallisticArcCalculator.Aim(ArtilleryPieceRegistry.Get(ArtilleryPieceKind.BatteringRam), 5, 0));
     }
+
+    [Theory]
+    [InlineData(0, 1, 0)]
+    [InlineData(1, 0, 90)]
+    [InlineData(0, -1, 180)]
+    [InlineData(-1, 0, -90)]
+    public void Garrison_gun_rolls_out_facing_the_way_it_stood(int x, int z, double degrees)
+        => Assert.Equal(degrees, GunLaying.YawToward(x, z) * 180 / Math.PI, 3);
 }

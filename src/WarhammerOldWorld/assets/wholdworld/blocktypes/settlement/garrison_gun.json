@@ -1,0 +1,135 @@
+{
+ "code": "garrison_gun",
+ "variantgroups": [
+  {
+   "code": "kind",
+   "states": [
+    "great_cannon",
+    "empire_mortar",
+    "helblaster",
+    "helstorm_battery"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Metal",
+ "resistance": 6,
+ "sounds": {
+  "place": "game:block/anvil",
+  "break": "game:block/anvil",
+  "hit": "game:block/anvil",
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ]
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "class": "BlockGarrisonGun",
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "drop": {
+     "type": "item",
+     "code": "wholdworld:{kind}"
+    }
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north": {
+   "base": "entity/artillery/{kind}",
+   "rotateY": 90
+  },
+  "*-east": {
+   "base": "entity/artillery/{kind}",
+   "rotateY": 0
+  },
+  "*-south": {
+   "base": "entity/artillery/{kind}",
+   "rotateY": 270
+  },
+  "*-west": {
+   "base": "entity/artillery/{kind}",
+   "rotateY": 180
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-north": [
+   {
+    "x1": -0.25,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.25,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 90
+   }
+  ],
+  "*-east": [
+   {
+    "x1": -0.25,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.25,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-south": [
+   {
+    "x1": -0.25,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.25,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 270
+   }
+  ],
+  "*-west": [
+   {
+    "x1": -0.25,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.25,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 180
+   }
+  ]
+ },
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.5,
+   "z": 0.5
+  },
+  "scale": 1.0
+ }
+}
