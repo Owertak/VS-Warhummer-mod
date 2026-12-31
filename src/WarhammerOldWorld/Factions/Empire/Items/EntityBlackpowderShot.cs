@@ -7,15 +7,21 @@ using WarhammerOldWorld.Core.Systems;
 
 namespace WarhammerOldWorld.Factions.Empire.Items;
 
-/// <summary>Свинцева куля: летить за правилами снарядів гри, б'є як порох і зникає після влучання.</summary>
+/// <summary>
+/// Куля, картеч або арбалетний болт: летить за правилами снарядів гри й зникає після влучання.
+/// Тип шкоди задає <c>attributes.damageType</c> істоти.
+/// </summary>
 public sealed class EntityBlackpowderShot : EntityProjectile, IProjectile
 {
     public const string EntityCode = "wholdworld:blackpowder_shot";
+    public const string BoltCode = "wholdworld:crossbow_bolt";
 
     private const float HitMargin = 0.1f;
-    private const double TargetSearchMargin = 3;
 
     private Vec3d? previous;
+
+    private WarhammerDamageType DamageKind
+        => Enum.TryParse(Properties.Attributes?["damageType"].AsString(), out WarhammerDamageType type) ? type : WarhammerDamageType.Blackpowder;
 
     void IProjectile.PreInitialize()
     {
@@ -31,20 +37,7 @@ public sealed class EntityBlackpowderShot : EntityProjectile, IProjectile
         Vec3d to = Pos.XYZ, from = previous ?? to;
         previous = to;
 
-        Vec3d middle = (from + to) * 0.5;
-        float radius = (float)(from.DistanceTo(to) / 2 + TargetSearchMargin);
-        Entity? target = null;
-        double nearest = double.MaxValue;
-        foreach (Entity entity in World.GetEntitiesAround(middle, radius, radius, CanHitTarget))
-        {
-            Cuboidd box = entity.CollisionBox.ToDouble().Translate(entity.Pos.X, entity.Pos.Y, entity.Pos.Z).GrowBy(HitMargin, HitMargin, HitMargin);
-            if (SegmentHit.Fraction((from.X, from.Y, from.Z), (to.X, to.Y, to.Z), (box.X1, box.Y1, box.Z1), (box.X2, box.Y2, box.Z2)) is { } fraction
-                && fraction < nearest)
-            {
-                (target, nearest) = (entity, fraction);
-            }
-        }
-
+        Entity? target = ProjectileSweep.Targets(World, from, to, HitMargin, CanHitTarget).Select(hit => hit.Target).FirstOrDefault();
         if (target is null) return false;
         ImpactOnEntity(target);
         Die();
@@ -54,14 +47,14 @@ public sealed class EntityBlackpowderShot : EntityProjectile, IProjectile
     protected override void ApplyModifiers(ref float damage, Entity target)
     {
         base.ApplyModifiers(ref damage, target);
-        damage = CreatureProfile.ApplyDefense(damage, WarhammerDamageType.Blackpowder, target);
+        damage = CreatureProfile.ApplyDefense(damage, DamageKind, target);
     }
 
     protected override void IsColliding(EntityPos pos, double impactSpeed)
     {
         base.IsColliding(pos, impactSpeed);
         if (World.Side != EnumAppSide.Server || !Alive) return;
-        BlackpowderEffects.Impact(World, pos.XYZ);
+        if (DamageKind == WarhammerDamageType.Blackpowder) BlackpowderEffects.Impact(World, pos.XYZ);
         Die();
     }
 }
@@ -73,6 +66,12 @@ internal static class BlackpowderEffects
     private static readonly AssetLocation ShotSound = new("game:sounds/weather/lightning-verynear");
     private static readonly AssetLocation PanSound = new("game:sounds/torch-ignite");
     private static readonly AssetLocation LockSound = new("game:sounds/effect/latch");
+    private static readonly AssetLocation DrawSound = new("game:sounds/bow-draw");
+    private static readonly AssetLocation ReleaseSound = new("game:sounds/bow-release");
+
+    public static void Draw(Entity shooter, IPlayer? dualCallBy) => shooter.World.PlaySoundAt(DrawSound, shooter, dualCallBy, false, 8);
+
+    public static void Release(Entity shooter) => shooter.World.PlaySoundAt(ReleaseSound, shooter, null, false, 12);
 
     public static void Shot(Entity shooter, Vec3d muzzle, Vec3d direction, bool longGun)
     {

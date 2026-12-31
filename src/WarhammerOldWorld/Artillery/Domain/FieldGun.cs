@@ -16,6 +16,7 @@ public sealed record FieldGunSpec(
     string StateId,
     ArtilleryPieceKind Kind,
     string AmmoCode,
+    string AmmoNameKey,
     int AmmoPerLoad,
     int PowderPerLoad,
     float Spread,
@@ -46,12 +47,13 @@ public enum GunLoadStage
     Ready = 2
 }
 
-public sealed record GunStep(GunLoadStage To, string ItemCode, int Quantity, double Seconds);
+public sealed record GunStep(GunLoadStage To, string ItemCode, string NameKey, int Quantity, double Seconds);
 
 /// <summary>Робота обслуги: порох, снаряд, постріл.</summary>
 public static class GunCrew
 {
     public const string PowderCode = "blackpowder";
+    private const string PowderNameKey = "wholdworld:item-blackpowder";
     private const double PowderShare = 0.4;
     private const double SlowdownPerMissingGunner = 0.35;
 
@@ -63,8 +65,8 @@ public static class GunCrew
         double seconds = gun.Piece.ReloadSeconds * (1 + SlowdownPerMissingGunner * missing);
         return stage switch
         {
-            GunLoadStage.Empty => new GunStep(GunLoadStage.Powder, PowderCode, gun.PowderPerLoad, seconds * PowderShare),
-            GunLoadStage.Powder => new GunStep(GunLoadStage.Ready, gun.AmmoCode, gun.AmmoPerLoad, seconds * (1 - PowderShare)),
+            GunLoadStage.Empty => new GunStep(GunLoadStage.Powder, PowderCode, PowderNameKey, gun.PowderPerLoad, seconds * PowderShare),
+            GunLoadStage.Powder => new GunStep(GunLoadStage.Ready, gun.AmmoCode, gun.AmmoNameKey, gun.AmmoPerLoad, seconds * (1 - PowderShare)),
             _ => null
         };
     }

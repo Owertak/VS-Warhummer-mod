@@ -1,3 +1,4 @@
+using WarhammerOldWorld.Artillery.Domain;
 using WarhammerOldWorld.Contracts.Domain;
 using WarhammerOldWorld.Core.Domain.Combat;
 using WarhammerOldWorld.Core.Domain.Corruption;
@@ -31,6 +32,8 @@ public static class LangKeys
         .. Enum.GetValues<FactionStanding>().Select(Of),
         .. Enum.GetValues<WarhammerDamageType>().Select(Of),
         .. Enum.GetValues<BlackpowderLoadState>().Select(Of),
+        .. Enum.GetValues<BlackpowderLoadState>().Select(state => Of(state, WeaponMechanism.Crossbow)),
+        .. Enum.GetValues<GunLoadStage>().Select(Of),
         .. Enum.GetValues<ContractStatus>().Select(Of),
         .. Enum.GetValues<ContractResult>().Select(Of),
         .. ContractRegistry.All.SelectMany(c => new[] { c.TitleKey, c.DescriptionKey })
@@ -161,6 +164,21 @@ public static class LangKeys
         BlackpowderLoadState.BallLoaded => "wholdworld:loadstate-ball",
         BlackpowderLoadState.Ready => "wholdworld:loadstate-ready",
         _ => throw new ArgumentOutOfRangeException(nameof(state), state, null)
+    };
+
+    public static string Of(BlackpowderLoadState state, WeaponMechanism mechanism) => (mechanism, state) switch
+    {
+        (WeaponMechanism.Crossbow, BlackpowderLoadState.Empty) => "wholdworld:loadstate-crossbow-empty",
+        (WeaponMechanism.Crossbow, BlackpowderLoadState.PowderLoaded) => "wholdworld:loadstate-crossbow-drawn",
+        _ => Of(state)
+    };
+
+    public static string Of(GunLoadStage stage) => stage switch
+    {
+        GunLoadStage.Empty => "wholdworld:artillery-stage-empty",
+        GunLoadStage.Powder => "wholdworld:artillery-stage-powder",
+        GunLoadStage.Ready => "wholdworld:artillery-stage-ready",
+        _ => throw new ArgumentOutOfRangeException(nameof(stage), stage, null)
     };
 
     public static string Of(ContractStatus status) => status switch

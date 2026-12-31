@@ -1,9 +1,8 @@
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.GameContent;
-using WarhammerOldWorld.Core.Systems;
 
-namespace WarhammerOldWorld.Factions.Empire.Systems;
+namespace WarhammerOldWorld.Core.Systems;
 
 /// <summary>Гучна подія пострілу: ворожі істоти поблизу чують його і йдуть на стрільця.</summary>
 public static class GunfireNoise
