@@ -77,7 +77,7 @@ public sealed class EntityFieldGun : Entity
 
     public override void OnInteract(EntityAgent byEntity, ItemSlot itemslot, Vec3d hitPosition, EnumInteractMode mode)
     {
-        if (mode != EnumInteractMode.Interact || World.Side != EnumAppSide.Server
+        if (!Alive || mode != EnumInteractMode.Interact || World.Side != EnumAppSide.Server
             || byEntity is not EntityPlayer { Player: IServerPlayer player }) return;
         if (!World.Claims.TryAccess(player, Pos.AsBlockPos, EnumBlockAccessFlags.Use)) return;
 

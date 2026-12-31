@@ -122,6 +122,27 @@ public class ArsenalTests
     }
 
     [Theory]
+    [InlineData(ArtilleryPieceKind.Mortar, 22)]
+    [InlineData(ArtilleryPieceKind.RocketBattery, 22)]
+    [InlineData(ArtilleryPieceKind.Cannon, 10)]
+    [InlineData(ArtilleryPieceKind.OrganGun, 10)]
+    public void Gun_reaches_targets_close_enough_to_see(ArtilleryPieceKind kind, double distance)
+        => Assert.True(GunLaying.Lay(ArtilleryPieceRegistry.Get(kind), distance, 0).InRange);
+
+    [Theory]
+    [InlineData(ArtilleryPieceKind.Mortar)]
+    [InlineData(ArtilleryPieceKind.RocketBattery)]
+    public void Gun_too_close_to_the_target_shoots_as_short_as_it_can(ArtilleryPieceKind kind)
+    {
+        ArtilleryPieceSpec piece = ArtilleryPieceRegistry.Get(kind);
+
+        GunSolution solution = GunLaying.Lay(piece, 3, 0);
+
+        Assert.False(solution.InRange);
+        Assert.Equal(piece.FiresHighArc ? piece.MaxElevation : piece.MinElevation, solution.Elevation);
+    }
+
+    [Theory]
     [InlineData(12, 1.0 / 30)]
     [InlineData(60, 0.1)]
     public void Shot_in_flight_follows_the_same_arc_at_any_tick_rate(double angle, double tick)

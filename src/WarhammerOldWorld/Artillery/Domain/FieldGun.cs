@@ -89,9 +89,14 @@ public static class GunLaying
     }
 
     public static GunSolution Lay(ArtilleryPieceSpec piece, double distance, double height)
-        => BallisticArcCalculator.Aim(piece, distance, height) is { } angle
-            ? new GunSolution(angle, true)
-            : new GunSolution(piece.FiresHighArc ? piece.MinElevation : piece.MaxElevation, false);
+    {
+        if (BallisticArcCalculator.Aim(piece, distance, height) is { } angle) return new GunSolution(angle, true);
+
+        // Задалеко: кут найбільшої дальності. Заблизько: найближчий до потрібного, який дозволяє лафет.
+        double farthest = piece.FiresHighArc ? piece.MinElevation : piece.MaxElevation;
+        double wanted = BallisticArcCalculator.WantedAngle(piece, distance, height) ?? farthest;
+        return new GunSolution(Math.Clamp(wanted, piece.MinElevation, piece.MaxElevation), false);
+    }
 
     private static double Normalize(double degrees) => (degrees % 360 + 360) % 360;
 }
