@@ -637,7 +637,7 @@ def base(code: str, material: str, resistance: float, *, groups=None, creative=N
     out |= {"blockmaterial": material, "resistance": resistance, "sounds": sounds(material)}
     if light:
         out["lightHsv"] = light
-    out["creativeinventory"] = {tab: creative or ["*"] for tab in ("general", "decorative")}
+    out["creativeinventory"] = {tab: creative or ["*"] for tab in ("general", "decorative", "wholdworld")}
     return out | (extra or {})
 
 
@@ -685,7 +685,7 @@ def garrison_guns() -> dict:
 def city_family(code: str, cities: list[str], parts: tuple[str, ...], material: str, boxes, *, turn=None, axis=None, walk=False, extra=None) -> dict:
     groups = ([SIDE] if turn else []) + ([{"code": "axis", "states": list(axis)}] if axis else []) + [{"code": "city", "states": cities}]
     out = base(code, material, 4, groups=groups)
-    out["creativeinventory"] = {"construction": [f"*-{'north' if turn else 'ns'}-*" if turn or axis else "*"]}
+    out["creativeinventory"] = {tab: [f"*-{'north' if turn else 'ns'}-*" if turn or axis else "*"] for tab in ("construction", "wholdworld")}
     if turn:
         out["behaviors"] = [{"name": "HorizontalOrientable", "properties": {"dropBlockFace": "north"}}]
     turns, path = turn or axis, f"block/settlement/{code}"
@@ -715,7 +715,7 @@ def closed_sides(turn: dict[str, int], suffix: str) -> dict:
 
 def city_blocks(cities: list[str]) -> dict[str, dict]:
     cube = base("city_block", "Stone", 5, groups=[{"code": "part", "states": list(WALL_PARTS)}, {"code": "city", "states": cities}])
-    cube["creativeinventory"] = {"construction": ["*"]}
+    cube["creativeinventory"] = {"construction": ["*"], "wholdworld": ["*"]}
     cube |= {
         "blockmaterialByType": {f"*-{part}-*": "Wood" for part in WOODEN} | {"*": "Stone"}, "resistanceByType": {f"*-{part}-*": 3 for part in WOODEN} | {"*": 5},
         "soundsByType": {f"*-{part}-*": sounds("Wood") for part in WOODEN} | {"*": sounds("Stone")},

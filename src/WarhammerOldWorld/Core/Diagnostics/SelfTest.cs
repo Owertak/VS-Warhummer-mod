@@ -47,6 +47,7 @@ public sealed class SelfTest(
             ("combat", CheckCombat),
             ("visual-identity", CheckVisualIdentity),
             ("content", CheckContent),
+            ("creative-tab", CheckCreativeTab),
             .. moduleChecks
         ];
 
@@ -141,5 +142,19 @@ public sealed class SelfTest(
         return missing.Length > 0 || !shot
             ? (false, "missing: " + string.Join(',', missing) + (shot ? "" : " blackpowder_shot"))
             : (true, $"items={RequiredItems.Length} blocks={RequiredBlocks.Length}");
+    }
+
+    /// <summary>Кожна родина предметів і блоків мода має хоч один варіант у власній вкладці творчого інвентаря.</summary>
+    private (bool, string) CheckCreativeTab()
+    {
+        CollectibleObject[] own = [.. api.World.Collectibles.Where(c => c.Code?.Domain == Domain)];
+        CollectibleObject[] shown = [.. own.Where(c => c.CreativeInventoryTabs?.Contains(Domain) == true)];
+        string[] hidden = [.. own.Select(Family).Except(shown.Select(Family))];
+        bool ordered = api.Assets.Get(new AssetLocation("game", "config/creativetabs.json")).ToText().Contains($"\"{Domain}\"");
+        return hidden.Length > 0 || !ordered
+            ? (false, "hidden: " + string.Join(',', hidden) + (ordered ? "" : " creativetabs.json"))
+            : (true, $"families={shown.Select(Family).Distinct().Count()} stacks={shown.Length}");
+
+        static string Family(CollectibleObject c) => $"{c.ItemClass}:{c.FirstCodePart()}";
     }
 }

@@ -67,7 +67,7 @@
     }
   },
   "blockmaterial": "Ceramic",
-  "creativeinventory": { "general": ["*"], "decorative": ["*"] },
+  "creativeinventory": { "general": ["*"], "decorative": ["*"], "wholdworld": ["*"] },
   "replaceable": 700,
   "resistance": 1.5,
   "maxStackSize": 4,

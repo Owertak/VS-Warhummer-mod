@@ -76,6 +76,9 @@
  "creativeinventory": {
   "construction": [
    "*-north-*"
+  ],
+  "wholdworld": [
+   "*-north-*"
   ]
  },
  "behaviors": [

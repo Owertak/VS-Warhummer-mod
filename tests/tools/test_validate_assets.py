@@ -35,7 +35,8 @@ class ValidatorTest(unittest.TestCase):
                        {"playstyle-w": "W", "playstyle-desc-w": "D"})
         self.write(self.mod / "worldconfig.json", {"playstyles": [{"code": "w", "langCode": "w"}]})
         self.write(self.assets / "itemtypes" / "sword.json", {
-            "code": "sword", "shape": {"base": "item/sword"}, "guiTransform": {"scale": 1}})
+            "code": "sword", "shape": {"base": "item/sword"}, "guiTransform": {"scale": 1},
+            "creativeinventory": {"wholdworld": ["*"]}})
         self.write(self.assets / "shapes" / "item" / "sword.json", SHAPE)
         texture = self.assets / "textures" / "item" / "steel.png"
         texture.parent.mkdir(parents=True)
@@ -56,6 +57,12 @@ class ValidatorTest(unittest.TestCase):
 
     def test_valid_mod_has_no_errors(self):
         self.assertEqual([], validate_assets.validate(self.root)[0])
+
+    def test_item_missing_from_the_mod_tab(self):
+        self.write(self.assets / "itemtypes" / "sword.json", {
+            "code": "sword", "shape": {"base": "item/sword"}, "guiTransform": {"scale": 1},
+            "creativeinventory": {"general": ["*"]}})
+        self.assert_error("немає у вкладці мода")
 
     def test_missing_translation(self):
         self.write(self.assets / "lang" / "en.json", {"item-sword": "x"})
@@ -122,7 +129,7 @@ class ValidatorTest(unittest.TestCase):
 
     def write_board(self, **changes):
         self.write(self.assets / "blocktypes" / "board.json", {
-            "code": "board", "shape": {"base": "item/sword"}, "guiTransformByType": {"*-north": {}, "*": {"scale": 1}},
+            "creativeinventory": {"wholdworld": ["*-north"]}, "code": "board", "shape": {"base": "item/sword"}, "guiTransformByType": {"*-north": {}, "*": {"scale": 1}},
             "variantgroups": [{"code": "side", "loadFromProperties": "game:abstract/horizontalorientation"}], **changes})
 
     def write_names(self, *names):

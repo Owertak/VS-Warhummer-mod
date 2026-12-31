@@ -29,6 +29,9 @@
   ],
   "decorative": [
    "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
   ]
  },
  "sidesolid": {

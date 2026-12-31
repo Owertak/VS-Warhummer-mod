@@ -27,5 +27,5 @@
     "origin": { "x": 0.5, "y": 0, "z": 0.5 },
     "scale": 2.5
   },
-  "creativeinventory": { "general": ["*"], "items": ["*"] }
+  "creativeinventory": { "general": ["*"], "items": ["*"], "wholdworld": ["*"] }
 }

@@ -84,5 +84,5 @@
       "scale": 0.6
     }
   },
-  "creativeinventory": { "general": ["*-north"], "decorative": ["*-north"] }
+  "creativeinventory": { "general": ["*-north"], "decorative": ["*-north"], "wholdworld": ["*-north"] }
 }

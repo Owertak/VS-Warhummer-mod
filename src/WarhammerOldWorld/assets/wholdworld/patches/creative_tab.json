@@ -1,0 +1,8 @@
+[
+  {
+    "op": "add",
+    "path": "/tabConfigs/-",
+    "file": "game:config/creativetabs.json",
+    "value": { "code": "wholdworld", "listOrder": 0.05 }
+  }
+]

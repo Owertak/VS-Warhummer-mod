@@ -38,13 +38,14 @@ WINDOWS_PATH = re.compile(r"\b[A-Za-z]:\\|\bUsers\\")
 
 
 # Що перевіряє цей файл. Перевірки карти світу описані у validate_world.py.
+MOD_TAB = "wholdworld"
 ASSET_CHECKS = (
     "JSON читається і не має повторених ключів", "uk і en мають однакові ключі", "підстановки в перекладах збігаються",
     "playstyle має тексти меню", "у C# немає текстів для гравця", "ключі з C# перекладені", "ключі з таблиць перекладені",
     "немає локальних шляхів Windows", "назва є в кожного варіанта", "групи варіантів відомі", "модель має guiTransform",
     "файли текстур і моделей існують", "модель має елементи й текстури", "елементи моделі не вивернуті", "UV у межах текстури",
     "предмети рецептів існують", "візерунок рецепта збігається з інгредієнтами",
-    "предмети й блоки з таблиць data існують")
+    "предмети й блоки з таблиць data існують", "кожен предмет і блок є у вкладці мода")
 
 
 class Report:
@@ -288,6 +289,9 @@ def check_types(documents, domains, index: AssetIndex, report: Report) -> tuple[
         if unknown:
             report.error(path, f"невідома група варіантів {unknown}, додайте її до WORLD_PROPERTIES")
             continue
+
+        if not document.get("creativeinventory", {}).get(MOD_TAB):
+            report.error(path, f"немає у вкладці мода: додайте \"{MOD_TAB}\" до creativeinventory")
 
         for variant in variants(document):
             code = full_code(document, variant)

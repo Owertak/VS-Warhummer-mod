@@ -17,6 +17,9 @@
   ],
   "decorative": [
    "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
   ]
  },
  "behaviors": [

@@ -82,6 +82,9 @@
  "creativeinventory": {
   "construction": [
    "*"
+  ],
+  "wholdworld": [
+   "*"
   ]
  },
  "blockmaterialByType": {

@@ -82,6 +82,9 @@
  "creativeinventory": {
   "construction": [
    "*-ns-*"
+  ],
+  "wholdworld": [
+   "*-ns-*"
   ]
  },
  "shapeByType": {

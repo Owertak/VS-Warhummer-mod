@@ -17,6 +17,9 @@
   ],
   "decorative": [
    "*-south"
+  ],
+  "wholdworld": [
+   "*-south"
   ]
  },
  "behaviors": [

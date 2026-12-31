@@ -27,5 +27,5 @@
     "origin": { "x": 0.514, "y": 0.575, "z": 0.526 },
     "scale": 0.74
   },
-  "creativeinventory": { "general": ["*-north"], "decorative": ["*-north"] }
+  "creativeinventory": { "general": ["*-north"], "decorative": ["*-north"], "wholdworld": ["*-north"] }
 }

@@ -40,6 +40,9 @@
   ],
   "decorative": [
    "*-north-down-closed-left"
+  ],
+  "wholdworld": [
+   "*-north-down-closed-left"
   ]
  },
  "class": "BlockDoor",

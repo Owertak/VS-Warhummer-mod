@@ -2,5 +2,5 @@
   "code": "cursed_blood_vial",
   "maxstacksize": 1,
   "texture": { "base": "item/cursed_blood_vial" },
-  "creativeinventory": { "general": ["*"], "items": ["*"] }
+  "creativeinventory": { "general": ["*"], "items": ["*"], "wholdworld": ["*"] }
 }
