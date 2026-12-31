@@ -11,6 +11,7 @@ public sealed class OldWorldTerrainEngine
 
     private readonly bool[] broken, settledSteppe;
     private readonly IReadOnlyList<SettlementGround> settlements;
+    private readonly IRoadGround? roads;
     private readonly Dictionary<(int, int), List<SettlementGround>> settlementCells = [];
     private const int SettlementCell = 256;
 
@@ -20,9 +21,9 @@ public sealed class OldWorldTerrainEngine
     }
 
     private OldWorldTerrainEngine(OldWorldAtlas atlas, OldWorldRasters rasters, MapProjection projection, OldWorldHydrologyEngine hydrology,
-        IReadOnlyList<SettlementGround> settlements)
+        IReadOnlyList<SettlementGround> settlements, IRoadGround? roads = null)
     {
-        (Atlas, Rasters, Projection, Hydrology, this.settlements) = (atlas, rasters, projection, hydrology, settlements);
+        (Atlas, Rasters, Projection, Hydrology, this.settlements, this.roads) = (atlas, rasters, projection, hydrology, settlements, roads);
         broken = [.. atlas.Provinces.Select(p => atlas.RegionOf(p).Relief == ReliefKind.Broken)];
         settledSteppe = [.. atlas.Provinces.Select(p => atlas.RegionOf(p).Relief is ReliefKind.Steppe or ReliefKind.Swamp)];
         foreach (SettlementGround ground in settlements)
@@ -51,6 +52,9 @@ public sealed class OldWorldTerrainEngine
     /// <summary>Той самий рельєф, але з підготовленими майданчиками поселень.</summary>
     public OldWorldTerrainEngine WithSettlements(IReadOnlyList<SettlementGround> grounds) => new(Atlas, Rasters, Projection, Hydrology, grounds);
 
+    /// <summary>Той самий рельєф із насипами й виїмками під трактами.</summary>
+    public OldWorldTerrainEngine WithRoads(IRoadGround field) => new(Atlas, Rasters, Projection, Hydrology, settlements, field);
+
     public AtlasProvince ProvinceAt(double x, double z)
     {
         (double u, double v) = Projection.ToMap(x, z);
@@ -72,6 +76,7 @@ public sealed class OldWorldTerrainEngine
             height = Noise.Lerp(height, shaped, weight);
         }
 
+        if (roads?.DeckNear(x, z) is { } road && road.Weight > 0) height = Noise.Lerp(height, road.Deck, road.Weight * (1 - weight));
         return Math.Min(height, MaxHeight);
     }
 
