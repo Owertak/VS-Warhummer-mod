@@ -22,9 +22,11 @@
 | `Contracts` | працює | контракти, дошка, вікно, мережа |
 | `Taverns` | працює | план таверни, будівник, команда, таверни біля доріг |
 | `LordsAndSquads` | слава працює | ранги, прихильність держав; супутники лише як дані |
-| `Economy`, `Naval`, `Artillery` | лише домен | розрахунок цін, календар подій, 21 судно, балістика. Рушій до них ще не під'єднано |
+| `Artillery` | працює | польові гармати як сутності, снаряди, квадрант |
+| `Armoury` | працює | верстак і прилавок зброяра, ціни, запас |
+| `Economy`, `Naval` | лише домен | розрахунок цін, календар подій, 21 судно. Рушій до них ще не під'єднано |
 
-Кожен модуль має власний `ModSystem`: `WarhammerCoreModSystem`, `EmpireModSystem`, `SylvaniaModSystem`, `ContractModSystem`, `TavernModSystem`.
+Кожен модуль має власний `ModSystem`: `WarhammerCoreModSystem`, `EmpireModSystem`, `SylvaniaModSystem`, `ContractModSystem`, `TavernModSystem`, `ArtilleryModSystem`, `ArmouryModSystem`.
 
 ## Таблиці даних
 
@@ -33,6 +35,9 @@
 | `state_profiles.json` | `StateVisualRegistry` | вигляд 10 держав і їхніх верфей |
 | `firearms.json` | `FirearmRegistry` | шкода, час заряджання, розкид, осічки, шум |
 | `state_weapons.json` | `StateWeaponRegistry` | тип шкоди, збивання стійки, розмах, Порча |
+| `field_guns.json` | `FieldGunRegistry` | снаряд, порох, розкид, вибух гармати |
+| `assembly.json` | `AssemblyRegistry` | з яких частин складається зброя |
+| `goods.json` | `GoodsRegistry` | де що продають, вартість, запас, потрібне ставлення |
 | `contracts.json` | `ContractRegistry` | вид, держави, кількість, нагорода |
 | `tavern_styles.json` | `TavernStyleRegistry` | блоки таверни для кожної ролі |
 | `vessels.json` | `NavalVesselRegistry` | судна |
@@ -66,6 +71,18 @@
 
 `patches/creature_profiles.json` позначає, хто нежить і хто ворожий. Поки немає бестіарію, нежиттю вважаються дрифтери, шивери й боуторни гри.
 
+## Гармати
+
+`EntityFieldGun` тримає стадію (`Empty → Powder → Ready`) і кут ствола у `WatchedAttributes`, усе вирішує сервер. `EntityArtilleryShot` рахує політ сам через `ShotFlight`, без фізики гри: вона гальмує снаряди, і наведення за `GunLaying` не збігалося б із влучанням. Блоків снаряди не руйнують.
+
+## Зброярня
+
+- `GuiDialogCatalog` це спільне вікно верстака та прилавка: розділи, рядки з іконкою, сторінки.
+- Клієнт шле `ArmouryActionPacket` (дія і код), `ArmouryServer` перевіряє відстань, блок, приватну землю, частини, гроші та запас.
+- `Pricing` рахує ціну складеної зброї з частин, тому нову зброю досить додати в `assembly.json` і `goods.json` з `value: 0`.
+- Ливарні форми це звичайний `BlockToolMold` гри. Код виливка будується як `{metal}_...`, тому форма приймає лише той метал, для якого є предмет. Модель і рецепт ліплення йдуть з одного малюнка `MOLDS` у `tools/arsenal_shapes.py`.
+- Зброя має окремі моделі в `tools/arsenal_shapes.py`, а частини вирізаються з тих самих моделей.
+
 ## Контракти
 
 `ContractOffer` це шаблон, держава й тридобовий період. Ідентифікатор `empire_reikland/hunt_undead/12` повністю описує пропозицію, тому дошка нічого не зберігає, крім держави. `PlayerContractLog` окремий у кожного гравця, одночасно не більше трьох контрактів.
@@ -93,6 +110,8 @@
 | Контракти | дані гравця, `wholdworld:player_contracts` | канал `wholdworld-contracts` |
 | Держава дошки | блокова сутність, `stateId` | сама гра |
 | Заряд зброї | `ItemStack.Attributes`, `wholdworld:load_state` | сама гра |
+| Торгівля | дані гравця, `wholdworld:trade_ledger` | канал `wholdworld-armoury` |
+| Гармата | `WatchedAttributes` сутності, `wholdworld:load_stage`, `wholdworld:barrel_elevation` | автоматична |
 | Центр карти | збереження світу, `wholdworld:map_center` | лише сервер |
 | Місця таверн | збереження світу, `wholdworld:tavern_sites` | лише сервер |
 
