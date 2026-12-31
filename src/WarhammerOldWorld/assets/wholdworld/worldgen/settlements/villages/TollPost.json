@@ -1,0 +1,20 @@
+{
+  "id": "TollPost",
+  "layoutType": "Village",
+  "radius": 52,
+  "skirt": 34,
+  "gates": [{"at": [0, 38], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 54], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 54], [0, 38], [0, 0]], "width": 4}, {"points": [[0, 0], [0, -30]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-34, 14], [34, 14], [26, 34], [-26, 34]], "pattern": "Organic", "spacing": 17, "minFloors": 1, "maxFloors": 1, "density": 0.7}],
+  "landmarks": [
+    {"id": "gatehouse_0", "at": [0, -6], "keep": 12, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "gatehouse"}]},
+    {"id": "barracks_1", "at": [-26, -4], "keep": 12, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "barracks"}]},
+    {
+      "id": "barrier",
+      "at": [0, 10],
+      "parts": [{"kind": "Box", "at": [-4, 0, 0], "size": [1, 2, 1], "block": "timber"}, {"kind": "Box", "at": [-3, 1, 0], "size": [8, 1, 1], "block": "rail", "foot": false}]
+    },
+    {"id": "stables_3", "at": [26, 2], "keep": 11, "dir": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "stables"}]}
+  ]
+}

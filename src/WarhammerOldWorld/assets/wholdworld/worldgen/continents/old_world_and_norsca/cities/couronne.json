@@ -1,0 +1,182 @@
+{
+  "id": "couronne",
+  "layoutType": "ChivalricHillCitadel",
+  "radius": 168,
+  "baseHeight": 9,
+  "ground": [
+    {"shape": "Disc", "mode": "Raise", "height": 14, "at": [-20, -40], "radius": 66, "slope": 14, "rough": 6},
+    {"shape": "Disc", "mode": "Raise", "height": 30, "at": [-26, -50], "radius": 36, "slope": 12, "rough": 5},
+    {"shape": "Disc", "mode": "Lower", "height": -8, "at": [104, -84], "radius": 27, "slope": 9, "rough": 6}
+  ],
+  "walls": [
+    {
+      "points": [[-128, -100], [-60, -136], [20, -132], [62, -98], [78, -40], [74, 30], [40, 74], [-30, 88], [-96, 66], [-134, 10], [-142, -50]],
+      "height": 11,
+      "thick": 4,
+      "every": 33,
+      "towerRadius": 5,
+      "towerRise": 9,
+      "covered": true
+    },
+    {
+      "points": [[-26, -86], [-3, -77], [6, -56], [2, -34], [-14, -17], [-38, -17], [-56, -33], [-59, -56], [-48, -76]],
+      "height": 10,
+      "thick": 3,
+      "every": 20,
+      "towerRadius": 4,
+      "towerRise": 9
+    }
+  ],
+  "gates": [
+    {"at": [2, 82], "side": "South", "nameKey": "wholdworld:gate-south", "road": [2, 108]},
+    {"at": [78, -4], "side": "East", "nameKey": "wholdworld:gate-east", "road": [104, -4]},
+    {"at": [-138, -14], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-164, -14]}
+  ],
+  "streets": [
+    {"points": [[2, 108], [2, 82], [-2, 44], [-10, 12], [-20, -14]], "width": 6},
+    {"points": [[104, -4], [78, -4], [36, -2], [-6, 14]], "width": 5},
+    {"points": [[-164, -14], [-138, -14], [-90, -14], [-46, 12], [-6, 14]], "width": 5},
+    {"points": [[2, 104], [54, 112], [96, 104]], "width": 5}
+  ],
+  "squares": [{"at": [-6, 22], "radius": 15}],
+  "districts": [
+    {
+      "id": "high_town",
+      "points": [[-22, -104], [7, -102], [29, -83], [39, -56], [40, -28], [28, -2], [6, 17], [-22, 24], [-49, 13], [-70, -4], [-86, -27], [-84, -56], [-73, -83], [-48, -97]],
+      "pattern": "Organic",
+      "spacing": 19,
+      "minFloors": 1,
+      "maxFloors": 3,
+      "density": 0.9
+    },
+    {
+      "id": "low_town",
+      "points": [[-126, -94], [-60, -130], [18, -126], [56, -94], [72, -38], [68, 28], [36, 68], [-30, 82], [-92, 60], [-128, 8], [-136, -48]],
+      "pattern": "Organic",
+      "spacing": 21,
+      "minFloors": 1,
+      "maxFloors": 3,
+      "density": 0.92
+    },
+    {"id": "suburb", "points": [[-60, 98], [-6, 100], [-8, 146], [-70, 138]], "pattern": "Organic", "spacing": 24, "minFloors": 1, "maxFloors": 2, "density": 0.6}
+  ],
+  "landmarks": [
+    {
+      "id": "couronne_castle",
+      "at": [-26, -52],
+      "nameKey": "wholdworld:place-couronne-castle",
+      "keep": 23,
+      "parts": [
+        {"kind": "Box", "at": [-11, 0, -8], "size": [23, 17, 17], "block": "wall", "hollow": true, "floors": 3, "windows": "window", "trim": "trim", "door": "x"},
+        {"kind": "Gable", "at": [11, 18, -8], "size": [17, 23], "pitch": 2, "block": "roof", "trim": "lily_finial", "dir": 1},
+        {"kind": "Tower", "at": [0, 0, -9], "r": 6, "h": 46, "block": "wall", "trim": "trim", "hollow": true, "floors": 7, "windows": "window", "crenel": true},
+        {"kind": "Cone", "at": [0, 48, -9], "r": 7, "h": 22, "block": "roof", "trim": "lily_finial"},
+        {
+          "kind": "Tower",
+          "at": [7, 28, -9],
+          "r": 2,
+          "h": 14,
+          "block": "wall",
+          "trim": "trim",
+          "hollow": false,
+          "floors": 2,
+          "windows": "window",
+          "crenel": true,
+          "foot": false
+        },
+        {"kind": "Cone", "at": [7, 44, -9], "r": 3, "h": 9, "block": "roof", "trim": "finial"},
+        {"kind": "Tower", "at": [-13, 0, 7], "r": 4, "h": 26, "block": "wall", "trim": "trim", "hollow": true, "floors": 4, "windows": "window", "crenel": true},
+        {"kind": "Cone", "at": [-13, 28, 7], "r": 5, "h": 15, "block": "roof", "trim": "lily_finial"},
+        {"kind": "Tower", "at": [13, 0, 7], "r": 4, "h": 30, "block": "wall", "trim": "trim", "hollow": true, "floors": 5, "windows": "window", "crenel": true},
+        {"kind": "Cone", "at": [13, 32, 7], "r": 5, "h": 15, "block": "roof", "trim": "lily_finial"},
+        {"kind": "Tower", "at": [-14, 0, -9], "r": 4, "h": 35, "block": "wall", "trim": "trim", "hollow": true, "floors": 5, "windows": "window", "crenel": true},
+        {"kind": "Cone", "at": [-14, 37, -9], "r": 5, "h": 15, "block": "roof", "trim": "lily_finial"},
+        {"kind": "Tower", "at": [14, 0, -10], "r": 4, "h": 33, "block": "wall", "trim": "trim", "hollow": true, "floors": 5, "windows": "window", "crenel": true},
+        {"kind": "Cone", "at": [14, 35, -10], "r": 5, "h": 15, "block": "roof", "trim": "lily_finial"},
+        {"kind": "Box", "at": [-8, 12, 9], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false, "n": 5, "step": [4, 0, 0]},
+        {"kind": "Line", "at": [13, 18, 7], "to": [9, 0, 9], "arc": 2, "width": 3, "thick": 2, "block": "wall"}
+      ]
+    },
+    {
+      "id": "lady_cathedral",
+      "at": [24, -22],
+      "nameKey": "wholdworld:place-lady-cathedral",
+      "keep": 21,
+      "parts": [
+        {"kind": "Box", "at": [-8, 0, -15], "size": [17, 17, 31], "block": "wall", "hollow": true, "floors": 1, "windows": "gothic", "trim": "trim", "door": "x"},
+        {"kind": "Gable", "at": [-8, 18, -15], "size": [17, 31], "pitch": 2, "block": "roof", "trim": "spike"},
+        {"kind": "Box", "at": [-10, 0, -13], "size": [1, 15, 2], "block": "trim", "n": 5, "step": [0, 0, 6]},
+        {"kind": "Box", "at": [9, 0, -13], "size": [1, 15, 2], "block": "trim", "n": 5, "step": [0, 0, 6]},
+        {"kind": "Box", "at": [-13, 0, 11], "size": [7, 27, 7], "block": "wall", "hollow": true, "floors": 4, "windows": "gothic", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [-14, 27, 10], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Pyramid", "at": [-14, 29, 10], "size": [9, 9], "h": 14, "block": "roof", "trim": "lily_finial"},
+        {"kind": "Box", "at": [7, 0, 11], "size": [7, 27, 7], "block": "wall", "hollow": true, "floors": 4, "windows": "gothic", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [6, 27, 10], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Pyramid", "at": [6, 29, 10], "size": [9, 9], "h": 14, "block": "roof", "trim": "lily_finial"},
+        {"kind": "Tower", "at": [0, 11, 16], "r": 3, "h": 0, "block": "window", "trim": "window", "foot": false},
+        {"kind": "Figure", "at": [0, 1, -11], "id": "lady", "scale": 1, "block": "marble", "trim": "gold", "foot": false},
+        {"kind": "Tower", "at": [0, 0, 0], "r": 1, "h": 13, "block": "trim", "trim": "trim", "n": 6, "around": 18, "foot": true},
+        {"kind": "Cone", "at": [0, 14, 0], "r": 2, "h": 7, "block": "roof", "trim": "finial", "n": 6, "around": 18}
+      ]
+    },
+    {
+      "id": "tournament_grounds",
+      "at": [104, 74],
+      "nameKey": "wholdworld:place-tournament-grounds",
+      "keep": 31,
+      "parts": [
+        {"kind": "Box", "at": [-26, 0, -11], "size": [53, 1, 23], "block": "earth", "foot": false},
+        {"kind": "Box", "at": [-22, 1, 0], "size": [45, 1, 1], "block": "timber", "foot": false},
+        {"kind": "Box", "at": [-20, 1, -16], "size": [41, 1, 2], "block": "planks", "n": 1},
+        {"kind": "Box", "at": [-20, 2, -18], "size": [41, 1, 2], "block": "planks", "n": 1},
+        {"kind": "Box", "at": [-20, 3, -20], "size": [41, 1, 2], "block": "planks", "n": 1},
+        {"kind": "Box", "at": [-20, 4, -21], "size": [1, 5, 1], "block": "timber", "n": 5, "step": [10, 0, 0]},
+        {"kind": "Box", "at": [-21, 9, -22], "size": [43, 1, 9], "block": "cloth_blue", "foot": false},
+        {"kind": "Box", "at": [-20, 8, -13], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false, "n": 11, "step": [4, 0, 0]},
+        {"kind": "Prefab", "at": [-24, 0, 20], "id": "tent_red"},
+        {"kind": "Prefab", "at": [-12, 0, 20], "id": "tent_blue"},
+        {"kind": "Prefab", "at": [0, 0, 20], "id": "tent_yellow"},
+        {"kind": "Prefab", "at": [12, 0, 20], "id": "tent_green"},
+        {"kind": "Prefab", "at": [24, 0, 20], "id": "tent_white"},
+        {"kind": "Prefab", "at": [-26, 0, 13], "id": "standard"},
+        {"kind": "Prefab", "at": [26, 0, 13], "id": "standard"}
+      ]
+    },
+    {
+      "id": "lady_lake",
+      "at": [104, -84],
+      "nameKey": "wholdworld:place-lady-lake",
+      "y": 0,
+      "parts": [
+        {"kind": "Tower", "at": [0, -8, 0], "r": 5, "h": 9, "block": "base", "foot": false},
+        {"kind": "Figure", "at": [0, 2, 0], "id": "lady", "scale": 1, "block": "marble", "trim": "moss", "foot": false},
+        {"kind": "Box", "at": [0, 2, 0], "size": [1, 1, 1], "block": "leaves", "foot": false, "n": 5, "around": 4},
+        {"kind": "Box", "at": [-34, 0, 0], "size": [2, 6, 1], "block": "base"},
+        {"kind": "Box", "at": [-30, 0, 14], "size": [2, 6, 1], "block": "base"},
+        {"kind": "Box", "at": [-30, 0, -16], "size": [2, 6, 1], "block": "base"},
+        {"kind": "Box", "at": [33, 0, 6], "size": [2, 6, 1], "block": "base"},
+        {"kind": "Box", "at": [30, 0, -14], "size": [2, 6, 1], "block": "base"}
+      ]
+    },
+    {"id": "market_4", "at": [-6, 24], "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "tavern_5", "at": [-52, 30], "keep": 10, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "barracks_6", "at": [-96, -50], "keep": 15, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "barracks"}]},
+    {"id": "stables_7", "at": [-70, -100], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "stables"}]},
+    {"id": "forge_8", "at": [42, 40], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "forge"}]},
+    {"id": "field_9", "at": [-110, 90], "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "field"}]},
+    {"id": "windmill_10", "at": [-90, 116], "keep": 7, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "windmill"}]},
+    {"id": "orchard_11", "at": [40, 140], "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "orchard"}]}
+  ],
+  "textures": {
+    "wall": ["ashlar", "#ddd2b4", "#a8997a"],
+    "roof": ["slate", "#35497a", "#263459"],
+    "paving": ["cobble", "#b9ad90", "#8d8268"],
+    "house": ["plaster", "#ebe2c8", "#b08a5a"],
+    "base": ["rubble", "#b5a98c", "#857a61"],
+    "timber": "#6a4a2c",
+    "window": ["#8a7448", "#8fb2d0"],
+    "banner": ["#2b4b94", "#e0b23c"],
+    "motif": "lily",
+    "gold": 0.2
+  }
+}

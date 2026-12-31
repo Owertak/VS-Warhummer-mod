@@ -1,0 +1,17 @@
+{
+  "id": "TotemGrove",
+  "layoutType": "Village",
+  "radius": 52,
+  "skirt": 34,
+  "house": "longhouse",
+  "gates": [{"at": [0, 38], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 54], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 54], [0, 38], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[10, 12], [36, 8], [30, 36], [10, 36]], "pattern": "Organic", "spacing": 20, "minFloors": 1, "maxFloors": 1, "density": 0.85}],
+  "landmarks": [
+    {"id": "totem_ring_0", "at": [0, -12], "keep": 12, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "totem_ring"}]},
+    {"id": "dead_tree_1", "at": [-30, -14], "keep": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "dead_tree"}]},
+    {"id": "dead_tree_2", "at": [30, -18], "keep": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "dead_tree"}]},
+    {"id": "whale_ribs_3", "at": [-22, 14], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "whale_ribs"}]}
+  ]
+}

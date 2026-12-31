@@ -1,0 +1,41 @@
+{
+  "id": "OrcCamp",
+  "layoutType": "Village",
+  "radius": 58,
+  "skirt": 34,
+  "walls": [
+    {
+      "points": [[0, -39], [24, -29], [39, -7], [33, 19], [13, 35], [-13, 37], [-37, 21], [-41, -7], [-27, -32]],
+      "height": 5,
+      "thick": 2,
+      "every": 28,
+      "towerRadius": 2,
+      "palisade": true,
+      "block": "orc_stake",
+      "roof": "Spikes"
+    }
+  ],
+  "gates": [
+    {"at": [0, 44], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 60], "width": 3, "style": "gate_low"},
+    {"at": [0, 40], "side": "South", "nameKey": "wholdworld:gate-south", "style": "gate_low"}
+  ],
+  "streets": [{"points": [[0, 60], [0, 44], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [
+    {
+      "id": "homes",
+      "points": [[0, -33], [16, -28], [30, -17], [32, 0], [30, 17], [17, 29], [0, 32], [-17, 29], [-28, 16], [-34, 0], [-28, -16], [-16, -28]],
+      "pattern": "Organic",
+      "spacing": 17,
+      "minFloors": 1,
+      "maxFloors": 1,
+      "density": 0.8
+    }
+  ],
+  "landmarks": [
+    {"id": "orc_idol_0", "at": [0, -8], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "orc_idol"}]},
+    {"id": "campfire_1", "at": [0, 10], "keep": 4, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "campfire"}]},
+    {"id": "orc_totem_2", "at": [-16, -24], "keep": 4, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "orc_totem"}]},
+    {"id": "forge_3", "at": [22, -20], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "forge"}]}
+  ]
+}

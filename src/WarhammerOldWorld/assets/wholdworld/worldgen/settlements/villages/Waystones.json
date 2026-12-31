@@ -1,0 +1,26 @@
+{
+  "id": "Waystones",
+  "layoutType": "Village",
+  "radius": 52,
+  "skirt": 34,
+  "gates": [{"at": [0, 38], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 54], "width": 3, "style": "gate_elf"}],
+  "streets": [{"points": [[0, 54], [0, 38], [0, 0]], "width": 3}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "landmarks": [
+    {
+      "id": "great_ring",
+      "at": [0, -8],
+      "keep": 22,
+      "parts": [
+        {"kind": "Figure", "at": [0, 0, 0], "id": "waystone", "scale": 1, "block": "marble", "trim": "waystone", "n": 9, "around": 18},
+        {"kind": "Tower", "at": [0, 0, 0], "r": 4, "h": 1, "block": "moss", "trim": "moss"},
+        {"kind": "Box", "at": [0, 2, 0], "size": [1, 1, 1], "block": "waystone", "foot": false},
+        {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "spirit_lamp", "foot": false, "n": 6, "around": 9}
+      ]
+    },
+    {"id": "oak_1", "at": [-34, 10], "keep": 7, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "oak"}]},
+    {"id": "oak_2", "at": [34, 6], "keep": 7, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "oak"}]},
+    {"id": "oak_3", "at": [26, -34], "keep": 7, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "oak"}]},
+    {"id": "elf_tree_house_4", "at": [-24, -36], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "elf_tree_house"}]}
+  ]
+}

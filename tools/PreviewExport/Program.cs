@@ -23,10 +23,16 @@ switch (args[3])
         Dictionary<string, int[]> colors = JsonSerializer.Deserialize<Dictionary<string, int[]>>(File.ReadAllText(args[1]))!;
         foreach (string id in args.Skip(4))
         {
-            SettlementSite site = engine.Find(id) ?? throw new ArgumentException($"Немає поселення {id}");
-            IsoRenderer.Render(engine, site, colors, Path.Combine(output, id + ".rgb"));
+            // Код@чверті[@переріз]: з якого боку дивитися й за якою глибиною зрізати передню частину скелі.
+            string[] view = id.Split('@');
+            SettlementSite site = engine.Find(view[0]) ?? throw new ArgumentException($"Немає поселення {id}");
+            IsoRenderer.Render(engine, site, colors, Path.Combine(output, view[0] + ".rgb"), view.Length > 1 ? int.Parse(view[1]) : 0, view.Length > 2 ? int.Parse(view[2]) : int.MaxValue);
         }
 
+        break;
+    // Усі коди блоків, які справді ставлять поселення: звірка з асетами.
+    case "codes":
+        foreach (string code in engine.Sites.SelectMany(s => engine.Blueprint(s, 3).Canvas.Palette).Distinct().Order(StringComparer.Ordinal)) Console.WriteLine(code);
         break;
     case "stats":
         foreach (SettlementSite site in engine.Sites.Where(s => args.Length < 5 || args.Contains(s.Id)))
@@ -59,7 +65,7 @@ switch (args[3])
 /// <summary>Ізометрія 2:1. Кожен видимий блок це ромб зверху й дві бокові грані.</summary>
 internal static class IsoRenderer
 {
-    public static void Render(SettlementEngine engine, SettlementSite site, IReadOnlyDictionary<string, int[]> colors, string path)
+    public static void Render(SettlementEngine engine, SettlementSite site, IReadOnlyDictionary<string, int[]> colors, string path, int turn = 0, int cut = int.MaxValue)
     {
         const int half = 2;
         BlockCanvas canvas = engine.Blueprint(site).Canvas;
@@ -70,7 +76,12 @@ internal static class IsoRenderer
         for (int i = 0; i < image.Length; i += 3) (image[i], image[i + 1], image[i + 2]) = (196, 206, 214);
         int[][] palette = [.. canvas.Palette.Select(code => Color(code, colors))];
         int[] ground = new int[side * side];
-        for (int i = 0; i < ground.Length; i++) ground[i] = (int)Math.Round(engine.Terrain.HeightAt(site.X + i % side - reach, site.Z + i / side - reach));
+        for (int i = 0; i < ground.Length; i++)
+        {
+            (int gx, int gz) = Turn(i % side - reach, i / side - reach);
+            ground[i] = i / side - reach > cut ? bottom : (int)Math.Round(engine.Terrain.HeightAt(site.X + gx, site.Z + gz));
+        }
+
         AtlasProvince province = engine.Terrain.ProvinceAt(site.X, site.Z);
         int[] grass = Color("ground:" + province.Region, colors), rock = Color("rock:" + province.Region, colors), water = [58, 96, 124];
 
@@ -80,10 +91,10 @@ internal static class IsoRenderer
             for (int x = Math.Max(-reach, sum - reach); x <= Math.Min(reach, sum + reach); x++)
             {
                 int z = sum - x, floor = ground[(z + reach) * side + x + reach];
-                int start = Math.Max(bottom, Math.Min(floor, Math.Min(Near(x + 1, z), Near(x, z + 1))) - 1);
+                int start = cut < int.MaxValue ? bottom : Math.Max(bottom, Math.Min(floor, Math.Min(Near(x + 1, z), Near(x, z + 1))) - 1);
                 for (int y = start; y < top; y++)
                 {
-                    ushort block = canvas[x, y, z];
+                    ushort block = At(x, y, z);
                     int[]? color = block == BlockCanvas.Air ? null : block > 1 ? palette[block] : y <= floor ? y == floor && floor > 0 ? grass : rock : y <= 0 ? water : null;
                     if (color is null || Solid(x + 1, y, z) && Solid(x, y, z + 1) && Solid(x, y + 1, z)) continue;
                     int sx = (x - z) * half + width / 2, sy = (x + z + 2 * reach) * half / 2 + (top - y) * half;
@@ -105,11 +116,21 @@ internal static class IsoRenderer
         file.Write(height);
         file.Write(image);
 
+        // Камера завжди на південному сході, тож крутимо саме місто.
+        (int X, int Z) Turn(int x, int z) => (turn & 3) switch { 1 => (z, -x), 2 => (-x, -z), 3 => (-z, x), _ => (x, z) };
+
+        ushort At(int x, int y, int z)
+        {
+            if (z > cut) return BlockCanvas.Air;
+            (int cx, int cz) = Turn(x, z);
+            return canvas[cx, y, cz];
+        }
+
         int Near(int x, int z) => Math.Abs(x) > reach || Math.Abs(z) > reach ? bottom : ground[(z + reach) * side + x + reach];
 
         bool Solid(int x, int y, int z)
         {
-            ushort block = canvas[x, y, z];
+            ushort block = At(x, y, z);
             return block > 1 || block == 0 && Math.Abs(x) <= reach && Math.Abs(z) <= reach && y <= Math.Max(0, Near(x, z));
         }
 

@@ -1,0 +1,139 @@
+{
+  "id": "inevitable_city",
+  "layoutType": "ChaosBastion",
+  "radius": 126,
+  "baseHeight": 20,
+  "ground": [
+    {"shape": "Disc", "mode": "Raise", "height": 10, "at": [0, -66], "radius": 17, "slope": 7, "rough": 5},
+    {"shape": "Disc", "mode": "Raise", "height": 17, "at": [47, -38], "radius": 17, "slope": 7, "rough": 5},
+    {"shape": "Disc", "mode": "Raise", "height": 24, "at": [53, 11], "radius": 17, "slope": 7, "rough": 5},
+    {"shape": "Disc", "mode": "Raise", "height": 31, "at": [22, 43], "radius": 17, "slope": 7, "rough": 5},
+    {"shape": "Disc", "mode": "Raise", "height": 38, "at": [-17, 38], "radius": 17, "slope": 7, "rough": 5},
+    {"shape": "Disc", "mode": "Raise", "height": 45, "at": [-35, 9], "radius": 17, "slope": 7, "rough": 5},
+    {"shape": "Disc", "mode": "Raise", "height": 52, "at": [-24, -18], "radius": 17, "slope": 7, "rough": 5}
+  ],
+  "walls": [
+    {
+      "points": [
+        [0, -92],
+        [33, -81],
+        [61, -61],
+        [82, -34],
+        [100, 0],
+        [82, 34],
+        [65, 65],
+        [38, 91],
+        [0, 95],
+        [-40, 96],
+        [-66, 66],
+        [-85, 35],
+        [-97, 0],
+        [-81, -34],
+        [-73, -73],
+        [-35, -84]
+      ],
+      "height": 12,
+      "thick": 4,
+      "every": 26,
+      "towerRadius": 3,
+      "towerRise": 14,
+      "roof": "Cone"
+    }
+  ],
+  "gates": [
+    {"at": [0, 92], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 126]},
+    {"at": [-92, 0], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-126, 0]}
+  ],
+  "streets": [{"points": [[0, 126], [0, 92], [0, 50], [0, 20]], "width": 5}, {"points": [[-126, 0], [-92, 0], [-40, 20], [0, 20]], "width": 5}],
+  "squares": [{"at": [0, 14], "radius": 13}],
+  "districts": [
+    {
+      "id": "changing_quarter",
+      "points": [
+        [0, -85],
+        [32, -77],
+        [59, -59],
+        [77, -32],
+        [88, 0],
+        [77, 32],
+        [60, 60],
+        [34, 81],
+        [0, 86],
+        [-34, 83],
+        [-61, 61],
+        [-79, 33],
+        [-87, 0],
+        [-77, -32],
+        [-63, -63],
+        [-32, -78]
+      ],
+      "pattern": "Radial",
+      "spacing": 20,
+      "house": "crooked_house",
+      "minFloors": 2,
+      "maxFloors": 5,
+      "density": 0.8
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "shifting_spire",
+      "at": [0, -10],
+      "nameKey": "wholdworld:place-shifting-spire",
+      "keep": 15,
+      "parts": [
+        {"kind": "Box", "at": [-7, 0, -3], "size": [15, 6, 15], "block": "trim", "hollow": true, "floors": 1, "windows": "tzeentch", "foot": true},
+        {"kind": "Box", "at": [-4, 6, -5], "size": [14, 6, 14], "block": "wall", "hollow": true, "floors": 1, "windows": "tzeentch", "foot": false},
+        {"kind": "Box", "at": [-3, 12, -8], "size": [13, 6, 13], "block": "trim", "hollow": true, "floors": 1, "windows": "tzeentch", "foot": false},
+        {"kind": "Box", "at": [-5, 18, -11], "size": [12, 6, 12], "block": "wall", "hollow": true, "floors": 1, "windows": "tzeentch", "foot": false},
+        {"kind": "Box", "at": [-9, 24, -11], "size": [11, 6, 11], "block": "trim", "hollow": true, "floors": 1, "windows": "tzeentch", "foot": false},
+        {"kind": "Box", "at": [-11, 30, -8], "size": [10, 6, 10], "block": "wall", "hollow": true, "floors": 1, "windows": "tzeentch", "foot": false},
+        {"kind": "Box", "at": [-10, 36, -4], "size": [9, 6, 9], "block": "trim", "hollow": true, "floors": 1, "windows": "tzeentch", "foot": false},
+        {"kind": "Box", "at": [-7, 42, -3], "size": [8, 6, 8], "block": "wall", "hollow": true, "floors": 1, "windows": "tzeentch", "foot": false},
+        {"kind": "Box", "at": [-4, 48, -5], "size": [7, 6, 7], "block": "trim", "hollow": true, "floors": 1, "windows": "tzeentch", "foot": false},
+        {"kind": "Box", "at": [-3, 54, -8], "size": [6, 6, 6], "block": "wall", "hollow": true, "floors": 1, "windows": "tzeentch", "foot": false},
+        {"kind": "Cone", "at": [0, 60, 0], "r": 5, "h": 16, "block": "cloth_blue", "trim": "tzeentch"},
+        {"kind": "Ring", "at": [0, 40, 0], "r": 13, "h": 1, "width": 2, "block": "gold", "foot": false},
+        {"kind": "Box", "at": [0, 41, 0], "size": [1, 1, 1], "block": "witchfire", "foot": false, "n": 8, "around": 12}
+      ]
+    },
+    {
+      "id": "floating_stairs",
+      "at": [42, 40],
+      "nameKey": "wholdworld:place-floating-stairs",
+      "keep": 14,
+      "parts": [
+        {"kind": "Stairs", "at": [-10, 0, 8], "h": 7, "width": 4, "block": "trim", "foot": false},
+        {"kind": "Stairs", "at": [-7, 7, 3], "h": 7, "width": 4, "block": "trim", "foot": false},
+        {"kind": "Stairs", "at": [-4, 14, -2], "h": 7, "width": 4, "block": "trim", "foot": false},
+        {"kind": "Stairs", "at": [-1, 21, -7], "h": 7, "width": 4, "block": "trim", "foot": false},
+        {"kind": "Tower", "at": [4, 28, -14], "r": 4, "h": 1, "block": "trim", "trim": "chaos_rune", "foot": false},
+        {"kind": "Box", "at": [4, 30, -14], "size": [1, 1, 1], "block": "slaanesh", "foot": false}
+      ]
+    },
+    {
+      "id": "mirror_pool",
+      "at": [-46, 44],
+      "keep": 13,
+      "parts": [
+        {"kind": "Ring", "at": [0, 0, 0], "r": 9, "h": 2, "width": 1, "block": "gold"},
+        {"kind": "Tower", "at": [0, 0, 0], "r": 7, "h": 0, "block": "water", "trim": "water", "foot": false},
+        {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "tzeentch", "foot": false, "n": 5, "around": 11}
+      ]
+    },
+    {"id": "market_3", "at": [0, 40], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "dead_tree_4", "at": [62, -30], "keep": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "dead_tree"}]}
+  ],
+  "textures": {
+    "wall": ["obsidian", "#3a3350", "#231d33"],
+    "roof": ["slate", "#5a3f7a", "#3f2b57"],
+    "paving": ["slab", "#4d4760", "#363145"],
+    "house": ["basalt", "#4a4358", "#302a3c"],
+    "base": ["basalt", "#38324a", "#241f31"],
+    "timber": "#2a2236",
+    "window": ["#1f1a2c", "#6fd0ff"],
+    "banner": ["#2a5fb0", "#e8b23c"],
+    "motif": "eye",
+    "gold": 0.2
+  }
+}

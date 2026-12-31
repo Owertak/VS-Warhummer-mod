@@ -1,0 +1,98 @@
+{
+  "id": "erengrad",
+  "layoutType": "SeaPort",
+  "radius": 126,
+  "baseHeight": 4,
+  "ground": [{"shape": "Rect", "mode": "Lower", "height": -6, "at": [44, -66], "half": [15, 16], "sea": true}],
+  "walls": [
+    {
+      "points": [[90, -62], [104, 10], [66, 82], [-10, 100], [-78, 74], [-104, 0], [-88, -62]],
+      "height": 10,
+      "thick": 4,
+      "every": 33,
+      "towerRadius": 5,
+      "roof": "Onion",
+      "open": true
+    }
+  ],
+  "gates": [
+    {"at": [-8, 100], "side": "South", "nameKey": "wholdworld:gate-south", "road": [-8, 126]},
+    {"at": [103, 4], "side": "East", "nameKey": "wholdworld:gate-east", "road": [129, 4]},
+    {"at": [-103, 4], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-129, 4]}
+  ],
+  "streets": [
+    {"points": [[-8, 126], [-8, 100], [-6, 50], [0, 4]], "width": 5},
+    {"points": [[129, 4], [103, 4], [56, 6], [0, 4]], "width": 5},
+    {"points": [[-129, 4], [-103, 4], [-56, 6], [0, 4]], "width": 5},
+    {"points": [[0, 4], [0, -60]], "width": 6}
+  ],
+  "squares": [{"at": [0, 4], "radius": 14}],
+  "districts": [
+    {
+      "id": "port_town",
+      "points": [[84, -52], [98, 10], [62, 76], [-10, 94], [-72, 68], [-98, 0], [-82, -56]],
+      "pattern": "Organic",
+      "spacing": 22,
+      "minFloors": 1,
+      "maxFloors": 3
+    }
+  ],
+  "harbours": [{"from": [26, -76], "to": [-86, -76], "water": "North", "cranes": 4, "piers": 4, "pierLength": 16, "anchors": 3}],
+  "landmarks": [
+    {
+      "id": "norse_quarter_market",
+      "at": [-42, 40],
+      "nameKey": "wholdworld:place-norse-quarter-market",
+      "keep": 14,
+      "parts": [
+        {"kind": "Box", "at": [-8, 0, -6], "size": [17, 9, 13], "block": "planks", "hollow": true, "floors": 2, "windows": "window", "trim": "timber", "door": "x"},
+        {"kind": "Pyramid", "at": [-10, 10, -8], "size": [21, 17], "h": 8, "block": "roof", "trim": "onion_finial"},
+        {"kind": "Box", "at": [-7, 1, 8], "size": [1, 1, 1], "block": "hide", "foot": false, "n": 5, "step": [3, 0, 0]}
+      ]
+    },
+    {
+      "id": "sea_lighthouse",
+      "at": [80, -40],
+      "nameKey": "wholdworld:place-sea-lighthouse",
+      "keep": 10,
+      "parts": [
+        {"kind": "Prefab", "at": [0, 0, 0], "id": "lighthouse"},
+        {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "ice_ornament", "foot": false, "n": 6, "around": 8}
+      ]
+    },
+    {
+      "id": "sudden_gate_church",
+      "at": [44, 36],
+      "nameKey": "wholdworld:place-sudden-gate-church",
+      "keep": 13,
+      "parts": [
+        {"kind": "Tower", "at": [0, 0, 0], "r": 8, "h": 13, "hollow": true, "windows": "window", "trim": "trim"},
+        {"kind": "Onion", "at": [0, 14, 0], "r": 7, "h": 16, "block": "dome", "trim": "onion_finial"},
+        {"kind": "Tower", "at": [-8, 0, 6], "r": 2, "h": 15},
+        {"kind": "Onion", "at": [-8, 16, 6], "r": 3, "h": 7, "block": "gold", "trim": "onion_finial"},
+        {"kind": "Tower", "at": [8, 0, 6], "r": 2, "h": 15},
+        {"kind": "Onion", "at": [8, 16, 6], "r": 3, "h": 7, "block": "gold", "trim": "onion_finial"},
+        {"kind": "Tower", "at": [-8, 0, -6], "r": 2, "h": 15},
+        {"kind": "Onion", "at": [-8, 16, -6], "r": 3, "h": 7, "block": "gold", "trim": "onion_finial"},
+        {"kind": "Tower", "at": [8, 0, -6], "r": 2, "h": 15},
+        {"kind": "Onion", "at": [8, 16, -6], "r": 3, "h": 7, "block": "gold", "trim": "onion_finial"},
+        {"kind": "Box", "at": [-1, 1, 6], "size": [3, 3, 4], "block": "air", "foot": false}
+      ]
+    },
+    {"id": "market_3", "at": [0, 4], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "tavern_4", "at": [-30, -24], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "barracks_5", "at": [56, -14], "keep": 15, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "barracks"}]}
+  ],
+  "textures": {
+    "wall": ["ashlar", "#a9b1b0", "#727b7b"],
+    "roof": ["copper", "#4f8f86", "#37665f"],
+    "paving": ["plank", "#8c8270", "#665e50"],
+    "house": ["plank", "#7d93a0", "#4f6370"],
+    "base": ["rubble", "#87908f", "#5d6564"],
+    "timber": "#443a30",
+    "window": ["#d5dcdc", "#e6bb66"],
+    "banner": ["#1f6a6f", "#e9e4d2"],
+    "motif": "ship",
+    "snow": 0.45
+  }
+}

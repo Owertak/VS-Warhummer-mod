@@ -1,0 +1,18 @@
+{
+  "id": "Villa",
+  "layoutType": "Village",
+  "radius": 64,
+  "skirt": 34,
+  "gates": [{"at": [0, 50], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 66], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 66], [0, 50], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-24, 24], [24, 24], [22, 44], [-22, 44]], "pattern": "Organic", "spacing": 18, "minFloors": 1, "maxFloors": 1, "density": 0.7}],
+  "landmarks": [
+    {"id": "villa_0", "at": [0, -16], "keep": 16, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "villa"}]},
+    {"id": "vineyard_1", "at": [-38, -14], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "vineyard"}]},
+    {"id": "vineyard_2", "at": [38, -14], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "vineyard"}]},
+    {"id": "orchard_3", "at": [-34, 20], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "orchard"}]},
+    {"id": "orchard_4", "at": [34, 18], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "orchard"}]},
+    {"id": "fountain_5", "at": [0, 12], "keep": 6, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "fountain"}]}
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "sartosa",
+  "layoutType": "PirateIsland",
+  "radius": 134,
+  "baseHeight": 4,
+  "skirt": 40,
+  "house": "marsh_hut",
+  "ground": [
+    {
+      "shape": "Polygon",
+      "mode": "Raise",
+      "height": 34,
+      "points": [[-120, -40], [-90, -86], [-20, -100], [20, -70], [-6, -20], [-30, 30], [-84, 40], [-116, 10]],
+      "slope": 3,
+      "rough": 11
+    },
+    {"shape": "Disc", "mode": "Raise", "height": 50, "at": [-62, -44], "radius": 18, "slope": 15, "rough": 8},
+    {"shape": "Disc", "mode": "Lower", "height": -5, "at": [-62, -44], "radius": 0, "slope": 0},
+    {"shape": "Disc", "mode": "Lower", "height": -8, "at": [56, 6], "radius": 30, "slope": 7, "rough": 9, "sea": true},
+    {"shape": "Disc", "mode": "Lower", "height": -7, "at": [-40, 80], "radius": 22, "slope": 5, "rough": 9, "sea": true},
+    {"shape": "Line", "mode": "Lower", "height": -7, "points": [[-40, 80], [-30, 170]], "width": 18, "slope": 4, "rough": 5, "sea": true},
+    {"shape": "Line", "mode": "Lower", "height": -8, "points": [[56, 6], [140, 10]], "width": 40, "slope": 6, "rough": 8, "sea": true},
+    {"shape": "Disc", "mode": "Raise", "height": 24, "at": [110, -60], "radius": 7, "slope": 4, "rough": 6},
+    {"shape": "Disc", "mode": "Raise", "height": 17, "at": [124, -36], "radius": 5, "slope": 4, "rough": 6},
+    {"shape": "Disc", "mode": "Raise", "height": 20, "at": [100, 70], "radius": 7, "slope": 4, "rough": 6},
+    {"shape": "Disc", "mode": "Raise", "height": 18, "at": [-96, 92], "radius": 6, "slope": 4, "rough": 6},
+    {"shape": "Disc", "mode": "Raise", "height": 22, "at": [30, 104], "radius": 7, "slope": 4, "rough": 6}
+  ],
+  "streets": [{"points": [[14, -30], [10, 10], [14, 50]], "width": 4}, {"points": [[14, -30], [46, -50], [74, -60]], "width": 4}],
+  "districts": [
+    {
+      "id": "pirate_town",
+      "points": [[20, -60], [24, 50], [60, 60], [50, 90], [0, 60], [-20, 40], [0, -10]],
+      "pattern": "Organic",
+      "spacing": 16,
+      "minFloors": 1,
+      "maxFloors": 3,
+      "density": 0.95
+    },
+    {
+      "id": "cape_town",
+      "points": [[40, -90], [96, -80], [90, -36], [50, -36], [30, -56]],
+      "pattern": "Organic",
+      "spacing": 17,
+      "minFloors": 1,
+      "maxFloors": 2,
+      "density": 0.9
+    }
+  ],
+  "harbours": [
+    {"from": [26, -22], "to": [26, 40], "water": "East", "cranes": 3, "piers": 4, "pierLength": 16, "anchors": 3, "depth": 7, "warehouse": "marsh_hut"},
+    {"from": [-52, 60], "to": [-20, 60], "water": "South", "cranes": 1, "piers": 2, "pierLength": 10, "anchors": 1, "depth": 5}
+  ],
+  "landmarks": [
+    {
+      "id": "sartosa_fortress",
+      "at": [66, -68],
+      "nameKey": "wholdworld:place-sartosa-fortress",
+      "keep": 19,
+      "parts": [
+        {"kind": "Box", "at": [-11, 0, -8], "size": [23, 13, 17], "block": "wall", "hollow": true, "floors": 2, "windows": "loophole", "trim": "trim", "door": "x"},
+        {"kind": "Box", "at": [-12, 14, -9], "size": [25, 1, 19], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Tower", "at": [-13, 0, 6], "r": 4, "h": 19, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "window", "crenel": true},
+        {"kind": "Tower", "at": [13, 0, -7], "r": 4, "h": 32, "block": "wall", "trim": "trim", "hollow": true, "floors": 5, "windows": "window", "crenel": true},
+        {"kind": "Tower", "at": [13, 34, -7], "r": 2, "h": 3, "block": "window", "trim": "trim", "hollow": true, "foot": false},
+        {"kind": "Box", "at": [13, 35, -7], "size": [1, 1, 1], "block": "flame", "foot": false},
+        {"kind": "Cone", "at": [13, 38, -7], "r": 4, "h": 4, "block": "roof", "trim": "finial"},
+        {"kind": "Tower", "at": [5, 0, -12], "r": 3, "h": 25, "block": "wall", "trim": "trim", "hollow": true, "floors": 4, "windows": "window", "crenel": true},
+        {"kind": "Cone", "at": [5, 27, -12], "r": 4, "h": 15, "block": "roof", "trim": "finial"},
+        {"kind": "Box", "at": [-5, 0, 10], "size": [1, 24, 1], "block": "timber"},
+        {"kind": "Line", "at": [-11, 18, 10], "to": [12, 0, 0], "block": "timber"},
+        {"kind": "Box", "at": [-10, 11, 10], "size": [11, 7, 1], "block": "cloth_purple", "foot": false},
+        {"kind": "Box", "at": [8, 0, 10], "size": [1, 24, 1], "block": "timber"},
+        {"kind": "Line", "at": [2, 18, 10], "to": [12, 0, 0], "block": "timber"},
+        {"kind": "Box", "at": [3, 11, 10], "size": [11, 7, 1], "block": "cloth_purple", "foot": false}
+      ]
+    },
+    {
+      "id": "skull_volcano",
+      "at": [-62, -44],
+      "nameKey": "wholdworld:place-skull-volcano",
+      "parts": [
+        {"kind": "Ring", "at": [0, 0, 0], "r": 9, "h": 2, "width": 2, "block": "base"},
+        {"kind": "Tower", "at": [0, -10, 0], "r": 6, "h": 12, "block": "air", "trim": "air", "foot": false},
+        {"kind": "Tower", "at": [0, -11, 0], "r": 6, "h": 0, "block": "lava", "trim": "lava", "foot": false},
+        {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "chimney_top", "foot": false, "n": 3, "around": 5}
+      ]
+    },
+    {
+      "id": "rock_bridges",
+      "at": [110, -60],
+      "nameKey": "wholdworld:place-rock-bridges",
+      "y": 0,
+      "parts": [
+        {"kind": "Line", "at": [0, 25, 0], "to": [14, -7, 24], "arc": -2, "width": 3, "block": "planks", "sides": true},
+        {"kind": "Line", "at": [0, 25, 0], "to": [-32, -18, -4], "arc": -3, "width": 3, "block": "planks", "sides": true},
+        {"kind": "Box", "at": [0, 26, 0], "size": [1, 1, 1], "block": "pirate_lamp", "foot": false},
+        {"kind": "Box", "at": [14, 19, 24], "size": [1, 1, 1], "block": "pirate_lamp", "foot": false}
+      ]
+    },
+    {
+      "id": "mermaids_tavern",
+      "at": [6, 18],
+      "nameKey": "wholdworld:place-mermaids-tavern",
+      "keep": 13,
+      "parts": [
+        {"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"},
+        {"kind": "Prefab", "at": [-14, 0, 2], "id": "wrecked_ship"},
+        {"kind": "Box", "at": [8, 1, 10], "size": [1, 1, 1], "block": "pirate_lamp", "foot": false}
+      ]
+    },
+    {
+      "id": "hidden_cove",
+      "at": [-40, 80],
+      "nameKey": "wholdworld:place-hidden-cove",
+      "y": 0,
+      "parts": [
+        {"kind": "Line", "at": [0, 1, 0], "to": [-20, 1, -8], "width": 2, "block": "planks"},
+        {"kind": "Line", "at": [0, 1, 0], "to": [14, 1, -14], "width": 2, "block": "planks"},
+        {"kind": "Prefab", "at": [4, -4, 4], "id": "longship"},
+        {"kind": "Box", "at": [0, 2, 0], "size": [1, 1, 1], "block": "pirate_lamp", "foot": false}
+      ]
+    },
+    {"id": "field_5", "at": [-60, 8], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "field"}]},
+    {"id": "dead_tree_6", "at": [-90, -20], "keep": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "dead_tree"}]},
+    {"id": "dead_tree_7", "at": [-30, -60], "keep": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "dead_tree"}]},
+    {"id": "market_8", "at": [14, 40], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]}
+  ],
+  "textures": {
+    "wall": ["basalt", "#54555c", "#35363c"],
+    "roof": ["planks", "#5a4636", "#3c2d22"],
+    "paving": ["plank", "#7a6448", "#564531"],
+    "house": ["plank", "#8a7050", "#584531"],
+    "base": ["rubble", "#62605e", "#42413f"],
+    "timber": "#3a2a1e",
+    "window": ["#4a3a44", "#ff9a40"],
+    "banner": ["#3a1f4a", "#d8d2c0"],
+    "motif": "jollyroger",
+    "soot": 0.3,
+    "moss": 0.2
+  }
+}

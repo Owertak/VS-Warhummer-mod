@@ -1,0 +1,92 @@
+{
+  "id": "wissenburg",
+  "layoutType": "RiverCrossing",
+  "radius": 118,
+  "baseHeight": 5,
+  "walls": [
+    {
+      "points": [[-60, 62], [-86, 6], [-60, -64], [10, -88], [76, -56], [92, 14], [66, 62]],
+      "height": 9,
+      "thick": 3,
+      "every": 36,
+      "square": true,
+      "open": true,
+      "roof": "Flat"
+    }
+  ],
+  "gates": [
+    {"at": [8, -88], "side": "North", "nameKey": "wholdworld:gate-north", "road": [8, -114]},
+    {"at": [91, 6], "side": "East", "nameKey": "wholdworld:gate-east", "road": [117, 6]},
+    {"at": [-84, 0], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-110, 0]}
+  ],
+  "streets": [
+    {"points": [[8, -114], [8, -88], [4, -40], [0, 0], [-6, 60]], "width": 5},
+    {"points": [[117, 6], [91, 6], [50, 0], [0, 0]], "width": 5},
+    {"points": [[-110, 0], [-84, 0], [-44, 2], [0, 0]], "width": 5},
+    {"points": [[-6, 60], [-6, 120]], "width": 6}
+  ],
+  "squares": [{"at": [0, -2], "radius": 12}],
+  "districts": [
+    {
+      "id": "town",
+      "points": [[-54, 58], [-80, 6], [-56, -58], [10, -82], [70, -52], [86, 14], [60, 58]],
+      "pattern": "Grid",
+      "spacing": 21,
+      "angle": 18,
+      "minFloors": 1,
+      "maxFloors": 3
+    }
+  ],
+  "harbours": [{"from": [-60, 78], "to": [60, 78], "water": "South", "cranes": 2, "crane": "iron_crane", "piers": 2, "pierLength": 9}],
+  "landmarks": [
+    {
+      "id": "wool_exchange",
+      "at": [36, -30],
+      "nameKey": "wholdworld:place-wool-exchange",
+      "keep": 14,
+      "parts": [
+        {"kind": "Box", "at": [-6, 0, -9], "size": [13, 11, 19], "block": "base", "hollow": true, "floors": 2, "windows": "window", "trim": "trim", "door": "x"},
+        {"kind": "Gable", "at": [-6, 12, -9], "size": [13, 19], "pitch": 2, "block": "roof"},
+        {"kind": "Box", "at": [-3, 0, -15], "size": [7, 23, 7], "block": "base", "hollow": true, "floors": 3, "windows": "window", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [-4, 23, -16], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Pyramid", "at": [-4, 25, -16], "size": [9, 9], "h": 9, "block": "roof", "trim": "finial"},
+        {"kind": "Box", "at": [-8, 1, 6], "size": [1, 1, 1], "block": "cloth_white", "foot": false, "n": 3, "step": [0, 0, -3]}
+      ]
+    },
+    {
+      "id": "tannery_row",
+      "at": [-36, 40],
+      "nameKey": "wholdworld:place-tannery-row",
+      "keep": 11,
+      "parts": [
+        {"kind": "Box", "at": [-9, 0, 0], "size": [1, 6, 1], "block": "timber"},
+        {"kind": "Box", "at": [-3, 0, 0], "size": [1, 6, 1], "block": "timber"},
+        {"kind": "Box", "at": [3, 0, 0], "size": [1, 6, 1], "block": "timber"},
+        {"kind": "Box", "at": [9, 0, 0], "size": [1, 6, 1], "block": "timber"},
+        {"kind": "Line", "at": [-9, 6, 0], "to": [18, 0, 0], "block": "timber"},
+        {"kind": "Box", "at": [-8, 3, 0], "size": [4, 3, 1], "block": "hide", "foot": false},
+        {"kind": "Box", "at": [-2, 3, 0], "size": [4, 3, 1], "block": "hide", "foot": false},
+        {"kind": "Box", "at": [4, 3, 0], "size": [4, 3, 1], "block": "hide", "foot": false},
+        {"kind": "Ring", "at": [-6, 1, 6], "r": 2, "h": 1, "width": 1, "block": "timber"},
+        {"kind": "Ring", "at": [0, 1, 6], "r": 2, "h": 1, "width": 1, "block": "timber"},
+        {"kind": "Ring", "at": [6, 1, 6], "r": 2, "h": 1, "width": 1, "block": "timber"}
+      ]
+    },
+    {"id": "market_2", "at": [0, -2], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "tavern_3", "at": [-36, -30], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "barracks_4", "at": [56, 26], "keep": 15, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "barracks"}]},
+    {"id": "forge_5", "at": [28, 34], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "forge"}]}
+  ],
+  "textures": {
+    "wall": ["brick", "#84543f", "#57372b"],
+    "roof": ["tile", "#6a3a30", "#4c2822"],
+    "paving": ["cobble", "#857a6b", "#5e564b"],
+    "house": ["plaster", "#d8ccae", "#6f5a44"],
+    "base": ["brick", "#6d4535", "#472d23"],
+    "timber": "#3b2a1e",
+    "window": ["#7d6238", "#dcae5a"],
+    "banner": ["#20252e", "#d0c39a"],
+    "motif": "sheep",
+    "soot": 0.2
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "NorseCamp",
+  "layoutType": "Village",
+  "radius": 60,
+  "skirt": 34,
+  "house": "longhouse",
+  "walls": [
+    {
+      "points": [[0, -43], [28, -33], [43, -8], [38, 22], [15, 40], [-15, 41], [-35, 20], [-41, -7], [-28, -34]],
+      "height": 5,
+      "thick": 2,
+      "every": 30,
+      "towerRadius": 2,
+      "palisade": true,
+      "block": "timber"
+    }
+  ],
+  "gates": [
+    {"at": [0, 46], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 62], "width": 3, "style": "gate_low"},
+    {"at": [0, 42], "side": "South", "nameKey": "wholdworld:gate-south", "style": "gate_low"}
+  ],
+  "streets": [{"points": [[0, 62], [0, 46], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [
+    {
+      "id": "homes",
+      "points": [[0, -35], [17, -30], [32, -18], [34, 0], [31, 18], [18, 31], [0, 34], [-18, 31], [-29, 17], [-36, 0], [-30, -17], [-17, -30]],
+      "pattern": "Organic",
+      "spacing": 25,
+      "minFloors": 1,
+      "maxFloors": 1,
+      "density": 0.9
+    }
+  ],
+  "landmarks": [
+    {"id": "campfire_0", "at": [0, 0], "keep": 4, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "campfire"}]},
+    {"id": "hunters_1", "at": [-20, -20], "keep": 12, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "hunters"}]}
+  ]
+}

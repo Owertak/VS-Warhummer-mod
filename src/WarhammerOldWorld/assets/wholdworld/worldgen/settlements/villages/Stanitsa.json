@@ -1,0 +1,40 @@
+{
+  "id": "Stanitsa",
+  "layoutType": "Village",
+  "radius": 60,
+  "skirt": 34,
+  "walls": [
+    {
+      "points": [[0, -40], [26, -31], [41, -7], [36, 21], [14, 38], [-14, 39], [-33, 19], [-39, -7], [-27, -32]],
+      "height": 6,
+      "thick": 2,
+      "every": 26,
+      "towerRadius": 3,
+      "palisade": true,
+      "block": "timber",
+      "roof": "Pyramid"
+    }
+  ],
+  "gates": [
+    {"at": [0, 46], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 62], "width": 3, "style": "gate_low"},
+    {"at": [0, 40], "side": "South", "nameKey": "wholdworld:gate-south", "style": "gate_low"}
+  ],
+  "streets": [{"points": [[0, 62], [0, 46], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [
+    {
+      "id": "homes",
+      "points": [[0, -33], [16, -28], [30, -17], [32, 0], [30, 17], [17, 29], [0, 32], [-17, 29], [-28, 16], [-34, 0], [-28, -16], [-16, -28]],
+      "pattern": "Organic",
+      "spacing": 19,
+      "minFloors": 1,
+      "maxFloors": 2,
+      "density": 0.85
+    }
+  ],
+  "landmarks": [
+    {"id": "market_0", "at": [0, 0], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "stables_1", "at": [-20, -20], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "stables"}]},
+    {"id": "chapel_2", "at": [22, -18], "keep": 12, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "chapel"}]}
+  ]
+}

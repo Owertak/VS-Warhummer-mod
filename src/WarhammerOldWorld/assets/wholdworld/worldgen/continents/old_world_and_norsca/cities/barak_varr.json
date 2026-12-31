@@ -1,0 +1,247 @@
+{
+  "id": "barak_varr",
+  "layoutType": "SeaCavernPort",
+  "radius": 172,
+  "baseHeight": 5,
+  "skirt": 50,
+  "ground": [
+    {"shape": "Rect", "mode": "Raise", "height": 62, "at": [60, 0], "half": [150, 200], "slope": 7, "rough": 7},
+    {"shape": "Rect", "mode": "Lower", "height": -9, "at": [-126, 0], "half": [34, 72], "slope": 4, "sea": true},
+    {"shape": "Rect", "mode": "Set", "height": 2, "at": [-96, 128], "half": [14, 48], "slope": 2},
+    {"shape": "Line", "mode": "Lower", "height": 2, "points": [[-96, 130], [-60, 170], [0, 182]], "width": 16, "slope": 7},
+    {"shape": "Rect", "mode": "Lower", "height": 2, "at": [0, 178], "half": [22, 14], "slope": 8}
+  ],
+  "gates": [{"at": [0, 176], "side": "South", "nameKey": "wholdworld:gate-south", "style": "gate_low", "road": [0, 192], "width": 5}],
+  "harbours": [{"from": [-108, 82], "to": [-108, 150], "water": "West", "cranes": 3, "crane": "iron_crane", "piers": 3, "pierLength": 12, "anchors": 2, "depth": 10}],
+  "landmarks": [
+    {
+      "id": "sea_gate",
+      "at": [-60, 0],
+      "nameKey": "wholdworld:place-sea-gate",
+      "y": -5,
+      "parts": [
+        {"kind": "Box", "at": [-32, 0, -24], "size": [14, 44, 49], "block": "wall", "trim": "trim", "foot": false},
+        {"kind": "Box", "at": [-36, -9, -29], "size": [14, 50, 8], "block": "trim", "trim": "brass"},
+        {"kind": "Box", "at": [-36, -9, 22], "size": [14, 50, 8], "block": "trim", "trim": "brass"},
+        {"kind": "Arch", "at": [-32, -9, 0], "width": 37, "h": 43, "thick": 15, "trim": "brass", "dir": 3, "pitch": 1},
+        {"kind": "Box", "at": [-32, -9, -18], "size": [44, 10, 37], "block": "water", "foot": false},
+        {"kind": "Box", "at": [-36, 41, -10], "size": [4, 9, 21], "block": "brass", "foot": false},
+        {"kind": "Box", "at": [-37, 44, -6], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 7, "step": [0, 0, 2]},
+        {"kind": "Box", "at": [-33, 14, -25], "size": [1, 1, 1], "block": "flame", "foot": false},
+        {"kind": "Box", "at": [-33, 14, 25], "size": [1, 1, 1], "block": "flame", "foot": false},
+        {"kind": "Box", "at": [-33, 9, -72], "size": [1, 1, 1], "block": "cannon", "dir": 3, "foot": false, "n": 6, "step": [0, 0, 7]},
+        {"kind": "Box", "at": [-33, 9, 34], "size": [1, 1, 1], "block": "cannon", "dir": 3, "foot": false, "n": 6, "step": [0, 0, 7]},
+        {"kind": "Box", "at": [-33, 17, -72], "size": [1, 1, 1], "block": "cannon", "dir": 3, "foot": false, "n": 6, "step": [0, 0, 7]},
+        {"kind": "Box", "at": [-33, 17, 34], "size": [1, 1, 1], "block": "cannon", "dir": 3, "foot": false, "n": 6, "step": [0, 0, 7]},
+        {"kind": "Box", "at": [-33, 26, -72], "size": [1, 1, 1], "block": "cannon", "dir": 3, "foot": false, "n": 6, "step": [0, 0, 7]},
+        {"kind": "Box", "at": [-33, 26, 34], "size": [1, 1, 1], "block": "cannon", "dir": 3, "foot": false, "n": 6, "step": [0, 0, 7]},
+        {"kind": "Box", "at": [-34, 8, -75], "size": [5, 1, 42], "block": "trim", "foot": false},
+        {"kind": "Box", "at": [-34, 8, 32], "size": [5, 1, 42], "block": "trim", "foot": false},
+        {"kind": "Box", "at": [-34, 16, -75], "size": [5, 1, 42], "block": "trim", "foot": false},
+        {"kind": "Box", "at": [-34, 16, 32], "size": [5, 1, 42], "block": "trim", "foot": false},
+        {"kind": "Box", "at": [-34, 25, -75], "size": [5, 1, 42], "block": "trim", "foot": false},
+        {"kind": "Box", "at": [-34, 25, 32], "size": [5, 1, 42], "block": "trim", "foot": false}
+      ]
+    },
+    {
+      "id": "cavern_harbour",
+      "at": [14, 0],
+      "nameKey": "wholdworld:place-cavern-harbour",
+      "y": -5,
+      "parts": [
+        {"kind": "Dome", "at": [0, 0, 0], "r": 64, "h": 50, "block": "air", "trim": "air", "hollow": true},
+        {"kind": "Tower", "at": [0, -9, 0], "r": 52, "h": 8, "block": "water", "trim": "water", "foot": false},
+        {"kind": "Ring", "at": [0, -9, 0], "r": 62, "h": 12, "width": 11, "block": "quay", "foot": false},
+        {"kind": "Box", "at": [-78, -9, -18], "size": [40, 9, 37], "block": "water", "foot": false},
+        {"kind": "Box", "at": [-78, 0, -18], "size": [40, 1, 37], "block": "water", "foot": false},
+        {"kind": "Box", "at": [-78, 1, -18], "size": [32, 26, 37], "block": "air", "foot": false},
+        {"kind": "Tower", "at": [-28, -9, -30], "r": 3, "h": 52, "block": "trim", "foot": false},
+        {"kind": "Ring", "at": [-28, 12, -30], "r": 4, "h": 2, "block": "brass", "foot": false},
+        {"kind": "Ring", "at": [-28, 26, -30], "r": 4, "h": 2, "block": "brass", "foot": false},
+        {"kind": "Tower", "at": [-28, -9, 30], "r": 3, "h": 52, "block": "trim", "foot": false},
+        {"kind": "Ring", "at": [-28, 12, 30], "r": 4, "h": 2, "block": "brass", "foot": false},
+        {"kind": "Ring", "at": [-28, 26, 30], "r": 4, "h": 2, "block": "brass", "foot": false},
+        {"kind": "Tower", "at": [24, -9, -36], "r": 3, "h": 52, "block": "trim", "foot": false},
+        {"kind": "Ring", "at": [24, 12, -36], "r": 4, "h": 2, "block": "brass", "foot": false},
+        {"kind": "Ring", "at": [24, 26, -36], "r": 4, "h": 2, "block": "brass", "foot": false},
+        {"kind": "Tower", "at": [24, -9, 36], "r": 3, "h": 52, "block": "trim", "foot": false},
+        {"kind": "Ring", "at": [24, 12, 36], "r": 4, "h": 2, "block": "brass", "foot": false},
+        {"kind": "Ring", "at": [24, 26, 36], "r": 4, "h": 2, "block": "brass", "foot": false},
+        {"kind": "Tower", "at": [-10, -9, -44], "r": 3, "h": 30, "block": "wall", "trim": "trim", "crenel": true, "foot": false},
+        {"kind": "Ring", "at": [-10, 23, -44], "r": 1, "h": 1, "block": "flame", "foot": false},
+        {"kind": "Box", "at": [-10, 23, -44], "size": [1, 1, 1], "block": "flame", "foot": false},
+        {"kind": "Tower", "at": [8, -9, 46], "r": 3, "h": 30, "block": "wall", "trim": "trim", "crenel": true, "foot": false},
+        {"kind": "Ring", "at": [8, 23, 46], "r": 1, "h": 1, "block": "flame", "foot": false},
+        {"kind": "Box", "at": [8, 23, 46], "size": [1, 1, 1], "block": "flame", "foot": false},
+        {"kind": "Tower", "at": [-6, -9, 12], "r": 4, "h": 11, "block": "trim", "foot": false},
+        {"kind": "Figure", "at": [-6, 3, 12], "id": "pointing_dwarf", "scale": 1, "block": "trim", "trim": "brass", "foot": false},
+        {"kind": "Tower", "at": [10, -9, -14], "r": 4, "h": 11, "block": "trim", "foot": false},
+        {"kind": "Figure", "at": [10, 3, -14], "id": "ancestor", "scale": 1, "block": "trim", "trim": "brass", "dir": 1, "foot": false},
+        {"kind": "Box", "at": [-24, 0, 0], "size": [1, 1, 1], "block": "shipyard_anchor", "foot": false},
+        {"kind": "Anchor", "at": [-24, 0, 0], "id": "ShipyardAnchor"},
+        {"kind": "Box", "at": [4, 0, 28], "size": [1, 1, 1], "block": "shipyard_anchor", "foot": false},
+        {"kind": "Anchor", "at": [4, 0, 28], "id": "ShipyardAnchor"},
+        {"kind": "Box", "at": [6, 0, -32], "size": [1, 1, 1], "block": "shipyard_anchor", "foot": false},
+        {"kind": "Anchor", "at": [6, 0, -32], "id": "ShipyardAnchor"}
+      ]
+    },
+    {
+      "id": "forge_overlook",
+      "at": [30, -58],
+      "nameKey": "wholdworld:place-forge-overlook",
+      "y": 2,
+      "parts": [
+        {"kind": "Box", "at": [-9, 0, -8], "size": [19, 1, 17], "block": "paving"},
+        {
+          "kind": "Box",
+          "at": [-8, 0, -8],
+          "size": [17, 12, 13],
+          "block": "trim",
+          "hollow": true,
+          "floors": 1,
+          "windows": "brass",
+          "trim": "trim",
+          "door": "x",
+          "foot": false
+        },
+        {"kind": "Box", "at": [0, 1, -2], "size": [1, 1, 1], "block": "vaul", "foot": false},
+        {"kind": "Box", "at": [-3, 1, -2], "size": [1, 1, 1], "block": "ember", "foot": false},
+        {"kind": "Box", "at": [3, 1, -2], "size": [1, 1, 1], "block": "ember", "foot": false},
+        {"kind": "Figure", "at": [0, 0, 9], "id": "forge_head", "scale": 1, "block": "trim", "trim": "brass", "foot": false},
+        {"kind": "Box", "at": [-6, 1, 8], "size": [1, 1, 1], "block": "pipe", "foot": false, "n": 2, "step": [12, 0, 0]}
+      ]
+    },
+    {
+      "id": "terraced_town",
+      "at": [54, 0],
+      "nameKey": "wholdworld:place-terraced-town",
+      "y": 2,
+      "parts": [
+        {"kind": "Box", "at": [0, 0, -34], "size": [24, 6, 68], "block": "base", "trim": "trim", "foot": false},
+        {"kind": "Box", "at": [-1, 3, -30], "size": [1, 1, 1], "block": "lamp", "foot": false, "n": 11, "step": [0, 0, 6]},
+        {"kind": "Box", "at": [0, 2, -33], "size": [1, 1, 1], "block": "window", "foot": false, "n": 11, "step": [0, 0, 6]},
+        {"kind": "House", "at": [2, 5, -26], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "House", "at": [2, 5, -14], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "House", "at": [2, 5, -2], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "House", "at": [2, 5, 10], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "House", "at": [2, 5, 22], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "Box", "at": [5, 6, -31], "size": [24, 6, 62], "block": "base", "trim": "trim", "foot": false},
+        {"kind": "Box", "at": [4, 9, -27], "size": [1, 1, 1], "block": "lamp", "foot": false, "n": 10, "step": [0, 0, 6]},
+        {"kind": "Box", "at": [5, 8, -30], "size": [1, 1, 1], "block": "window", "foot": false, "n": 10, "step": [0, 0, 6]},
+        {"kind": "House", "at": [7, 11, -23], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "House", "at": [7, 11, -11], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "House", "at": [7, 11, 1], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "House", "at": [7, 11, 13], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "Box", "at": [10, 12, -28], "size": [24, 6, 56], "block": "base", "trim": "trim", "foot": false},
+        {"kind": "Box", "at": [9, 15, -24], "size": [1, 1, 1], "block": "lamp", "foot": false, "n": 9, "step": [0, 0, 6]},
+        {"kind": "Box", "at": [10, 14, -27], "size": [1, 1, 1], "block": "window", "foot": false, "n": 9, "step": [0, 0, 6]},
+        {"kind": "House", "at": [12, 17, -20], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "House", "at": [12, 17, -8], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "House", "at": [12, 17, 4], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "House", "at": [12, 17, 16], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "Box", "at": [15, 18, -25], "size": [24, 6, 50], "block": "base", "trim": "trim", "foot": false},
+        {"kind": "Box", "at": [14, 21, -21], "size": [1, 1, 1], "block": "lamp", "foot": false, "n": 8, "step": [0, 0, 6]},
+        {"kind": "Box", "at": [15, 20, -24], "size": [1, 1, 1], "block": "window", "foot": false, "n": 8, "step": [0, 0, 6]},
+        {"kind": "House", "at": [17, 23, -17], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "House", "at": [17, 23, -5], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"},
+        {"kind": "House", "at": [17, 23, 7], "size": [7, 8], "floors": 1, "dir": 1, "id": "dwarf_house"}
+      ]
+    },
+    {
+      "id": "back_arch",
+      "at": [44, 0],
+      "nameKey": "wholdworld:place-back-arch",
+      "y": 2,
+      "parts": [
+        {"kind": "Line", "at": [0, 22, -40], "to": [0, 0, 80], "arc": 12, "width": 5, "thick": 5, "block": "trim", "sides": true},
+        {"kind": "Tower", "at": [0, 33, 0], "r": 5, "h": 8, "block": "wall", "trim": "trim", "crenel": true, "foot": false},
+        {"kind": "Line", "at": [0, 18, -40], "to": [0, 0, 80], "arc": 12, "width": 1, "block": "lamp"}
+      ]
+    },
+    {
+      "id": "chart_library",
+      "at": [-14, 60],
+      "nameKey": "wholdworld:place-chart-library",
+      "dir": 2,
+      "y": 2,
+      "parts": [
+        {
+          "kind": "Box",
+          "at": [-7, 0, -5],
+          "size": [15, 9, 11],
+          "block": "trim",
+          "hollow": true,
+          "floors": 1,
+          "windows": "window",
+          "trim": "trim",
+          "door": "x",
+          "foot": false
+        },
+        {"kind": "Box", "at": [-5, 1, -4], "size": [1, 1, 1], "block": "game:bookshelves-north", "foot": false, "n": 1, "step": [0, 0, 0]},
+        {"kind": "Box", "at": [-5, 1, -3], "size": [1, 1, 1], "block": "table", "foot": false, "n": 4, "step": [3, 0, 0]}
+      ]
+    },
+    {
+      "id": "sea_engineers_guild",
+      "at": [-98, 118],
+      "nameKey": "wholdworld:place-sea-engineers-guild",
+      "keep": 12,
+      "y": 2,
+      "parts": [
+        {"kind": "Box", "at": [-8, 0, -12], "size": [17, 11, 25], "block": "iron", "hollow": true, "floors": 2, "windows": "window", "trim": "brass", "door": "x"},
+        {"kind": "Dome", "at": [0, 12, 0], "r": 8, "h": 7, "block": "brass", "hollow": true},
+        {"kind": "Box", "at": [6, 0, -10], "size": [2, 24, 2], "block": "chimney"},
+        {"kind": "Box", "at": [6, 24, -10], "size": [2, 1, 2], "block": "chimney_top", "foot": false},
+        {"kind": "Prefab", "at": [-12, 0, 8], "id": "iron_crane", "dir": 1}
+      ]
+    },
+    {
+      "id": "undgrin_gate",
+      "at": [84, -40],
+      "nameKey": "wholdworld:place-undgrin-gate",
+      "y": 2,
+      "parts": [
+        {"kind": "Box", "at": [-8, -1, -8], "size": [17, 14, 17], "block": "trim", "foot": false},
+        {"kind": "Box", "at": [-6, 0, -6], "size": [13, 11, 13], "block": "air", "foot": false},
+        {"kind": "Stairs", "at": [-2, -22, 3], "h": 0, "width": 5, "block": "paving"},
+        {"kind": "Box", "at": [-2, -24, -4], "size": [5, 25, 5], "block": "air", "foot": false},
+        {"kind": "Box", "at": [-2, -24, -4], "size": [1, 25, 1], "block": "ladder", "foot": false},
+        {"kind": "Box", "at": [-4, 1, -4], "size": [1, 1, 1], "block": "rune", "foot": false},
+        {"kind": "Box", "at": [5, 1, -4], "size": [1, 1, 1], "block": "rune", "foot": false},
+        {"kind": "Box", "at": [0, 8, 0], "size": [1, 1, 1], "block": "rune_lamp", "foot": false}
+      ]
+    },
+    {
+      "id": "land_tunnel",
+      "at": [0, 150],
+      "y": 2,
+      "parts": [
+        {"kind": "Box", "at": [-6, 0, -98], "size": [13, 11, 108], "block": "wall", "trim": "trim", "foot": false},
+        {"kind": "Box", "at": [-3, 1, -100], "size": [7, 7, 112], "block": "air", "foot": false},
+        {"kind": "Box", "at": [-3, 0, -100], "size": [7, 1, 112], "block": "paving", "foot": false},
+        {"kind": "Box", "at": [-3, 5, -90], "size": [1, 1, 1], "block": "rune_lamp", "foot": false, "n": 11, "step": [0, 0, 9]},
+        {"kind": "Box", "at": [-3, 7, -70], "size": [7, 1, 1], "block": "portcullis", "foot": false},
+        {"kind": "Box", "at": [-3, 7, -30], "size": [7, 1, 1], "block": "portcullis", "foot": false},
+        {"kind": "Box", "at": [-3, 7, 4], "size": [7, 1, 1], "block": "portcullis", "foot": false},
+        {"kind": "Prefab", "at": [0, 0, 8], "id": "gate_dwarf"}
+      ]
+    },
+    {"id": "tavern_9", "at": [20, 57], "dir": 2, "y": 2, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "market_10", "at": [-22, -52], "y": 2, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "stall_gold_11", "at": [52, 44], "dir": 2, "y": 2, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "stall_gold"}]},
+    {"id": "stall_blue_12", "at": [-40, 38], "dir": 1, "y": 2, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "stall_blue"}]}
+  ],
+  "textures": {
+    "wall": ["bevel", "#5f6468", "#42464a"],
+    "roof": ["plate", "#7c5a34", "#4c4f55"],
+    "paving": ["slab", "#76716a", "#56524c"],
+    "house": ["bevel", "#787067", "#524c45"],
+    "base": ["bevel", "#505458", "#383b3f"],
+    "timber": "#4a3826",
+    "window": ["#a87c36", "#ffb35a"],
+    "banner": ["#1f4f63", "#d8a540"],
+    "motif": "anchor",
+    "gold": 0.3,
+    "soot": 0.2
+  }
+}

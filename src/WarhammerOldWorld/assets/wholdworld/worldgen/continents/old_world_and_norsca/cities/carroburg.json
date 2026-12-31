@@ -1,0 +1,89 @@
+{
+  "id": "carroburg",
+  "layoutType": "RiverCrossing",
+  "radius": 124,
+  "baseHeight": 7,
+  "ground": [{"shape": "Beyond", "mode": "Raise", "height": 26, "points": [[-190, -52], [190, -40]], "slope": 18, "rough": 8}],
+  "walls": [
+    {
+      "points": [[-88, 60], [-94, -4], [-74, -84], [0, -100], [78, -84], [94, 0], [88, 60]],
+      "height": 11,
+      "thick": 4,
+      "every": 32,
+      "square": true,
+      "open": true,
+      "covered": true
+    }
+  ],
+  "gates": [
+    {"at": [6, -99], "side": "North", "nameKey": "wholdworld:gate-north", "road": [6, -129]},
+    {"at": [-92, 10], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-118, 10]},
+    {"at": [92, 14], "side": "East", "nameKey": "wholdworld:gate-east", "road": [118, 14]}
+  ],
+  "streets": [
+    {"points": [[6, -129], [6, -99], [4, -64], [22, -30], [0, 8]], "width": 5},
+    {"points": [[-118, 10], [-92, 10], [-50, 14], [0, 10]], "width": 5},
+    {"points": [[118, 14], [92, 14], [50, 12], [0, 10]], "width": 5},
+    {"points": [[0, 8], [0, 56]], "width": 6}
+  ],
+  "squares": [{"at": [0, 12], "radius": 13}],
+  "districts": [
+    {"id": "lower", "points": [[-82, 56], [-86, -20], [86, -14], [82, 56]], "pattern": "Organic", "spacing": 21, "minFloors": 2, "maxFloors": 4},
+    {"id": "upper", "points": [[-70, -78], [0, -94], [72, -78], [80, -58], [-74, -62]], "pattern": "Organic", "spacing": 20, "minFloors": 1, "maxFloors": 3}
+  ],
+  "harbours": [{"from": [-76, 77], "to": [76, 77], "water": "South", "cranes": 3, "piers": 4, "pierLength": 9}],
+  "landmarks": [
+    {
+      "id": "carroburg_castle",
+      "at": [-34, -72],
+      "nameKey": "wholdworld:place-carroburg-castle",
+      "keep": 21,
+      "parts": [
+        {"kind": "Box", "at": [-11, 0, -7], "size": [23, 19, 15], "block": "wall", "hollow": true, "floors": 3, "windows": "window", "trim": "trim", "door": "x"},
+        {"kind": "Gable", "at": [11, 20, -7], "size": [15, 23], "pitch": 1, "block": "roof", "dir": 1},
+        {"kind": "Box", "at": [-16, 0, -11], "size": [7, 34, 7], "block": "wall", "hollow": true, "floors": 5, "windows": "window", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [-17, 34, -12], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Pyramid", "at": [-17, 36, -12], "size": [9, 9], "h": 12, "block": "roof", "trim": "finial"},
+        {"kind": "Box", "at": [10, 0, -11], "size": [7, 30, 7], "block": "wall", "hollow": true, "floors": 5, "windows": "window", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [9, 30, -12], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Pyramid", "at": [9, 32, -12], "size": [9, 9], "h": 12, "block": "roof", "trim": "finial"},
+        {"kind": "Box", "at": [-16, 0, 4], "size": [7, 26, 7], "block": "wall", "hollow": true, "floors": 4, "windows": "window", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [-17, 26, 3], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Pyramid", "at": [-17, 28, 3], "size": [9, 9], "h": 12, "block": "roof", "trim": "finial"},
+        {"kind": "Box", "at": [10, 0, 4], "size": [7, 28, 7], "block": "wall", "hollow": true, "floors": 4, "windows": "window", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [9, 28, 3], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Pyramid", "at": [9, 30, 3], "size": [9, 9], "h": 12, "block": "roof", "trim": "finial"},
+        {"kind": "Box", "at": [-1, 0, 11], "size": [1, 1, 1], "block": "brazier"},
+        {"kind": "Figure", "at": [0, 0, 14], "id": "winged", "scale": 1, "block": "trim", "trim": "iron"}
+      ]
+    },
+    {
+      "id": "toll_chain_house",
+      "at": [60, 40],
+      "nameKey": "wholdworld:place-toll-chain-house",
+      "keep": 8,
+      "parts": [
+        {"kind": "Box", "at": [-4, 0, -4], "size": [9, 18, 9], "block": "wall", "hollow": true, "floors": 3, "windows": "window", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [-5, 18, -5], "size": [11, 1, 11], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Pyramid", "at": [-5, 20, -5], "size": [11, 11], "h": 8, "block": "roof", "trim": "finial"},
+        {"kind": "Line", "at": [0, 6, 5], "to": [0, -5, 33], "block": "iron", "arc": -1}
+      ]
+    },
+    {"id": "market_2", "at": [0, 12], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "tavern_3", "at": [-40, 36], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "barracks_4", "at": [44, -24], "keep": 15, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "barracks"}]},
+    {"id": "chapel_5", "at": [30, 36], "keep": 12, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "chapel"}]},
+    {"id": "forge_6", "at": [-60, 4], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "forge"}]}
+  ],
+  "textures": {
+    "wall": ["granite", "#7c7f86", "#53565c"],
+    "roof": ["slate", "#5c2f38", "#412027"],
+    "paving": ["slab", "#80838a", "#5c5f65"],
+    "house": ["plaster", "#c9c2b4", "#6c3a3a"],
+    "base": ["rubble", "#696c73", "#484a50"],
+    "timber": "#3a2020",
+    "window": ["#4d4450", "#d6b066"],
+    "banner": ["#6d1826", "#c9cdd4"],
+    "motif": "greatsword"
+  }
+}

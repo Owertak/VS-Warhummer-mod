@@ -1,0 +1,66 @@
+{
+  "id": "Sawmill",
+  "layoutType": "Village",
+  "radius": 58,
+  "skirt": 34,
+  "gates": [{"at": [0, 44], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 60], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 60], [0, 44], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-38, -4], [-6, -4], [-6, 38], [-34, 34]], "pattern": "Organic", "spacing": 19, "minFloors": 1, "maxFloors": 2, "density": 0.85}],
+  "landmarks": [
+    {
+      "id": "saw_shed",
+      "at": [24, -6],
+      "keep": 16,
+      "parts": [
+        {"kind": "Box", "at": [-10, 0, -5], "size": [1, 6, 1], "block": "timber"},
+        {"kind": "Box", "at": [-10, 0, 5], "size": [1, 6, 1], "block": "timber"},
+        {"kind": "Box", "at": [0, 0, -5], "size": [1, 6, 1], "block": "timber"},
+        {"kind": "Box", "at": [0, 0, 5], "size": [1, 6, 1], "block": "timber"},
+        {"kind": "Box", "at": [10, 0, -5], "size": [1, 6, 1], "block": "timber"},
+        {"kind": "Box", "at": [10, 0, 5], "size": [1, 6, 1], "block": "timber"},
+        {"kind": "Gable", "at": [10, 6, -5], "size": [11, 21], "pitch": 1, "block": "roof", "dir": 1},
+        {"kind": "Box", "at": [-9, 1, -1], "size": [19, 1, 2], "block": "game:log-placed-oak-ud"},
+        {"kind": "Box", "at": [0, 2, -1], "size": [1, 1, 1], "block": "iron", "foot": false},
+        {"kind": "Box", "at": [-10, 0, 9], "size": [9, 3, 4], "block": "game:log-placed-pine-ud"},
+        {"kind": "Box", "at": [3, 0, 9], "size": [8, 2, 4], "block": "planks"}
+      ]
+    },
+    {
+      "id": "stumps_0",
+      "at": [-20, -30],
+      "parts": [
+        {"kind": "Box", "at": [0, 0, 0], "size": [1, 1, 1], "block": "timber", "foot": false},
+        {"kind": "Box", "at": [4, 0, 3], "size": [1, 1, 1], "block": "timber", "foot": false},
+        {"kind": "Box", "at": [-3, 0, 5], "size": [1, 1, 1], "block": "timber", "foot": false}
+      ]
+    },
+    {
+      "id": "stumps_1",
+      "at": [10, -34],
+      "parts": [
+        {"kind": "Box", "at": [0, 0, 0], "size": [1, 1, 1], "block": "timber", "foot": false},
+        {"kind": "Box", "at": [4, 0, 3], "size": [1, 1, 1], "block": "timber", "foot": false},
+        {"kind": "Box", "at": [-3, 0, 5], "size": [1, 1, 1], "block": "timber", "foot": false}
+      ]
+    },
+    {
+      "id": "stumps_2",
+      "at": [40, -24],
+      "parts": [
+        {"kind": "Box", "at": [0, 0, 0], "size": [1, 1, 1], "block": "timber", "foot": false},
+        {"kind": "Box", "at": [4, 0, 3], "size": [1, 1, 1], "block": "timber", "foot": false},
+        {"kind": "Box", "at": [-3, 0, 5], "size": [1, 1, 1], "block": "timber", "foot": false}
+      ]
+    },
+    {
+      "id": "stumps_3",
+      "at": [-40, -22],
+      "parts": [
+        {"kind": "Box", "at": [0, 0, 0], "size": [1, 1, 1], "block": "timber", "foot": false},
+        {"kind": "Box", "at": [4, 0, 3], "size": [1, 1, 1], "block": "timber", "foot": false},
+        {"kind": "Box", "at": [-3, 0, 5], "size": [1, 1, 1], "block": "timber", "foot": false}
+      ]
+    }
+  ]
+}

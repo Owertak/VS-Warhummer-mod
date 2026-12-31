@@ -1,0 +1,17 @@
+{
+  "id": "Inn",
+  "layoutType": "Village",
+  "radius": 54,
+  "skirt": 34,
+  "gates": [{"at": [0, 40], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 56], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 56], [0, 40], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-34, 12], [-8, 14], [-8, 36], [-28, 34]], "pattern": "Organic", "spacing": 17, "minFloors": 1, "maxFloors": 2, "density": 0.85}],
+  "landmarks": [
+    {"id": "tavern_0", "at": [0, -14], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "stables_1", "at": [-26, -4], "keep": 11, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "stables"}]},
+    {"id": "tavern_2", "at": [26, -8], "keep": 11, "dir": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "well_3", "at": [0, 6], "keep": 4, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "well"}]},
+    {"id": "market_4", "at": [22, 18], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]}
+  ]
+}

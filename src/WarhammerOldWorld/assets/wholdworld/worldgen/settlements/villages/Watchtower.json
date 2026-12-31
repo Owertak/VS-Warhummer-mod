@@ -1,0 +1,29 @@
+{
+  "id": "Watchtower",
+  "layoutType": "Village",
+  "radius": 50,
+  "skirt": 34,
+  "walls": [
+    {
+      "points": [[0, -29], [18, -22], [26, -4], [19, 15], [0, 22], [-18, 14], [-25, -4], [-19, -23]],
+      "height": 5,
+      "thick": 2,
+      "every": 30,
+      "towerRadius": 2,
+      "palisade": true,
+      "block": "timber",
+      "open": false
+    }
+  ],
+  "gates": [
+    {"at": [0, 36], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 52], "width": 3, "style": "gate_low"},
+    {"at": [0, 22], "side": "South", "nameKey": "wholdworld:gate-south", "style": "gate_low"}
+  ],
+  "streets": [{"points": [[0, 52], [0, 36], [0, 0]], "width": 3}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-20, -14], [20, -14], [20, 16], [-20, 16]], "pattern": "Organic", "spacing": 15, "minFloors": 1, "maxFloors": 1, "density": 0.7}],
+  "landmarks": [
+    {"id": "watchtower_0", "at": [0, -8], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "watchtower"}]},
+    {"id": "campfire_1", "at": [14, 8], "keep": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "campfire"}]}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "Graveyard",
+  "layoutType": "Village",
+  "radius": 54,
+  "skirt": 34,
+  "walls": [
+    {
+      "points": [[0, -43], [21, -36], [32, -18], [32, 2], [19, 18], [0, 27], [-20, 19], [-33, 3], [-32, -18], [-21, -36]],
+      "height": 3,
+      "thick": 1,
+      "every": 60,
+      "towerRadius": 2,
+      "open": true
+    }
+  ],
+  "gates": [{"at": [0, 40], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 56], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 56], [0, 40], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-40, 24], [-10, 28], [-10, 40], [-30, 40]], "pattern": "Organic", "spacing": 14, "minFloors": 1, "maxFloors": 1, "density": 0.85}],
+  "landmarks": [
+    {"id": "crypt_0", "at": [0, -20], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "crypt"}]},
+    {"id": "graves_1", "at": [-16, -4], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "graves"}]},
+    {"id": "graves_2", "at": [16, -4], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "graves"}]},
+    {"id": "graves_3", "at": [-14, -26], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "graves"}]},
+    {"id": "graves_4", "at": [16, -26], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "graves"}]},
+    {"id": "dead_tree_5", "at": [26, 14], "keep": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "dead_tree"}]}
+  ]
+}

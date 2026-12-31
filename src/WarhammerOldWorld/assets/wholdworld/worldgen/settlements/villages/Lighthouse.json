@@ -1,0 +1,17 @@
+{
+  "id": "Lighthouse",
+  "layoutType": "Village",
+  "radius": 58,
+  "baseHeight": 4,
+  "skirt": 34,
+  "ground": [
+    {"shape": "Beyond", "mode": "Lower", "height": -6, "points": [[-90, -26], [90, -22]], "slope": 6, "rough": 9, "sea": true},
+    {"shape": "Disc", "mode": "Raise", "height": 14, "at": [0, -22], "radius": 13, "slope": 12, "rough": 5}
+  ],
+  "gates": [{"at": [0, 44], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 60], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 60], [0, 44], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-34, 6], [34, 6], [26, 36], [-26, 36]], "pattern": "Organic", "spacing": 19, "minFloors": 1, "maxFloors": 1, "density": 0.85}],
+  "harbours": [{"from": [20, -14], "to": [40, -14], "water": "North", "cranes": 0, "piers": 1, "pierLength": 10, "anchors": 0, "depth": 5}],
+  "landmarks": [{"id": "beacon", "at": [0, -22], "keep": 12, "y": 14, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "lighthouse"}]}]
+}

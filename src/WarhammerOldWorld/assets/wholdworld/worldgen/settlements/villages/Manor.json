@@ -1,0 +1,17 @@
+{
+  "id": "Manor",
+  "layoutType": "Village",
+  "radius": 64,
+  "skirt": 34,
+  "gates": [{"at": [0, 50], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 66], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 66], [0, 50], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-24, 14], [34, 8], [30, 42], [-22, 42]], "pattern": "Organic", "spacing": 18, "minFloors": 1, "maxFloors": 2, "density": 0.85}],
+  "landmarks": [
+    {"id": "manor_0", "at": [0, -18], "keep": 16, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "manor"}]},
+    {"id": "field_1", "at": [-40, -12], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "field"}]},
+    {"id": "orchard_2", "at": [42, -12], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "orchard"}]},
+    {"id": "field_3", "at": [-38, 16], "keep": 9, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "field"}]},
+    {"id": "stables_4", "at": [34, -36], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "stables"}]}
+  ]
+}

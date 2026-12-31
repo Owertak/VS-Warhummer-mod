@@ -1,0 +1,26 @@
+{
+  "id": "DwarfMine",
+  "layoutType": "Village",
+  "radius": 62,
+  "skirt": 34,
+  "ground": [{"shape": "Disc", "mode": "Raise", "height": 24, "at": [0, -34], "radius": 22, "slope": 9, "rough": 8}],
+  "gates": [{"at": [0, 48], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 64], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 64], [0, 48], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [
+    {
+      "id": "homes",
+      "points": [[-42, 0], [-14, 4], [14, 4], [42, 0], [34, 36], [-34, 36]],
+      "pattern": "Grid",
+      "spacing": 18,
+      "minFloors": 1,
+      "maxFloors": 1,
+      "density": 0.85
+    }
+  ],
+  "landmarks": [
+    {"id": "dwarf_mine_0", "at": [0, -14], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "dwarf_mine"}]},
+    {"id": "forge_1", "at": [28, -10], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "forge"}]},
+    {"id": "iron_crane_2", "at": [-28, -10], "keep": 5, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "iron_crane"}]}
+  ]
+}

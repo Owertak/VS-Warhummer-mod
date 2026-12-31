@@ -1,0 +1,16 @@
+{
+  "id": "Gallows",
+  "layoutType": "Village",
+  "radius": 50,
+  "skirt": 34,
+  "ground": [{"shape": "Disc", "mode": "Raise", "height": 7, "at": [0, -14], "radius": 11, "slope": 16, "rough": 4}],
+  "gates": [{"at": [0, 36], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 52], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 52], [0, 36], [0, 0]], "width": 3}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-32, 12], [32, 12], [26, 34], [-26, 34]], "pattern": "Organic", "spacing": 16, "minFloors": 1, "maxFloors": 2, "density": 0.7}],
+  "landmarks": [
+    {"id": "gallows_hill", "at": [0, -14], "y": 7, "parts": [{"kind": "Prefab", "at": [-5, 0, 0], "id": "gallows"}, {"kind": "Prefab", "at": [6, 0, 2], "id": "gallows"}]},
+    {"id": "dead_tree_1", "at": [-20, 8], "keep": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "dead_tree"}]},
+    {"id": "dead_tree_2", "at": [24, -6], "keep": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "dead_tree"}]}
+  ]
+}

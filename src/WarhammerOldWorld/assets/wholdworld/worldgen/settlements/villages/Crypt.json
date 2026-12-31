@@ -1,0 +1,40 @@
+{
+  "id": "Crypt",
+  "layoutType": "Village",
+  "radius": 52,
+  "skirt": 34,
+  "ground": [{"shape": "Disc", "mode": "Raise", "height": 8, "at": [0, -20], "radius": 15, "slope": 11, "rough": 4}],
+  "gates": [{"at": [0, 38], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 54], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 54], [0, 38], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-20, 18], [20, 18], [20, 36], [-20, 36]], "pattern": "Organic", "spacing": 14, "minFloors": 1, "maxFloors": 1, "density": 0.6}],
+  "landmarks": [
+    {
+      "id": "mausoleum",
+      "at": [0, -16],
+      "keep": 14,
+      "y": 0,
+      "parts": [
+        {"kind": "Box", "at": [-6, 0, -5], "size": [13, 9, 11], "block": "wall", "hollow": true, "floors": 1, "windows": "gothic", "trim": "trim", "door": "x"},
+        {"kind": "Gable", "at": [-6, 10, -5], "size": [13, 11], "pitch": 2, "block": "roof", "trim": "spike"},
+        {"kind": "Box", "at": [-8, 0, -6], "size": [1, 12, 1], "block": "trim"},
+        {"kind": "Box", "at": [-8, 0, 6], "size": [1, 12, 1], "block": "trim"},
+        {"kind": "Box", "at": [8, 0, -6], "size": [1, 12, 1], "block": "trim"},
+        {"kind": "Box", "at": [8, 0, 6], "size": [1, 12, 1], "block": "trim"},
+        {"kind": "Box", "at": [-8, 13, -6], "size": [1, 1, 1], "block": "spike", "foot": false},
+        {"kind": "Box", "at": [-8, 13, 6], "size": [1, 1, 1], "block": "spike", "foot": false},
+        {"kind": "Box", "at": [8, 13, -6], "size": [1, 1, 1], "block": "spike", "foot": false},
+        {"kind": "Box", "at": [8, 13, 6], "size": [1, 1, 1], "block": "spike", "foot": false},
+        {"kind": "Box", "at": [-5, 1, 8], "size": [1, 1, 1], "block": "gargoyle", "dir": 2, "foot": false},
+        {"kind": "Box", "at": [5, 1, 8], "size": [1, 1, 1], "block": "gargoyle", "dir": 2, "foot": false},
+        {"kind": "Box", "at": [-3, -12, -4], "size": [7, 1, 7], "block": "base", "foot": false},
+        {"kind": "Box", "at": [-3, -11, -4], "size": [7, 4, 7], "block": "air", "foot": false},
+        {"kind": "Box", "at": [2, -11, -2], "size": [1, 12, 1], "block": "ladder", "foot": false},
+        {"kind": "Box", "at": [-1, -11, -2], "size": [1, 1, 1], "block": "witchfire", "foot": false},
+        {"kind": "Box", "at": [-3, -11, 1], "size": [1, 1, 1], "block": "bones", "foot": false}
+      ]
+    },
+    {"id": "graves_1", "at": [-26, 2], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "graves"}]},
+    {"id": "graves_2", "at": [26, 2], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "graves"}]}
+  ]
+}

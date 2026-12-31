@@ -1,0 +1,31 @@
+{
+  "id": "Farm",
+  "layoutType": "Village",
+  "radius": 72,
+  "skirt": 34,
+  "gates": [{"at": [0, 58], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 74], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 74], [0, 58], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [
+    {
+      "id": "homes",
+      "points": [[0, -33], [16, -28], [30, -17], [32, 0], [30, 17], [17, 29], [0, 32], [-17, 29], [-28, 16], [-34, 0], [-28, -16], [-16, -28]],
+      "pattern": "Organic",
+      "spacing": 23,
+      "minFloors": 1,
+      "maxFloors": 2,
+      "density": 0.8
+    }
+  ],
+  "landmarks": [
+    {"id": "field_0", "at": [-48, -20], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "field"}]},
+    {"id": "field_1", "at": [-46, 14], "keep": 9, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "field"}]},
+    {"id": "field_2", "at": [46, -24], "keep": 9, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "field"}]},
+    {"id": "field_3", "at": [48, 10], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "field"}]},
+    {"id": "field_4", "at": [-18, -52], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "field"}]},
+    {"id": "field_5", "at": [22, -54], "keep": 9, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "field"}]},
+    {"id": "well_6", "at": [0, 0], "keep": 4, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "well"}]},
+    {"id": "orchard_7", "at": [-22, 38], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "orchard"}]},
+    {"id": "stables_8", "at": [30, 38], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "stables"}]}
+  ]
+}

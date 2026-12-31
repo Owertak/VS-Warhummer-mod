@@ -1,0 +1,33 @@
+{
+  "id": "ChaosAltar",
+  "layoutType": "Village",
+  "radius": 54,
+  "skirt": 34,
+  "house": "longhouse",
+  "gates": [{"at": [0, 40], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 56], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 56], [0, 40], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-36, 10], [36, 10], [28, 36], [-28, 36]], "pattern": "Organic", "spacing": 22, "minFloors": 1, "maxFloors": 1, "density": 0.75}],
+  "landmarks": [
+    {
+      "id": "altar",
+      "at": [0, -14],
+      "keep": 18,
+      "parts": [
+        {"kind": "Tower", "at": [0, 0, 0], "r": 10, "h": 1, "block": "blood", "trim": "obsidian"},
+        {"kind": "Box", "at": [0, 2, 0], "size": [1, 1, 1], "block": "flame", "foot": false},
+        {"kind": "Box", "at": [0, 0, -12], "size": [2, 11, 2], "block": "obsidian"},
+        {"kind": "Box", "at": [0, 12, -12], "size": [1, 1, 1], "block": "khorne", "foot": false},
+        {"kind": "Box", "at": [12, 0, 0], "size": [2, 11, 2], "block": "obsidian"},
+        {"kind": "Box", "at": [12, 12, 0], "size": [1, 1, 1], "block": "nurgle", "foot": false},
+        {"kind": "Box", "at": [0, 0, 12], "size": [2, 11, 2], "block": "obsidian"},
+        {"kind": "Box", "at": [0, 12, 12], "size": [1, 1, 1], "block": "tzeentch", "foot": false},
+        {"kind": "Box", "at": [-12, 0, 0], "size": [2, 11, 2], "block": "obsidian"},
+        {"kind": "Box", "at": [-12, 12, 0], "size": [1, 1, 1], "block": "slaanesh", "foot": false},
+        {"kind": "Box", "at": [0, 2, 0], "size": [1, 1, 1], "block": "fjord_brazier", "foot": false, "n": 4, "around": 6},
+        {"kind": "Box", "at": [0, 0, 0], "size": [1, 1, 1], "block": "orc_stake", "foot": false, "n": 18, "around": 17}
+      ]
+    },
+    {"id": "dead_tree_1", "at": [30, -18], "keep": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "dead_tree"}]}
+  ]
+}

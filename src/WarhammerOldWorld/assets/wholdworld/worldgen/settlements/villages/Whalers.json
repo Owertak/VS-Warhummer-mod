@@ -1,0 +1,19 @@
+{
+  "id": "Whalers",
+  "layoutType": "Village",
+  "radius": 64,
+  "baseHeight": 3,
+  "skirt": 34,
+  "house": "longhouse",
+  "ground": [{"shape": "Beyond", "mode": "Lower", "height": -6, "points": [[-90, -24], [90, -24]], "slope": 8, "rough": 10, "sea": true}],
+  "gates": [{"at": [0, 50], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 66], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 66], [0, 50], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-46, 0], [46, 0], [34, 40], [-34, 40]], "pattern": "Organic", "spacing": 25, "minFloors": 1, "maxFloors": 1, "density": 0.85}],
+  "harbours": [{"from": [6, -12], "to": [38, -12], "water": "North", "cranes": 1, "piers": 2, "pierLength": 14, "anchors": 0, "depth": 5, "block": "timber"}],
+  "landmarks": [
+    {"id": "whale_ribs_0", "at": [-24, -8], "keep": 8, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "whale_ribs"}]},
+    {"id": "campfire_1", "at": [0, 6], "keep": 4, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "campfire"}]},
+    {"id": "ship", "at": [-6, -36], "y": -4, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "longship"}]}
+  ]
+}

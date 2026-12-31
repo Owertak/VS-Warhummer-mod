@@ -1,0 +1,28 @@
+{
+  "id": "Mill",
+  "layoutType": "Village",
+  "radius": 64,
+  "skirt": 34,
+  "gates": [{"at": [0, 50], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 66], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 66], [0, 50], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [
+    {
+      "id": "homes",
+      "points": [[0, -27], [16, -22], [30, -11], [32, 6], [30, 23], [17, 35], [0, 38], [-17, 35], [-28, 22], [-34, 6], [-28, -10], [-16, -22]],
+      "pattern": "Organic",
+      "spacing": 23,
+      "minFloors": 1,
+      "maxFloors": 2,
+      "density": 0.75
+    }
+  ],
+  "landmarks": [
+    {"id": "windmill_0", "at": [-34, -30], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "windmill"}]},
+    {"id": "windmill_1", "at": [32, -34], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "windmill"}]},
+    {"id": "field_2", "at": [0, -46], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "field"}]},
+    {"id": "field_3", "at": [44, 0], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "field"}]},
+    {"id": "well_4", "at": [0, 0], "keep": 4, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "well"}]},
+    {"id": "field_5", "at": [-44, 8], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "field"}]}
+  ]
+}

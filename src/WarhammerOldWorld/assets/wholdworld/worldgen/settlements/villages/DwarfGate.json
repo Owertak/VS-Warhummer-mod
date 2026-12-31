@@ -1,0 +1,28 @@
+{
+  "id": "DwarfGate",
+  "layoutType": "Village",
+  "radius": 60,
+  "skirt": 34,
+  "ground": [{"shape": "Beyond", "mode": "Raise", "height": 30, "points": [[-90, -20], [90, -20]], "slope": 8, "rough": 7}],
+  "gates": [{"at": [0, 46], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 62], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 62], [0, 46], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-40, 4], [40, 4], [32, 34], [-32, 34]], "pattern": "Grid", "spacing": 18, "minFloors": 1, "maxFloors": 1, "density": 0.7}],
+  "landmarks": [
+    {
+      "id": "hold_gate",
+      "at": [0, -12],
+      "keep": 16,
+      "parts": [
+        {"kind": "Prefab", "at": [0, 0, 0], "id": "gate_dwarf"},
+        {"kind": "Box", "at": [-3, 0, -30], "size": [7, 8, 26], "block": "air", "foot": false},
+        {"kind": "Box", "at": [-4, 0, -30], "size": [1, 9, 26], "block": "wall", "foot": false},
+        {"kind": "Box", "at": [4, 0, -30], "size": [1, 9, 26], "block": "wall", "foot": false},
+        {"kind": "Box", "at": [-3, 9, -30], "size": [7, 1, 26], "block": "wall", "foot": false},
+        {"kind": "Box", "at": [-4, 0, -31], "size": [9, 9, 1], "block": "rune", "foot": false},
+        {"kind": "Box", "at": [-3, 5, -28], "size": [1, 1, 1], "block": "rune_lamp", "foot": false, "n": 4, "step": [0, 0, 7]}
+      ]
+    },
+    {"id": "barracks_1", "at": [-30, -2], "keep": 12, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "barracks"}]}
+  ]
+}

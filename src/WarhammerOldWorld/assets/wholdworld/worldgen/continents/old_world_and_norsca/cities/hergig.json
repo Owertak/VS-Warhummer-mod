@@ -1,0 +1,100 @@
+{
+  "id": "hergig",
+  "layoutType": "ForestFortress",
+  "radius": 118,
+  "walls": [
+    {
+      "points": [[0, -75], [51, -61], [78, -14], [67, 39], [26, 71], [-28, 76], [-70, 40], [-77, -14], [-50, -60]],
+      "height": 8,
+      "thick": 3,
+      "every": 28,
+      "towerRadius": 3,
+      "palisade": true,
+      "block": "timber"
+    },
+    {"points": [[-8, -54], [21, -41], [28, -10], [8, 16], [-24, 15], [-44, -10], [-35, -40]], "height": 9, "thick": 3, "every": 24, "square": true}
+  ],
+  "gates": [
+    {"at": [2, 78], "side": "South", "nameKey": "wholdworld:gate-south", "road": [2, 114]},
+    {"at": [-4, -78], "side": "North", "nameKey": "wholdworld:gate-north", "road": [-4, -114]},
+    {"at": [78, 0], "side": "East", "nameKey": "wholdworld:gate-east", "road": [114, 0]}
+  ],
+  "streets": [
+    {"points": [[2, 114], [2, 78], [0, 36], [-6, 18]], "width": 5},
+    {"points": [[-4, -114], [-4, -78], [-30, -64], [-52, -20], [-40, 24], [0, 36]], "width": 5},
+    {"points": [[114, 0], [78, 0], [50, 10], [0, 36]], "width": 5}
+  ],
+  "squares": [{"at": [0, 40], "radius": 11}],
+  "districts": [
+    {
+      "id": "town",
+      "points": [
+        [0, -70],
+        [28, -68],
+        [51, -51],
+        [66, -28],
+        [70, 0],
+        [68, 28],
+        [52, 52],
+        [28, 67],
+        [0, 72],
+        [-27, 65],
+        [-49, 49],
+        [-66, 27],
+        [-72, 0],
+        [-64, -27],
+        [-52, -52],
+        [-27, -65]
+      ],
+      "pattern": "Organic",
+      "spacing": 24,
+      "minFloors": 1,
+      "maxFloors": 2
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "hunters_hall",
+      "at": [-8, -20],
+      "nameKey": "wholdworld:place-hunters-hall",
+      "keep": 18,
+      "parts": [
+        {"kind": "Box", "at": [-9, 0, -6], "size": [19, 9, 13], "block": "timber", "hollow": true, "floors": 1, "windows": "window", "trim": "trim", "door": "x"},
+        {"kind": "Gable", "at": [9, 10, -6], "size": [13, 19], "pitch": 2, "block": "roof", "trim": "bones", "dir": 1},
+        {"kind": "Box", "at": [-7, 5, 7], "size": [1, 1, 1], "block": "bones", "foot": false, "n": 4, "step": [5, 0, 0]},
+        {"kind": "Box", "at": [9, 0, -11], "size": [7, 22, 7], "block": "wall", "hollow": true, "floors": 3, "windows": "window", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [8, 22, -12], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Pyramid", "at": [8, 24, -12], "size": [9, 9], "h": 8, "block": "roof", "trim": "finial"}
+      ]
+    },
+    {
+      "id": "long_rifle_range",
+      "at": [52, 48],
+      "nameKey": "wholdworld:place-long-rifle-range",
+      "keep": 14,
+      "parts": [
+        {"kind": "Box", "at": [-3, 0, -18], "size": [7, 1, 37], "block": "earth", "foot": false},
+        {"kind": "Prefab", "at": [-3, 0, -17], "id": "range_target"},
+        {"kind": "Prefab", "at": [1, 0, -17], "id": "range_target"},
+        {"kind": "Prefab", "at": [4, 0, -17], "id": "range_target"},
+        {"kind": "Box", "at": [-3, 1, 15], "size": [1, 1, 1], "block": "crate", "foot": false, "n": 3, "step": [3, 0, 0]}
+      ]
+    },
+    {"id": "market_2", "at": [0, 40], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "tavern_3", "at": [-44, 44], "keep": 10, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "chapel_4", "at": [44, -30], "keep": 12, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "chapel"}]},
+    {"id": "stables_5", "at": [-54, -40], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "stables"}]}
+  ],
+  "textures": {
+    "wall": ["log", "#6b5338", "#46351f"],
+    "roof": ["shingle", "#4f5a3a", "#394129"],
+    "paving": ["gravel", "#7f7a60", "#5c5844"],
+    "house": ["log", "#8a6b46", "#5a4429"],
+    "base": ["rubble", "#75756a", "#505048"],
+    "timber": "#3b2c1a",
+    "window": ["#5a5a3a", "#d2c070"],
+    "banner": ["#3e6b3a", "#d5cfa8"],
+    "motif": "bow",
+    "moss": 0.4
+  }
+}

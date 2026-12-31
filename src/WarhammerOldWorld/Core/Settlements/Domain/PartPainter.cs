@@ -390,7 +390,7 @@ public sealed class PartPainter(BlockCanvas canvas, MaterialSet materials, Settl
         for (int i = 0; i <= length; i++)
         {
             int along = i % every, toPier = Math.Min(along, every - along);
-            int y = (int)Math.Round((double)p.To[1] * i / length);
+            int y = (int)Math.Round((double)p.To[1] * i / length), next = (int)Math.Round((double)p.To[1] * Math.Min(i + 1, length) / length), last = (int)Math.Round((double)p.To[1] * Math.Max(i - 1, 0) / length);
             for (int w = -half; w <= half; w++)
             {
                 int x = alongX ? Math.Sign(tx) * i : (int)Math.Round((double)tx * i / length) + w;
@@ -398,6 +398,7 @@ public sealed class PartPainter(BlockCanvas canvas, MaterialSet materials, Settl
                 bool rail = Math.Abs(w) == half;
                 Put(f, x, y, z, rail ? p.Block : p.Trim ?? "paving");
                 for (int up = 1; up <= 4; up++) Put(f, x, y + up, z, rail && up == 1 ? p.Block : rail && up == 2 && i % 2 == 0 ? "merlon" : "air");
+                if (!rail && Math.Max(next, last) > y) Put(f, x, y + 1, z, "slab");
 
                 // Арка під настилом: товща біля бика й тонка посередині прогону.
                 int drop = 1 + (int)Math.Max(0, every / 2 - Math.Sqrt(Math.Max(0, every * every / 4.0 - Math.Pow(every / 2.0 - toPier, 2))));

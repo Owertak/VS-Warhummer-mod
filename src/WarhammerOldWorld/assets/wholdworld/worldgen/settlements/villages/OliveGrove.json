@@ -1,0 +1,19 @@
+{
+  "id": "OliveGrove",
+  "layoutType": "Village",
+  "radius": 62,
+  "skirt": 34,
+  "gates": [{"at": [0, 48], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 64], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 64], [0, 48], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-28, -4], [28, -4], [26, 40], [-26, 40]], "pattern": "Organic", "spacing": 20, "minFloors": 1, "maxFloors": 1, "density": 0.8}],
+  "landmarks": [
+    {"id": "orchard_0", "at": [-38, -28], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "orchard"}]},
+    {"id": "orchard_1", "at": [-14, -34], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "orchard"}]},
+    {"id": "orchard_2", "at": [12, -36], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "orchard"}]},
+    {"id": "orchard_3", "at": [38, -26], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "orchard"}]},
+    {"id": "orchard_4", "at": [42, 2], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "orchard"}]},
+    {"id": "orchard_5", "at": [-42, 0], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "orchard"}]},
+    {"id": "well_6", "at": [0, 0], "keep": 4, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "well"}]}
+  ]
+}

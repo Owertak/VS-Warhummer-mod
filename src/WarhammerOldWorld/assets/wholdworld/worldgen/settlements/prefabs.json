@@ -154,6 +154,13 @@
     ]
   },
   {
+    "id": "gate_low",
+    "parts": [
+      {"kind": "Box", "at": [-4, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false},
+      {"kind": "Box", "at": [4, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false}
+    ]
+  },
+  {
     "id": "watch_platform",
     "parts": [
       {"kind": "Box", "at": [-2, 0, -2], "size": [1, 11, 1], "block": "timber", "n": 2, "step": [4, 0, 0]},

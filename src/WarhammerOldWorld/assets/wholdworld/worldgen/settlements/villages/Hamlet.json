@@ -1,0 +1,26 @@
+{
+  "id": "Hamlet",
+  "layoutType": "Village",
+  "radius": 60,
+  "skirt": 34,
+  "gates": [{"at": [0, 46], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 62], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 62], [0, 46], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [
+    {
+      "id": "homes",
+      "points": [[0, -37], [18, -32], [34, -19], [36, 0], [33, 19], [19, 32], [0, 36], [-19, 33], [-31, 18], [-38, 0], [-31, -18], [-18, -31]],
+      "pattern": "Organic",
+      "spacing": 17,
+      "minFloors": 1,
+      "maxFloors": 3,
+      "density": 0.8
+    }
+  ],
+  "landmarks": [
+    {"id": "gallows_0", "at": [0, 0], "keep": 5, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "gallows"}]},
+    {"id": "graves_1", "at": [-34, -28], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "graves"}]},
+    {"id": "dead_tree_2", "at": [30, -34], "keep": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "dead_tree"}]},
+    {"id": "tavern_3", "at": [22, 16], "keep": 10, "dir": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]}
+  ]
+}

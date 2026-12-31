@@ -1,0 +1,14 @@
+{
+  "id": "Chapel",
+  "layoutType": "Village",
+  "radius": 54,
+  "skirt": 34,
+  "gates": [{"at": [0, 40], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 56], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 56], [0, 40], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-36, 2], [36, 2], [28, 34], [-28, 34]], "pattern": "Organic", "spacing": 19, "minFloors": 1, "maxFloors": 2, "density": 0.85}],
+  "landmarks": [
+    {"id": "chapel_0", "at": [0, -16], "keep": 13, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "chapel"}]},
+    {"id": "graves_1", "at": [-26, -14], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "graves"}]}
+  ]
+}

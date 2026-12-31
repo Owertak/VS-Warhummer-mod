@@ -1,0 +1,34 @@
+{
+  "id": "PowderMill",
+  "layoutType": "Village",
+  "radius": 58,
+  "skirt": 34,
+  "gates": [{"at": [0, 44], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 60], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 60], [0, 44], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-32, 12], [32, 12], [26, 40], [-26, 40]], "pattern": "Organic", "spacing": 18, "minFloors": 1, "maxFloors": 1, "density": 0.85}],
+  "landmarks": [
+    {
+      "id": "powder_mill",
+      "at": [0, -20],
+      "keep": 26,
+      "parts": [
+        {"kind": "Tower", "at": [-15, 0, 0], "r": 5, "h": 7, "block": "base", "trim": "trim", "hollow": true, "windows": "loophole"},
+        {"kind": "Cone", "at": [-15, 8, 0], "r": 6, "h": 6, "block": "roof", "trim": "finial"},
+        {"kind": "Box", "at": [-16, 1, 4], "size": [3, 3, 3], "block": "air", "foot": false},
+        {"kind": "Box", "at": [-17, 1, -2], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 3, "step": [2, 0, 0]},
+        {"kind": "Tower", "at": [0, 0, 0], "r": 5, "h": 7, "block": "base", "trim": "trim", "hollow": true, "windows": "loophole"},
+        {"kind": "Cone", "at": [0, 8, 0], "r": 6, "h": 6, "block": "roof", "trim": "finial"},
+        {"kind": "Box", "at": [-1, 1, 4], "size": [3, 3, 3], "block": "air", "foot": false},
+        {"kind": "Box", "at": [-2, 1, -2], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 3, "step": [2, 0, 0]},
+        {"kind": "Tower", "at": [15, 0, 0], "r": 5, "h": 7, "block": "base", "trim": "trim", "hollow": true, "windows": "loophole"},
+        {"kind": "Cone", "at": [15, 8, 0], "r": 6, "h": 6, "block": "roof", "trim": "finial"},
+        {"kind": "Box", "at": [14, 1, 4], "size": [3, 3, 3], "block": "air", "foot": false},
+        {"kind": "Box", "at": [13, 1, -2], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 3, "step": [2, 0, 0]},
+        {"kind": "Ring", "at": [0, 0, 0], "r": 24, "h": 2, "width": 2, "block": "base"},
+        {"kind": "Box", "at": [-3, 0, 21], "size": [7, 4, 6], "block": "air", "foot": false}
+      ]
+    },
+    {"id": "watermill_1", "at": [40, -6], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "watermill"}]}
+  ]
+}

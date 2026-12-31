@@ -1,0 +1,90 @@
+{
+  "id": "carcassonne",
+  "layoutType": "HillTown",
+  "radius": 122,
+  "ground": [{"shape": "Disc", "mode": "Raise", "height": 20, "at": [0, -8], "radius": 56, "slope": 20, "rough": 6}],
+  "walls": [
+    {
+      "points": [[0, -87], [37, -80], [64, -55], [84, -23], [83, 15], [68, 50], [36, 71], [0, 78], [-35, 70], [-64, 47], [-80, 14], [-83, -23], [-65, -56], [-37, -81]],
+      "height": 8,
+      "thick": 3,
+      "every": 24,
+      "towerRadius": 3,
+      "towerRise": 6
+    },
+    {
+      "points": [[0, -59], [26, -53], [46, -35], [52, -8], [45, 18], [26, 37], [0, 45], [-26, 38], [-45, 18], [-53, -8], [-46, -34], [-26, -53]],
+      "height": 14,
+      "thick": 4,
+      "every": 22,
+      "towerRadius": 4,
+      "towerRise": 9
+    }
+  ],
+  "gates": [
+    {"at": [-84, 0], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-118, 0]},
+    {"at": [84, 0], "side": "East", "nameKey": "wholdworld:gate-east", "road": [118, 0]},
+    {"at": [0, 80], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 116]},
+    {"at": [-52, -6], "side": "West", "nameKey": "wholdworld:gate-west"},
+    {"at": [52, -6], "side": "East", "nameKey": "wholdworld:gate-east"}
+  ],
+  "streets": [
+    {"points": [[-118, 0], [-84, 0], [-52, -4], [-20, 4], [0, 4]], "width": 5},
+    {"points": [[118, 0], [84, 0], [52, -4], [20, 4], [0, 4]], "width": 5},
+    {"points": [[0, 116], [0, 80], [20, 62], [60, 40], [68, 0]], "width": 5}
+  ],
+  "squares": [{"at": [0, 6], "radius": 11}],
+  "districts": [
+    {
+      "id": "inner",
+      "points": [[0, -54], [23, -48], [40, -31], [46, -8], [40, 15], [23, 32], [0, 38], [-23, 32], [-40, 15], [-46, -8], [-40, -31], [-23, -48]],
+      "pattern": "Organic",
+      "spacing": 17,
+      "minFloors": 1,
+      "maxFloors": 3
+    },
+    {"id": "lists", "points": [[-60, 50], [0, 76], [40, 64], [30, 50], [0, 52], [-30, 46]], "pattern": "Organic", "spacing": 20, "minFloors": 1, "maxFloors": 1}
+  ],
+  "landmarks": [
+    {
+      "id": "double_walls",
+      "at": [0, -34],
+      "nameKey": "wholdworld:place-double-walls",
+      "keep": 17,
+      "parts": [
+        {"kind": "Box", "at": [-8, 0, -5], "size": [17, 14, 11], "block": "wall", "hollow": true, "floors": 2, "windows": "window", "trim": "trim", "door": "x"},
+        {"kind": "Gable", "at": [8, 15, -5], "size": [11, 17], "pitch": 1, "block": "roof", "dir": 1},
+        {"kind": "Tower", "at": [-10, 0, -6], "r": 3, "h": 27, "block": "wall", "trim": "trim", "hollow": true, "floors": 4, "windows": "window", "crenel": true},
+        {"kind": "Cone", "at": [-10, 29, -6], "r": 4, "h": 12, "block": "roof", "trim": "lily_finial"},
+        {"kind": "Tower", "at": [10, 0, -6], "r": 3, "h": 23, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "window", "crenel": true},
+        {"kind": "Cone", "at": [10, 25, -6], "r": 4, "h": 12, "block": "roof", "trim": "lily_finial"},
+        {"kind": "Tower", "at": [-10, 0, 5], "r": 3, "h": 19, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "window", "crenel": true},
+        {"kind": "Cone", "at": [-10, 21, 5], "r": 4, "h": 12, "block": "roof", "trim": "lily_finial"},
+        {"kind": "Tower", "at": [10, 0, 5], "r": 3, "h": 21, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "window", "crenel": true},
+        {"kind": "Cone", "at": [10, 23, 5], "r": 4, "h": 12, "block": "roof", "trim": "lily_finial"}
+      ]
+    },
+    {"id": "shepherd_watch", "at": [-30, 18], "nameKey": "wholdworld:place-shepherd-watch", "keep": 12, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "chapel"}]},
+    {
+      "id": "great_aqueduct",
+      "at": [-60, -84],
+      "nameKey": "wholdworld:place-great-aqueduct",
+      "y": 0,
+      "parts": [{"kind": "Viaduct", "at": [0, 20, 0], "to": [116, 0, 14], "width": 3, "every": 11, "block": "wall", "trim": "water"}]
+    },
+    {"id": "market_3", "at": [0, 6], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "tavern_4", "at": [28, 20], "keep": 10, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "stables_5", "at": [36, -20], "keep": 11, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "stables"}]}
+  ],
+  "textures": {
+    "wall": ["ashlar", "#d6bf92", "#9a8258"],
+    "roof": ["slate", "#5f5a6e", "#444052"],
+    "paving": ["cobble", "#b59c70", "#87734f"],
+    "house": ["plaster", "#ecd9b0", "#a87a48"],
+    "base": ["rubble", "#b09a70", "#7c6b4b"],
+    "timber": "#6e4826",
+    "window": ["#8a7040", "#c4c890"],
+    "banner": ["#a83232", "#f0d88a"],
+    "motif": "lionspear"
+  }
+}

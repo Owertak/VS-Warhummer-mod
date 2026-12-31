@@ -1,0 +1,103 @@
+{
+  "id": "brass_keep",
+  "layoutType": "ChaosBastion",
+  "radius": 124,
+  "baseHeight": 24,
+  "ground": [{"shape": "Ring", "mode": "Lower", "height": -14, "at": [0, -14], "radius": 62, "width": 16, "slope": 4, "rough": 5}],
+  "walls": [
+    {
+      "points": [[0, -60], [33, -47], [46, -14], [33, 19], [0, 32], [-33, 19], [-46, -14], [-33, -47]],
+      "height": 18,
+      "thick": 5,
+      "every": 30,
+      "towerRadius": 5,
+      "towerRise": 12,
+      "roof": "Spikes"
+    }
+  ],
+  "gates": [
+    {"at": [0, 32], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 18]},
+    {"at": [0, 92], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 140]}
+  ],
+  "streets": [{"points": [[0, 18], [0, 32], [0, 10]], "width": 7}, {"points": [[0, 40], [0, 90]], "width": 7}, {"points": [[0, 90], [0, 140]], "width": 7}],
+  "districts": [{"id": "warband_camp", "points": [[-80, 52], [80, 52], [70, 88], [-70, 88]], "pattern": "Organic", "spacing": 25, "minFloors": 1, "maxFloors": 1, "density": 0.8}],
+  "landmarks": [
+    {
+      "id": "brass_bridge",
+      "at": [0, 38],
+      "y": 0,
+      "parts": [
+        {"kind": "Viaduct", "at": [0, 0, -4], "to": [0, 0, 38], "width": 9, "every": 14, "block": "wall", "trim": "brass"},
+        {"kind": "Box", "at": [-5, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false, "n": 5, "step": [0, 0, 7]},
+        {"kind": "Box", "at": [5, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false, "n": 5, "step": [0, 0, 7]}
+      ]
+    },
+    {
+      "id": "throne_of_brass",
+      "at": [0, -20],
+      "nameKey": "wholdworld:place-throne-of-brass",
+      "keep": 24,
+      "parts": [
+        {"kind": "Box", "at": [-12, 0, -9], "size": [25, 24, 19], "block": "wall", "hollow": true, "floors": 4, "windows": "ember", "trim": "trim", "door": "x"},
+        {"kind": "Tower", "at": [-13, 0, -9], "r": 4, "h": 34, "hollow": true, "windows": "ember", "trim": "brass"},
+        {"kind": "Cone", "at": [-13, 35, -9], "r": 4, "h": 16, "block": "iron", "trim": "spike"},
+        {"kind": "Line", "at": [-17, 34, -9], "to": [-5, 9, 0], "block": "brass", "width": 2},
+        {"kind": "Line", "at": [-9, 34, -9], "to": [5, 9, 0], "block": "brass", "width": 2},
+        {"kind": "Tower", "at": [13, 0, -9], "r": 4, "h": 40, "hollow": true, "windows": "ember", "trim": "brass"},
+        {"kind": "Cone", "at": [13, 41, -9], "r": 4, "h": 16, "block": "iron", "trim": "spike"},
+        {"kind": "Line", "at": [9, 40, -9], "to": [-5, 9, 0], "block": "brass", "width": 2},
+        {"kind": "Line", "at": [17, 40, -9], "to": [5, 9, 0], "block": "brass", "width": 2},
+        {"kind": "Tower", "at": [-13, 0, 9], "r": 4, "h": 28, "hollow": true, "windows": "ember", "trim": "brass"},
+        {"kind": "Cone", "at": [-13, 29, 9], "r": 4, "h": 16, "block": "iron", "trim": "spike"},
+        {"kind": "Line", "at": [-17, 28, 9], "to": [-5, 9, 0], "block": "brass", "width": 2},
+        {"kind": "Line", "at": [-9, 28, 9], "to": [5, 9, 0], "block": "brass", "width": 2},
+        {"kind": "Tower", "at": [13, 0, 9], "r": 4, "h": 31, "hollow": true, "windows": "ember", "trim": "brass"},
+        {"kind": "Cone", "at": [13, 32, 9], "r": 4, "h": 16, "block": "iron", "trim": "spike"},
+        {"kind": "Line", "at": [9, 31, 9], "to": [-5, 9, 0], "block": "brass", "width": 2},
+        {"kind": "Line", "at": [17, 31, 9], "to": [5, 9, 0], "block": "brass", "width": 2},
+        {"kind": "Figure", "at": [0, 15, 11], "id": "skull", "scale": 2, "block": "bone", "trim": "bone", "foot": false},
+        {"kind": "Box", "at": [-13, 25, -10], "size": [27, 1, 21], "block": "brass", "crenel": true, "foot": false},
+        {"kind": "Box", "at": [-10, 22, 10], "size": [1, 1, 1], "block": "khorne", "foot": false, "n": 6, "step": [4, 0, 0]}
+      ]
+    },
+    {
+      "id": "skull_fountain",
+      "at": [34, 66],
+      "nameKey": "wholdworld:place-skull-fountain",
+      "keep": 14,
+      "parts": [
+        {"kind": "Ring", "at": [0, 0, 0], "r": 11, "h": 2, "width": 2, "block": "brass"},
+        {"kind": "Tower", "at": [0, -3, 0], "r": 8, "h": 2, "block": "blood", "trim": "blood", "foot": false},
+        {"kind": "Tower", "at": [0, -1, 0], "r": 8, "h": 6, "block": "air", "trim": "air", "foot": false},
+        {"kind": "Figure", "at": [0, -1, 0], "id": "skull", "scale": 1, "block": "bone", "trim": "bone", "foot": false},
+        {"kind": "Box", "at": [0, 3, 0], "size": [1, 1, 1], "block": "brazier", "foot": false, "n": 8, "around": 11}
+      ]
+    },
+    {
+      "id": "chained_monolith",
+      "at": [-36, 66],
+      "keep": 14,
+      "parts": [
+        {"kind": "Pyramid", "at": [-4, 0, -4], "size": [9, 9], "h": 24, "block": "obsidian", "trim": "khorne"},
+        {"kind": "Line", "at": [0, 20, 0], "to": [-12, -19, -8], "block": "iron", "arc": -2},
+        {"kind": "Line", "at": [0, 20, 0], "to": [12, -19, -8], "block": "iron", "arc": -2},
+        {"kind": "Line", "at": [0, 20, 0], "to": [0, -19, 13], "block": "iron", "arc": -2}
+      ]
+    },
+    {"id": "dead_tree_4", "at": [68, 30], "keep": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "dead_tree"}]},
+    {"id": "dead_tree_5", "at": [-70, 34], "keep": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "dead_tree"}]},
+    {"id": "totem_ring_6", "at": [-66, -70], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "totem_ring"}]}
+  ],
+  "textures": {
+    "wall": ["plate", "#4a3a34", "#2b2120"],
+    "roof": ["plate", "#7c5a2c", "#553d1e"],
+    "paving": ["slab", "#4f4142", "#352b2c"],
+    "house": ["mud", "#5b4238", "#3c2a24"],
+    "base": ["obsidian", "#2f2628", "#1d1718"],
+    "timber": "#2c1f1b",
+    "window": ["#241b1b", "#ff4a20"],
+    "banner": ["#8f1414", "#d8a53c"],
+    "motif": "skullthrone",
+    "soot": 0.7
+  }
+}

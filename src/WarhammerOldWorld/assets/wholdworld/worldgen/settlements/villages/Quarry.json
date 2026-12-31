@@ -1,0 +1,27 @@
+{
+  "id": "Quarry",
+  "layoutType": "Village",
+  "radius": 62,
+  "skirt": 34,
+  "ground": [
+    {"shape": "Disc", "mode": "Lower", "height": -5, "at": [0, -26], "radius": 20, "slope": 3, "rough": 3},
+    {"shape": "Disc", "mode": "Lower", "height": -10, "at": [0, -28], "radius": 12, "slope": 3, "rough": 3}
+  ],
+  "gates": [{"at": [0, 48], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 64], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 64], [0, 48], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-40, 2], [40, 2], [32, 36], [-32, 36]], "pattern": "Organic", "spacing": 19, "minFloors": 1, "maxFloors": 1, "density": 0.85}],
+  "landmarks": [
+    {"id": "port_crane_0", "at": [-24, -10], "keep": 5, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "port_crane"}]},
+    {"id": "iron_crane_1", "at": [26, -12], "keep": 5, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "iron_crane"}]},
+    {
+      "id": "cut_stone",
+      "at": [0, -26],
+      "parts": [
+        {"kind": "Box", "at": [-7, 0, -4], "size": [3, 2, 2], "block": "base"},
+        {"kind": "Box", "at": [5, 0, 2], "size": [3, 2, 2], "block": "base"},
+        {"kind": "Box", "at": [-2, 0, 6], "size": [3, 2, 2], "block": "base"}
+      ]
+    }
+  ]
+}

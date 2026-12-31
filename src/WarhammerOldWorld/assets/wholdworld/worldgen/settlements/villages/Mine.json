@@ -1,0 +1,25 @@
+{
+  "id": "Mine",
+  "layoutType": "Village",
+  "radius": 62,
+  "skirt": 34,
+  "ground": [{"shape": "Disc", "mode": "Raise", "height": 18, "at": [0, -34], "radius": 20, "slope": 9, "rough": 8}],
+  "gates": [{"at": [0, 48], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 64], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 64], [0, 48], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [
+    {
+      "id": "homes",
+      "points": [[-42, -2], [-14, 4], [14, 4], [42, -2], [34, 36], [-34, 36]],
+      "pattern": "Organic",
+      "spacing": 19,
+      "minFloors": 1,
+      "maxFloors": 2,
+      "density": 0.85
+    }
+  ],
+  "landmarks": [
+    {"id": "mine_0", "at": [0, -14], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "mine"}]},
+    {"id": "forge_1", "at": [26, -8], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "forge"}]}
+  ]
+}

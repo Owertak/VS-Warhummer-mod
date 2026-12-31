@@ -1,0 +1,28 @@
+{
+  "id": "Vineyard",
+  "layoutType": "Village",
+  "radius": 66,
+  "skirt": 34,
+  "gates": [{"at": [0, 52], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 68], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 68], [0, 52], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-26, 0], [26, 0], [26, 40], [-26, 40]], "pattern": "Organic", "spacing": 20, "minFloors": 1, "maxFloors": 2, "density": 0.85}],
+  "landmarks": [
+    {"id": "vineyard_0", "at": [-40, -22], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "vineyard"}]},
+    {"id": "vineyard_1", "at": [-14, -38], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "vineyard"}]},
+    {"id": "vineyard_2", "at": [14, -40], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "vineyard"}]},
+    {"id": "vineyard_3", "at": [40, -22], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "vineyard"}]},
+    {"id": "vineyard_4", "at": [46, 10], "keep": 10, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "vineyard"}]},
+    {"id": "vineyard_5", "at": [-46, 12], "keep": 10, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "vineyard"}]},
+    {
+      "id": "press",
+      "at": [0, -12],
+      "keep": 10,
+      "parts": [
+        {"kind": "Box", "at": [-6, 0, -4], "size": [13, 6, 9], "block": "base", "hollow": true, "floors": 1, "windows": "window", "trim": "trim", "door": "x"},
+        {"kind": "Gable", "at": [6, 7, -4], "size": [9, 13], "pitch": 1, "block": "roof", "dir": 1},
+        {"kind": "Box", "at": [-6, 1, 6], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 5, "step": [3, 0, 0]}
+      ]
+    }
+  ]
+}

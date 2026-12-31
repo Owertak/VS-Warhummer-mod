@@ -1,0 +1,101 @@
+{
+  "id": "wolfenburg",
+  "layoutType": "HillTown",
+  "radius": 120,
+  "ground": [
+    {"shape": "Disc", "mode": "Raise", "height": 9, "at": [0, 0], "radius": 66, "slope": 14, "rough": 6},
+    {"shape": "Disc", "mode": "Raise", "height": 20, "at": [0, -14], "radius": 36, "slope": 10, "rough": 5}
+  ],
+  "walls": [
+    {
+      "points": [[0, -85], [46, -72], [79, -36], [81, 12], [64, 56], [25, 84], [-25, 84], [-61, 53], [-84, 12], [-77, -35], [-45, -71]],
+      "height": 12,
+      "thick": 5,
+      "every": 36,
+      "towerRadius": 5,
+      "square": true,
+      "roof": "Flat"
+    }
+  ],
+  "gates": [
+    {"at": [0, 85], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 119]},
+    {"at": [-85, 0], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-119, 0]},
+    {"at": [4, -84], "side": "North", "nameKey": "wholdworld:gate-north", "road": [4, -118]}
+  ],
+  "streets": [
+    {"points": [[0, 119], [0, 85], [0, 48], [14, 18], [0, 0]], "width": 5},
+    {"points": [[-119, 0], [-85, 0], [-50, 10], [0, 48]], "width": 5},
+    {"points": [[4, -118], [4, -84], [40, -50], [52, 0], [0, 48]], "width": 5}
+  ],
+  "squares": [{"at": [0, 50], "radius": 11}],
+  "districts": [
+    {
+      "id": "town",
+      "points": [
+        [0, -77],
+        [30, -72],
+        [55, -55],
+        [70, -29],
+        [78, 0],
+        [73, 30],
+        [56, 56],
+        [29, 70],
+        [0, 78],
+        [-30, 72],
+        [-54, 54],
+        [-73, 30],
+        [-77, 0],
+        [-71, -29],
+        [-56, -56],
+        [-30, -72]
+      ],
+      "pattern": "Rings",
+      "spacing": 19,
+      "minFloors": 1,
+      "maxFloors": 3
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "bull_keep",
+      "at": [0, -16],
+      "nameKey": "wholdworld:place-bull-keep",
+      "keep": 20,
+      "parts": [
+        {"kind": "Box", "at": [-11, 0, -9], "size": [23, 27, 19], "block": "wall", "trim": "trim", "hollow": true, "floors": 5, "windows": "loophole", "door": "x"},
+        {"kind": "Box", "at": [-12, 28, -10], "size": [25, 1, 21], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Box", "at": [-14, 0, -12], "size": [7, 33, 7], "block": "wall", "hollow": true, "floors": 5, "windows": "window", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [-15, 33, -13], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Box", "at": [-14, 0, 6], "size": [7, 33, 7], "block": "wall", "hollow": true, "floors": 5, "windows": "window", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [-15, 33, 5], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Box", "at": [8, 0, -12], "size": [7, 33, 7], "block": "wall", "hollow": true, "floors": 5, "windows": "window", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [7, 33, -13], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Box", "at": [8, 0, 6], "size": [7, 33, 7], "block": "wall", "hollow": true, "floors": 5, "windows": "window", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [7, 33, 5], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false}
+      ]
+    },
+    {
+      "id": "ostland_smithies",
+      "at": [-50, 36],
+      "nameKey": "wholdworld:place-ostland-smithies",
+      "keep": 14,
+      "parts": [{"kind": "Prefab", "at": [-5, 0, 0], "id": "forge"}, {"kind": "Prefab", "at": [8, 0, 0], "id": "forge"}]
+    },
+    {"id": "market_2", "at": [0, 50], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "tavern_3", "at": [36, 48], "keep": 10, "dir": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "barracks_4", "at": [54, -20], "keep": 15, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "barracks"}]},
+    {"id": "chapel_5", "at": [-46, -34], "keep": 12, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "chapel"}]}
+  ],
+  "textures": {
+    "wall": ["granite", "#6f7174", "#494b4e"],
+    "roof": ["slate", "#2f3a3c", "#202829"],
+    "paving": ["slab", "#76787a", "#525456"],
+    "house": ["plaster", "#bfb8a6", "#4b4a40"],
+    "base": ["granite", "#5f6164", "#3f4143"],
+    "timber": "#2f2a22",
+    "window": ["#444a4a", "#cda85a"],
+    "banner": ["#16181a", "#d9d5c6"],
+    "motif": "bull",
+    "soot": 0.15
+  }
+}

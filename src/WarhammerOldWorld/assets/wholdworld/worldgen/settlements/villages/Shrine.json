@@ -1,0 +1,29 @@
+{
+  "id": "Shrine",
+  "layoutType": "Village",
+  "radius": 52,
+  "skirt": 34,
+  "ground": [{"shape": "Disc", "mode": "Raise", "height": 5, "at": [0, -14], "radius": 12, "slope": 10}],
+  "gates": [{"at": [0, 38], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 54], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 54], [0, 38], [0, 0]], "width": 3}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-34, 6], [34, 6], [26, 32], [-26, 32]], "pattern": "Organic", "spacing": 20, "minFloors": 1, "maxFloors": 1, "density": 0.7}],
+  "landmarks": [
+    {
+      "id": "shrine",
+      "at": [0, -14],
+      "keep": 12,
+      "y": 5,
+      "parts": [
+        {"kind": "Tower", "at": [0, 0, 0], "r": 8, "h": 1, "block": "trim", "trim": "paving"},
+        {"kind": "Box", "at": [0, 2, 0], "size": [1, 1, 1], "block": "trim", "foot": false, "n": 8, "around": 7},
+        {"kind": "Box", "at": [0, 3, 0], "size": [1, 1, 1], "block": "trim", "foot": false, "n": 8, "around": 7},
+        {"kind": "Box", "at": [0, 4, 0], "size": [1, 1, 1], "block": "trim", "foot": false, "n": 8, "around": 7},
+        {"kind": "Ring", "at": [0, 5, 0], "r": 8, "h": 1, "width": 2, "block": "trim", "foot": false},
+        {"kind": "Figure", "at": [0, 2, 0], "id": "comet", "scale": 1, "block": "marble", "trim": "gold", "foot": false},
+        {"kind": "Box", "at": [-3, 2, 3], "size": [1, 1, 1], "block": "brazier", "foot": false},
+        {"kind": "Box", "at": [3, 2, 3], "size": [1, 1, 1], "block": "brazier", "foot": false}
+      ]
+    }
+  ]
+}

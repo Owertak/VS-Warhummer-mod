@@ -1,0 +1,72 @@
+{
+  "id": "bechafen",
+  "layoutType": "RiverCrossing",
+  "radius": 120,
+  "baseHeight": 5,
+  "walls": [{"points": [[-86, -60], [-96, 8], [-66, 74], [0, 94], [70, 74], [96, 4], [84, -60]], "height": 9, "thick": 3, "every": 29, "open": true, "palisade": false}],
+  "gates": [
+    {"at": [2, 94], "side": "South", "nameKey": "wholdworld:gate-south", "road": [2, 120]},
+    {"at": [-95, 6], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-121, 6]},
+    {"at": [95, 6], "side": "East", "nameKey": "wholdworld:gate-east", "road": [121, 6]}
+  ],
+  "streets": [
+    {"points": [[2, 120], [2, 94], [0, 50], [0, 0]], "width": 5},
+    {"points": [[-121, 6], [-95, 6], [-50, 2], [0, 0]], "width": 5},
+    {"points": [[121, 6], [95, 6], [50, 2], [0, 0]], "width": 5},
+    {"points": [[0, 0], [0, -58], [0, -122]], "width": 6}
+  ],
+  "squares": [{"at": [0, 0], "radius": 12}],
+  "districts": [
+    {
+      "id": "town",
+      "points": [[-80, -56], [-90, 8], [-62, 68], [0, 88], [64, 68], [90, 4], [78, -56]],
+      "pattern": "Grid",
+      "spacing": 24,
+      "angle": -8,
+      "minFloors": 1,
+      "maxFloors": 2
+    }
+  ],
+  "harbours": [{"from": [74, -77], "to": [-74, -77], "water": "North", "cranes": 2, "piers": 3, "pierLength": 8}],
+  "landmarks": [
+    {
+      "id": "morr_garden",
+      "at": [-50, 38],
+      "nameKey": "wholdworld:place-morr-garden",
+      "keep": 16,
+      "parts": [
+        {"kind": "Ring", "at": [0, 1, 0], "r": 13, "h": 2, "width": 1, "block": "grave_fence", "foot": false},
+        {"kind": "Prefab", "at": [0, 0, -4], "id": "crypt"},
+        {"kind": "Prefab", "at": [0, 0, 7], "id": "graves"},
+        {"kind": "Arch", "at": [0, 1, 12], "width": 3, "h": 4, "thick": 2, "trim": "trim", "pitch": 1}
+      ]
+    },
+    {
+      "id": "ostermark_moot",
+      "at": [40, 32],
+      "nameKey": "wholdworld:place-ostermark-moot",
+      "keep": 13,
+      "parts": [
+        {"kind": "Tower", "at": [0, 0, 0], "r": 9, "h": 9, "hollow": true, "windows": "window", "trim": "trim"},
+        {"kind": "Cone", "at": [0, 10, 0], "r": 11, "h": 12, "block": "roof", "trim": "finial", "hollow": true},
+        {"kind": "Box", "at": [-1, 1, 7], "size": [3, 3, 4], "block": "air", "foot": false}
+      ]
+    },
+    {"id": "market_2", "at": [0, 0], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "tavern_3", "at": [-34, -26], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "barracks_4", "at": [48, -26], "keep": 15, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "barracks"}]},
+    {"id": "forge_5", "at": [0, 60], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "forge"}]}
+  ],
+  "textures": {
+    "wall": ["rubble", "#7a7568", "#524e44"],
+    "roof": ["shingle", "#54483e", "#3b322a"],
+    "paving": ["gravel", "#857d6a", "#605a4b"],
+    "house": ["plaster", "#cdbf9a", "#5a4a34"],
+    "base": ["rubble", "#68635a", "#47433c"],
+    "timber": "#3c2d1d",
+    "window": ["#5c5440", "#d2b05e"],
+    "banner": ["#5a2c6a", "#d8c26a"],
+    "motif": "raven",
+    "moss": 0.2
+  }
+}

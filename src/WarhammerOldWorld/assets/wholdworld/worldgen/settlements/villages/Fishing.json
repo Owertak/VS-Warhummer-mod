@@ -1,0 +1,28 @@
+{
+  "id": "Fishing",
+  "layoutType": "Village",
+  "radius": 66,
+  "baseHeight": 3,
+  "skirt": 34,
+  "ground": [{"shape": "Beyond", "mode": "Lower", "height": -5, "points": [[-90, -18], [90, -26]], "slope": 7, "rough": 7, "sea": true}],
+  "gates": [{"at": [0, 52], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 68], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 68], [0, 52], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-46, 4], [46, 4], [34, 40], [-34, 40]], "pattern": "Organic", "spacing": 20, "minFloors": 1, "maxFloors": 1, "density": 0.8}],
+  "harbours": [{"from": [-34, -14], "to": [34, -14], "water": "North", "cranes": 1, "piers": 3, "pierLength": 12, "anchors": 0, "depth": 5, "block": "timber"}],
+  "landmarks": [
+    {"id": "market_0", "at": [0, 4], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {
+      "id": "nets",
+      "at": [-26, 0],
+      "keep": 6,
+      "parts": [
+        {"kind": "Box", "at": [-5, 0, 0], "size": [1, 4, 1], "block": "timber"},
+        {"kind": "Box", "at": [0, 0, 0], "size": [1, 4, 1], "block": "timber"},
+        {"kind": "Box", "at": [5, 0, 0], "size": [1, 4, 1], "block": "timber"},
+        {"kind": "Line", "at": [-5, 4, 0], "to": [10, 0, 0], "block": "timber"},
+        {"kind": "Box", "at": [-4, 2, 0], "size": [9, 2, 1], "block": "hide", "foot": false}
+      ]
+    }
+  ]
+}

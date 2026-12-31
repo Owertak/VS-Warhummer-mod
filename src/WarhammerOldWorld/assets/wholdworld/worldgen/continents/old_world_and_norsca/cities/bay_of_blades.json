@@ -1,0 +1,136 @@
+{
+  "id": "bay_of_blades",
+  "layoutType": "FjordRaiderPort",
+  "radius": 168,
+  "baseHeight": 5,
+  "ground": [
+    {"shape": "Beyond", "mode": "Raise", "height": 58, "points": [[-150, -92], [200, -120]], "slope": 9, "rough": 12},
+    {"shape": "Beyond", "mode": "Raise", "height": 50, "points": [[200, 128], [-150, 96]], "slope": 9, "rough": 12},
+    {"shape": "Disc", "mode": "Raise", "height": 34, "at": [-140, 0], "radius": 30, "slope": 24, "rough": 9},
+    {"shape": "Polygon", "mode": "Lower", "height": -8, "points": [[78, -84], [200, -96], [200, 104], [74, 84], [56, 30], [62, -30]], "slope": 5, "rough": 4, "sea": true}
+  ],
+  "walls": [
+    {
+      "points": [[52, -78], [-40, -84], [-104, -56], [-118, 0], [-100, 60], [-36, 84], [48, 78]],
+      "height": 7,
+      "thick": 2,
+      "every": 30,
+      "towerRadius": 3,
+      "palisade": true,
+      "open": true,
+      "block": "timber"
+    }
+  ],
+  "gates": [{"at": [-117, 6], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-157, 6]}],
+  "streets": [
+    {"points": [[-157, 6], [-117, 6], [-70, 4], [-20, 2], [52, 0]], "width": 6},
+    {"points": [[-20, 2], [-24, -56], [30, -64]], "width": 4},
+    {"points": [[-20, 2], [-22, 54], [30, 62]], "width": 4}
+  ],
+  "squares": [{"at": [-14, 2], "radius": 13}],
+  "districts": [
+    {
+      "id": "raiders",
+      "points": [[46, -72], [-38, -78], [-98, -52], [-112, 0], [-94, 54], [-34, 78], [44, 72], [42, 0]],
+      "pattern": "Organic",
+      "spacing": 27,
+      "minFloors": 1,
+      "maxFloors": 1,
+      "density": 0.9
+    }
+  ],
+  "harbours": [{"from": [56, -66], "to": [56, 62], "water": "East", "cranes": 2, "piers": 6, "pierLength": 26, "anchors": 3, "depth": 7, "block": "timber", "warehouse": "longhouse"}],
+  "landmarks": [
+    {
+      "id": "jarl_mead_hall",
+      "at": [-52, -28],
+      "nameKey": "wholdworld:place-jarl-mead-hall",
+      "keep": 24,
+      "parts": [
+        {"kind": "Box", "at": [-10, 0, -20], "size": [21, 2, 41], "block": "base"},
+        {"kind": "House", "at": [-8, 2, -18], "size": [17, 37], "floors": 2, "id": "longhouse"},
+        {"kind": "Figure", "at": [0, 12, 21], "id": "dragon_head", "scale": 1, "block": "timber", "trim": "bone", "foot": false},
+        {"kind": "Figure", "at": [0, 12, -21], "id": "dragon_head", "scale": 1, "block": "timber", "trim": "bone", "dir": 2, "foot": false},
+        {"kind": "Box", "at": [-10, 2, -16], "size": [1, 13, 1], "block": "frost_log", "n": 6, "step": [0, 0, 6]},
+        {"kind": "Box", "at": [10, 2, -16], "size": [1, 13, 1], "block": "frost_log", "n": 6, "step": [0, 0, 6]},
+        {"kind": "Line", "at": [-10, 14, -16], "to": [10, 7, 0], "block": "frost_log"},
+        {"kind": "Line", "at": [-10, 14, -4], "to": [10, 7, 0], "block": "frost_log"},
+        {"kind": "Line", "at": [-10, 14, 8], "to": [10, 7, 0], "block": "frost_log"},
+        {"kind": "Line", "at": [-10, 14, 14], "to": [10, 7, 0], "block": "frost_log"},
+        {"kind": "Line", "at": [10, 14, -16], "to": [-10, 7, 0], "block": "frost_log"},
+        {"kind": "Line", "at": [10, 14, -4], "to": [-10, 7, 0], "block": "frost_log"},
+        {"kind": "Line", "at": [10, 14, 8], "to": [-10, 7, 0], "block": "frost_log"},
+        {"kind": "Line", "at": [10, 14, 14], "to": [-10, 7, 0], "block": "frost_log"},
+        {"kind": "Box", "at": [-6, 6, 19], "size": [1, 1, 1], "block": "shields", "dir": 2, "foot": false, "n": 5, "step": [3, 0, 0]},
+        {"kind": "Box", "at": [-4, 3, 21], "size": [1, 1, 1], "block": "fjord_brazier", "foot": false},
+        {"kind": "Box", "at": [4, 3, 21], "size": [1, 1, 1], "block": "fjord_brazier", "foot": false}
+      ]
+    },
+    {
+      "id": "drakkar_yards",
+      "at": [30, 46],
+      "nameKey": "wholdworld:place-drakkar-yards",
+      "keep": 18,
+      "parts": [
+        {"kind": "Prefab", "at": [-6, 0, 0], "id": "longship"},
+        {"kind": "Box", "at": [-12, 0, -10], "size": [1, 9, 1], "block": "timber"},
+        {"kind": "Box", "at": [-12, 0, 0], "size": [1, 9, 1], "block": "timber"},
+        {"kind": "Box", "at": [-12, 0, 10], "size": [1, 9, 1], "block": "timber"},
+        {"kind": "Box", "at": [0, 0, -10], "size": [1, 9, 1], "block": "timber"},
+        {"kind": "Box", "at": [0, 0, 0], "size": [1, 9, 1], "block": "timber"},
+        {"kind": "Box", "at": [0, 0, 10], "size": [1, 9, 1], "block": "timber"},
+        {"kind": "Gable", "at": [-13, 10, -12], "size": [14, 25], "block": "planks"},
+        {"kind": "Prefab", "at": [8, 0, 0], "id": "wrecked_ship"}
+      ]
+    },
+    {
+      "id": "signal_fires",
+      "at": [70, -104],
+      "nameKey": "wholdworld:place-signal-fires",
+      "parts": [
+        {"kind": "Tower", "at": [0, 0, 0], "r": 3, "h": 5, "block": "wall"},
+        {"kind": "Box", "at": [0, 6, 0], "size": [1, 1, 1], "block": "fjord_brazier", "foot": false, "n": 5, "around": 2},
+        {"kind": "Box", "at": [0, 6, 0], "size": [1, 1, 1], "block": "flame", "foot": false}
+      ]
+    },
+    {
+      "id": "signal_fires_south",
+      "at": [72, 116],
+      "parts": [
+        {"kind": "Tower", "at": [0, 0, 0], "r": 3, "h": 5, "block": "wall"},
+        {"kind": "Box", "at": [0, 6, 0], "size": [1, 1, 1], "block": "fjord_brazier", "foot": false, "n": 5, "around": 2},
+        {"kind": "Box", "at": [0, 6, 0], "size": [1, 1, 1], "block": "flame", "foot": false}
+      ]
+    },
+    {
+      "id": "raven_totem",
+      "at": [40, -4],
+      "nameKey": "wholdworld:place-raven-totem",
+      "keep": 5,
+      "parts": [
+        {"kind": "Box", "at": [-1, 0, -1], "size": [3, 13, 3], "block": "wall"},
+        {"kind": "Figure", "at": [0, 14, 0], "id": "waystone", "scale": 2, "block": "wall", "trim": "bone", "foot": false},
+        {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "bones", "foot": false, "n": 4, "around": 3}
+      ]
+    },
+    {"id": "moored_96", "at": [96, -52], "dir": 1, "y": -5, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "longship"}]},
+    {"id": "moored_110", "at": [110, 34], "dir": 1, "y": -5, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "longship"}]},
+    {"id": "moored_128", "at": [128, -14], "dir": 1, "y": -5, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "longship"}]},
+    {"id": "campfire_8", "at": [-14, 0], "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "campfire"}]},
+    {"id": "totem_ring_9", "at": [-70, 40], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "totem_ring"}]},
+    {"id": "hunters_10", "at": [-60, -66], "keep": 13, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "hunters"}]},
+    {"id": "tavern_11", "at": [8, -44], "keep": 10, "dir": 2, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]}
+  ],
+  "textures": {
+    "wall": ["basalt", "#4b5158", "#2f343a"],
+    "roof": ["planks", "#6a5642", "#4a3b2d"],
+    "paving": ["gravel", "#7d8288", "#5b6066"],
+    "house": ["log", "#6e5a45", "#4a3a2b"],
+    "base": ["basalt", "#42474e", "#2a2e33"],
+    "timber": "#4c3828",
+    "window": ["#2b2b2e", "#ff9b45"],
+    "banner": ["#8f1f1f", "#e7dfcb"],
+    "motif": "axe",
+    "snow": 0.7
+  }
+}

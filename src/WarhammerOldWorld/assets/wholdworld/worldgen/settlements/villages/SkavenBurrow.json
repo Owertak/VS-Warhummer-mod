@@ -1,0 +1,17 @@
+{
+  "id": "SkavenBurrow",
+  "layoutType": "Village",
+  "radius": 54,
+  "skirt": 34,
+  "ground": [{"shape": "Disc", "mode": "Lower", "height": -4, "at": [0, -10], "radius": 14, "slope": 7, "rough": 6}],
+  "gates": [{"at": [0, 40], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 56], "width": 3, "style": "gate_low"}],
+  "streets": [{"points": [[0, 56], [0, 40], [0, 0]], "width": 4}],
+  "squares": [{"at": [0, 0], "radius": 7}],
+  "districts": [{"id": "homes", "points": [[-38, 2], [-8, 10], [-10, 36], [-32, 32]], "pattern": "Organic", "spacing": 15, "minFloors": 1, "maxFloors": 2, "density": 0.8}],
+  "landmarks": [
+    {"id": "skaven_burrow_0", "at": [0, -10], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "skaven_burrow"}]},
+    {"id": "skaven_tower_1", "at": [-28, -14], "keep": 7, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "skaven_tower"}]},
+    {"id": "skaven_burrow_2", "at": [26, 6], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "skaven_burrow"}]},
+    {"id": "skaven_tower_3", "at": [24, -26], "keep": 7, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "skaven_tower"}]}
+  ]
+}

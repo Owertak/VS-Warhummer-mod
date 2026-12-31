@@ -1,0 +1,67 @@
+{
+  "id": "grunburg",
+  "layoutType": "RiverCrossing",
+  "radius": 122,
+  "baseHeight": 4,
+  "walls": [{"points": [[-70, -84], [0, -98], [72, -76], [98, -10], [80, 66], [10, 96], [-66, 84]], "height": 8, "thick": 3, "square": true, "open": true, "every": 32}],
+  "gates": [
+    {"at": [96, -14], "side": "East", "nameKey": "wholdworld:gate-east", "road": [122, -14]},
+    {"at": [14, 96], "side": "South", "nameKey": "wholdworld:gate-south", "road": [14, 122]},
+    {"at": [-4, -98], "side": "North", "nameKey": "wholdworld:gate-north", "road": [-4, -124]}
+  ],
+  "streets": [
+    {"points": [[122, -14], [96, -14], [50, -6], [0, 0], [-72, 0]], "width": 5},
+    {"points": [[14, 122], [14, 96], [8, 50], [0, 0]], "width": 5},
+    {"points": [[-4, -124], [-4, -98], [-6, -50], [0, 0]], "width": 5},
+    {"points": [[-72, 0], [-118, 0]], "width": 5}
+  ],
+  "squares": [{"at": [0, 0], "radius": 14}],
+  "districts": [
+    {
+      "id": "town",
+      "points": [[-66, -78], [0, -92], [68, -72], [92, -10], [76, 62], [10, 90], [-62, 78]],
+      "pattern": "Organic",
+      "spacing": 23,
+      "minFloors": 1,
+      "maxFloors": 3
+    }
+  ],
+  "harbours": [{"from": [-78, -64], "to": [-78, 60], "water": "West", "cranes": 2, "piers": 3, "pierLength": 8, "depth": 8}],
+  "landmarks": [
+    {
+      "id": "barge_yard",
+      "at": [-52, 44],
+      "nameKey": "wholdworld:place-barge-yard",
+      "keep": 14,
+      "parts": [
+        {"kind": "Prefab", "at": [0, 0, 0], "id": "wrecked_ship", "dir": 1},
+        {"kind": "Box", "at": [-13, 0, -6], "size": [1, 9, 1], "block": "timber", "n": 5, "step": [6, 0, 0]},
+        {"kind": "Box", "at": [-13, 0, 6], "size": [1, 9, 1], "block": "timber", "n": 5, "step": [6, 0, 0]},
+        {"kind": "Gable", "at": [13, 9, -6], "size": [13, 27], "pitch": 1, "block": "roof", "dir": 1}
+      ]
+    },
+    {
+      "id": "great_watermills",
+      "at": [-54, -44],
+      "nameKey": "wholdworld:place-great-watermills",
+      "keep": 15,
+      "parts": [{"kind": "Prefab", "at": [-6, 0, -8], "id": "watermill"}, {"kind": "Prefab", "at": [-6, 0, 9], "id": "watermill"}]
+    },
+    {"id": "market_2", "at": [0, 0], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "tavern_3", "at": [24, 24], "keep": 10, "dir": 3, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "barracks_4", "at": [44, -44], "keep": 15, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "barracks"}]},
+    {"id": "chapel_5", "at": [40, 44], "keep": 12, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "chapel"}]},
+    {"id": "forge_6", "at": [-24, -28], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "forge"}]}
+  ],
+  "textures": {
+    "wall": ["rubble", "#a39a86", "#756d5c"],
+    "roof": ["tile", "#7d4a33", "#5c3525"],
+    "paving": ["cobble", "#998c70", "#71674f"],
+    "house": ["plaster", "#e6dcc0", "#a88c5e"],
+    "base": ["rubble", "#857d6b", "#5d5748"],
+    "timber": "#6b4526",
+    "window": ["#8a7040", "#a9c4b4"],
+    "banner": ["#a32a2a", "#efe6d0"],
+    "motif": "mill"
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "id": "marienburg",
+  "layoutType": "CanalDelta",
+  "radius": 172,
+  "baseHeight": 3,
+  "house": "stepped_gable",
+  "ground": [
+    {
+      "shape": "Line",
+      "mode": "Lower",
+      "height": -6,
+      "points": [[-120, -90], [-50, -84], [20, -100], [90, -84], [150, -110], [200, -112]],
+      "width": 15,
+      "slope": 1,
+      "sea": true
+    },
+    {
+      "shape": "Line",
+      "mode": "Lower",
+      "height": -6,
+      "points": [[-120, -22], [-40, -30], [30, -14], [100, -26], [150, -30], [152, -110]],
+      "width": 15,
+      "slope": 1,
+      "sea": true
+    },
+    {"shape": "Line", "mode": "Lower", "height": -6, "points": [[-120, 48], [-46, 40], [24, 54], [104, 40], [150, -30]], "width": 15, "slope": 1, "sea": true},
+    {"shape": "Line", "mode": "Lower", "height": -6, "points": [[-120, 118], [-30, 112], [50, 124], [110, 100], [104, 40]], "width": 14, "slope": 1, "sea": true},
+    {
+      "shape": "Line",
+      "mode": "Lower",
+      "height": -6,
+      "points": [[-44, -160], [-50, -84], [-40, -30], [-46, 40], [-30, 112], [-36, 170]],
+      "width": 13,
+      "slope": 1,
+      "sea": true
+    },
+    {"shape": "Line", "mode": "Lower", "height": -6, "points": [[34, -100], [30, -14], [24, 54], [50, 124]], "width": 13, "slope": 1, "sea": true},
+    {"shape": "Rect", "mode": "Lower", "height": -7, "at": [-92, 84], "half": [24, 20], "sea": true},
+    {"shape": "Disc", "mode": "Set", "height": 3, "at": [-146, 96], "radius": 20, "slope": 2, "sea": true}
+  ],
+  "walls": [
+    {
+      "points": [[-60, -150], [20, -158], [100, -146], [156, -96], [168, -20], [156, 60], [112, 124], [40, 156], [-60, 150]],
+      "height": 9,
+      "thick": 3,
+      "every": 38,
+      "towerRadius": 4,
+      "towerRise": 6,
+      "open": true
+    }
+  ],
+  "gates": [
+    {"at": [168, 6], "side": "East", "nameKey": "wholdworld:gate-east", "road": [194, 6]},
+    {"at": [62, -152], "side": "North", "nameKey": "wholdworld:gate-north", "road": [62, -178]},
+    {"at": [74, 142], "side": "South", "nameKey": "wholdworld:gate-south", "road": [74, 168]}
+  ],
+  "streets": [
+    {"points": [[194, 6], [168, 6], [120, 8], [66, 12], [-6, 8], [-80, 14]], "width": 6},
+    {"points": [[62, -178], [62, -152], [62, -120], [64, -56], [66, 12], [66, 80], [74, 140]], "width": 5},
+    {"points": [[74, 168], [74, 142], [72, 110]], "width": 5},
+    {"points": [[-6, -140], [-8, -56], [-6, 8], [-8, 82], [-4, 140]], "width": 5},
+    {"points": [[-84, -120], [-84, -56], [-80, 14], [-82, 52]], "width": 5},
+    {"points": [[120, -64], [120, 8], [128, 64]], "width": 4},
+    {"points": [[-84, -56], [-8, -56], [64, -56], [120, -64]], "width": 4},
+    {"points": [[-60, 84], [-8, 82], [66, 80], [128, 64]], "width": 4},
+    {"points": [[-80, 14], [-82, 60], [-106, 98], [-146, 98]], "width": 5}
+  ],
+  "squares": [{"at": [-6, 12], "radius": 14}, {"at": [-6, -120], "radius": 9}],
+  "districts": [
+    {
+      "id": "isle_1",
+      "points": [[-110, -140], [-54, -140], [-54, -96], [-110, -96]],
+      "pattern": "Grid",
+      "spacing": 19,
+      "minFloors": 2,
+      "maxFloors": 4,
+      "density": 0.98,
+      "angle": -6
+    },
+    {
+      "id": "isle_2",
+      "points": [[-42, -150], [26, -150], [26, -96], [-42, -96]],
+      "pattern": "Grid",
+      "spacing": 21,
+      "minFloors": 2,
+      "maxFloors": 4,
+      "density": 0.98,
+      "angle": 1
+    },
+    {
+      "id": "isle_3",
+      "points": [[42, -142], [104, -142], [104, -94], [42, -94]],
+      "pattern": "Grid",
+      "spacing": 23,
+      "minFloors": 2,
+      "maxFloors": 4,
+      "density": 0.98,
+      "house": "merchant_house",
+      "angle": -4
+    },
+    {
+      "id": "isle_4",
+      "points": [[-110, -74], [-56, -74], [-56, -36], [-110, -36]],
+      "pattern": "Grid",
+      "spacing": 25,
+      "minFloors": 2,
+      "maxFloors": 4,
+      "density": 0.98,
+      "angle": 3
+    },
+    {
+      "id": "isle_5",
+      "points": [[-32, -76], [24, -76], [24, -36], [-32, -36]],
+      "pattern": "Grid",
+      "spacing": 19,
+      "minFloors": 2,
+      "maxFloors": 4,
+      "density": 0.98,
+      "angle": -2
+    },
+    {
+      "id": "isle_6",
+      "points": [[42, -76], [138, -76], [138, -36], [42, -36]],
+      "pattern": "Grid",
+      "spacing": 21,
+      "minFloors": 2,
+      "maxFloors": 4,
+      "density": 0.98,
+      "angle": 5
+    },
+    {
+      "id": "isle_7",
+      "points": [[-110, -12], [-52, -12], [-52, 34], [-110, 34]],
+      "pattern": "Grid",
+      "spacing": 23,
+      "minFloors": 2,
+      "maxFloors": 4,
+      "density": 0.98,
+      "angle": 0
+    },
+    {
+      "id": "isle_8",
+      "points": [[-32, -18], [18, -18], [18, 40], [-32, 40]],
+      "pattern": "Grid",
+      "spacing": 25,
+      "minFloors": 2,
+      "maxFloors": 4,
+      "density": 0.98,
+      "house": "merchant_house",
+      "angle": -5
+    },
+    {"id": "isle_9", "points": [[38, -6], [144, -6], [144, 32], [38, 32]], "pattern": "Grid", "spacing": 19, "minFloors": 2, "maxFloors": 4, "density": 0.98, "angle": 2},
+    {
+      "id": "isle_10",
+      "points": [[-34, 54], [18, 54], [18, 104], [-34, 104]],
+      "pattern": "Grid",
+      "spacing": 21,
+      "minFloors": 2,
+      "maxFloors": 4,
+      "density": 0.98,
+      "angle": -3
+    },
+    {"id": "isle_11", "points": [[38, 56], [96, 56], [96, 112], [38, 112]], "pattern": "Grid", "spacing": 23, "minFloors": 2, "maxFloors": 4, "density": 0.98, "angle": 4},
+    {
+      "id": "isle_12",
+      "points": [[112, 52], [146, 52], [146, 96], [112, 96]],
+      "pattern": "Grid",
+      "spacing": 25,
+      "minFloors": 2,
+      "maxFloors": 4,
+      "density": 0.98,
+      "angle": -1
+    },
+    {
+      "id": "isle_13",
+      "points": [[-24, 122], [60, 122], [60, 148], [-24, 148]],
+      "pattern": "Grid",
+      "spacing": 19,
+      "minFloors": 2,
+      "maxFloors": 4,
+      "density": 0.98,
+      "house": "merchant_house",
+      "angle": -6
+    }
+  ],
+  "harbours": [
+    {"from": [-113, -74], "to": [-113, 34], "water": "West", "cranes": 5, "piers": 4, "pierLength": 12, "anchors": 2, "depth": 9},
+    {"from": [-68, 66], "to": [-68, 102], "water": "West", "cranes": 2, "piers": 2, "pierLength": 9, "anchors": 1, "depth": 5}
+  ],
+  "landmarks": [
+    {
+      "id": "sea_bastion",
+      "at": [-146, 98],
+      "nameKey": "wholdworld:place-sea-bastion",
+      "keep": 17,
+      "parts": [
+        {"kind": "Tower", "at": [0, 0, 0], "r": 15, "h": 13, "hollow": true, "thick": 3, "floors": 2, "crenel": true, "windows": "loophole"},
+        {"kind": "Tower", "at": [0, 0, 0], "r": 6, "h": 27, "block": "wall", "trim": "trim", "hollow": true, "floors": 4, "windows": "window", "crenel": true},
+        {"kind": "Box", "at": [0, 14, 0], "size": [1, 1, 1], "block": "cannon", "foot": false, "n": 10, "around": 13},
+        {"kind": "Box", "at": [0, 29, 0], "size": [1, 1, 1], "block": "flame", "foot": false},
+        {"kind": "Box", "at": [-2, 9, 16], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false, "n": 3, "step": [2, 0, 0]}
+      ]
+    },
+    {
+      "id": "chain_towers",
+      "at": [-114, 60],
+      "nameKey": "wholdworld:place-chain-towers",
+      "keep": 6,
+      "parts": [
+        {"kind": "Tower", "at": [0, 0, 0], "r": 4, "h": 20, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "window", "crenel": true},
+        {"kind": "Cone", "at": [0, 22, 0], "r": 5, "h": 9, "block": "roof", "trim": "finial"},
+        {"kind": "Line", "at": [-4, 5, 0], "to": [-26, -3, 24], "block": "iron", "arc": -1}
+      ]
+    },
+    {
+      "id": "great_harbour",
+      "at": [-100, -20],
+      "nameKey": "wholdworld:place-great-harbour",
+      "keep": 13,
+      "parts": [
+        {"kind": "Box", "at": [-1, 0, -8], "size": [11, 13, 17], "block": "wall", "hollow": true, "floors": 3, "windows": "window", "trim": "trim", "door": "x"},
+        {"kind": "Gable", "at": [-1, 14, -8], "size": [11, 17], "pitch": 2, "block": "roof", "trim": "trim"},
+        {"kind": "Prefab", "at": [-6, 0, -14], "id": "lighthouse"}
+      ]
+    },
+    {
+      "id": "temple_of_manann",
+      "at": [-6, -122],
+      "nameKey": "wholdworld:place-temple-of-manann",
+      "keep": 18,
+      "parts": [
+        {"kind": "Box", "at": [-7, 0, -12], "size": [15, 14, 25], "block": "wall", "hollow": true, "floors": 1, "windows": "gothic", "trim": "trim", "door": "x"},
+        {"kind": "Gable", "at": [-7, 15, -12], "size": [15, 25], "pitch": 2, "block": "copper", "trim": "spike"},
+        {"kind": "Box", "at": [-9, 0, -10], "size": [1, 12, 2], "block": "trim", "n": 4, "step": [0, 0, 6]},
+        {"kind": "Box", "at": [8, 0, -10], "size": [1, 12, 2], "block": "trim", "n": 4, "step": [0, 0, 6]},
+        {"kind": "Box", "at": [-4, 0, -19], "size": [9, 30, 9], "block": "wall", "hollow": true, "floors": 5, "windows": "window", "every": 4, "trim": "trim"},
+        {"kind": "Box", "at": [-5, 30, -20], "size": [11, 1, 11], "block": "trim", "crenel": true, "foot": false},
+        {"kind": "Pyramid", "at": [-5, 32, -20], "size": [11, 11], "h": 14, "block": "copper", "trim": "finial"},
+        {"kind": "Figure", "at": [0, 0, 20], "id": "great_gun", "scale": 1, "block": "brass", "trim": "copper"}
+      ]
+    },
+    {
+      "id": "new_palace",
+      "at": [92, 12],
+      "nameKey": "wholdworld:place-new-palace",
+      "keep": 17,
+      "parts": [
+        {"kind": "Box", "at": [-12, 0, -7], "size": [25, 14, 15], "block": "marble", "hollow": true, "floors": 3, "windows": "window", "trim": "trim", "door": "x"},
+        {"kind": "Gable", "at": [12, 15, -7], "size": [15, 25], "pitch": 1, "block": "copper", "dir": 1},
+        {
+          "kind": "Tower",
+          "at": [0, 15, 0],
+          "r": 4,
+          "h": 10,
+          "block": "marble",
+          "trim": "trim",
+          "hollow": true,
+          "floors": 1,
+          "windows": "window",
+          "crenel": true,
+          "foot": false
+        },
+        {"kind": "Dome", "at": [0, 26, 0], "r": 5, "h": 6, "block": "gold", "trim": "finial"},
+        {"kind": "Box", "at": [-10, 1, 9], "size": [1, 1, 1], "block": "column", "foot": false, "n": 6, "step": [4, 0, 0]}
+      ]
+    },
+    {
+      "id": "elf_quarter_gate",
+      "at": [128, -58],
+      "nameKey": "wholdworld:place-elf-quarter-gate",
+      "keep": 9,
+      "parts": [
+        {"kind": "Prefab", "at": [0, 0, 0], "id": "gate_elf"},
+        {"kind": "Tower", "at": [8, 0, -6], "r": 3, "h": 24, "block": "marble", "trim": "trim", "hollow": true, "floors": 4, "windows": "window", "crenel": true},
+        {"kind": "Cone", "at": [8, 26, -6], "r": 4, "h": 14, "block": "dome", "trim": "finial"}
+      ]
+    },
+    {"id": "market_6", "at": [-6, 12], "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "tavern_7", "at": [-28, 2], "keep": 9, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "barracks_8", "at": [62, 90], "keep": 14, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "barracks"}]},
+    {"id": "windmill_9", "at": [132, -10], "keep": 7, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "windmill"}]},
+    {"id": "windmill_10", "at": [-88, -118], "keep": 7, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "windmill"}]}
+  ],
+  "textures": {
+    "wall": ["brick", "#b98a4e", "#8f6a3a"],
+    "roof": ["tile", "#b5573a", "#8e3f2a"],
+    "paving": ["slab", "#8d9296", "#6f7478"],
+    "house": ["plaster", "#d8b45e", "#3f8d8a"],
+    "base": ["ashlar", "#9a9a92", "#767670"],
+    "timber": "#3b3f44",
+    "window": ["#e8e4da", "#6fb0c4"],
+    "banner": ["#24478f", "#f0ead8"],
+    "motif": "trident",
+    "gold": 0.15
+  }
+}
