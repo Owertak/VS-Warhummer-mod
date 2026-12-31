@@ -380,7 +380,10 @@ def validate_world(assets: Path, documents: dict, codes: set[str], lang: dict[st
     if not (worldgen / "continents").is_dir():
         return 0
     world = World(worldgen, documents, codes, lang)
-    for _, function in CHECKS:
-        for path, message in function(world):
-            report.error(path, message)
+    for label, function in CHECKS:
+        try:
+            for path, message in function(world):
+                report.error(path, message)
+        except KeyError as missing:
+            report.error(worldgen, f"у якомусь записі немає обов'язкового поля {missing} (перевірка «{label}»)")
     return len(CHECKS)

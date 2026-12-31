@@ -16,6 +16,7 @@
 | `src/WarhammerOldWorld/<Модуль>/Domain/` | чиста логіка без `Vintagestory.*`, її компілюють тести |
 | `src/WarhammerOldWorld/<Модуль>/Systems`, `Items`, `Blocks`, `Client`, `Network` | зв'язок із рушієм |
 | `src/WarhammerOldWorld/data/*.json` | таблиці: зброя, контракти, таверни, держави, судна, супутники |
+| `src/WarhammerOldWorld/assets/wholdworld/worldgen/` | карта, міста, села, будівлі й дороги як JSON і PNG. Як додавати: `docs/ANTIGRAVITY_HANDOFF.md` |
 | `src/WarhammerOldWorld/assets/wholdworld/` | предмети, блоки, рецепти, патчі, мови, згенеровані моделі й текстури |
 | `tests/WarhammerOldWorld.Tests/` | xUnit |
 | `tests/tools/` | тести самого валідатора |
@@ -31,15 +32,19 @@ Windows, PowerShell (на Linux `export VINTAGE_STORY=/шлях/до/гри`):
 ```powershell
 $env:VINTAGE_STORY = "$env:APPDATA\Vintagestory"   # папка, де лежить VintagestoryAPI.dll
 
+python -m pip install numpy scipy Pillow           # один раз, для карт, текстур 32x32 і прев'ю
 python tools/generate_shapes.py
 python tools/generate_textures.py
+python tools/generate_previews.py                  # docs/previews; можна назвати один аркуш: textures, architecture, relief, cities
 python tools/validate_assets.py                    # має бути 0 localization defects
 python -m unittest discover -s tests/tools
 dotnet test WarhammerOldWorld.sln
 dotnet build WarhammerOldWorld.sln -c Release
 python tools/build_mods.py                         # dist/Mods/wholdworld_<версія>.zip
-python tools/colab_smoke_test.py                   # Linux або Colab: справжній сервер, три таверни, /wh_selftest
+python tools/colab_smoke_test.py                   # Linux або Colab: справжній сервер, карта, місто, три таверни, /wh_selftest
 ```
+
+`python tools/generate_oldworld_maps.py` перемальовує карти висот, води й біомів (кілька хвилин). Потрібен лише після зміни берегів, гір чи провінцій в `atlas.json`.
 
 Поки правите, запускайте лише потрібний тест: `dotnet test tests/WarhammerOldWorld.Tests --filter ContractTests`. Повний прогін один раз наприкінці.
 

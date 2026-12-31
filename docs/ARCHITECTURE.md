@@ -16,7 +16,9 @@
 
 | Папка | Стан | Вміст |
 | --- | --- | --- |
-| `Core` | працює | карта на 20 місць, 8 зон, фракції, репутація, Порча, типи шкоди, оглушення, `VisualIdentity`, команди, `/wh_selftest` |
+| `Core/OldWorldMap` | працює | атлас, рельєф, річки, породи, клімат, генерація землі |
+| `Core/Settlements` | працює | креслення міст і сіл, дороги, варп-тунелі, побудова, вказівники |
+| `Core` | працює | прив'язка карти до світу, 8 зон, фракції, репутація, Порча, типи шкоди, оглушення, `VisualIdentity`, команди, `/wh_selftest` |
 | `Factions/Empire` | працює | порохова зброя, куля, шум пострілу, талісман Сігмара |
 | `Factions/Sylvania` | каркас | фракція, фіал проклятої крові |
 | `Contracts` | працює | контракти, дошка, вікно, мережа |
@@ -44,6 +46,27 @@
 | `companions.json` | `CompanionRegistry` | супутники |
 
 Поле, чия назва закінчується на `Key`, містить ключ локалізації, і `validate_assets.py` перевіряє його в обох мовах.
+
+## Карта Старого Світу
+
+```text
+continents_registry.json → manifest.json → atlas.json + три PNG + cities/*.json
+                                   ↓
+WarhammerWorld → ContinentRealm (по одному на увімкнений континент)
+   ├─ OldWorldTerrainEngine   висота в точці: растр + хребти, перевали, скелі, русла, майданчики міст
+   ├─ OldWorldHydrologyEngine русла, озера, болота
+   ├─ OldWorldStrataMapper    породи провінції
+   ├─ OldWorldClimateProvider температура, дощ, ліс, туман, Порча
+   └─ SettlementEngine        міста й села, RoadNetworkGenerator, WarpTunnels, ChunkBlueprintStamper
+```
+
+- Усе це `Domain/`: чисті функції від координат і розміру карти. Один світ завжди однаковий, чанки створюються в будь-якому порядку. З рушієм гри їх зв'язують лише `OldWorldWorldgen` і `SettlementWorldgen`.
+- Розмір обирає гравець під час створення світу, налаштування `wholdworldMapSize`: `compact` 12 000 блоків, `campaign` 24 000, `grand` 40 000, `off` без карти. Стиль гри «Старий Світ» ставить `campaign` і вимикає споруди з лору гри. Вибір зберігається у світі й більше не змінюється. Світи без цього запису лишаються зі звичайною землею.
+- Місця в `atlas.json` записано частками карти, тому вони однакові на всіх розмірах. Ширина річок, доріг і міст завжди в блоках.
+- `SettlementBuilder` креслить поселення в `BlockCanvas` з ролями матеріалів. `MaterialSet` перекладає роль на блок: стиль культури, потім місто, потім сторона. `ChunkBlueprintStamper` вирізає з креслення рівно один чанк.
+- Рівні `tier1`–`tier3` це той самий план: деталі з більшим `tier` з'являються пізніше.
+- `SettlementAnchor` це точки для інших систем: `ContractBoard`, `ShipyardAnchor`, `Signpost`.
+- Дані описано в `ANTIGRAVITY_HANDOFF.md`, а помилки в них ловить `tools/validate_world.py`, який запускає `validate_assets.py`.
 
 ## VisualIdentity: як держави виглядають по-різному
 
@@ -74,6 +97,8 @@
 ## Гармати
 
 `EntityFieldGun` тримає стадію (`Empty → Powder → Ready`) і кут ствола у `WatchedAttributes`, усе вирішує сервер. `EntityArtilleryShot` рахує політ сам через `ShotFlight`, без фізики гри: вона гальмує снаряди, і наведення за `GunLaying` не збігалося б із влучанням. Блоків снаряди не руйнують.
+
+`BlockGarrisonGun` це гармата на мурах міста. Поки її не чіпають, вона звичайний блок і нічого не коштує серверу. Права кнопка прибирає блок і викликає `EntityFieldGun.Spawn`.
 
 ## Зброярня
 
@@ -113,9 +138,10 @@
 | Торгівля | дані гравця, `wholdworld:trade_ledger` | канал `wholdworld-armoury` |
 | Гармата | `WatchedAttributes` сутності, `wholdworld:load_stage`, `wholdworld:barrel_elevation` | автоматична |
 | Центр карти | збереження світу, `wholdworld:map_center` | лише сервер |
+| Розмір карти | збереження світу, `wholdworld:map_size` | лише сервер |
 | Місця таверн | збереження світу, `wholdworld:tavern_sites` | лише сервер |
 
-Центр карти фіксується під час першого запуску світу. Зміна `WorldScale` у вже створеному світі зсуне провінції.
+Центр карти фіксується під час першого запуску світу. `WorldScale` діє лише у світах без карти Старого Світу: там він розсуває провінції.
 
 ## Налаштування й команди
 
@@ -126,6 +152,8 @@
 | `/wh_where`, `/wh_renown` | усі гравці |
 | `/wh_corruption`, `/wh_rep` | перегляд усі, зміна з привілеєм `controlserver` |
 | `/wh_spawn_tavern [reikland\|nuln\|middenland]` | `controlserver` або консоль сервера |
+| `/wh_atlas [провінція\|місто]` | усі гравці |
+| `/wh_spawn_settlement <код> [tier1\|tier2\|tier3]` | `controlserver` або консоль сервера |
 | `/wh_selftest` | `controlserver` або консоль сервера |
 
 Команда на сервері відповідає через `Lang.GetL` з мовою гравця. `Lang.Get` на сервері дав би всім мову сервера.
@@ -140,6 +168,7 @@
 ```text
 python tools/generate_shapes.py
 python tools/generate_textures.py
+python tools/generate_previews.py
 python tools/validate_assets.py
 python -m unittest discover -s tests/tools
 dotnet test WarhammerOldWorld.sln

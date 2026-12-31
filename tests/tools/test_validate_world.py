@@ -54,6 +54,12 @@ class WorldValidatorTest(unittest.TestCase):
         messages = [m for _, m in CHECKS[label](world)]
         self.assertTrue(any(fragment in m for m in messages), f"немає '{fragment}' серед {messages[:5]}")
 
+    def test_missing_field_is_reported_instead_of_crashing(self):
+        del self.village()["styleId"]
+        report = validate_assets.Report(ROOT)
+        validate_world.validate_world(ASSETS, self.docs, self.codes, self.lang, report)
+        self.assertTrue(any("styleId" in e for e in report.errors), report.errors)
+
     def test_real_world_passes_every_check(self):
         world = validate_world.World(ASSETS / "worldgen", self.docs, self.codes, self.lang)
         self.assertEqual({}, {label: found for label, f in CHECKS.items() if (found := list(f(world)))})
