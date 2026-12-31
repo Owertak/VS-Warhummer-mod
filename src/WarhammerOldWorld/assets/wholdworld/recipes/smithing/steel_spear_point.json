@@ -1,0 +1,7 @@
+{
+  "ingredient": { "type": "item", "code": "game:ingot-steel" },
+  "pattern": [["____##_____", "###########", "____##_____"], ["____##_____", "###########", "____##_____"]],
+  "name": "wholdworld:steel_spear_point",
+  "code": "wholdworld:steel_spear_point",
+  "output": { "type": "item", "code": "wholdworld:steel_spear_point", "quantity": 1 }
+}

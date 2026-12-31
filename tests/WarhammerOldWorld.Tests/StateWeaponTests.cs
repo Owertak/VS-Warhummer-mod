@@ -21,10 +21,14 @@ public class StateWeaponTests
     [Fact]
     public void Each_weapon_has_its_own_role()
     {
-        Assert.Equal("reikland_greatsword", Assert.Single(StateWeaponRegistry.All, w => w.SweepRadius > 0).Code);
+        Assert.Equal("reikland_greatsword", StateWeaponRegistry.All.Where(IsImperial).MaxBy(w => w.SweepDamageShare)!.Code);
         Assert.Equal("middenland_ulric_axe", StateWeaponRegistry.All.MaxBy(w => w.StaggerBonus)!.Code);
-        Assert.Equal("sylvania_vampire_blade", Assert.Single(StateWeaponRegistry.All, w => w.CorruptionPerMinute > 0).Code);
+        Assert.True(StateWeaponRegistry.Get("sylvania_vampire_blade").CorruptionPerMinute > 0);
+        Assert.DoesNotContain(StateWeaponRegistry.All.Where(IsImperial), w => w.CorruptionPerMinute > 0);
+        Assert.DoesNotContain(StateWeaponRegistry.All.Where(IsImperial), w => w.DamageType == WarhammerDamageType.Unholy);
     }
+
+    private static bool IsImperial(StateWeaponSpec weapon) => weapon.StateId.StartsWith("empire_", StringComparison.Ordinal);
 
     [Fact]
     public void Silver_rapier_beats_undead_but_not_the_living()

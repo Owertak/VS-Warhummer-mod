@@ -1,0 +1,15 @@
+{
+  "code": "flying_grenade",
+  "class": "EntityArtilleryShot",
+  "tags": ["inanimate", "projectile"],
+  "attributes": { "isProjectile": true },
+  "hitboxSize": { "x": 0.3, "y": 0.3 },
+  "client": {
+    "size": 1,
+    "renderer": "Shape",
+    "shape": { "base": "entity/flying_grenade", "rotateY": 180 },
+    "behaviors": [{"code": "interpolateposition"}]
+  },
+  "server": { "behaviors": [{"code": "entitystatetags"}] },
+  "sounds": {}
+}

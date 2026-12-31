@@ -1,0 +1,7 @@
+{
+  "ingredient": { "type": "item", "code": "game:ingot-iron" },
+  "pattern": [["_##_", "####", "####", "_##_"], ["####", "####", "####", "####"], ["_##_", "####", "####", "_##_"]],
+  "name": "wholdworld:cannonball",
+  "code": "wholdworld:cannonball",
+  "output": { "type": "item", "code": "wholdworld:cannonball", "quantity": 1 }
+}

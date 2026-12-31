@@ -163,6 +163,27 @@ class ValidatorTest(unittest.TestCase):
             "output": {"type": "item", "code": "wholdworld:sword"}})
         self.assert_error("не збігається з інгредієнтами")
 
+    def write_smithing(self, *layers):
+        self.write(self.assets / "recipes" / "smithing" / "a.json", {
+            "ingredient": {"type": "item", "code": "game:ingot-iron"}, "pattern": list(layers),
+            "output": {"type": "item", "code": "wholdworld:sword"}})
+
+    def test_smithing_recipe_with_equal_layers_is_valid(self):
+        self.write_smithing(["##", "#_"], ["##", "__"])
+        self.assertEqual([], validate_assets.validate(self.root)[0])
+
+    def test_smithing_layers_must_have_the_same_size(self):
+        self.write_smithing(["##", "##"], ["###", "###"])
+        self.assert_error("шари рецепта мають бути однаковими")
+
+    def test_smithing_recipe_is_at_most_six_layers_high(self):
+        self.write_smithing(*[["#"]] * 7)
+        self.assert_error("вміщатися по висоті")
+
+    def test_data_table_with_unknown_item(self):
+        self.write(self.mod / "data" / "goods.json", [{"parts": [{"code": "wholdworld:axe"}]}])
+        self.assert_error("у таблиці невідомий предмет 'wholdworld:axe'")
+
 
 if __name__ == "__main__":
     unittest.main()

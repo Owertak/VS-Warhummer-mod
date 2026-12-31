@@ -19,7 +19,7 @@ namespace WarhammerOldWorld.Artillery.Items;
 public sealed class EntityFieldGun : Entity
 {
     private const string StageAttribute = "wholdworld:load_stage";
-    private const string ElevationAttribute = "wholdworld:elevation";
+    private const string ElevationAttribute = "wholdworld:barrel_elevation";
     private const string BusyErrorCode = "wholdworld-gun";
     private const float CrewRadius = 5;
     private const double TurnPerPush = 45;

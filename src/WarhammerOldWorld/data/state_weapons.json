@@ -94,7 +94,7 @@
     "code": "middenland_wolf_hammer",
     "stateId": "empire_middenland",
     "damageType": "Physical",
-    "staggerBonus": 0.8,
+    "staggerBonus": 0.55,
     "sweepRadius": 2.8,
     "sweepDamageShare": 0.3,
     "corruptionPerMinute": 0

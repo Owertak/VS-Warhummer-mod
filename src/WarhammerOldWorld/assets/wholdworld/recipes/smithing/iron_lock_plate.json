@@ -1,0 +1,7 @@
+{
+  "ingredient": { "type": "item", "code": "game:ingot-iron" },
+  "pattern": [["__########__", "############", "_########_##"]],
+  "name": "wholdworld:iron_lock_plate",
+  "code": "wholdworld:iron_lock_plate",
+  "output": { "type": "item", "code": "wholdworld:iron_lock_plate", "quantity": 1 }
+}

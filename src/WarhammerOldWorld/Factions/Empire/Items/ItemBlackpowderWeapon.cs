@@ -21,7 +21,7 @@ namespace WarhammerOldWorld.Factions.Empire.Items;
 public sealed class ItemBlackpowderWeapon : Item
 {
     private const string LoadStateAttribute = "wholdworld:load_state";
-    private const string ShotsAttribute = "wholdworld:shots";
+    private const string ShotsAttribute = "wholdworld:loaded_shots";
     private const string ModeAttribute = "wholdworld:firearm_mode";
     private const string LoadAnimation = "holdbothhandslarge";
     private const string LongGunAim = "wholdworld-aimlonggun";

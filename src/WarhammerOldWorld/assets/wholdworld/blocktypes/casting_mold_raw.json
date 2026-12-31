@@ -1,0 +1,91 @@
+{
+  "code": "casting_mold",
+  "class": "Block",
+  "behaviors": [
+    { "name": "GroundStorable", "properties": {"layout": "SingleCenter"} },
+    { "name": "Unplaceable" },
+    { "name": "RightClickPickup" }
+  ],
+  "variantgroups": [
+    { "code": "materialtype", "states": ["raw"] },
+    { "code": "tooltype", "states": ["cannon_barrel", "mortar_barrel", "bell_barrel", "fittings", "shot"] }
+  ],
+  "shape": { "base": "block/casting_mold/{tooltype}-raw" },
+  "attributes": {
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-mold-title", "text": "wholdworld:handbook-mold-text"}] },
+    "beehivekiln": {
+      "0": { "type": "block", "code": "wholdworld:casting_mold-fired-{tooltype}" },
+      "1": { "type": "block", "code": "wholdworld:casting_mold-fired-{tooltype}" },
+      "2": { "type": "block", "code": "wholdworld:casting_mold-fired-{tooltype}" },
+      "3": { "type": "block", "code": "wholdworld:casting_mold-fired-{tooltype}" }
+    }
+  },
+  "combustibleProps": {
+    "meltingPoint": 650,
+    "meltingDuration": 45,
+    "smeltedRatio": 1,
+    "smeltingType": "fire",
+    "smeltedStack": { "type": "block", "code": "wholdworld:casting_mold-fired-{tooltype}" },
+    "requiresContainer": false
+  },
+  "blockmaterial": "Ceramic",
+  "creativeinventory": { "general": ["*"], "decorative": ["*"] },
+  "replaceable": 700,
+  "resistance": 1.5,
+  "maxStackSize": 4,
+  "sounds": { "walk": "game:walk/stone" },
+  "lightAbsorption": 0,
+  "sideopaque": { "all": false },
+  "sidesolid": { "all": false },
+  "collisionSelectionBoxByType": {
+    "*-cannon_barrel": { "x1": 0.0, "y1": 0, "z1": 0.0625, "x2": 1.0, "y2": 0.4375, "z2": 0.9375 },
+    "*-mortar_barrel": { "x1": 0.0, "y1": 0, "z1": 0.0625, "x2": 1.0, "y2": 0.4375, "z2": 0.9375 },
+    "*-bell_barrel": { "x1": 0.0, "y1": 0, "z1": 0.125, "x2": 1.0, "y2": 0.25, "z2": 0.875 },
+    "*-fittings": { "x1": 0.0625, "y1": 0, "z1": 0.125, "x2": 0.9375, "y2": 0.125, "z2": 0.875 },
+    "*-shot": { "x1": 0.09375, "y1": 0, "z1": 0.09375, "x2": 0.90625, "y2": 0.125, "z2": 0.90625 }
+  },
+  "guiTransformByType": {
+    "*-cannon_barrel": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -28, "y": 45, "z": 0 },
+      "origin": { "x": 0.5, "y": 0.219, "z": 0.5 },
+      "scale": 0.87
+    },
+    "*-mortar_barrel": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -28, "y": 45, "z": 0 },
+      "origin": { "x": 0.5, "y": 0.219, "z": 0.5 },
+      "scale": 0.87
+    },
+    "*-bell_barrel": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -28, "y": 45, "z": 0 },
+      "origin": { "x": 0.5, "y": 0.125, "z": 0.5 },
+      "scale": 0.93
+    },
+    "*-fittings": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -28, "y": 45, "z": 0 },
+      "origin": { "x": 0.5, "y": 0.062, "z": 0.5 },
+      "scale": 1.0
+    },
+    "*-shot": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -28, "y": 45, "z": 0 },
+      "origin": { "x": 0.5, "y": 0.062, "z": 0.5 },
+      "scale": 1.0
+    }
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1, "y": -0.6, "z": -1.05 },
+    "rotation": { "x": -87, "y": 9, "z": 4 },
+    "origin": { "x": 0.5, "y": 0.125, "z": 0.5 },
+    "scale": 0.5
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": -45, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 2.2
+  }
+}

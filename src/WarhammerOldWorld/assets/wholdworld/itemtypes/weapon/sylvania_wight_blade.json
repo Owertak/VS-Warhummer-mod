@@ -1,0 +1,40 @@
+{
+  "code": "sylvania_wight_blade",
+  "class": "ItemStateWeapon",
+  "tags": ["weapon", "weapon-melee", "weapon-sword"],
+  "maxstacksize": 1,
+  "shape": { "base": "item/weapon/sylvania_wight_blade" },
+  "damagedby": ["attacking"],
+  "durability": 1300,
+  "tooltier": 4,
+  "attackpower": 5.25,
+  "attackRange": 2.8,
+  "heldTpHitAnimation": "falx",
+  "behaviors": [{"name": "AnimationAuthoritative"}],
+  "attributes": { "heldItemPitchFollow": 0.9 },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": -78, "y": 45, "z": -8 },
+    "origin": { "x": 0.648, "y": 0.06, "z": 0.498 },
+    "scale": 0.91
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1.046, "y": -0.01, "z": -0.545 },
+    "rotation": { "x": -90, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.82
+  },
+  "fpHandTransform": {
+    "translation": { "x": -1.046, "y": -0.01, "z": -0.545 },
+    "rotation": { "x": -90, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.82
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 3.2
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

@@ -1,0 +1,13 @@
+{
+  "ingredient": { "type": "item", "code": "game:ingot-steel" },
+  "pattern": [
+    ["######", "######", "######", "######"],
+    ["######", "######", "######", "######"],
+    ["######", "######", "######", "######"],
+    ["######", "######", "######", "######"],
+    ["######", "######", "######", "######"]
+  ],
+  "name": "wholdworld:steel_hammer_head",
+  "code": "wholdworld:steel_hammer_head",
+  "output": { "type": "item", "code": "wholdworld:steel_hammer_head", "quantity": 1 }
+}
