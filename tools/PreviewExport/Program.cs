@@ -23,7 +23,7 @@ switch (args[3])
         Dictionary<string, int[]> colors = JsonSerializer.Deserialize<Dictionary<string, int[]>>(File.ReadAllText(args[1]))!;
         foreach (string id in args.Skip(4))
         {
-            // Код@чверті[@переріз]: з якого боку дивитися й за якою глибиною зрізати передню частину скелі.
+            // Код@чверті[@стеля]: з якого боку дивитися й на якій висоті зрізати скелю, щоб побачити печеру.
             string[] view = id.Split('@');
             SettlementSite site = engine.Find(view[0]) ?? throw new ArgumentException($"Немає поселення {id}");
             IsoRenderer.Render(engine, site, colors, Path.Combine(output, view[0] + ".rgb"), view.Length > 1 ? int.Parse(view[1]) : 0, view.Length > 2 ? int.Parse(view[2]) : int.MaxValue);
@@ -65,12 +65,13 @@ switch (args[3])
 /// <summary>Ізометрія 2:1. Кожен видимий блок це ромб зверху й дві бокові грані.</summary>
 internal static class IsoRenderer
 {
-    public static void Render(SettlementEngine engine, SettlementSite site, IReadOnlyDictionary<string, int[]> colors, string path, int turn = 0, int cut = int.MaxValue)
+    public static void Render(SettlementEngine engine, SettlementSite site, IReadOnlyDictionary<string, int[]> colors, string path, int turn = 0, int lid = int.MaxValue)
     {
         const int half = 2;
         BlockCanvas canvas = engine.Blueprint(site).Canvas;
         int reach = site.Plan.Radius + 24, side = 2 * reach + 1, top = Math.Max(canvas.MaxY, 30) + 4, bottom = -14;
         for (int x = -reach; x <= reach; x += 8) for (int z = -reach; z <= reach; z += 8) top = Math.Max(top, (int)engine.Terrain.HeightAt(site.X + x, site.Z + z) + 4);
+        top = Math.Min(top, lid);
         int width = side * 2 * half + 8, height = side * half + (top - bottom) * 2 * half + 8;
         byte[] image = new byte[width * height * 3];
         for (int i = 0; i < image.Length; i += 3) (image[i], image[i + 1], image[i + 2]) = (196, 206, 214);
@@ -79,7 +80,7 @@ internal static class IsoRenderer
         for (int i = 0; i < ground.Length; i++)
         {
             (int gx, int gz) = Turn(i % side - reach, i / side - reach);
-            ground[i] = i / side - reach > cut ? bottom : (int)Math.Round(engine.Terrain.HeightAt(site.X + gx, site.Z + gz));
+            ground[i] = Math.Min(lid - 1, (int)Math.Round(engine.Terrain.HeightAt(site.X + gx, site.Z + gz)));
         }
 
         AtlasProvince province = engine.Terrain.ProvinceAt(site.X, site.Z);
@@ -91,7 +92,7 @@ internal static class IsoRenderer
             for (int x = Math.Max(-reach, sum - reach); x <= Math.Min(reach, sum + reach); x++)
             {
                 int z = sum - x, floor = ground[(z + reach) * side + x + reach];
-                int start = cut < int.MaxValue ? bottom : Math.Max(bottom, Math.Min(floor, Math.Min(Near(x + 1, z), Near(x, z + 1))) - 1);
+                int start = lid < int.MaxValue ? bottom : Math.Max(bottom, Math.Min(floor, Math.Min(Near(x + 1, z), Near(x, z + 1))) - 1);
                 for (int y = start; y < top; y++)
                 {
                     ushort block = At(x, y, z);
@@ -121,7 +122,7 @@ internal static class IsoRenderer
 
         ushort At(int x, int y, int z)
         {
-            if (z > cut) return BlockCanvas.Air;
+            if (y >= lid) return BlockCanvas.Air;
             (int cx, int cz) = Turn(x, z);
             return canvas[cx, y, cz];
         }
