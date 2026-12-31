@@ -34,5 +34,124 @@
     "sweepRadius": 0,
     "sweepDamageShare": 0,
     "corruptionPerMinute": 0.1
+  },
+  {
+    "code": "reikland_arming_sword",
+    "stateId": "empire_reikland",
+    "damageType": "Physical",
+    "staggerBonus": 0,
+    "sweepRadius": 0,
+    "sweepDamageShare": 0,
+    "corruptionPerMinute": 0
+  },
+  {
+    "code": "reikland_spear",
+    "stateId": "empire_reikland",
+    "damageType": "Physical",
+    "staggerBonus": 0,
+    "sweepRadius": 0,
+    "sweepDamageShare": 0,
+    "corruptionPerMinute": 0
+  },
+  {
+    "code": "reikland_halberd",
+    "stateId": "empire_reikland",
+    "damageType": "Physical",
+    "staggerBonus": 0.3,
+    "sweepRadius": 3.4,
+    "sweepDamageShare": 0.35,
+    "corruptionPerMinute": 0
+  },
+  {
+    "code": "reikland_flail",
+    "stateId": "empire_reikland",
+    "damageType": "Physical",
+    "staggerBonus": 0.5,
+    "sweepRadius": 0,
+    "sweepDamageShare": 0,
+    "corruptionPerMinute": 0
+  },
+  {
+    "code": "reikland_warhammer",
+    "stateId": "empire_reikland",
+    "damageType": "Runic",
+    "staggerBonus": 0.55,
+    "sweepRadius": 0,
+    "sweepDamageShare": 0,
+    "corruptionPerMinute": 0
+  },
+  {
+    "code": "reikland_lance",
+    "stateId": "empire_reikland",
+    "damageType": "Physical",
+    "staggerBonus": 0.2,
+    "sweepRadius": 0,
+    "sweepDamageShare": 0,
+    "corruptionPerMinute": 0,
+    "mountedMultiplier": 2.5
+  },
+  {
+    "code": "middenland_wolf_hammer",
+    "stateId": "empire_middenland",
+    "damageType": "Physical",
+    "staggerBonus": 0.8,
+    "sweepRadius": 2.8,
+    "sweepDamageShare": 0.3,
+    "corruptionPerMinute": 0
+  },
+  {
+    "code": "sylvania_skeleton_sword",
+    "stateId": "sylvania_von_carstein",
+    "damageType": "Unholy",
+    "staggerBonus": 0,
+    "sweepRadius": 0,
+    "sweepDamageShare": 0,
+    "corruptionPerMinute": 0
+  },
+  {
+    "code": "sylvania_skeleton_spear",
+    "stateId": "sylvania_von_carstein",
+    "damageType": "Unholy",
+    "staggerBonus": 0,
+    "sweepRadius": 0,
+    "sweepDamageShare": 0,
+    "corruptionPerMinute": 0
+  },
+  {
+    "code": "sylvania_wight_blade",
+    "stateId": "sylvania_von_carstein",
+    "damageType": "Unholy",
+    "staggerBonus": 0.1,
+    "sweepRadius": 0,
+    "sweepDamageShare": 0,
+    "corruptionPerMinute": 0.05
+  },
+  {
+    "code": "sylvania_wight_axe",
+    "stateId": "sylvania_von_carstein",
+    "damageType": "Unholy",
+    "staggerBonus": 0.45,
+    "sweepRadius": 3,
+    "sweepDamageShare": 0.4,
+    "corruptionPerMinute": 0.05
+  },
+  {
+    "code": "sylvania_wraith_scythe",
+    "stateId": "sylvania_von_carstein",
+    "damageType": "Unholy",
+    "staggerBonus": 0,
+    "sweepRadius": 3.4,
+    "sweepDamageShare": 0.7,
+    "corruptionPerMinute": 0.15
+  },
+  {
+    "code": "sylvania_blood_lance",
+    "stateId": "sylvania_von_carstein",
+    "damageType": "Unholy",
+    "staggerBonus": 0.2,
+    "sweepRadius": 0,
+    "sweepDamageShare": 0,
+    "corruptionPerMinute": 0.1,
+    "mountedMultiplier": 2.75
   }
 ]

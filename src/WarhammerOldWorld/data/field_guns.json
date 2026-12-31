@@ -1,0 +1,62 @@
+[
+  {
+    "code": "great_cannon",
+    "stateId": "empire_nuln",
+    "kind": "Cannon",
+    "ammoCode": "cannonball",
+    "ammoPerLoad": 1,
+    "powderPerLoad": 6,
+    "spread": 0.006,
+    "blastRadius": 0,
+    "pierce": 4,
+    "shotInterval": 0,
+    "pivotHeight": 1,
+    "barrelLength": 1.9,
+    "noiseRadius": 96
+  },
+  {
+    "code": "empire_mortar",
+    "stateId": "empire_reikland",
+    "kind": "Mortar",
+    "ammoCode": "mortar_bomb",
+    "ammoPerLoad": 1,
+    "powderPerLoad": 4,
+    "spread": 0.012,
+    "blastRadius": 5,
+    "pierce": 1,
+    "shotInterval": 0,
+    "pivotHeight": 0.8,
+    "barrelLength": 0.95,
+    "noiseRadius": 96
+  },
+  {
+    "code": "helblaster",
+    "stateId": "empire_nuln",
+    "kind": "OrganGun",
+    "ammoCode": "lead_shot",
+    "ammoPerLoad": 9,
+    "powderPerLoad": 6,
+    "spread": 0.035,
+    "blastRadius": 0,
+    "pierce": 1,
+    "shotInterval": 0.12,
+    "pivotHeight": 1,
+    "barrelLength": 1.45,
+    "noiseRadius": 80
+  },
+  {
+    "code": "helstorm_battery",
+    "stateId": "empire_reikland",
+    "kind": "RocketBattery",
+    "ammoCode": "helstorm_rocket",
+    "ammoPerLoad": 6,
+    "powderPerLoad": 3,
+    "spread": 0.045,
+    "blastRadius": 3,
+    "pierce": 1,
+    "shotInterval": 0.3,
+    "pivotHeight": 1.15,
+    "barrelLength": 1,
+    "noiseRadius": 96
+  }
+]
