@@ -1,0 +1,76 @@
+using Vintagestory.API.Client;
+using Vintagestory.API.Common;
+using Vintagestory.API.Server;
+using WarhammerCore.Commands;
+using WarhammerCore.Diagnostics;
+using WarhammerCore.Domain.Corruption;
+using WarhammerCore.Domain.Factions;
+using WarhammerCore.Domain.Map;
+using WarhammerCore.Network;
+using WarhammerCore.Systems;
+
+namespace WarhammerCore;
+
+/// <summary>
+/// Точка входу ядра. Модулі фракцій отримують її через
+/// <c>api.ModLoader.GetModSystem&lt;WarhammerCoreModSystem&gt;()</c> і реєструють свій вміст у методі Start.
+/// </summary>
+public sealed class WarhammerCoreModSystem : ModSystem
+{
+    /// <summary>Реєстр фракцій цієї сторони (клієнт і сервер мають окремі екземпляри).</summary>
+    public FactionRegistry Factions { get; } = new();
+
+    /// <summary>Макро-карта. Лише на сервері.</summary>
+    public OldWorldMapSystem? Map { get; private set; }
+
+    /// <summary>Порча. Лише на сервері.</summary>
+    public CorruptionSystem? Corruption { get; private set; }
+
+    /// <summary>Репутація. Лише на сервері.</summary>
+    public ReputationSystem? Reputation { get; private set; }
+
+    /// <summary>Стан, отриманий від сервера. Лише на клієнті.</summary>
+    public ClientSync? Client { get; private set; }
+
+    // Раніше за стандартні 0.1, щоб ядро було готове до Start модулів фракцій.
+    public override double ExecuteOrder() => 0.05;
+
+    public override void Start(ICoreAPI api)
+        => api.Network.RegisterChannel(WarhammerChannel.Name)
+            .RegisterMessageType<CorruptionTierPacket>()
+            .RegisterMessageType<ReputationPacket>();
+
+    public override void StartServerSide(ICoreServerAPI api)
+    {
+        WarhammerCoreConfig config = LoadConfig(api);
+
+        Map = new OldWorldMapSystem(api, new OldWorldProvinceRegistry(config.WorldScale));
+        Corruption = new CorruptionSystem(api, Map, new CorruptionCalculator(config.Corruption));
+        Reputation = new ReputationSystem();
+        _ = new ServerSync(api, Corruption, Reputation);
+
+        var selfTest = new SelfTest(Mod.Logger, Map, Factions, config);
+        new WarhammerCommands(Map, Corruption, Reputation, Factions, selfTest).Register(api);
+    }
+
+    public override void StartClientSide(ICoreClientAPI api) => Client = new ClientSync(api, Factions);
+
+    private WarhammerCoreConfig LoadConfig(ICoreServerAPI api)
+    {
+        try
+        {
+            var config = api.LoadModConfig<WarhammerCoreConfig>(WarhammerCoreConfig.FileName);
+            if (config is not null) return config;
+        }
+        catch (Exception e)
+        {
+            // Зіпсований файл не перезаписуємо, щоб адміністратор міг його виправити.
+            Mod.Logger.Error("Cannot read {0}, using defaults: {1}", WarhammerCoreConfig.FileName, e.Message);
+            return new WarhammerCoreConfig();
+        }
+
+        var defaults = new WarhammerCoreConfig();
+        api.StoreModConfig(defaults, WarhammerCoreConfig.FileName);
+        return defaults;
+    }
+}

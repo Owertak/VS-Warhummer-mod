@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsVintageStoryMod>true</IsVintageStoryMod>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Модулі фракцій залежать лише від ядра і ніколи один від одного. -->
+    <ProjectReference Include="..\WarhammerCore\WarhammerCore.csproj" Private="false" />
+  </ItemGroup>
+
+</Project>

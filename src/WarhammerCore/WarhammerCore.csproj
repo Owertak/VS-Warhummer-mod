@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsVintageStoryMod>true</IsVintageStoryMod>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="protobuf-net" HintPath="$(VintageStoryPath)/Lib/protobuf-net.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

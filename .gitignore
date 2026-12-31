@@ -1,0 +1,17 @@
+bin/
+obj/
+dist/
+.vs/
+.idea/
+.vscode/
+*.user
+__pycache__/
+TestResults/
+
+# Файли гри ніколи не потрапляють у репозиторій
+VintagestoryAPI.dll
+VintagestoryLib.dll
+VSSurvivalMod.dll
+VSEssentials.dll
+VSCreativeMod.dll
+vs_server_*.tar.gz

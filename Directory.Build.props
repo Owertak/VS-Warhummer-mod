@@ -1,0 +1,44 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- Vintage Story 1.22.x працює на .NET 10: збірку під net8.0 рушій не дасть скомпілювати. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Version>0.1.0</Version>
+    <GameVersion>1.22.8</GameVersion>
+  </PropertyGroup>
+
+  <!--
+    Пошук гри. Пріоритет: змінна середовища VINTAGE_STORY (або -p:VINTAGE_STORY=...),
+    далі стандартні шляхи Windows.
+  -->
+  <PropertyGroup>
+    <VintageStoryPath>$(VINTAGE_STORY)</VintageStoryPath>
+    <VintageStoryPath Condition="'$(VintageStoryPath)' == '' And '$(APPDATA)' != '' And Exists('$(APPDATA)\Vintagestory\VintagestoryAPI.dll')">$(APPDATA)\Vintagestory</VintageStoryPath>
+    <VintageStoryPath Condition="'$(VintageStoryPath)' == '' And Exists('C:\Program Files\Vintagestory\VintagestoryAPI.dll')">C:\Program Files\Vintagestory</VintageStoryPath>
+    <VintageStoryPath Condition="'$(VintageStoryPath)' == '' And Exists('D:\Games\Vintagestory\VintagestoryAPI.dll')">D:\Games\Vintagestory</VintageStoryPath>
+    <VintageStoryApiDll>$(VintageStoryPath)/VintagestoryAPI.dll</VintageStoryApiDll>
+  </PropertyGroup>
+
+  <!-- Проєкти модів вмикають це через <IsVintageStoryMod>true</IsVintageStoryMod> у своєму csproj. -->
+  <ItemGroup Condition="'$(IsVintageStoryMod)' == 'true'">
+    <Reference Include="VintagestoryAPI" HintPath="$(VintageStoryApiDll)" Private="false" />
+    <None Include="modinfo.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="assets\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="CheckVintageStory" BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(IsVintageStoryMod)' == 'true'">
+    <Error Code="WH0001" Condition="'$(VintageStoryPath)' == ''"
+           Text="Vintage Story не знайдено. Задайте змінну середовища VINTAGE_STORY на папку гри $(GameVersion), де лежить VintagestoryAPI.dll." />
+    <Error Code="WH0002" Condition="!Exists('$(VintageStoryApiDll)')"
+           Text="Файл '$(VintageStoryApiDll)' не існує. Перевірте змінну VINTAGE_STORY: вона має вказувати на папку гри $(GameVersion)." />
+    <Message Importance="high" Text="$(MSBuildProjectName): VintagestoryAPI.dll = $(VintageStoryApiDll)" />
+  </Target>
+
+</Project>

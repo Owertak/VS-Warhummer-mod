@@ -1,0 +1,6 @@
+{
+  "code": "sigmar_talisman",
+  "maxstacksize": 1,
+  "texture": { "base": "item/sigmar_talisman" },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Smoke-тест модів на справжньому headless-сервері Vintage Story (Linux, Google Colab).
+
+Перед запуском зберіть моди (tools/build_mods.ps1) і покладіть dist/Mods поруч із tools/.
+
+    !python tools/colab_smoke_test.py
+
+Скрипт завантажує сервер, підкладає моди, виконує /wh_selftest і /stop та читає server-main.log.
+Код виходу 0: є [WH_SELFTEST_PASS] і немає помилок від наших модів.
+"""
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import threading
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+GAME_VERSION = "1.22.8"
+ARCHIVE = f"vs_server_linux-x64_{GAME_VERSION}.tar.gz"
+SERVER_URL = f"https://cdn.vintagestory.at/gamefiles/stable/{ARCHIVE}"
+DOTNET_INSTALL_URL = "https://dot.net/v1/dotnet-install.sh"
+
+PASS_MARKER = "[WH_SELFTEST_PASS]"
+FAIL_MARKER = "[WH_SELFTEST_FAIL]"
+READY_TEXT = "Dedicated Server now running"
+OUR_MODS = re.compile(r"whcore|whempire|whsylvania|WarhammerCore|FactionEmpire|FactionSylvania", re.IGNORECASE)
+LOG_LEVEL = re.compile(r"^\S+ \S+ \[([^\]]+)\]")
+
+
+def download(url: str, target: Path) -> None:
+    print(f"Завантажую {url}")
+    partial = target.with_suffix(target.suffix + ".part")
+    with urllib.request.urlopen(url) as response, partial.open("wb") as file:
+        shutil.copyfileobj(response, file)
+    partial.replace(target)
+
+
+def prepare_server(work: Path) -> Path:
+    server = work / f"server-{GAME_VERSION}"
+    if (server / "VintagestoryServer.dll").exists():
+        print(f"Сервер уже є: {server}")
+        return server
+    archive = work / ARCHIVE
+    if not archive.exists():
+        download(SERVER_URL, archive)
+    server.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(archive) as tar:
+        tar.extractall(server, filter="data")
+    if not (server / "VintagestoryServer.dll").exists():
+        raise SystemExit(f"В архіві {ARCHIVE} немає VintagestoryServer.dll")
+    return server
+
+
+def prepare_dotnet(server: Path, work: Path) -> str:
+    """Повертає dotnet із runtime тієї версії, яку вимагає сервер."""
+    config = json.loads((server / "VintagestoryServer.runtimeconfig.json").read_text(encoding="utf-8-sig"))
+    options = config["runtimeOptions"]
+    framework = options.get("framework") or options["frameworks"][0]
+    channel = ".".join(framework["version"].split(".")[:2])
+
+    local = work / "dotnet" / "dotnet"
+    for candidate in (shutil.which("dotnet"), str(local)):
+        if candidate and Path(candidate).exists():
+            runtimes = subprocess.run([candidate, "--list-runtimes"], capture_output=True, text=True).stdout
+            if f"Microsoft.NETCore.App {channel}." in runtimes:
+                return candidate
+
+    print(f"Встановлюю .NET runtime {channel}")
+    script = work / "dotnet-install.sh"
+    download(DOTNET_INSTALL_URL, script)
+    subprocess.run(["bash", str(script), "--channel", channel, "--runtime", "dotnet",
+                    "--install-dir", str(local.parent)], check=True)
+    return str(local)
+
+
+def install_mods(mods: Path, data: Path) -> None:
+    items = [p for p in mods.iterdir() if p.is_dir() or p.suffix == ".zip"] if mods.is_dir() else []
+    if len(items) < 3:
+        raise SystemExit(f"У {mods} має бути 3 моди, знайдено {len(items)}. Спершу запустіть tools/build_mods.ps1")
+    if data.exists():
+        shutil.rmtree(data)
+    target = data / "Mods"
+    target.mkdir(parents=True)
+    for item in items:
+        if item.is_dir():
+            shutil.copytree(item, target / item.name)
+        else:
+            shutil.copy2(item, target / item.name)
+        print(f"Мод: {item.name}")
+
+
+def run_server(dotnet: str, server: Path, data: Path, timeout: int) -> None:
+    """Запускає сервер, чекає готовності, виконує самоперевірку та зупиняє його."""
+    environment = {**os.environ, "DOTNET_ROOT": str(Path(dotnet).resolve().parent)}
+    process = subprocess.Popen(
+        [dotnet, str(server / "VintagestoryServer.dll"), "--dataPath", str(data)],
+        cwd=server, env=environment, text=True, encoding="utf-8", errors="replace",
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    ready, tested = threading.Event(), threading.Event()
+
+    def pump() -> None:
+        for line in process.stdout:
+            print(line, end="")
+            if READY_TEXT in line:
+                ready.set()
+            if PASS_MARKER in line or FAIL_MARKER in line:
+                tested.set()
+
+    reader = threading.Thread(target=pump, daemon=True)
+    reader.start()
+
+    def send(command: str) -> None:
+        process.stdin.write(command + "\n")
+        process.stdin.flush()
+
+    def wait(event: threading.Event, what: str) -> None:
+        deadline = time.monotonic() + timeout
+        while not event.wait(0.5):
+            if process.poll() is not None:
+                raise SystemExit(f"Сервер завершився з кодом {process.returncode}, не дочекавшись: {what}")
+            if time.monotonic() > deadline:
+                raise SystemExit(f"Минуло {timeout} с, не дочекався: {what}")
+
+    try:
+        wait(ready, "старту сервера")
+        send("/wh_selftest")
+        wait(tested, "результату /wh_selftest")
+        send("/stop")
+        process.wait(timeout=timeout)
+        reader.join(timeout=10)
+    finally:
+        if process.poll() is None:
+            process.kill()
+
+
+def find_mod_errors(log: str) -> list[str]:
+    """Записи рівнів Error і Fatal, де згадано наші моди. Стек викликів належить запису, що стоїть перед ним."""
+    entries: list[list[str]] = []
+    for line in log.splitlines():
+        if LOG_LEVEL.match(line) or not entries:
+            entries.append([line])
+        else:
+            entries[-1].append(line)
+
+    errors = []
+    for entry in entries:
+        level = LOG_LEVEL.match(entry[0])
+        text = "\n".join(entry)
+        if level and re.search(r"error|fatal", level.group(1), re.IGNORECASE) and OUR_MODS.search(text):
+            errors.append(text)
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--mods", type=Path, default=ROOT / "dist" / "Mods", help="папка зі зібраними модами")
+    parser.add_argument("--work", type=Path, default=Path.home() / ".cache" / "wh-smoke", help="кеш сервера")
+    parser.add_argument("--timeout", type=int, default=300, help="ліміт очікування кожного кроку, с")
+    args = parser.parse_args()
+
+    args.work.mkdir(parents=True, exist_ok=True)
+    data = args.work / "data"
+    install_mods(args.mods, data)
+    server = prepare_server(args.work)
+    dotnet = prepare_dotnet(server, args.work)
+    run_server(dotnet, server, data, args.timeout)
+
+    log = (data / "Logs" / "server-main.log").read_text(encoding="utf-8", errors="replace")
+    errors = find_mod_errors(log)
+    passed = PASS_MARKER in log and FAIL_MARKER not in log
+    for error in errors:
+        print(f"ПОМИЛКА МОДА  {error}")
+    print(f"Самоперевірка: {'PASS' if passed else 'FAIL'}, помилок від наших модів: {len(errors)}")
+    return 0 if passed and not errors else 1
+
+
+if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main())
