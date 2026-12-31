@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Smoke-тест модів на справжньому headless-сервері Vintage Story (Linux, Google Colab).
 
-Перед запуском зберіть моди (tools/build_mods.ps1) і покладіть dist/Mods поруч із tools/.
+Середовище Colab: лише CPU High-RAM. GPU серверу не потрібен, тому з увімкненим GPU скрипт не стартує.
+Після роботи скрипт сам відпускає середовище Colab, щоб не витрачати ліміт.
 
-    !python tools/colab_smoke_test.py
+Перед запуском зберіть мод (tools/build_mods.py) і покладіть dist/Mods поруч із tools/.
+
+    %run tools/colab_smoke_test.py
 
 Скрипт завантажує сервер, підкладає моди, виконує /wh_selftest і /stop та читає server-main.log.
 Код виходу 0: є [WH_SELFTEST_PASS] і немає помилок від наших модів.
@@ -30,8 +33,36 @@ DOTNET_INSTALL_URL = "https://dot.net/v1/dotnet-install.sh"
 PASS_MARKER = "[WH_SELFTEST_PASS]"
 FAIL_MARKER = "[WH_SELFTEST_FAIL]"
 READY_TEXT = "Dedicated Server now running"
-OUR_MODS = re.compile(r"whcore|whempire|whsylvania|WarhammerCore|FactionEmpire|FactionSylvania", re.IGNORECASE)
+OUR_MODS = re.compile(r"wholdworld|WarhammerOldWorld", re.IGNORECASE)
+MIN_RAM_GB = 16  # звичайне середовище Colab має близько 12 ГБ, High-RAM від 25
 LOG_LEVEL = re.compile(r"^\S+ \S+ \[([^\]]+)\]")
+
+
+def in_colab() -> bool:
+    return "COLAB_RELEASE_TAG" in os.environ
+
+
+def require_cpu_high_ram() -> None:
+    """У Colab дозволено лише CPU High-RAM. Поза Colab перевірка не потрібна."""
+    if not in_colab():
+        return
+    if shutil.which("nvidia-smi") and subprocess.run(["nvidia-smi", "-L"], capture_output=True).returncode == 0:
+        raise SystemExit("Увімкнено GPU. Виберіть у Colab середовище CPU з High-RAM і запустіть знову.")
+    ram_gb = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1024 ** 3
+    if ram_gb < MIN_RAM_GB:
+        raise SystemExit(f"Доступно лише {ram_gb:.0f} ГБ пам'яті. Увімкніть у Colab режим High-RAM.")
+
+
+def release_colab() -> None:
+    """Відпускає середовище Colab. Працює лише всередині ядра блокнота (%run), а не в підпроцесі (!python)."""
+    if not in_colab():
+        return
+    try:
+        from google.colab import runtime
+        runtime.unassign()
+    except Exception as error:  # середовище мало бути вимкнене за будь-яких умов, тому кажемо, як це зробити
+        print(f"УВАГА: середовище не вимкнулося ({error}). Виконайте в комірці: "
+              "from google.colab import runtime; runtime.unassign()")
 
 
 def download(url: str, target: Path) -> None:
@@ -82,8 +113,8 @@ def prepare_dotnet(server: Path, work: Path) -> str:
 
 def install_mods(mods: Path, data: Path) -> None:
     items = [p for p in mods.iterdir() if p.is_dir() or p.suffix == ".zip"] if mods.is_dir() else []
-    if len(items) < 3:
-        raise SystemExit(f"У {mods} має бути 3 моди, знайдено {len(items)}. Спершу запустіть tools/build_mods.ps1")
+    if len(items) != 1:
+        raise SystemExit(f"У {mods} має бути рівно один мод, знайдено {len(items)}. Спершу запустіть tools/build_mods.py")
     if data.exists():
         shutil.rmtree(data)
     target = data / "Mods"
@@ -158,13 +189,14 @@ def find_mod_errors(log: str) -> list[str]:
     return errors
 
 
-def main() -> int:
+def run_smoke_test() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--mods", type=Path, default=ROOT / "dist" / "Mods", help="папка зі зібраними модами")
     parser.add_argument("--work", type=Path, default=Path.home() / ".cache" / "wh-smoke", help="кеш сервера")
     parser.add_argument("--timeout", type=int, default=300, help="ліміт очікування кожного кроку, с")
     args = parser.parse_args()
 
+    require_cpu_high_ram()
     args.work.mkdir(parents=True, exist_ok=True)
     data = args.work / "data"
     install_mods(args.mods, data)
@@ -179,6 +211,13 @@ def main() -> int:
         print(f"ПОМИЛКА МОДА  {error}")
     print(f"Самоперевірка: {'PASS' if passed else 'FAIL'}, помилок від наших модів: {len(errors)}")
     return 0 if passed and not errors else 1
+
+
+def main() -> int:
+    try:
+        return run_smoke_test()
+    finally:
+        release_colab()
 
 
 if __name__ == "__main__":

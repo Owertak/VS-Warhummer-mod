@@ -1,0 +1,134 @@
+using WarhammerOldWorld.Core.Domain.Corruption;
+using WarhammerOldWorld.Core.Domain.Factions;
+using WarhammerOldWorld.Core.Domain.Map;
+using WarhammerOldWorld.LordsAndSquads.Domain;
+using WarhammerOldWorld.Naval.Domain;
+
+namespace WarhammerOldWorld.Core;
+
+/// <summary>
+/// Ключі локалізації для значень доменних переліків. Ключі записані повністю, без склеювання рядків,
+/// щоб tools/validate_assets.py міг знайти кожен із них.
+/// </summary>
+public static class LangKeys
+{
+    public static IEnumerable<string> All =>
+    [
+        .. Enum.GetValues<ProvinceId>().Select(Of),
+        .. Enum.GetValues<LandmarkId>().Select(Of),
+        .. Enum.GetValues<ExplorationZoneId>().Select(Of),
+        .. Enum.GetValues<CareerRank>().Select(Of),
+        .. NavalVesselRegistry.All.Select(v => v.NameKey),
+        .. CompanionRegistry.All.Select(c => c.NameKey),
+        .. Enum.GetValues<CompassDirection>().Select(Of),
+        .. Enum.GetValues<CorruptionTier>().Select(Of),
+        .. Enum.GetValues<CorruptionType>().Select(Of),
+        .. Enum.GetValues<FactionStanding>().Select(Of)
+    ];
+
+    public static string Of(ProvinceId id) => id switch
+    {
+        ProvinceId.Reikland => "wholdworld:province-reikland",
+        ProvinceId.Middenland => "wholdworld:province-middenland",
+        ProvinceId.WissenlandNuln => "wholdworld:province-wissenland-nuln",
+        ProvinceId.Sylvania => "wholdworld:province-sylvania",
+        ProvinceId.WorldsEdgeMountains => "wholdworld:province-worlds-edge-mountains",
+        ProvinceId.ChaosWastes => "wholdworld:province-chaos-wastes",
+        ProvinceId.Badlands => "wholdworld:province-badlands",
+        ProvinceId.UnderEmpire => "wholdworld:province-under-empire",
+        _ => throw new ArgumentOutOfRangeException(nameof(id), id, null)
+    };
+
+    public static string Of(LandmarkId id) => id switch
+    {
+        LandmarkId.Altdorf => "wholdworld:landmark-altdorf",
+        LandmarkId.Nuln => "wholdworld:landmark-nuln",
+        LandmarkId.Middenheim => "wholdworld:landmark-middenheim",
+        LandmarkId.CastleDrakenhof => "wholdworld:landmark-castle-drakenhof",
+        LandmarkId.KarazAKarak => "wholdworld:landmark-karaz-a-karak",
+        LandmarkId.Skavenblight => "wholdworld:landmark-skavenblight",
+        LandmarkId.BlackCrag => "wholdworld:landmark-black-crag",
+        LandmarkId.Ubersreik => "wholdworld:landmark-ubersreik",
+        LandmarkId.Helmgart => "wholdworld:landmark-helmgart",
+        LandmarkId.Wissenburg => "wholdworld:landmark-wissenburg",
+        LandmarkId.Carroburg => "wholdworld:landmark-carroburg",
+        LandmarkId.Waldenhof => "wholdworld:landmark-waldenhof",
+        LandmarkId.CastleTemplehof => "wholdworld:landmark-castle-templehof",
+        LandmarkId.Zhufbar => "wholdworld:landmark-zhufbar",
+        LandmarkId.KarakKadrin => "wholdworld:landmark-karak-kadrin",
+        LandmarkId.BarakVarr => "wholdworld:landmark-barak-varr",
+        LandmarkId.KarakEightPeaks => "wholdworld:landmark-karak-eight-peaks",
+        LandmarkId.InevitableCity => "wholdworld:landmark-inevitable-city",
+        LandmarkId.HellPit => "wholdworld:landmark-hell-pit",
+        LandmarkId.BrassKeep => "wholdworld:landmark-brass-keep",
+        _ => throw new ArgumentOutOfRangeException(nameof(id), id, null)
+    };
+
+    public static string Of(CompassDirection direction) => direction switch
+    {
+        CompassDirection.Here => "wholdworld:direction-here",
+        CompassDirection.North => "wholdworld:direction-north",
+        CompassDirection.NorthEast => "wholdworld:direction-northeast",
+        CompassDirection.East => "wholdworld:direction-east",
+        CompassDirection.SouthEast => "wholdworld:direction-southeast",
+        CompassDirection.South => "wholdworld:direction-south",
+        CompassDirection.SouthWest => "wholdworld:direction-southwest",
+        CompassDirection.West => "wholdworld:direction-west",
+        CompassDirection.NorthWest => "wholdworld:direction-northwest",
+        _ => throw new ArgumentOutOfRangeException(nameof(direction), direction, null)
+    };
+
+    public static string Of(CorruptionTier tier) => tier switch
+    {
+        CorruptionTier.Pure => "wholdworld:corruption-tier-pure",
+        CorruptionTier.Shadow => "wholdworld:corruption-tier-shadow",
+        CorruptionTier.Taint => "wholdworld:corruption-tier-taint",
+        CorruptionTier.Damnation => "wholdworld:corruption-tier-damnation",
+        _ => throw new ArgumentOutOfRangeException(nameof(tier), tier, null)
+    };
+
+    public static string Of(CorruptionType type) => type switch
+    {
+        CorruptionType.None => "wholdworld:corruption-type-none",
+        CorruptionType.Chaos => "wholdworld:corruption-type-chaos",
+        CorruptionType.Vampiric => "wholdworld:corruption-type-vampiric",
+        CorruptionType.Warp => "wholdworld:corruption-type-warp",
+        _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
+    };
+
+    public static string Of(FactionStanding standing) => standing switch
+    {
+        FactionStanding.Nemesis => "wholdworld:standing-nemesis",
+        FactionStanding.Hostile => "wholdworld:standing-hostile",
+        FactionStanding.Unfriendly => "wholdworld:standing-unfriendly",
+        FactionStanding.Neutral => "wholdworld:standing-neutral",
+        FactionStanding.Friendly => "wholdworld:standing-friendly",
+        FactionStanding.Allied => "wholdworld:standing-allied",
+        FactionStanding.Sworn => "wholdworld:standing-sworn",
+        _ => throw new ArgumentOutOfRangeException(nameof(standing), standing, null)
+    };
+
+    public static string Of(ExplorationZoneId zone) => zone switch
+    {
+        ExplorationZoneId.Reikwald => "wholdworld:zone-reikwald",
+        ExplorationZoneId.Drakwald => "wholdworld:zone-drakwald",
+        ExplorationZoneId.GreyMountainsPass => "wholdworld:zone-grey-mountains-pass",
+        ExplorationZoneId.HungerWood => "wholdworld:zone-hunger-wood",
+        ExplorationZoneId.HelFenn => "wholdworld:zone-hel-fenn",
+        ExplorationZoneId.BlackFirePass => "wholdworld:zone-black-fire-pass",
+        ExplorationZoneId.BloodRiverValley => "wholdworld:zone-blood-river-valley",
+        ExplorationZoneId.TrollCountry => "wholdworld:zone-troll-country",
+        _ => throw new ArgumentOutOfRangeException(nameof(zone), zone, null)
+    };
+
+    public static string Of(CareerRank rank) => rank switch
+    {
+        CareerRank.Wanderer => "wholdworld:rank-wanderer",
+        CareerRank.Mercenary => "wholdworld:rank-mercenary",
+        CareerRank.SwornBlade => "wholdworld:rank-sworn-blade",
+        CareerRank.KnightCaptain => "wholdworld:rank-knight-captain",
+        CareerRank.Baron => "wholdworld:rank-baron",
+        CareerRank.Marshal => "wholdworld:rank-marshal",
+        _ => throw new ArgumentOutOfRangeException(nameof(rank), rank, null)
+    };
+}

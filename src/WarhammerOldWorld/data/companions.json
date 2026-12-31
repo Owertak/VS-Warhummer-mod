@@ -1,0 +1,9 @@
+[
+  {"id": "anselm_richter", "nameKey": "wholdworld:companion-anselm-richter", "archetype": "ReiksguardKnight", "homeStateId": "empire_reikland", "requiredRank": "KnightCaptain"},
+  {"id": "father_odo", "nameKey": "wholdworld:companion-father-odo", "archetype": "WarriorPriest", "homeStateId": "empire_reikland", "requiredRank": "SwornBlade"},
+  {"id": "greta_falk", "nameKey": "wholdworld:companion-greta-falk", "archetype": "WitchHunter", "homeStateId": "empire_reikland", "requiredRank": "SwornBlade"},
+  {"id": "leonore_eisen", "nameKey": "wholdworld:companion-leonore-eisen", "archetype": "NulnEngineer", "homeStateId": "empire_nuln", "requiredRank": "Mercenary"},
+  {"id": "ulf_wolfhart", "nameKey": "wholdworld:companion-ulf-wolfhart", "archetype": "WhiteWolf", "homeStateId": "empire_middenland", "requiredRank": "SwornBlade"},
+  {"id": "drogni_ironbrow", "nameKey": "wholdworld:companion-drogni-ironbrow", "archetype": "DwarfSlayer", "homeStateId": "dwarfs_karaz_a_karak", "requiredRank": "Mercenary"},
+  {"id": "mirabel_nacht", "nameKey": "wholdworld:companion-mirabel-nacht", "archetype": "AmethystWizard", "homeStateId": "empire_reikland", "requiredRank": "Baron"}
+]
