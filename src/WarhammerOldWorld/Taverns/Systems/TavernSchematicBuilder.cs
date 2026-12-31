@@ -113,6 +113,8 @@ public sealed class TavernSchematicBuilder(IWorldAccessor world)
             _ => -MathF.PI / 2
         });
         entity.FromTreeAttributes(tree, world);
+        // Повторна ініціалізація перераховує хітбокси сервера під новий поворот.
+        if (entity.GetBehavior<BEBehaviorDoor>() is { } door) door.Initialize(world.Api, door.properties);
         block.GetBehavior<BlockBehaviorDoor>()?.placeMultiblockParts(world, pos);
         entity.MarkDirty(true);
     }

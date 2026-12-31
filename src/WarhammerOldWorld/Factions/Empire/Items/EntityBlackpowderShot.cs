@@ -12,10 +12,43 @@ public sealed class EntityBlackpowderShot : EntityProjectile, IProjectile
 {
     public const string EntityCode = "wholdworld:blackpowder_shot";
 
+    private const float HitMargin = 0.1f;
+    private const double TargetSearchMargin = 3;
+
+    private Vec3d? previous;
+
     void IProjectile.PreInitialize()
     {
+        previous = Pos.XYZ;
         Collectible = false;
         SetInitialRotation();
+    }
+
+    /// <summary>Перевіряє весь шлях за такт, а не лише околицю кінцевої точки: куля швидша за стрілу.</summary>
+    protected override bool TryAttackEntity(double impactSpeed)
+    {
+        if (World.Side != EnumAppSide.Server || !Alive) return false;
+        Vec3d to = Pos.XYZ, from = previous ?? to;
+        previous = to;
+
+        Vec3d middle = (from + to) * 0.5;
+        float radius = (float)(from.DistanceTo(to) / 2 + TargetSearchMargin);
+        Entity? target = null;
+        double nearest = double.MaxValue;
+        foreach (Entity entity in World.GetEntitiesAround(middle, radius, radius, CanHitTarget))
+        {
+            Cuboidd box = entity.CollisionBox.ToDouble().Translate(entity.Pos.X, entity.Pos.Y, entity.Pos.Z).GrowBy(HitMargin, HitMargin, HitMargin);
+            if (SegmentHit.Fraction((from.X, from.Y, from.Z), (to.X, to.Y, to.Z), (box.X1, box.Y1, box.Z1), (box.X2, box.Y2, box.Z2)) is { } fraction
+                && fraction < nearest)
+            {
+                (target, nearest) = (entity, fraction);
+            }
+        }
+
+        if (target is null) return false;
+        ImpactOnEntity(target);
+        Die();
+        return true;
     }
 
     protected override void ApplyModifiers(ref float damage, Entity target)

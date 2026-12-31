@@ -28,6 +28,9 @@ public static class SweepArc
 {
     private const double MinCosine = 0.5;
 
+    /// <summary>Напрям погляду на площині: у грі поворот 0 дивиться на південь (+Z), а чверть оберту на схід (+X).</summary>
+    public static (double X, double Z) Facing(double yaw) => (Math.Sin(yaw), Math.Cos(yaw));
+
     /// <param name="facingX">Напрям погляду по X; довжина вектора не важлива.</param>
     /// <param name="dx">Зміщення цілі від бійця по X.</param>
     public static bool Contains(double facingX, double facingZ, double dx, double dz, double radius)

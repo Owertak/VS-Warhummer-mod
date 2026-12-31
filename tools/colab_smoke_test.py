@@ -8,8 +8,8 @@
 
     %run tools/colab_smoke_test.py
 
-Скрипт завантажує сервер, підкладає моди, виконує /wh_selftest і /stop та читає server-main.log.
-Код виходу 0: є [WH_SELFTEST_PASS] і немає помилок від наших модів.
+Скрипт завантажує сервер, підкладає моди, будує три таверни (/wh_spawn_tavern), виконує /wh_selftest і /stop та читає server-main.log.
+Код виходу 0: є [WH_SELFTEST_PASS], стоять усі три таверни і немає помилок від наших модів.
 """
 import argparse
 import json
@@ -32,6 +32,7 @@ DOTNET_INSTALL_URL = "https://dot.net/v1/dotnet-install.sh"
 
 PASS_MARKER = "[WH_SELFTEST_PASS]"
 FAIL_MARKER = "[WH_SELFTEST_FAIL]"
+TAVERN_STATES = {"reikland": "empire_reikland", "nuln": "empire_nuln", "middenland": "empire_middenland"}
 READY_TEXT = "Dedicated Server now running"
 OUR_MODS = re.compile(r"wholdworld|WarhammerOldWorld", re.IGNORECASE)
 MIN_RAM_GB = 16  # звичайне середовище Colab має близько 12 ГБ, High-RAM від 25
@@ -127,6 +128,10 @@ def install_mods(mods: Path, data: Path) -> None:
         print(f"Мод: {item.name}")
 
 
+def tavern_marker(name: str) -> str:
+    return f"[WH_TAVERN] state={TAVERN_STATES[name]} "
+
+
 def run_server(dotnet: str, server: Path, data: Path, timeout: int) -> None:
     """Запускає сервер, чекає готовності, виконує самоперевірку та зупиняє його."""
     environment = {**os.environ, "DOTNET_ROOT": str(Path(dotnet).resolve().parent)}
@@ -135,6 +140,7 @@ def run_server(dotnet: str, server: Path, data: Path, timeout: int) -> None:
         cwd=server, env=environment, text=True, encoding="utf-8", errors="replace",
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     ready, tested = threading.Event(), threading.Event()
+    built = {name: threading.Event() for name in TAVERN_STATES}
 
     def pump() -> None:
         for line in process.stdout:
@@ -143,6 +149,9 @@ def run_server(dotnet: str, server: Path, data: Path, timeout: int) -> None:
                 ready.set()
             if PASS_MARKER in line or FAIL_MARKER in line:
                 tested.set()
+            for name, event in built.items():
+                if tavern_marker(name) in line:
+                    event.set()
 
     reader = threading.Thread(target=pump, daemon=True)
     reader.start()
@@ -161,6 +170,10 @@ def run_server(dotnet: str, server: Path, data: Path, timeout: int) -> None:
 
     try:
         wait(ready, "старту сервера")
+        # Консоль сервера склеює рядки, що надійшли разом, тому чекаємо на результат кожної команди.
+        for name, event in built.items():
+            send(f"/wh_spawn_tavern {name}")
+            wait(event, f"таверни {name}")
         send("/wh_selftest")
         wait(tested, "результату /wh_selftest")
         send("/stop")
@@ -209,8 +222,10 @@ def run_smoke_test() -> int:
     passed = PASS_MARKER in log and FAIL_MARKER not in log
     for error in errors:
         print(f"ПОМИЛКА МОДА  {error}")
-    print(f"Самоперевірка: {'PASS' if passed else 'FAIL'}, помилок від наших модів: {len(errors)}")
-    return 0 if passed and not errors else 1
+    missing = [name for name in TAVERN_STATES if tavern_marker(name) not in log]
+    print(f"Самоперевірка: {'PASS' if passed else 'FAIL'}, помилок від наших модів: {len(errors)}, "
+          f"таверн збудовано: {len(TAVERN_STATES) - len(missing)}/{len(TAVERN_STATES)}")
+    return 0 if passed and not errors and not missing else 1
 
 
 def main() -> int:

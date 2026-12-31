@@ -56,10 +56,10 @@ public sealed class ItemStateWeapon : Item
     private void Sweep(IWorldAccessor world, Entity byEntity, Entity mainTarget, float power)
     {
         Vec3d center = byEntity.Pos.XYZ;
-        Vec3d facing = center.AheadCopy(1, 0, byEntity.Pos.Yaw).Sub(center);
+        (double facingX, double facingZ) = SweepArc.Facing(byEntity.Pos.Yaw);
         Entity[] neighbours = world.GetEntitiesAround(center, Spec.SweepRadius, 2, e =>
             e.EntityId != byEntity.EntityId && e.EntityId != mainTarget.EntityId
-            && SweepArc.Contains(facing.X, facing.Z, e.Pos.X - center.X, e.Pos.Z - center.Z, Spec.SweepRadius)
+            && SweepArc.Contains(facingX, facingZ, e.Pos.X - center.X, e.Pos.Z - center.Z, Spec.SweepRadius)
             && MeleeTargets.MaySweep(byEntity, e));
 
         foreach (Entity neighbour in neighbours)

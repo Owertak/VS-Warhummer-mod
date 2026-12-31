@@ -100,4 +100,34 @@ public class StateWeaponTests
         Assert.Equal(CorruptionType.Chaos, both.Type);
         Assert.Equal(chaos, chaos.WithCarriedSource(CorruptionType.Vampiric, 0));
     }
+
+    [Theory]
+    [InlineData(0, 0, 1)]
+    [InlineData(Math.PI / 2, 1, 0)]
+    [InlineData(Math.PI, 0, -1)]
+    public void SweepHitsWhatTheAttackerFaces(double yaw, double dx, double dz)
+    {
+        (double x, double z) = SweepArc.Facing(yaw);
+
+        Assert.True(SweepArc.Contains(x, z, dx * 2, dz * 2, 3));
+        Assert.False(SweepArc.Contains(x, z, dx * -2, dz * -2, 3));
+    }
+
+    [Theory]
+    [InlineData(1.0, 0.1)]
+    [InlineData(5.0, 0.5)]
+    [InlineData(9.5, 0.95)]
+    public void FastShotHitsATargetAnywhereAlongItsPath(double targetZ, double expected)
+        => Assert.Equal(expected, SegmentHit.Fraction((0, 1.6, 0), (0, 1.6, 10), (-0.3, 0, targetZ), (0.3, 2, targetZ + 0.6))!.Value, 6);
+
+    [Theory]
+    [InlineData(0.5, 5)]
+    [InlineData(-0.3, 10.1)]
+    [InlineData(-0.3, -1)]
+    public void ShotMissesTargetsBesideOrBeyondItsPath(double targetX, double targetZ)
+        => Assert.Null(SegmentHit.Fraction((0, 1.6, 0), (0, 1.6, 10), (targetX, 0, targetZ), (targetX + 0.6, 2, targetZ + 0.6)));
+
+    [Fact]
+    public void ShotFiredFromInsideAHitboxHitsImmediately()
+        => Assert.Equal(0, SegmentHit.Fraction((0, 1, 0), (0, 1, 5), (-1, 0, -1), (1, 2, 1)));
 }
