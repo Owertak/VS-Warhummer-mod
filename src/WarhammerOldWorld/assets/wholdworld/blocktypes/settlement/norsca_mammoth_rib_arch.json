@@ -167,5 +167,23 @@
     "rotateY": 270
    }
   ]
+ },
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.487,
+   "z": 0.5
+  },
+  "scale": 1.03
  }
 }

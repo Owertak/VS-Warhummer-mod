@@ -837,8 +837,28 @@ def shapes() -> dict[str, Shape]:
     return {name: only_used(shape) for name, shape in out.items()}
 
 
+def extent(elements: list[dict]) -> tuple[list[float], list[float]]:
+    """Найменший і найбільший кут моделі. Повороти дрібних деталей на іконку майже не впливають."""
+    return ([min(e["from"][i] for e in elements) for i in range(3)], [max(e["to"][i] for e in elements) for i in range(3)])
+
+
+def icon(models: list[Shape]) -> dict:
+    """Як показати блок у клітинці інвентаря: високі моделі зменшуємо, дрібні збільшуємо, центр завжди посередині."""
+    low, high = extent([e for model in models for e in model.elements] or [{"from": [0, 0, 0], "to": [16, 16, 16]}])
+    size = max(high[1] - low[1], (high[0] - low[0] + high[2] - low[2]) / 2, 8)
+    return {
+        "translation": {"x": 0, "y": 0, "z": 0}, "rotation": {"x": -22.6, "y": -45.3, "z": 0},
+        "origin": {axis: round((low[i] + high[i]) / 32, 3) for i, axis in enumerate("xyz")}, "scale": round(16 / size, 2)}
+
+
 def blocktypes() -> dict[str, dict]:
-    return city_blocks(city_ids()) | {"material_block": material_blocks()} | unique_blocks()[0]
+    blocks = city_blocks(city_ids()) | {"material_block": material_blocks()} | unique_blocks()[0]
+    models = shapes()
+    for name, block in blocks.items():
+        if "shape" in block or "shapeByType" in block:
+            path = f"block/settlement/{name}"
+            block["guiTransform"] = icon([m for key, m in models.items() if key == path or key.startswith(path + "/")])
+    return blocks
 
 
 def save_blocktypes() -> int:

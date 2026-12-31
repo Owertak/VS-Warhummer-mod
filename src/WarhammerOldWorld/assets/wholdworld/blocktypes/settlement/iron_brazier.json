@@ -183,5 +183,23 @@
    "particleModel": "Quad",
    "windAffectednes": 0.8
   }
- ]
+ ],
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.545,
+   "z": 0.5
+  },
+  "scale": 0.92
+ }
 }

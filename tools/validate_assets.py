@@ -11,6 +11,8 @@ import sys
 from fnmatch import fnmatchcase
 from pathlib import Path
 
+from validate_world import validate_world
+
 ROOT = Path(__file__).resolve().parent.parent
 LANGUAGES = ("uk", "en")
 GAME_DOMAINS = ("game", "survival", "creative")
@@ -33,6 +35,15 @@ UI_CALL = re.compile(
     r'WithDescription|Add(?:Static|Dynamic)Text|AddRichtext|AddSmallButton|AddButton|AddDialogTitleBar|'
     r'AppendLine)\(\s*\$?"([^"]*)"')
 WINDOWS_PATH = re.compile(r"\b[A-Za-z]:\\|\bUsers\\")
+
+
+# Що перевіряє цей файл. Перевірки карти світу описані у validate_world.py.
+ASSET_CHECKS = (
+    "JSON читається і не має повторених ключів", "uk і en мають однакові ключі", "підстановки в перекладах збігаються",
+    "playstyle має тексти меню", "у C# немає текстів для гравця", "ключі з C# перекладені", "ключі з таблиць перекладені",
+    "немає локальних шляхів Windows", "назва є в кожного варіанта", "групи варіантів відомі", "модель має guiTransform",
+    "файли текстур і моделей існують", "модель має елементи й текстури", "елементи моделі не вивернуті", "UV у межах текстури",
+    "предмети рецептів існують", "візерунок рецепта збігається з інгредієнтами")
 
 
 class Report:
@@ -187,7 +198,9 @@ def variants(document: dict) -> list[dict[str, str]]:
     result = [{}]
     for group in document.get("variantgroups", []):
         states = group.get("states") or WORLD_PROPERTIES[group["loadFromProperties"]]
-        result = [{**known, group["code"]: state} for known in result for state in states]
+        # Без власного коду група зветься так, як властивість гри: horizontalorientation.
+        code = group.get("code") or group["loadFromProperties"].rsplit("/", 1)[-1]
+        result = [{**known, code: state} for known in result for state in states]
     return result
 
 
@@ -250,7 +263,8 @@ def bases(node):
         for value in node:
             yield from bases(value)
     elif isinstance(node, dict):
-        if "base" in node:
+        # Текстура теж може мати код base, тоді всередині ще один словник.
+        if isinstance(node.get("base"), str):
             yield node["base"]
             yield from bases(node.get("alternates", []))
             yield from bases(node.get("overlays", []))
@@ -387,12 +401,15 @@ def validate(root: Path, game: Path | None = None) -> tuple[list[str], str]:
     references, codes = check_types(documents, domains, index, report)
     shapes = check_shapes(documents, index, report)
     recipes = check_recipes(documents, codes, domains, report)
+    world_checks = sum(validate_world(index.folders[name], documents, codes, tables, report)
+                       for name, tables in domains.items() if name in index.folders)
     lines = sum(len(tables["uk"]) for tables in domains.values())
     return report.errors, (
         f"JSON: {len(documents)}, ключів локалізації: {lines}, з них у C#: {keys}, у таблицях: {data_keys}, "
         f"у playstyle: {playstyles}\n"
         f"предметів і блоків: {len(codes)}, моделей: {shapes}, рецептів: {recipes}, посилань на асети: {references}, "
         f"асети гри {'звірено' if index.game else 'не звірялися'}\n"
+        f"видів перевірок: {len(ASSET_CHECKS) + world_checks}\n"
         f"{localization_defects} localization defects")
 
 

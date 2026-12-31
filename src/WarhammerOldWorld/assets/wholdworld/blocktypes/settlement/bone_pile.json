@@ -34,5 +34,23 @@
    "z2": 0.9375
   }
  ],
- "collisionbox": null
+ "collisionbox": null,
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.494,
+   "y": 0.176,
+   "z": 0.474
+  },
+  "scale": 1.39
+ }
 }
