@@ -25,7 +25,7 @@ public sealed class OldWorldProvinceRegistry
         new(ProvinceId.Middenland, "empire_middenland", CorruptionType.None, 0, 2, [LandmarkId.Middenheim, LandmarkId.Carroburg]),
         new(ProvinceId.WissenlandNuln, "empire_nuln", CorruptionType.None, 0, 1, [LandmarkId.Nuln, LandmarkId.Wissenburg]),
         new(ProvinceId.Sylvania, "sylvania_von_carstein", CorruptionType.Vampiric, 0.5f, 3, [LandmarkId.CastleDrakenhof, LandmarkId.Waldenhof, LandmarkId.CastleTemplehof]),
-        new(ProvinceId.WorldsEdgeMountains, "dwarfs_karaz_a_karak", CorruptionType.None, 0, 3, 
+        new(ProvinceId.WorldsEdgeMountains, "dwarfs_karaz_a_karak", CorruptionType.None, 0, 3,
             [LandmarkId.KarazAKarak, LandmarkId.Zhufbar, LandmarkId.KarakKadrin, LandmarkId.BarakVarr]),
         new(ProvinceId.ChaosWastes, "chaos_norsca", CorruptionType.Chaos, 2f, 5, [LandmarkId.BrassKeep, LandmarkId.InevitableCity]),
         new(ProvinceId.Badlands, "greenskins_black_crag", CorruptionType.None, 0, 4, [LandmarkId.BlackCrag, LandmarkId.KarakEightPeaks]),

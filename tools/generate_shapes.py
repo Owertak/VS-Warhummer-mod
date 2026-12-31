@@ -251,8 +251,8 @@ def middenland_ulric_axe() -> Shape:
     s.box("cheek", (12.6, y - 0.5, 4.6), (17.2, y + 0.5, 7.0), "steel")
     s.box("blade_body", (10.8, y - 0.36, 2.2), (18.4, y + 0.36, 4.7), "steel")
     s.box("blade_edge", (9.6, y - 0.2, 0.6), (19.6, y + 0.2, 2.3), "accent")
-    s.box("blade_beard", (7.2, y - 0.2, 0.8), (10.6, y + 0.2, 2.9), "accent", ry=20, origin=(10.6, y, 1.6))
-    s.box("blade_beard_tip", (5.8, y - 0.14, 2.9), (8.0, y + 0.14, 4.2), "accent", ry=40)
+    s.box("blade_beard", (7.2, y - 0.2, 0.8), (10.6, y + 0.2, 2.9), "accent", ry=-20, origin=(10.6, y, 1.6))
+    s.box("blade_beard_tip", (6.0, y - 0.14, 1.5), (8.2, y + 0.14, 2.8), "accent", ry=-40)
     s.box("blade_horn", (19.2, y - 0.18, 0.7), (21.2, y + 0.18, 1.9), "accent", ry=24, origin=(19.2, y, 1.3))
     s.box("back_block", (13.6, y - 0.6, 9.0), (16.4, y + 0.6, 10.4), "iron")
     for index, (z, half) in enumerate(((10.4, 0.95), (11.8, 0.65), (13.1, 0.35))):
