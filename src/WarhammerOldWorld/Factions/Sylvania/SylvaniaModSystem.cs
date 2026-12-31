@@ -8,5 +8,5 @@ public sealed class SylvaniaModSystem : ModSystem
 {
     public override void Start(ICoreAPI api)
         => api.ModLoader.GetModSystem<WarhammerCoreModSystem>().Factions
-            .Register(new FactionDefinition("sylvania_von_carstein", "wholdworld:faction-sylvania-von-carstein", DefaultReputation: -40));
+            .Register(new FactionDefinition("sylvania_von_carstein", "wholdworld:state-sylvania-von-carstein", DefaultReputation: -40));
 }

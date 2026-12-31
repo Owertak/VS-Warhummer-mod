@@ -4,7 +4,7 @@ namespace WarhammerOldWorld.Tests;
 
 public class FactionTests
 {
-    private static FactionDefinition Empire(int start = 0) => new("empire_reikland", "wholdworld:faction-empire-reikland", start);
+    private static FactionDefinition Empire(int start = 0) => new("empire_reikland", "wholdworld:state-empire-reikland", start);
 
     [Theory]
     [InlineData(-100, FactionStanding.Nemesis)]

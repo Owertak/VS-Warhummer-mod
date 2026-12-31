@@ -1,0 +1,259 @@
+[
+  {
+    "stateId": "empire_reikland",
+    "nameKey": "wholdworld:state-empire-reikland",
+    "parentFactionId": "empire",
+    "primaryHex": "#8C2F2B",
+    "secondaryHex": "#D8D0BC",
+    "metalAccentHex": "#B08A4A",
+    "woodToneHex": "#6B4A2E",
+    "weaponMotif": "TwinTailedComet",
+    "architecture": {
+      "walls": "TimberFrame",
+      "roof": "SteepRedTile",
+      "decor": "CometBanners"
+    },
+    "shipyard": {
+      "dock": "RiverTimberPier",
+      "crane": "TreadwheelCrane",
+      "lighting": "IronLanterns",
+      "supportedVesselIds": [
+        "empire_reik_river_barge",
+        "empire_wolfship",
+        "empire_imperial_greatship"
+      ],
+      "requiredRank": "SwornBlade"
+    }
+  },
+  {
+    "stateId": "empire_nuln",
+    "nameKey": "wholdworld:state-empire-nuln",
+    "parentFactionId": "empire",
+    "primaryHex": "#33302E",
+    "secondaryHex": "#9C8358",
+    "metalAccentHex": "#AF8841",
+    "woodToneHex": "#3F2C20",
+    "weaponMotif": "BrassCogworks",
+    "architecture": {
+      "walls": "SootedBrick",
+      "roof": "SlateWithChimneys",
+      "decor": "CogsAndPipes"
+    },
+    "shipyard": {
+      "dock": "FoundryDryDock",
+      "crane": "SteamGantry",
+      "lighting": "FurnaceGlow",
+      "supportedVesselIds": [
+        "empire_reik_river_barge",
+        "empire_hellhammer"
+      ],
+      "requiredRank": "KnightCaptain"
+    }
+  },
+  {
+    "stateId": "empire_middenland",
+    "nameKey": "wholdworld:state-empire-middenland",
+    "parentFactionId": "empire",
+    "primaryHex": "#3D5470",
+    "secondaryHex": "#C9CCC8",
+    "metalAccentHex": "#8C929A",
+    "woodToneHex": "#7A6044",
+    "weaponMotif": "UlricWolf",
+    "architecture": {
+      "walls": "HeavyLogOnStone",
+      "roof": "DarkShingle",
+      "decor": "WolfPelts"
+    },
+    "shipyard": {
+      "dock": "LogSlipway",
+      "crane": "LogTripod",
+      "lighting": "Braziers",
+      "supportedVesselIds": [
+        "empire_reik_river_barge",
+        "empire_wolfship"
+      ],
+      "requiredRank": "SwornBlade"
+    }
+  },
+  {
+    "stateId": "sylvania_von_carstein",
+    "nameKey": "wholdworld:state-sylvania-von-carstein",
+    "parentFactionId": "vampires",
+    "primaryHex": "#2B2630",
+    "secondaryHex": "#6E1F28",
+    "metalAccentHex": "#7D7A80",
+    "woodToneHex": "#2F2522",
+    "weaponMotif": "VampiricBatGothic",
+    "architecture": {
+      "walls": "GothicStone",
+      "roof": "SpiredBlackSlate",
+      "decor": "BatGargoyles"
+    },
+    "shipyard": {
+      "dock": "CryptQuay",
+      "crane": "ChainGallows",
+      "lighting": "CorpseCandles",
+      "supportedVesselIds": [
+        "vampires_corpse_barge",
+        "vampires_shadewraith_sloop",
+        "vampires_bloodship_frigate",
+        "vampires_floating_crypt"
+      ],
+      "requiredRank": "KnightCaptain"
+    }
+  },
+  {
+    "stateId": "dwarfs_karaz_a_karak",
+    "nameKey": "wholdworld:state-dwarfs-karaz-a-karak",
+    "parentFactionId": "dwarfs",
+    "primaryHex": "#2F4D6B",
+    "secondaryHex": "#C2A25A",
+    "metalAccentHex": "#BC9A52",
+    "woodToneHex": "#5A4632",
+    "weaponMotif": "DwarfGeometricRune",
+    "architecture": {
+      "walls": "CarvedBedrock",
+      "roof": "FlatStoneVault",
+      "decor": "AncestorFaces"
+    },
+    "shipyard": {
+      "dock": "HiddenGrotto",
+      "crane": "CounterweightArm",
+      "lighting": "RuneLamps",
+      "supportedVesselIds": [
+        "dwarfs_monitor"
+      ],
+      "requiredRank": "KnightCaptain"
+    }
+  },
+  {
+    "stateId": "dwarfs_barak_varr",
+    "nameKey": "wholdworld:state-dwarfs-barak-varr",
+    "parentFactionId": "dwarfs",
+    "primaryHex": "#2F6265",
+    "secondaryHex": "#B9C1BB",
+    "metalAccentHex": "#A36F43",
+    "woodToneHex": "#6A5038",
+    "weaponMotif": "DwarfGeometricRune",
+    "architecture": {
+      "walls": "SeaCutStone",
+      "roof": "CopperBarrelVault",
+      "decor": "AnchorRunes"
+    },
+    "shipyard": {
+      "dock": "SeaGateDryDock",
+      "crane": "HydraulicCrane",
+      "lighting": "LighthouseMirrors",
+      "supportedVesselIds": [
+        "dwarfs_monitor",
+        "dwarfs_ironclad",
+        "dwarfs_dreadnought",
+        "dwarfs_nautilus"
+      ],
+      "requiredRank": "Baron"
+    }
+  },
+  {
+    "stateId": "dwarfs_zhufbar",
+    "nameKey": "wholdworld:state-dwarfs-zhufbar",
+    "parentFactionId": "dwarfs",
+    "primaryHex": "#7A5A35",
+    "secondaryHex": "#4C4F52",
+    "metalAccentHex": "#6F7479",
+    "woodToneHex": "#4E3A29",
+    "weaponMotif": "DwarfGeometricRune",
+    "architecture": {
+      "walls": "ForgeIron",
+      "roof": "IronPlate",
+      "decor": "WaterWheels"
+    },
+    "shipyard": {
+      "dock": "LakeLockBasin",
+      "crane": "WaterPoweredHoist",
+      "lighting": "ForgeVents",
+      "supportedVesselIds": [
+        "dwarfs_monitor",
+        "dwarfs_ironclad"
+      ],
+      "requiredRank": "KnightCaptain"
+    }
+  },
+  {
+    "stateId": "skaven_skryre",
+    "nameKey": "wholdworld:state-skaven-skryre",
+    "parentFactionId": "skaven",
+    "primaryHex": "#4E5A34",
+    "secondaryHex": "#8A6B3A",
+    "metalAccentHex": "#6D8A4E",
+    "woodToneHex": "#4A3B2B",
+    "weaponMotif": "WarpPipes",
+    "architecture": {
+      "walls": "PatchedScrap",
+      "roof": "RustedSheet",
+      "decor": "WarpLamps"
+    },
+    "shipyard": {
+      "dock": "SewerBerth",
+      "crane": "WarpWinch",
+      "lighting": "WarpstoneLamps",
+      "supportedVesselIds": [
+        "skaven_warp_raider",
+        "skaven_plagueburner",
+        "skaven_doombringer"
+      ],
+      "requiredRank": "SwornBlade"
+    }
+  },
+  {
+    "stateId": "chaos_norsca",
+    "nameKey": "wholdworld:state-chaos-norsca",
+    "parentFactionId": "chaos",
+    "primaryHex": "#5B2020",
+    "secondaryHex": "#8B8273",
+    "metalAccentHex": "#5C5A5E",
+    "woodToneHex": "#41352B",
+    "weaponMotif": "ChaosSpikes",
+    "architecture": {
+      "walls": "HideAndTusk",
+      "roof": "TurfLonghouse",
+      "decor": "SkullTotems"
+    },
+    "shipyard": {
+      "dock": "FjordBeach",
+      "crane": "ThrallCapstan",
+      "lighting": "FirePits",
+      "supportedVesselIds": [
+        "chaos_norscan_longship",
+        "chaos_deathgalley",
+        "chaos_khorne_bloodship"
+      ],
+      "requiredRank": "Mercenary"
+    }
+  },
+  {
+    "stateId": "greenskins_black_crag",
+    "nameKey": "wholdworld:state-greenskins-black-crag",
+    "parentFactionId": "greenskins",
+    "primaryHex": "#4F5E33",
+    "secondaryHex": "#A08A52",
+    "metalAccentHex": "#6B5848",
+    "woodToneHex": "#574433",
+    "weaponMotif": "OrcScrapBolts",
+    "architecture": {
+      "walls": "RoughPalisade",
+      "roof": "HideCanopy",
+      "decor": "TuskGlyphs"
+    },
+    "shipyard": {
+      "dock": "ScrapRamp",
+      "crane": "TrollHoist",
+      "lighting": "GreaseTorches",
+      "supportedVesselIds": [
+        "greenskins_drillakilla",
+        "greenskins_bonebreaker",
+        "greenskins_bigchukka_hulk"
+      ],
+      "requiredRank": "Mercenary"
+    }
+  }
+]

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Процедурний генератор текстур предметів 16x16.
+"""Процедурний генератор усіх текстур мода.
 
-Пише PNG лише стандартною бібліотекою (zlib, struct), тому Pillow не потрібен.
+Текстури держав фарбуються лише кольорами з src/WarhammerOldWorld/data/state_profiles.json.
+Пише PNG стандартною бібліотекою (zlib, struct), тому Pillow не потрібен.
 Результат детермінований: повторний запуск дає ті самі байти.
 """
+import json
+import math
 import random
 import struct
 import sys
@@ -11,8 +14,16 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SIZE = 16
+MOD = ROOT / "src" / "WarhammerOldWorld"
+OUTPUT = MOD / "assets" / "wholdworld" / "textures"
+PROFILES = MOD / "data" / "state_profiles.json"
+ICON_SIZE = 16
+SIZE = 32  # два пікселі на одиницю моделі, як у текстур гри
 GRAIN = 7  # найбільше відхилення яскравості пікселя
+
+RGB = tuple[int, int, int]
+Pixel = tuple[int, int, int, int]
+CLEAR: Pixel = (0, 0, 0, 0)
 
 # Приглушена палітра Vintage Story: символ пікселя -> RGB. Крапка це прозорість.
 PALETTE = {
@@ -32,8 +43,8 @@ PALETTE = {
     "C": (146, 118, 84),   # корок на світлі
 }
 
-TEXTURES = {
-    "src/FactionEmpire/assets/whempire/textures/item/sigmar_talisman.png": """
+ICONS = {
+    "item/sigmar_talisman": """
 .....lLLLLl.....
 ...lL......Ll...
 ..l..........l..
@@ -51,7 +62,7 @@ TEXTURES = {
 ......kBbk......
 ......kkkk......
 """,
-    "src/FactionSylvania/assets/whsylvania/textures/item/cursed_blood_vial.png": """
+    "item/cursed_blood_vial": """
 ......kkkk......
 ......kCck......
 ......kCck......
@@ -72,10 +83,267 @@ TEXTURES = {
 }
 
 
-def render(art: str, seed: str) -> list[list[tuple[int, int, int, int]]]:
+
+def parse_hex(value: str) -> RGB:
+    return tuple(int(value[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def shade(color: RGB, amount: float) -> RGB:
+    """Світліше або темніше на amount одиниць яскравості."""
+    return tuple(max(0, min(255, round(channel + amount))) for channel in color)
+
+
+def mix(a: RGB, b: RGB, share: float) -> RGB:
+    return tuple(round(x + (y - x) * share) for x, y in zip(a, b))
+
+
+def paint(function, seed: str, size: int = SIZE) -> list[list[Pixel]]:
+    """function(x, y, rng) повертає RGB або None для прозорого пікселя."""
+    rng = random.Random(seed)
+    rows = []
+    for y in range(size):
+        row = []
+        for x in range(size):
+            color = function(x, y, rng)
+            row.append(CLEAR if color is None else (*color, 255))
+        rows.append(row)
+    return rows
+
+
+# --- Матеріали -----------------------------------------------------------------------------------
+
+def wood(base: RGB, seed: str):
+    """Волокна вздовж X, рідкі сучки, темні стики дощок через кожні 16 пікселів."""
+    rng = random.Random(seed + "-fibre")
+    fibre = [rng.uniform(-14, 10) for _ in range(SIZE)]
+    knots = [(rng.randrange(SIZE), rng.randrange(SIZE)) for _ in range(2)]
+
+    def pixel(x, y, noise):
+        tone = fibre[(y + round(1.5 * math.sin(x / 5))) % SIZE] + noise.uniform(-4, 4)
+        if any((x - kx) ** 2 / 4 + (y - ky) ** 2 < 3 for kx, ky in knots):
+            tone -= 20
+        if y % 16 == 15:
+            tone -= 18
+        return shade(base, tone)
+    return pixel
+
+
+def metal(base: RGB, seed: str, wear: float = 0.03):
+    """Шліфований метал: дрібні смуги вздовж X і поодинокі подряпини."""
+    rng = random.Random(seed + "-brush")
+    brush = [rng.uniform(-7, 7) for _ in range(SIZE)]
+
+    def pixel(x, y, noise):
+        tone = brush[y] + 6 * math.sin((x + y) / 6) + noise.uniform(-3, 3)
+        if noise.random() < wear:
+            tone += noise.choice((-22, 20))
+        return shade(base, tone)
+    return pixel
+
+
+def cloth(base: RGB, seed: str):
+    def pixel(x, y, noise):
+        return shade(base, (4 if (x + y) % 2 else -4) + 5 * math.sin(x / 3) + noise.uniform(-3, 3))
+    return pixel
+
+
+def leather(base: RGB, seed: str):
+    def pixel(x, y, noise):
+        wrap = -16 if (x + y // 4) % 6 == 0 else 0
+        return shade(base, wrap + noise.uniform(-7, 7))
+    return pixel
+
+
+def grains(base: RGB, seed: str):
+    def pixel(x, y, noise):
+        return shade(base, noise.choice((-16, -8, 0, 0, 10, 22)))
+    return pixel
+
+
+def parchment(base: RGB, seed: str):
+    """Пергамент із рядками тексту. Літер немає, тож перекладати нічого."""
+    ink = (74, 58, 44)
+
+    def pixel(x, y, noise):
+        edge = min(x, y, SIZE - 1 - x, SIZE - 1 - y)
+        color = shade(base, noise.uniform(-5, 5) - (12 if edge < 1 else 0))
+        written = 4 <= x < 28 - (y * 7) % 9 and 6 <= y < 24 and y % 3 == 0
+        return mix(color, ink, 0.75) if written and noise.random() < 0.78 else color
+    return pixel
+
+
+def coin(base: RGB, seed: str):
+    """Карбована монета: обідок, двохвоста комета в центрі."""
+    def pixel(x, y, noise):
+        dx, dy = x - 15.5, y - 15.5
+        radius = math.hypot(dx, dy)
+        tone = noise.uniform(-4, 4) + (dx + dy) * -0.5
+        if 13 < radius < 15:
+            tone += 20
+        elif 11.5 < radius <= 13:
+            tone -= 22
+        elif comet(x, y):
+            tone += 26
+        return shade(base, tone)
+    return pixel
+
+
+# --- Герби держав --------------------------------------------------------------------------------
+
+def comet(x: int, y: int) -> bool:
+    """Двохвоста комета Сігмара."""
+    dx, dy = x - 15.5, y - 11.5
+    star = abs(dx) + abs(dy) < 4.5 or (abs(dx) < 1 and abs(dy) < 7) or (abs(dy) < 1 and abs(dx) < 7)
+    tails = 0 < dy < 14 and abs(abs(dx) - 1.5 - dy * 0.28) < 1.3
+    return star or tails
+
+
+def cog(x: int, y: int) -> bool:
+    """Шестерня Нульна."""
+    dx, dy = x - 15.5, y - 15.5
+    radius, angle = math.hypot(dx, dy), math.atan2(dy, dx)
+    tooth = math.cos(angle * 8) > 0.1
+    return 3.5 < radius < (11.5 if tooth else 8.8)
+
+
+WOLF = """
+..#..........#..
+..##........##..
+..###......###..
+..####....####..
+..############..
+.##############.
+.###..####..###.
+.####..##..####.
+..############..
+...##########...
+....########....
+.....######.....
+......#..#......
+......####......
+.......##.......
+................
+""".split()
+
+
+def wolf(x: int, y: int) -> bool:
+    """Голова вовка Ульріка."""
+    return WOLF[y // 2][x // 2] == "#"
+
+
+BAT = """
+................
+................
+.#............#.
+.##..#....#..##.
+.###.##..##.###.
+.##############.
+.##############.
+..############..
+..#.########.#..
+.....######.....
+......####......
+......#..#......
+.......##.......
+................
+................
+................
+""".split()
+
+
+def bat(x: int, y: int) -> bool:
+    """Кажан фон Карштайнів."""
+    return BAT[y // 2][x // 2] == "#"
+
+
+EMBLEMS = {"TwinTailedComet": comet, "BrassCogworks": cog, "UlricWolf": wolf, "VampiricBatGothic": bat}
+
+
+def banner(profile: dict, seed: str):
+    """Поле прапора: спосіб поділу кольорів і герб у кожної держави свої."""
+    primary, secondary = parse_hex(profile["primaryHex"]), parse_hex(profile["secondaryHex"])
+    accent = parse_hex(profile["metalAccentHex"])
+    emblem = EMBLEMS[profile["weaponMotif"]]
+    fields = {
+        "TwinTailedComet": lambda x, y: primary if x < 16 else secondary,               # дві вертикальні половини
+        "BrassCogworks": lambda x, y: secondary if y < 4 or y >= 28 else primary,       # смуги зверху і знизу
+        "UlricWolf": lambda x, y: secondary if abs(x - 15.5) + abs(y - 14) > 21 else primary,  # скошені кути
+        "VampiricBatGothic": lambda x, y: secondary if x < 4 or x >= 28 else primary,   # криваві бічні смуги
+    }
+    field = fields[profile["weaponMotif"]]
+
+    def pixel(x, y, noise):
+        color = field(x, y)
+        if emblem(x, y):
+            # Комета лягає на обидва кольори поля, тому для неї потрібен метал; решті герб дає другий колір.
+            color = accent if profile["weaponMotif"] in ("TwinTailedComet", "BrassCogworks") else secondary
+            if color == accent and not all(emblem(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0))
+                                           if 0 <= x + dx < SIZE):
+                color = shade(accent, -34)
+        return shade(color, (3 if (x + y) % 2 else -3) + 4 * math.sin(x / 4) + noise.uniform(-3, 3))
+    return pixel
+
+
+def inlay(profile: dict, seed: str):
+    """Смугаста інкрустація з двох кольорів держави."""
+    primary, secondary = parse_hex(profile["primaryHex"]), parse_hex(profile["secondaryHex"])
+
+    def pixel(x, y, noise):
+        return shade(primary if x // 4 % 2 else secondary, noise.uniform(-5, 5))
+    return pixel
+
+
+# --- Список текстур ------------------------------------------------------------------------------
+
+STEEL, IRON, SILVER = (140, 143, 145), (84, 82, 80), (176, 180, 182)
+LEATHER, PARCHMENT, LEAD = (84, 60, 42), (196, 178, 142), (98, 100, 106)
+
+# Держави, чиї предмети вже є в моді. Назва папки -> StateId.
+STATES = {
+    "reikland": "empire_reikland",
+    "nuln": "empire_nuln",
+    "middenland": "empire_middenland",
+    "sylvania": "sylvania_von_carstein",
+}
+
+
+def textures() -> dict[str, list[list[Pixel]]]:
+    result = {name: render_icon(art, Path(name).stem) for name, art in ICONS.items()}
+
+    materials = {
+        "material/steel": metal(STEEL, "steel"),
+        "material/iron": metal(IRON, "iron", wear=0.08),
+        "material/silver": metal(SILVER, "silver", wear=0.015),
+        "material/leather": leather(LEATHER, "leather"),
+        "material/parchment": parchment(PARCHMENT, "parchment"),
+        "material/paper": cloth(PARCHMENT, "paper"),
+        "material/wax": cloth((118, 34, 32), "wax"),
+        "material/lead": metal(LEAD, "lead", wear=0.06),
+        "material/flint": grains((74, 72, 70), "flint"),
+        "material/powder": grains((44, 43, 44), "powder"),
+        "material/ember": grains((214, 164, 92), "ember"),
+        "material/gem": cloth((104, 30, 34), "gem"),
+        "item/gold_crown": coin((176, 142, 74), "gold_crown"),
+        "item/silver_shilling": coin((158, 160, 160), "silver_shilling"),
+    }
+    profiles = {p["stateId"]: p for p in json.loads(PROFILES.read_text(encoding="utf-8"))}
+    for folder, state_id in STATES.items():
+        profile = profiles[state_id]
+        materials |= {
+            f"state/{folder}/wood": wood(parse_hex(profile["woodToneHex"]), folder),
+            f"state/{folder}/accent": metal(parse_hex(profile["metalAccentHex"]), folder),
+            f"state/{folder}/primary": cloth(parse_hex(profile["primaryHex"]), folder),
+            f"state/{folder}/secondary": cloth(parse_hex(profile["secondaryHex"]), folder),
+            f"state/{folder}/inlay": inlay(profile, folder),
+            f"state/{folder}/banner": banner(profile, folder),
+        }
+    return result | {name: paint(material, name) for name, material in materials.items()}
+
+
+def render_icon(art: str, seed: str) -> list[list[Pixel]]:
     rows = art.split()
-    if len(rows) != SIZE or any(len(row) != SIZE for row in rows):
-        raise ValueError(f"{seed}: малюнок має бути {SIZE}x{SIZE}")
+    if len(rows) != ICON_SIZE or any(len(row) != ICON_SIZE for row in rows):
+        raise ValueError(f"{seed}: малюнок має бути {ICON_SIZE}x{ICON_SIZE}")
     rng = random.Random(seed)
     pixels = []
     for row in rows:
@@ -90,7 +358,7 @@ def render(art: str, seed: str) -> list[list[tuple[int, int, int, int]]]:
     return pixels
 
 
-def encode_png(pixels: list[list[tuple[int, int, int, int]]]) -> bytes:
+def encode_png(pixels: list[list[Pixel]]) -> bytes:
     def chunk(kind: bytes, data: bytes) -> bytes:
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
 
@@ -100,12 +368,12 @@ def encode_png(pixels: list[list[tuple[int, int, int, int]]]) -> bytes:
 
 
 def main() -> int:
-    for relative, art in TEXTURES.items():
-        target = ROOT / relative
+    generated = textures()
+    for name, pixels in generated.items():
+        target = OUTPUT / f"{name}.png"
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(encode_png(render(art, target.stem)))
-        print(f"OK  {relative}")
-    print(f"Згенеровано текстур: {len(TEXTURES)}")
+        target.write_bytes(encode_png(pixels))
+    print(f"Згенеровано текстур: {len(generated)}")
     return 0
 
 

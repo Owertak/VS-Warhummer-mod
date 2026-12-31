@@ -1,6 +1,7 @@
 using WarhammerOldWorld.Core.Domain.Corruption;
 using WarhammerOldWorld.Core.Domain.Factions;
 using WarhammerOldWorld.Core.Domain.Map;
+using WarhammerOldWorld.Core.Domain.VisualIdentity;
 using WarhammerOldWorld.LordsAndSquads.Domain;
 using WarhammerOldWorld.Naval.Domain;
 
@@ -18,6 +19,7 @@ public static class LangKeys
         .. Enum.GetValues<LandmarkId>().Select(Of),
         .. Enum.GetValues<ExplorationZoneId>().Select(Of),
         .. Enum.GetValues<CareerRank>().Select(Of),
+        .. StateVisualRegistry.All.Select(s => s.NameKey),
         .. NavalVesselRegistry.All.Select(v => v.NameKey),
         .. CompanionRegistry.All.Select(c => c.NameKey),
         .. Enum.GetValues<CompassDirection>().Select(Of),

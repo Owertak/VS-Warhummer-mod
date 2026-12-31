@@ -68,11 +68,9 @@
   "error-no-factions": "No faction modules are installed.",
   "error-unknown-faction": "There is no faction \"{0}\". Available: {1}",
 
-  "faction-empire-reikland": "The Empire, Reikland",
   "item-sigmar_talisman": "Talisman of Sigmar",
   "itemdesc-sigmar_talisman": "A bronze hammer on a leather cord. The faithful say it grows warm near corruption.",
 
-  "faction-sylvania-von-carstein": "Vampire Counts, Sylvania",
   "item-cursed_blood_vial": "Vial of Cursed Blood",
   "itemdesc-cursed_blood_vial": "The blood inside never clots, and it leans towards the living.",
 
@@ -141,5 +139,16 @@
   "where-zone": "Zone: {0}, danger {1} of 5",
   "renown-status": "{0}: rank {1}, favour {2}, fame {3}",
   "renown-next": "To reach {0} you still need: fame {1}, favour {2}",
-  "command-renown": "Shows your rank, fame and state favour: [state] [fame|favour] [number]."
+  "command-renown": "Shows your rank, fame and state favour: [state] [fame|favour] [number].",
+
+  "state-empire-reikland": "The Empire, Reikland",
+  "state-empire-nuln": "The Empire, Nuln",
+  "state-empire-middenland": "The Empire, Middenland",
+  "state-sylvania-von-carstein": "Vampire Counts, Sylvania",
+  "state-dwarfs-karaz-a-karak": "Dwarfs, Karaz-a-Karak",
+  "state-dwarfs-barak-varr": "Dwarfs, Barak Varr",
+  "state-dwarfs-zhufbar": "Dwarfs, Zhufbar",
+  "state-skaven-skryre": "Skaven, Clan Skryre",
+  "state-chaos-norsca": "Warriors of Chaos, Norsca",
+  "state-greenskins-black-crag": "Greenskins, Black Crag"
 }
