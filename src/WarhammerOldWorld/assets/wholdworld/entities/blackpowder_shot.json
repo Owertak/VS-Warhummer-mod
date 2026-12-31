@@ -1,0 +1,16 @@
+{
+  "code": "blackpowder_shot",
+  "class": "EntityBlackpowderShot",
+  "tags": ["inanimate", "projectile"],
+  "attributes": { "isProjectile": true },
+  "hitboxSize": { "x": 0.1, "y": 0.1 },
+  "behaviorConfigs": { "passivephysics": {"groundDragFactor": 1, "airDragFactor": 0.1, "gravityFactor": 0.4} },
+  "client": {
+    "size": 1,
+    "renderer": "Shape",
+    "shape": { "base": "entity/blackpowder_shot" },
+    "behaviors": [{"code": "passivephysics"}, {"code": "interpolateposition"}]
+  },
+  "server": { "behaviors": [{"code": "passivephysics"}, {"code": "despawn", "minSeconds": 8}, {"code": "entitystatetags"}] },
+  "sounds": {}
+}

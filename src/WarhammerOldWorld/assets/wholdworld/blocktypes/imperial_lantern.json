@@ -1,0 +1,36 @@
+{
+  "code": "imperial_lantern",
+  "behaviors": [{"name": "OmniAttachable", "properties": {"facingCode": "position"}}, {"name": "RightClickPickup"}],
+  "variantgroups": [{"code": "position", "states": ["up", "down"], "loadFromProperties": "game:abstract/horizontalorientation"}],
+  "shapeByType": {
+    "*-up": { "base": "block/imperial_lantern/ground" },
+    "*-down": { "base": "block/imperial_lantern/ceiling" },
+    "*-north": { "base": "block/imperial_lantern/wall", "rotateY": 180 },
+    "*-east": { "base": "block/imperial_lantern/wall", "rotateY": 90 },
+    "*-south": { "base": "block/imperial_lantern/wall", "rotateY": 0 },
+    "*-west": { "base": "block/imperial_lantern/wall", "rotateY": 270 }
+  },
+  "blockmaterial": "Metal",
+  "resistance": 2,
+  "lightHsv": [6, 4, 18],
+  "sounds": { "place": "game:block/lantern", "break": "game:block/lantern", "hit": "game:block/lantern" },
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "lightAbsorption": 0,
+  "faceCullMode": "NeverCull",
+  "collisionSelectionBoxByType": {
+    "*-up": { "x1": 0.3, "y1": 0, "z1": 0.3, "x2": 0.7, "y2": 0.72, "z2": 0.7 },
+    "*-down": { "x1": 0.3, "y1": 0.2, "z1": 0.3, "x2": 0.7, "y2": 1, "z2": 0.7 },
+    "*-north": { "x1": 0.3, "y1": 0.15, "z1": 0, "x2": 0.7, "y2": 1, "z2": 0.6, "rotateY": 180 },
+    "*-east": { "x1": 0.3, "y1": 0.15, "z1": 0, "x2": 0.7, "y2": 1, "z2": 0.6, "rotateY": 90 },
+    "*-south": { "x1": 0.3, "y1": 0.15, "z1": 0, "x2": 0.7, "y2": 1, "z2": 0.6, "rotateY": 0 },
+    "*-west": { "x1": 0.3, "y1": 0.15, "z1": 0, "x2": 0.7, "y2": 1, "z2": 0.6, "rotateY": 270 }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": -22, "y": -45, "z": 0 },
+    "origin": { "x": 0.519, "y": 0.3, "z": 0.519 },
+    "scale": 1.65
+  },
+  "creativeinventory": { "general": ["*-up"], "decorative": ["*-up"] }
+}

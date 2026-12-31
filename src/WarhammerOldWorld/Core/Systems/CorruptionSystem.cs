@@ -4,6 +4,7 @@ using Vintagestory.API.Datastructures;
 using Vintagestory.API.Server;
 using WarhammerOldWorld.Core.Domain.Corruption;
 using WarhammerOldWorld.Core.Domain.Map;
+using WarhammerOldWorld.Core.Items;
 
 namespace WarhammerOldWorld.Core.Systems;
 
@@ -72,8 +73,15 @@ public sealed class CorruptionSystem
                 province.BaseCorruptionRate,
                 province.IsClean,
                 player.Entity.Stats.GetBlended(ResistanceStat) - 1,
-                elapsedSeconds);
+                elapsedSeconds).WithCarriedSource(CorruptionType.Vampiric, CarriedRate(player));
             Set(player, calculator.Advance(Get(player.Entity), exposure));
         }
     }
+
+    /// <summary>Найсильніший проклятий предмет на поясі або в руках; кілька клинків не складаються.</summary>
+    private static float CarriedRate(IServerPlayer player)
+        => player.InventoryManager.GetHotbarInventory()
+            .Select(slot => (slot.Itemstack?.Item as ItemStateWeapon)?.Spec.CorruptionPerMinute ?? 0)
+            .DefaultIfEmpty(0)
+            .Max();
 }

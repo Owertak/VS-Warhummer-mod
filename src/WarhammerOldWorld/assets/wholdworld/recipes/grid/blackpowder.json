@@ -1,0 +1,12 @@
+{
+  "ingredientPattern": "NSC",
+  "width": 3,
+  "height": 1,
+  "shapeless": true,
+  "ingredients": {
+    "N": { "type": "item", "code": "game:saltpeter", "quantity": 3 },
+    "S": { "type": "item", "code": "game:powder-sulfur", "quantity": 1 },
+    "C": { "type": "item", "code": "game:powder-charcoal", "quantity": 1 }
+  },
+  "output": { "type": "item", "code": "wholdworld:blackpowder", "quantity": 4 }
+}

@@ -1,0 +1,12 @@
+{
+  "ingredientPattern": "PBL",
+  "width": 3,
+  "height": 1,
+  "shapeless": true,
+  "ingredients": {
+    "P": { "type": "item", "code": "game:paper-parchment", "quantity": 1 },
+    "B": { "type": "item", "code": "wholdworld:blackpowder", "quantity": 4 },
+    "L": { "type": "item", "code": "wholdworld:lead_shot", "quantity": 4 }
+  },
+  "output": { "type": "item", "code": "wholdworld:paper_cartridge", "quantity": 4 }
+}

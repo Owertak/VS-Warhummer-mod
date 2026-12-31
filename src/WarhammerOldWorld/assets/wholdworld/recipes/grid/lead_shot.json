@@ -1,0 +1,10 @@
+{
+  "ingredientPattern": "H,L",
+  "width": 1,
+  "height": 2,
+  "ingredients": {
+    "H": { "type": "item", "code": "game:hammer-*", "isTool": true },
+    "L": { "type": "item", "code": "game:metalbit-lead", "quantity": 2 }
+  },
+  "output": { "type": "item", "code": "wholdworld:lead_shot", "quantity": 4 }
+}

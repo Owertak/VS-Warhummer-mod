@@ -1,0 +1,32 @@
+{
+  "code": "tavern_sign_reikland",
+  "behaviors": [{"name": "HorizontalAttachable", "properties": {"dropBlockFace": "north"}}],
+  "variantgroups": [{"code": "side", "loadFromProperties": "game:abstract/horizontalorientation"}],
+  "shapeByType": {
+    "*-north": { "base": "block/tavern_sign/reikland", "rotateY": 0 },
+    "*-west": { "base": "block/tavern_sign/reikland", "rotateY": 90 },
+    "*-south": { "base": "block/tavern_sign/reikland", "rotateY": 180 },
+    "*-east": { "base": "block/tavern_sign/reikland", "rotateY": 270 }
+  },
+  "blockmaterial": "Wood",
+  "resistance": 2,
+  "sounds": { "place": "game:block/planks", "break": "game:block/planks", "hit": "game:block/planks" },
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "lightAbsorption": 0,
+  "faceCullMode": "NeverCull",
+  "collisionbox": null,
+  "selectionBoxByType": {
+    "*-north": { "x1": 0.4, "y1": 0.05, "z1": 0, "x2": 0.6, "y2": 1, "z2": 0.95, "rotateY": 0 },
+    "*-east": { "x1": 0.4, "y1": 0.05, "z1": 0, "x2": 0.6, "y2": 1, "z2": 0.95, "rotateY": 270 },
+    "*-south": { "x1": 0.4, "y1": 0.05, "z1": 0, "x2": 0.6, "y2": 1, "z2": 0.95, "rotateY": 180 },
+    "*-west": { "x1": 0.4, "y1": 0.05, "z1": 0, "x2": 0.6, "y2": 1, "z2": 0.95, "rotateY": 90 }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": -15, "y": 70, "z": 0 },
+    "origin": { "x": 0.566, "y": 0.534, "z": 0.466 },
+    "scale": 1.23
+  },
+  "creativeinventory": { "general": ["*-north"], "decorative": ["*-north"] }
+}

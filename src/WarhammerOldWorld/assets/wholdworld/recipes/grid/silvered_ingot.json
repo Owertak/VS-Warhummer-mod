@@ -1,0 +1,11 @@
+{
+  "ingredientPattern": "H,S,I",
+  "width": 1,
+  "height": 3,
+  "ingredients": {
+    "H": { "type": "item", "code": "game:hammer-*", "isTool": true },
+    "S": { "type": "item", "code": "game:metalbit-silver", "quantity": 4 },
+    "I": { "type": "item", "code": "game:ingot-iron" }
+  },
+  "output": { "type": "item", "code": "wholdworld:silvered_ingot", "quantity": 1 }
+}

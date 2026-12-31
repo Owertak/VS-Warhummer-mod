@@ -1,0 +1,18 @@
+[
+  {
+    "ingredientPattern": "C",
+    "width": 1,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": { "C": {"type": "item", "code": "wholdworld:gold_crown", "quantity": 1} },
+    "output": { "type": "item", "code": "wholdworld:silver_shilling", "quantity": 20 }
+  },
+  {
+    "ingredientPattern": "S",
+    "width": 1,
+    "height": 1,
+    "shapeless": true,
+    "ingredients": { "S": {"type": "item", "code": "wholdworld:silver_shilling", "quantity": 20} },
+    "output": { "type": "item", "code": "wholdworld:gold_crown", "quantity": 1 }
+  }
+]

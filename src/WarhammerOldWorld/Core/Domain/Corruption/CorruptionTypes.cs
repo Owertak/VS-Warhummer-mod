@@ -41,7 +41,24 @@ public sealed record CorruptionSettings
 /// <param name="RatePerMinute">Приріст за реальну хвилину без опору.</param>
 /// <param name="Resistance">Опір гравця від 0 до 1.</param>
 public readonly record struct CorruptionExposure(
-    CorruptionType Type, float RatePerMinute, bool IsCleanZone, float Resistance, float ElapsedSeconds);
+    CorruptionType Type, float RatePerMinute, bool IsCleanZone, float Resistance, float ElapsedSeconds)
+{
+    /// <summary>
+    /// Додає проклятий предмет, який гравець носить із собою. Він діє й на чистій землі,
+    /// тому легка Порча поряд із ним не спадає. Тип задає сильніше джерело.
+    /// </summary>
+    public CorruptionExposure WithCarriedSource(CorruptionType type, float ratePerMinute)
+    {
+        if (ratePerMinute <= 0) return this;
+        float zoneRate = IsCleanZone ? 0 : Math.Max(0, RatePerMinute);
+        return this with
+        {
+            IsCleanZone = false,
+            RatePerMinute = zoneRate + ratePerMinute,
+            Type = zoneRate > ratePerMinute ? Type : type
+        };
+    }
+}
 
 /// <summary>Порча гравця. Значення завжди в межах 0–100, а чистий стан не має типу.</summary>
 public readonly record struct CorruptionState

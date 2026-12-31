@@ -1,0 +1,96 @@
+[
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+    "value": {
+      "name": "WholdworldAimLongGun",
+      "code": "wholdworld-aimlonggun",
+      "quantityframes": 10,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Hold",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": { "rotationX": 0, "rotationY": 0, "rotationZ": 0 },
+            "LowerArmR": { "rotationX": 0, "rotationY": 0, "rotationZ": 0 },
+            "ItemAnchor": { "rotationX": 0, "rotationY": 0, "rotationZ": 0 },
+            "UpperArmL": { "rotationX": 0, "rotationY": 0, "rotationZ": 0 },
+            "LowerArmL": { "rotationX": 0, "rotationY": 0, "rotationZ": 0 }
+          }
+        },
+        {
+          "frame": 8,
+          "elements": {
+            "UpperArmR": { "rotationX": 3.6, "rotationY": 12.1, "rotationZ": -45.3 },
+            "LowerArmR": { "rotationX": -4.1, "rotationY": 0.0, "rotationZ": -93.8 },
+            "ItemAnchor": { "rotationX": 15.4, "rotationY": 10.1, "rotationZ": 136.3 },
+            "UpperArmL": { "rotationX": 8.1, "rotationY": -21.8, "rotationZ": -95.4 },
+            "LowerArmL": { "rotationX": -15.7, "rotationY": 0.0, "rotationZ": 6.0 }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/client/animations/-",
+    "file": "game:entities/humanoid/player.json",
+    "value": {
+      "code": "wholdworld-aimlonggun",
+      "animation": "wholdworld-aimlonggun",
+      "blendMode": "Add",
+      "elementWeight": { "UpperArmR": 90, "LowerArmR": 90, "ItemAnchor": 90, "UpperArmL": 90, "LowerArmL": 90 },
+      "elementBlendMode": {
+        "UpperArmR": "AddAverage",
+        "LowerArmR": "AddAverage",
+        "ItemAnchor": "AddAverage",
+        "UpperArmL": "AddAverage",
+        "LowerArmL": "AddAverage"
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+    "value": {
+      "name": "WholdworldAimPistol",
+      "code": "wholdworld-aimpistol",
+      "quantityframes": 10,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Hold",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": { "rotationX": 0, "rotationY": 0, "rotationZ": 0 },
+            "LowerArmR": { "rotationX": 0, "rotationY": 0, "rotationZ": 0 },
+            "ItemAnchor": { "rotationX": 0, "rotationY": 0, "rotationZ": 0 }
+          }
+        },
+        {
+          "frame": 8,
+          "elements": {
+            "UpperArmR": { "rotationX": -9.9, "rotationY": -9.2, "rotationZ": -101.8 },
+            "LowerArmR": { "rotationX": -24.2, "rotationY": 0.0, "rotationZ": 13.2 },
+            "ItemAnchor": { "rotationX": 22.8, "rotationY": -3.7, "rotationZ": 91.0 }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/client/animations/-",
+    "file": "game:entities/humanoid/player.json",
+    "value": {
+      "code": "wholdworld-aimpistol",
+      "animation": "wholdworld-aimpistol",
+      "blendMode": "Add",
+      "elementWeight": { "UpperArmR": 90, "LowerArmR": 90, "ItemAnchor": 90 },
+      "elementBlendMode": { "UpperArmR": "AddAverage", "LowerArmR": "AddAverage", "ItemAnchor": "AddAverage" }
+    }
+  }
+]

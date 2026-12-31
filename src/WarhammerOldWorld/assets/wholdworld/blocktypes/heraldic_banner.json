@@ -1,0 +1,88 @@
+{
+  "code": "heraldic_banner",
+  "behaviorsByType": {
+    "*-wall-*": [{"name": "HorizontalAttachable", "properties": {"dropBlockFace": "north"}}],
+    "*-standing-*": [{"name": "HorizontalOrientable", "properties": {"dropBlockFace": "north"}}]
+  },
+  "variantgroups": [
+    { "code": "state", "states": ["reikland", "nuln", "middenland", "sylvania"] },
+    { "code": "placement", "states": ["wall", "standing"] },
+    { "code": "side", "loadFromProperties": "game:abstract/horizontalorientation" }
+  ],
+  "shapeByType": {
+    "*-wall-north": { "base": "block/heraldic_banner/{state}-wall", "rotateY": 0 },
+    "*-wall-west": { "base": "block/heraldic_banner/{state}-wall", "rotateY": 90 },
+    "*-wall-south": { "base": "block/heraldic_banner/{state}-wall", "rotateY": 180 },
+    "*-wall-east": { "base": "block/heraldic_banner/{state}-wall", "rotateY": 270 },
+    "*-standing-north": { "base": "block/heraldic_banner/{state}-standing", "rotateY": 180 },
+    "*-standing-east": { "base": "block/heraldic_banner/{state}-standing", "rotateY": 90 },
+    "*-standing-south": { "base": "block/heraldic_banner/{state}-standing", "rotateY": 0 },
+    "*-standing-west": { "base": "block/heraldic_banner/{state}-standing", "rotateY": 270 }
+  },
+  "blockmaterial": "Cloth",
+  "resistance": 1,
+  "sounds": { "place": "game:block/cloth", "break": "game:block/cloth", "hit": "game:block/cloth" },
+  "sidesolid": { "all": false },
+  "sideopaque": { "all": false },
+  "lightAbsorption": 0,
+  "faceCullMode": "NeverCull",
+  "collisionbox": null,
+  "selectionBoxByType": {
+    "*-wall-north": { "x1": 0.05, "y1": 0, "z1": 0, "x2": 0.95, "y2": 1, "z2": 0.12, "rotateY": 0 },
+    "*-wall-west": { "x1": 0.05, "y1": 0, "z1": 0, "x2": 0.95, "y2": 1, "z2": 0.12, "rotateY": 90 },
+    "*-wall-south": { "x1": 0.05, "y1": 0, "z1": 0, "x2": 0.95, "y2": 1, "z2": 0.12, "rotateY": 180 },
+    "*-wall-east": { "x1": 0.05, "y1": 0, "z1": 0, "x2": 0.95, "y2": 1, "z2": 0.12, "rotateY": 270 },
+    "*": { "x1": 0.3, "y1": 0, "z1": 0.3, "x2": 0.7, "y2": 1, "z2": 0.7 }
+  },
+  "guiTransformByType": {
+    "*-reikland-wall-*": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -15, "y": 25, "z": 0 },
+      "origin": { "x": 0.501, "y": 0.194, "z": 0.064 },
+      "scale": 0.75
+    },
+    "*-reikland-standing-*": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -15, "y": 25, "z": 0 },
+      "origin": { "x": 0.467, "y": 0.899, "z": 0.562 },
+      "scale": 0.63
+    },
+    "*-nuln-wall-*": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -15, "y": 25, "z": 0 },
+      "origin": { "x": 0.499, "y": 0.299, "z": 0.067 },
+      "scale": 0.82
+    },
+    "*-nuln-standing-*": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -15, "y": 25, "z": 0 },
+      "origin": { "x": 0.465, "y": 0.913, "z": 0.566 },
+      "scale": 0.62
+    },
+    "*-middenland-wall-*": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -15, "y": 25, "z": 0 },
+      "origin": { "x": 0.522, "y": 0.271, "z": 0.017 },
+      "scale": 0.79
+    },
+    "*-middenland-standing-*": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -15, "y": 25, "z": 0 },
+      "origin": { "x": 0.467, "y": 0.908, "z": 0.562 },
+      "scale": 0.63
+    },
+    "*-sylvania-wall-*": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -15, "y": 25, "z": 0 },
+      "origin": { "x": 0.506, "y": 0.254, "z": 0.052 },
+      "scale": 0.69
+    },
+    "*-sylvania-standing-*": {
+      "translation": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": -15, "y": 25, "z": 0 },
+      "origin": { "x": 0.466, "y": 0.959, "z": 0.563 },
+      "scale": 0.6
+    }
+  },
+  "creativeinventory": { "general": ["*-north"], "decorative": ["*-north"] }
+}

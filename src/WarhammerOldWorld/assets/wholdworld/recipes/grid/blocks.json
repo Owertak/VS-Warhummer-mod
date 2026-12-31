@@ -1,0 +1,149 @@
+[
+  {
+    "ingredientPattern": "PPP,WLW,PNP",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "P": { "type": "item", "code": "game:plank-*", "quantity": 2 },
+      "W": { "type": "item", "code": "game:paper-parchment" },
+      "L": { "type": "item", "code": "game:candle" },
+      "N": { "type": "item", "code": "game:metalnailsandstrips-iron", "quantity": 1 }
+    },
+    "output": { "type": "block", "code": "wholdworld:contract_board-north", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "IIN,_C_,_P_",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "I": { "type": "item", "code": "game:metalplate-iron" },
+      "N": { "type": "item", "code": "game:metalnailsandstrips-iron", "quantity": 1 },
+      "C": { "type": "item", "code": "game:cloth-red" },
+      "P": { "type": "item", "code": "game:plank-*", "quantity": 2 }
+    },
+    "output": { "type": "block", "code": "wholdworld:tavern_sign_reikland-north", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "IIN,_C_,_P_",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "I": { "type": "item", "code": "game:metalplate-iron" },
+      "N": { "type": "item", "code": "game:metalnailsandstrips-iron", "quantity": 1 },
+      "C": { "type": "item", "code": "game:cloth-black" },
+      "P": { "type": "item", "code": "game:plank-*", "quantity": 2 }
+    },
+    "output": { "type": "block", "code": "wholdworld:tavern_sign_nuln-north", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "IIN,_C_,_P_",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "I": { "type": "item", "code": "game:metalplate-iron" },
+      "N": { "type": "item", "code": "game:metalnailsandstrips-iron", "quantity": 1 },
+      "C": { "type": "item", "code": "game:cloth-blue" },
+      "P": { "type": "item", "code": "game:plank-*", "quantity": 2 }
+    },
+    "output": { "type": "block", "code": "wholdworld:tavern_sign_middenland-north", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "SSS,ABA,ABA",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "S": { "type": "item", "code": "game:stick" },
+      "A": { "type": "item", "code": "game:cloth-red" },
+      "B": { "type": "item", "code": "game:cloth-white" }
+    },
+    "output": { "type": "block", "code": "wholdworld:heraldic_banner-reikland-wall-north", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "B,P,N",
+    "width": 1,
+    "height": 3,
+    "ingredients": {
+      "B": { "type": "block", "code": "wholdworld:heraldic_banner-reikland-wall-north" },
+      "P": { "type": "item", "code": "game:plank-*", "quantity": 2 },
+      "N": { "type": "item", "code": "game:metalnailsandstrips-iron", "quantity": 1 }
+    },
+    "output": { "type": "block", "code": "wholdworld:heraldic_banner-reikland-standing-north", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "SSS,ABA,ABA",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "S": { "type": "item", "code": "game:stick" },
+      "A": { "type": "item", "code": "game:cloth-black" },
+      "B": { "type": "item", "code": "game:cloth-yellow" }
+    },
+    "output": { "type": "block", "code": "wholdworld:heraldic_banner-nuln-wall-north", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "B,P,N",
+    "width": 1,
+    "height": 3,
+    "ingredients": {
+      "B": { "type": "block", "code": "wholdworld:heraldic_banner-nuln-wall-north" },
+      "P": { "type": "item", "code": "game:plank-*", "quantity": 2 },
+      "N": { "type": "item", "code": "game:metalnailsandstrips-iron", "quantity": 1 }
+    },
+    "output": { "type": "block", "code": "wholdworld:heraldic_banner-nuln-standing-north", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "SSS,ABA,ABA",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "S": { "type": "item", "code": "game:stick" },
+      "A": { "type": "item", "code": "game:cloth-white" },
+      "B": { "type": "item", "code": "game:cloth-blue" }
+    },
+    "output": { "type": "block", "code": "wholdworld:heraldic_banner-middenland-wall-north", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "B,P,N",
+    "width": 1,
+    "height": 3,
+    "ingredients": {
+      "B": { "type": "block", "code": "wholdworld:heraldic_banner-middenland-wall-north" },
+      "P": { "type": "item", "code": "game:plank-*", "quantity": 2 },
+      "N": { "type": "item", "code": "game:metalnailsandstrips-iron", "quantity": 1 }
+    },
+    "output": { "type": "block", "code": "wholdworld:heraldic_banner-middenland-standing-north", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "SSS,ABA,ABA",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "S": { "type": "item", "code": "game:stick" },
+      "A": { "type": "item", "code": "game:cloth-black" },
+      "B": { "type": "item", "code": "game:cloth-red" }
+    },
+    "output": { "type": "block", "code": "wholdworld:heraldic_banner-sylvania-wall-north", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "B,P,N",
+    "width": 1,
+    "height": 3,
+    "ingredients": {
+      "B": { "type": "block", "code": "wholdworld:heraldic_banner-sylvania-wall-north" },
+      "P": { "type": "item", "code": "game:plank-*", "quantity": 2 },
+      "N": { "type": "item", "code": "game:metalnailsandstrips-iron", "quantity": 1 }
+    },
+    "output": { "type": "block", "code": "wholdworld:heraldic_banner-sylvania-standing-north", "quantity": 1 }
+  },
+  {
+    "ingredientPattern": "I,C,B",
+    "width": 1,
+    "height": 3,
+    "ingredients": {
+      "I": { "type": "item", "code": "game:metalplate-iron" },
+      "C": { "type": "item", "code": "game:candle" },
+      "B": { "type": "item", "code": "game:ingot-brass" }
+    },
+    "output": { "type": "block", "code": "wholdworld:imperial_lantern-up", "quantity": 1 }
+  }
+]

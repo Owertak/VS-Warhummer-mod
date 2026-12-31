@@ -1,7 +1,9 @@
+using WarhammerOldWorld.Core.Domain.Combat;
 using WarhammerOldWorld.Core.Domain.Corruption;
 using WarhammerOldWorld.Core.Domain.Factions;
 using WarhammerOldWorld.Core.Domain.Map;
 using WarhammerOldWorld.Core.Domain.VisualIdentity;
+using WarhammerOldWorld.Factions.Empire.Domain;
 using WarhammerOldWorld.LordsAndSquads.Domain;
 using WarhammerOldWorld.Naval.Domain;
 
@@ -25,7 +27,9 @@ public static class LangKeys
         .. Enum.GetValues<CompassDirection>().Select(Of),
         .. Enum.GetValues<CorruptionTier>().Select(Of),
         .. Enum.GetValues<CorruptionType>().Select(Of),
-        .. Enum.GetValues<FactionStanding>().Select(Of)
+        .. Enum.GetValues<FactionStanding>().Select(Of),
+        .. Enum.GetValues<WarhammerDamageType>().Select(Of),
+        .. Enum.GetValues<BlackpowderLoadState>().Select(Of)
     ];
 
     public static string Of(ProvinceId id) => id switch
@@ -132,5 +136,26 @@ public static class LangKeys
         CareerRank.Baron => "wholdworld:rank-baron",
         CareerRank.Marshal => "wholdworld:rank-marshal",
         _ => throw new ArgumentOutOfRangeException(nameof(rank), rank, null)
+    };
+
+    public static string Of(WarhammerDamageType type) => type switch
+    {
+        WarhammerDamageType.Physical => "wholdworld:damage-physical",
+        WarhammerDamageType.Silver => "wholdworld:damage-silver",
+        WarhammerDamageType.Fire => "wholdworld:damage-fire",
+        WarhammerDamageType.Warp => "wholdworld:damage-warp",
+        WarhammerDamageType.Runic => "wholdworld:damage-runic",
+        WarhammerDamageType.Unholy => "wholdworld:damage-unholy",
+        WarhammerDamageType.Blackpowder => "wholdworld:damage-blackpowder",
+        _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
+    };
+
+    public static string Of(BlackpowderLoadState state) => state switch
+    {
+        BlackpowderLoadState.Empty => "wholdworld:loadstate-empty",
+        BlackpowderLoadState.PowderLoaded => "wholdworld:loadstate-powder",
+        BlackpowderLoadState.BallLoaded => "wholdworld:loadstate-ball",
+        BlackpowderLoadState.Ready => "wholdworld:loadstate-ready",
+        _ => throw new ArgumentOutOfRangeException(nameof(state), state, null)
     };
 }

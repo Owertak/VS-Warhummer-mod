@@ -6,6 +6,7 @@ using WarhammerOldWorld.Core.Diagnostics;
 using WarhammerOldWorld.Core.Domain.Corruption;
 using WarhammerOldWorld.Core.Domain.Factions;
 using WarhammerOldWorld.Core.Domain.Map;
+using WarhammerOldWorld.Core.Items;
 using WarhammerOldWorld.Core.Network;
 using WarhammerOldWorld.Core.Systems;
 
@@ -36,9 +37,12 @@ public sealed class WarhammerCoreModSystem : ModSystem
     public override double ExecuteOrder() => 0.05;
 
     public override void Start(ICoreAPI api)
-        => api.Network.RegisterChannel(WarhammerChannel.Name)
+    {
+        api.RegisterItemClass(nameof(ItemStateWeapon), typeof(ItemStateWeapon));
+        api.Network.RegisterChannel(WarhammerChannel.Name)
             .RegisterMessageType<CorruptionTierPacket>()
             .RegisterMessageType<ReputationPacket>();
+    }
 
     public override void StartServerSide(ICoreServerAPI api)
     {

@@ -1,0 +1,38 @@
+[
+  {
+    "code": "reikland_greatsword",
+    "stateId": "empire_reikland",
+    "damageType": "Physical",
+    "staggerBonus": 0.15,
+    "sweepRadius": 3.2,
+    "sweepDamageShare": 0.6,
+    "corruptionPerMinute": 0
+  },
+  {
+    "code": "middenland_ulric_axe",
+    "stateId": "empire_middenland",
+    "damageType": "Physical",
+    "staggerBonus": 0.6,
+    "sweepRadius": 0,
+    "sweepDamageShare": 0,
+    "corruptionPerMinute": 0
+  },
+  {
+    "code": "witchhunter_silver_rapier",
+    "stateId": "empire_reikland",
+    "damageType": "Silver",
+    "staggerBonus": 0,
+    "sweepRadius": 0,
+    "sweepDamageShare": 0,
+    "corruptionPerMinute": 0
+  },
+  {
+    "code": "sylvania_vampire_blade",
+    "stateId": "sylvania_von_carstein",
+    "damageType": "Unholy",
+    "staggerBonus": 0,
+    "sweepRadius": 0,
+    "sweepDamageShare": 0,
+    "corruptionPerMinute": 0.1
+  }
+]

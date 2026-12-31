@@ -268,7 +268,7 @@ def banner(profile: dict, seed: str):
         "TwinTailedComet": lambda x, y: primary if x < 16 else secondary,               # дві вертикальні половини
         "BrassCogworks": lambda x, y: secondary if y < 4 or y >= 28 else primary,       # смуги зверху і знизу
         "UlricWolf": lambda x, y: secondary if abs(x - 15.5) + abs(y - 14) > 21 else primary,  # скошені кути
-        "VampiricBatGothic": lambda x, y: secondary if x < 4 or x >= 28 else primary,   # криваві бічні смуги
+        "VampiricBatGothic": lambda x, y: secondary if x < 2 or x >= 30 else primary,   # криваві бічні смуги
     }
     field = fields[profile["weaponMotif"]]
 
