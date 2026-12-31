@@ -13,7 +13,11 @@ public enum WeaponMotif
     DwarfGeometricRune,
     WarpPipes,
     ChaosSpikes,
-    OrcScrapBolts
+    OrcScrapBolts,
+    KislevBear,
+    FleurDeLis,
+    WoodElfSpiral,
+    MyrmidianSun
 }
 
 public enum WallStyle
@@ -27,7 +31,11 @@ public enum WallStyle
     ForgeIron,
     PatchedScrap,
     HideAndTusk,
-    RoughPalisade
+    RoughPalisade,
+    OverhangingLogs,
+    CreamAshlar,
+    LivingTrunk,
+    SunlitSandstone
 }
 
 public enum RoofStyle
@@ -41,7 +49,11 @@ public enum RoofStyle
     IronPlate,
     RustedSheet,
     TurfLonghouse,
-    HideCanopy
+    HideCanopy,
+    OnionDomes,
+    BlueSlateCones,
+    LeafCanopy,
+    Terracotta
 }
 
 public enum DecorStyle
@@ -55,7 +67,11 @@ public enum DecorStyle
     WaterWheels,
     WarpLamps,
     SkullTotems,
-    TuskGlyphs
+    TuskGlyphs,
+    BearStatues,
+    LilyBanners,
+    SpiralMenhirs,
+    MarbleColumns
 }
 
 public enum DockStyle
@@ -69,7 +85,11 @@ public enum DockStyle
     LakeLockBasin,
     SewerBerth,
     FjordBeach,
-    ScrapRamp
+    ScrapRamp,
+    IceBreakerPier,
+    CurvedStoneQuay,
+    RootLanding,
+    MarbleArsenal
 }
 
 public enum CraneStyle
@@ -83,7 +103,11 @@ public enum CraneStyle
     WaterPoweredHoist,
     WarpWinch,
     ThrallCapstan,
-    TrollHoist
+    TrollHoist,
+    BearCapstan,
+    CastleWindlass,
+    VineHoist,
+    ArsenalGantry
 }
 
 public enum LightingStyle
@@ -97,7 +121,11 @@ public enum LightingStyle
     ForgeVents,
     WarpstoneLamps,
     FirePits,
-    GreaseTorches
+    GreaseTorches,
+    FrostLanterns,
+    ChapelLamps,
+    SpiritLanterns,
+    SunLanterns
 }
 
 /// <summary>Типи стін, дахів і декору держави. Це різна геометрія та матеріали, а не перефарбована модель.</summary>

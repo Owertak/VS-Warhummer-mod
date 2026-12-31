@@ -45,6 +45,10 @@ public static class LangKeys
         ProvinceId.WorldsEdgeMountains => "wholdworld:province-worlds-edge-mountains",
         ProvinceId.ChaosWastes => "wholdworld:province-chaos-wastes",
         ProvinceId.Badlands => "wholdworld:province-badlands",
+        ProvinceId.Kislev => "wholdworld:province-kislev",
+        ProvinceId.Bretonnia => "wholdworld:province-bretonnia",
+        ProvinceId.AthelLoren => "wholdworld:province-athel-loren",
+        ProvinceId.SouthernRealms => "wholdworld:province-southern-realms",
         ProvinceId.UnderEmpire => "wholdworld:province-under-empire",
         _ => throw new ArgumentOutOfRangeException(nameof(id), id, null)
     };
@@ -70,6 +74,18 @@ public static class LangKeys
         LandmarkId.KarakEightPeaks => "wholdworld:landmark-karak-eight-peaks",
         LandmarkId.InevitableCity => "wholdworld:landmark-inevitable-city",
         LandmarkId.HellPit => "wholdworld:landmark-hell-pit",
+        LandmarkId.Kislev => "wholdworld:landmark-kislev",
+        LandmarkId.Praag => "wholdworld:landmark-praag",
+        LandmarkId.Erengrad => "wholdworld:landmark-erengrad",
+        LandmarkId.Couronne => "wholdworld:landmark-couronne",
+        LandmarkId.Bordeleaux => "wholdworld:landmark-bordeleaux",
+        LandmarkId.Parravon => "wholdworld:landmark-parravon",
+        LandmarkId.Carcassonne => "wholdworld:landmark-carcassonne",
+        LandmarkId.OakOfAges => "wholdworld:landmark-oak-of-ages",
+        LandmarkId.Miragliano => "wholdworld:landmark-miragliano",
+        LandmarkId.Magritta => "wholdworld:landmark-magritta",
+        LandmarkId.Sartosa => "wholdworld:landmark-sartosa",
+        LandmarkId.KarakIzor => "wholdworld:landmark-karak-izor",
         LandmarkId.BrassKeep => "wholdworld:landmark-brass-keep",
         _ => throw new ArgumentOutOfRangeException(nameof(id), id, null)
     };

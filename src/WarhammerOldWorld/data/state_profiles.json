@@ -255,5 +255,104 @@
       ],
       "requiredRank": "Mercenary"
     }
+  },
+  {
+    "stateId": "kislev",
+    "nameKey": "wholdworld:state-kislev",
+    "parentFactionId": "empire",
+    "primaryHex": "#7A2A30",
+    "secondaryHex": "#D3D9DC",
+    "metalAccentHex": "#B99A52",
+    "woodToneHex": "#4A382C",
+    "weaponMotif": "KislevBear",
+    "architecture": {
+      "walls": "OverhangingLogs",
+      "roof": "OnionDomes",
+      "decor": "BearStatues"
+    },
+    "shipyard": {
+      "dock": "IceBreakerPier",
+      "crane": "BearCapstan",
+      "lighting": "FrostLanterns",
+      "supportedVesselIds": [
+        "empire_reik_river_barge",
+        "empire_wolfship"
+      ],
+      "requiredRank": "SwornBlade"
+    }
+  },
+  {
+    "stateId": "bretonnia",
+    "nameKey": "wholdworld:state-bretonnia",
+    "parentFactionId": "empire",
+    "primaryHex": "#35527F",
+    "secondaryHex": "#DDD3B4",
+    "metalAccentHex": "#BB9F52",
+    "woodToneHex": "#7B5E3F",
+    "weaponMotif": "FleurDeLis",
+    "architecture": {
+      "walls": "CreamAshlar",
+      "roof": "BlueSlateCones",
+      "decor": "LilyBanners"
+    },
+    "shipyard": {
+      "dock": "CurvedStoneQuay",
+      "crane": "CastleWindlass",
+      "lighting": "ChapelLamps",
+      "supportedVesselIds": [
+        "empire_reik_river_barge",
+        "empire_wolfship"
+      ],
+      "requiredRank": "SwornBlade"
+    }
+  },
+  {
+    "stateId": "wood_elves_athel_loren",
+    "nameKey": "wholdworld:state-wood-elves-athel-loren",
+    "parentFactionId": "empire",
+    "primaryHex": "#3F6B4A",
+    "secondaryHex": "#CFD6B8",
+    "metalAccentHex": "#B5A25A",
+    "woodToneHex": "#8E7F63",
+    "weaponMotif": "WoodElfSpiral",
+    "architecture": {
+      "walls": "LivingTrunk",
+      "roof": "LeafCanopy",
+      "decor": "SpiralMenhirs"
+    },
+    "shipyard": {
+      "dock": "RootLanding",
+      "crane": "VineHoist",
+      "lighting": "SpiritLanterns",
+      "supportedVesselIds": [
+        "empire_reik_river_barge"
+      ],
+      "requiredRank": "KnightCaptain"
+    }
+  },
+  {
+    "stateId": "southern_realms",
+    "nameKey": "wholdworld:state-southern-realms",
+    "parentFactionId": "empire",
+    "primaryHex": "#B4663F",
+    "secondaryHex": "#E2D3AE",
+    "metalAccentHex": "#B09248",
+    "woodToneHex": "#7A5636",
+    "weaponMotif": "MyrmidianSun",
+    "architecture": {
+      "walls": "SunlitSandstone",
+      "roof": "Terracotta",
+      "decor": "MarbleColumns"
+    },
+    "shipyard": {
+      "dock": "MarbleArsenal",
+      "crane": "ArsenalGantry",
+      "lighting": "SunLanterns",
+      "supportedVesselIds": [
+        "empire_reik_river_barge",
+        "empire_wolfship"
+      ],
+      "requiredRank": "Mercenary"
+    }
   }
 ]

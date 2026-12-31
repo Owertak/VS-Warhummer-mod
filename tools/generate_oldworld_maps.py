@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
-FOLDER = ROOT / "src" / "WarhammerOldWorld" / "assets" / "wholdworld" / "worldgen" / "oldworld"
+FOLDER = ROOT / "src" / "WarhammerOldWorld" / "assets" / "wholdworld" / "worldgen" / "continents" / "old_world_and_norsca"
 SIZE = 2048
 HEIGHT_ZERO, HEIGHT_STEP = 12800, 128
 CAMPAIGN = 24000
@@ -49,7 +49,7 @@ LANDS = [
      (1300, 480), (1300, -60), (-60, -60)],
 ]
 ISLANDS = [  # центр і радіуси: Альбіон, Сартоза та дрібні острови
-    (72, 495, 40, 62), (72, 552, 18, 10), (400, 1415, 22, 16), (20, 770, 9, 12), (50, 880, 8, 26), (60, 1010, 6, 14), (114, 600, 9, 7),
+    (72, 495, 40, 62), (72, 552, 18, 10), (332, 1438, 27, 25), (20, 770, 9, 12), (50, 880, 8, 26), (60, 1010, 6, 14), (114, 600, 9, 7),
     (190, 236, 9, 6), (250, 540, 6, 5), (268, 1362, 8, 5), (300, 1368, 6, 5), (560, 1290, 5, 12), (395, 1520, 20, 12), (222, 1565, 14, 18)]
 
 

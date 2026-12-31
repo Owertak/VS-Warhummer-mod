@@ -12,6 +12,8 @@
   <ItemGroup>
     <Compile Include="..\..\src\WarhammerOldWorld\**\Domain\**\*.cs" LinkBase="Domain" />
     <EmbeddedResource Include="..\..\src\WarhammerOldWorld\data\*.json" LogicalName="%(Filename)%(Extension)" />
+    <!-- Карта, плани міст і сіл: ті самі файли, що потрапляють у гру. -->
+    <EmbeddedResource Include="..\..\src\WarhammerOldWorld\assets\wholdworld\worldgen\**\*.*" LogicalName="$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

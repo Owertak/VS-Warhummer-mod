@@ -25,6 +25,14 @@ public static class GameData
         return Parse<T>(stream);
     }
 
+    /// <summary>Читає один об'єкт, наприклад атлас або план міста, з тими самими суворими правилами.</summary>
+    public static T ParseObject<T>(ReadOnlySpan<byte> json) where T : class
+    {
+        // Редактори у Windows інколи додають BOM, якого System.Text.Json не приймає.
+        if (json.StartsWith((ReadOnlySpan<byte>)[0xEF, 0xBB, 0xBF])) json = json[3..];
+        return JsonSerializer.Deserialize<T>(json, Options) ?? throw new JsonException("The document is empty.");
+    }
+
     public static IReadOnlyList<T> Parse<T>(Stream json)
         => JsonSerializer.Deserialize<List<T>>(json, Options) ?? throw new JsonException("The table is empty.");
 }

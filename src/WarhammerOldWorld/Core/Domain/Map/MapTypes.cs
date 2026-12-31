@@ -12,6 +12,10 @@ public enum ProvinceId
     WorldsEdgeMountains,
     ChaosWastes,
     Badlands,
+    Kislev,
+    Bretonnia,
+    AthelLoren,
+    SouthernRealms,
 
     /// <summary>Підземний шар під усіма іншими провінціями.</summary>
     UnderEmpire
@@ -39,7 +43,19 @@ public enum LandmarkId
     BrassKeep,
     InevitableCity,
     Skavenblight,
-    HellPit
+    HellPit,
+    Kislev,
+    Praag,
+    Erengrad,
+    Couronne,
+    Bordeleaux,
+    Parravon,
+    Carcassonne,
+    OakOfAges,
+    Miragliano,
+    Magritta,
+    Sartosa,
+    KarakIzor
 }
 
 /// <summary>Зони дослідження: місця з власним іменем і небезпекою, вищою за небезпеку провінції.</summary>
