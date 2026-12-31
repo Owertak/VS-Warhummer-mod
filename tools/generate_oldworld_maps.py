@@ -49,7 +49,7 @@ LANDS = [
      (1300, 480), (1300, -60), (-60, -60)],
 ]
 ISLANDS = [  # центр і радіуси: Альбіон, Сартоза та дрібні острови
-    (72, 495, 40, 62), (72, 552, 18, 10), (332, 1438, 27, 25), (20, 770, 9, 12), (50, 880, 8, 26), (60, 1010, 6, 14), (114, 600, 9, 7),
+    (72, 495, 40, 62), (72, 552, 18, 10), (330, 1438, 25, 18), (352, 1428, 14, 10), (306, 1446, 14, 9), (322, 1424, 10, 8), (20, 770, 9, 12), (50, 880, 8, 26), (60, 1010, 6, 14), (114, 600, 9, 7),
     (190, 236, 9, 6), (250, 540, 6, 5), (268, 1362, 8, 5), (300, 1368, 6, 5), (560, 1290, 5, 12), (395, 1520, 20, 12), (222, 1565, 14, 18)]
 
 
@@ -215,6 +215,10 @@ def build(atlas: dict) -> dict[str, np.ndarray]:
     gulf = ndimage.gaussian_filter((province == by_id["black_gulf"]).astype(float), 5)
     height += gulf * smooth(.0005, .004, coast) * (34 + 20 * spine)
     rugged = np.maximum(rugged, gulf * .8)
+    # Сартоза: базальтові стовпи обриваються в море, а верх острова майже рівний.
+    pirate = ndimage.gaussian_filter((province == by_id["sartosa"]).astype(float), 3)
+    height += pirate * smooth(.0002, .0024, coast) * (13 + 5 * spine)
+    rugged = np.maximum(rugged, pirate * .3)
     for name, lift in (("chaos_wastes", 26), ("hell_pit", 18), ("troll_country", 10)):
         mask = ndimage.gaussian_filter((province == by_id[name]).astype(float), 8)
         cracks = 1 - np.abs(fbm(u, v, 24, 201, 4)) * 3
