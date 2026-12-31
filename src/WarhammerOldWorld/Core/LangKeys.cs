@@ -1,3 +1,4 @@
+using WarhammerOldWorld.Armoury.Domain;
 using WarhammerOldWorld.Artillery.Domain;
 using WarhammerOldWorld.Contracts.Domain;
 using WarhammerOldWorld.Core.Domain.Combat;
@@ -34,6 +35,9 @@ public static class LangKeys
         .. Enum.GetValues<BlackpowderLoadState>().Select(Of),
         .. Enum.GetValues<BlackpowderLoadState>().Select(state => Of(state, WeaponMechanism.Crossbow)),
         .. Enum.GetValues<GunLoadStage>().Select(Of),
+        .. Enum.GetValues<AssemblyCategory>().Select(Of),
+        .. Enum.GetValues<GoodsCategory>().Select(Of),
+        .. Enum.GetValues<TradeResult>().Select(Of),
         .. Enum.GetValues<ContractStatus>().Select(Of),
         .. Enum.GetValues<ContractResult>().Select(Of),
         .. ContractRegistry.All.SelectMany(c => new[] { c.TitleKey, c.DescriptionKey })
@@ -179,6 +183,34 @@ public static class LangKeys
         GunLoadStage.Powder => "wholdworld:artillery-stage-powder",
         GunLoadStage.Ready => "wholdworld:artillery-stage-ready",
         _ => throw new ArgumentOutOfRangeException(nameof(stage), stage, null)
+    };
+
+    public static string Of(AssemblyCategory category) => category switch
+    {
+        AssemblyCategory.Melee => "wholdworld:bench-melee",
+        AssemblyCategory.Ranged => "wholdworld:bench-ranged",
+        AssemblyCategory.Artillery => "wholdworld:bench-artillery",
+        _ => throw new ArgumentOutOfRangeException(nameof(category), category, null)
+    };
+
+    public static string Of(GoodsCategory category) => category switch
+    {
+        GoodsCategory.Weapons => "wholdworld:stall-weapons",
+        GoodsCategory.Parts => "wholdworld:stall-parts",
+        GoodsCategory.Supplies => "wholdworld:stall-supplies",
+        _ => throw new ArgumentOutOfRangeException(nameof(category), category, null)
+    };
+
+    public static string Of(TradeResult result) => result switch
+    {
+        TradeResult.Ok => "wholdworld:trade-ok",
+        TradeResult.NotSold => "wholdworld:trade-not-sold",
+        TradeResult.OutOfStock => "wholdworld:trade-out-of-stock",
+        TradeResult.StandingTooLow => "wholdworld:trade-standing",
+        TradeResult.NotEnoughMoney => "wholdworld:trade-no-money",
+        TradeResult.NothingToSell => "wholdworld:trade-nothing",
+        TradeResult.PurseEmpty => "wholdworld:trade-purse",
+        _ => throw new ArgumentOutOfRangeException(nameof(result), result, null)
     };
 
     public static string Of(ContractStatus status) => status switch

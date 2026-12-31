@@ -322,6 +322,8 @@ def textures() -> dict[str, list[list[Pixel]]]:
         "material/flint": grains((74, 72, 70), "flint"),
         "material/powder": grains((44, 43, 44), "powder"),
         "material/rust": metal((104, 78, 58), "rust", wear=0.12),
+        "material/clay_raw": cloth((134, 104, 82), "clay_raw"),
+        "material/clay_fired": grains((150, 84, 58), "clay_fired"),
         "material/bone": cloth((176, 164, 136), "bone"),
         "material/ember": grains((214, 164, 92), "ember"),
         "material/gem": cloth((104, 30, 34), "gem"),

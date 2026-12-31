@@ -692,6 +692,222 @@ def gunners_quadrant() -> Shape:
     return s
 
 
+# --- Частини, форми для лиття, верстак і прилавок -----------------------------------------------------
+
+def piece(source: Shape, *prefixes: str) -> Shape:
+    """Частина зброї: ті самі деталі, що й у готової моделі, тож гравець упізнає їх у руці."""
+    part = Shape()
+    part.textures = source.textures
+    part.elements = [element for element in source.every() if element["name"].startswith(prefixes) and element["faces"]]
+    if not part.elements:
+        raise ValueError(f"немає деталей {prefixes}")
+    return part
+
+
+def flintlock_mechanism() -> Shape:
+    s = materials("nuln", "iron", "steel", "flint")
+    flintlock(s, 5, 2, 8)
+    s.box("tumbler", (6, 0.9, 7.4), (7.6, 2.2, 8), "iron")
+    s.box("spring", (4.8, 1.0, 7.6), (8.6, 1.3, 8), "steel", rz=8)
+    return s
+
+
+def lock_plate() -> Shape:
+    s = materials("nuln", "iron")
+    s.box("plate", (4, 0, 6.6), (12, 0.6, 9.4), "iron")
+    s.box("tail", (2, 0, 7.3), (4, 0.6, 8.7), "iron")
+    s.box("arm", (10, 0.6, 7.4), (11, 2.6, 8.4), "iron", rz=16)
+    return s
+
+
+def pistol_barrel() -> Shape:
+    s = materials("reikland", "steel", "iron", "powder")
+    s.bar("barrel", (3, 1.2, 8), 10, 1.1, "steel")
+    s.bar("breech", (2.6, 1.2, 8), 2.4, 1.5, "iron")
+    s.bar("bore", (12.95, 1.2, 8), 0.1, 0.65, "powder")
+    return s
+
+
+def brass_fittings() -> Shape:
+    """Гарда, яблуко та кільця, ще не прилаштовані до зброї."""
+    s = materials("reikland")
+    s.box("bar", (3, 0, 5), (12, 1, 6.2), "accent", ry=8)
+    s.disc("cap", (5, 0, 10), 3, 1.4, "accent")
+    for index, (x, z) in enumerate(((9, 9), (10.6, 11))):
+        for side, (dx, dz, w, d) in enumerate(((0, 0, 2.6, 0.5), (0, 2.1, 2.6, 0.5), (0, 0.5, 0.5, 1.6), (2.1, 0.5, 0.5, 1.6))):
+            s.box(f"ring_{index}_{side}", (x + dx, index * 0.3, z + dz), (x + dx + w, 0.8 + index * 0.3, z + dz + d), "accent")
+    return s
+
+
+def shield_rim() -> Shape:
+    s = Shape(iron="material/iron")
+    for turn in range(8):
+        s.box(f"rim_{turn}", (8 - 2.5, 5.4, 7.5), (8 + 2.5, 6.4, 8.5), "iron", rz=turn * 45, origin=(8, 0, 8))
+    s.box("boss", (6.6, -1.4, 7.6), (9.4, 1.4, 9.2), "iron", rz=45)
+    s.box("strut", (2.4, -0.5, 7.7), (13.6, 0.5, 8.1), "iron")
+    return s
+
+
+def lone_wheel() -> Shape:
+    s = Shape(**state("nuln", iron="material/iron"))
+    wheel(s, "wheel", 8, 8, 7, 8)
+    return s
+
+
+def bare_carriage() -> Shape:
+    s = materials("nuln", "iron")
+    carriage(s, 9, 4.6, 30, 15)
+    for side, z in (("left", 0.2), ("right", 14.2)):
+        wheel(s, side, 8, 9, z, 9)
+    return s
+
+
+def rows(width: int, depth: int, hole) -> list[str]:
+    """Рядки шару глини: # це глина, _ порожнина."""
+    return ["".join("_" if hole(x + 0.5, z + 0.5) else "#" for x in range(width)) for z in range(depth)]
+
+
+def tapered(length: int, *steps: tuple[int, float], middle: float = 7):
+    """Порожнина ствола: (до якого X, половина ширини)."""
+    def hole(x, z):
+        if not 1 <= x <= length - 1:
+            return False
+        half = next(half for limit, half in steps if x < limit)
+        return abs(z - middle) < half
+    return hole
+
+
+# Назва форми -> (шар з порожниною, скільки таких шарів над суцільним дном). З цих самих рядків зроблено рецепти ліплення.
+MOLDS = {
+    "cannon_barrel": (rows(16, 14, tapered(16, (2, 2), (6, 5), (11, 4), (13, 3), (16, 4))), 6),
+    "mortar_barrel": (rows(16, 14, tapered(16, (5, 4), (6, 5), (13, 5), (16, 6))), 6),
+    "bell_barrel": (rows(16, 12, tapered(16, (9, 2), (11, 3), (13, 4), (16, 5), middle=6)), 3),
+    "fittings": (rows(14, 12, lambda x, z: 1 < x < 13 and (2 < z < 4 or (8 < z < 11 and (x < 4 or 6 < x < 8 or 10 < x < 12)))), 1),
+    "shot": (rows(13, 13, lambda x, z: x % 3 > 1 and z % 3 > 1), 1),
+}
+
+
+def mold(name: str, fired: bool) -> Shape:
+    layer, depth = MOLDS[name]
+    s = Shape(clay="material/clay_fired" if fired else "material/clay_raw")
+    left, top = (16 - len(layer[0])) / 2, (16 - len(layer)) / 2
+    s.box("floor", (left, 0, top), (left + len(layer[0]), 1, top + len(layer)), "clay")
+    for z, row in enumerate(layer):
+        x = 0
+        while x < len(row):
+            if row[x] == "_":
+                x += 1
+                continue
+            end = x
+            while end < len(row) and row[end] == "#":
+                end += 1
+            s.box(f"wall_{z}_{x}", (left + x, 1, top + z), (left + end, 1 + depth, top + z + 1), "clay")
+            x = end
+    return s
+
+
+def armourers_bench() -> Shape:
+    """Верстак зброяра: лещата, стійка зі стволами, інструменти. Лицем на північ."""
+    s = materials("nuln", "iron", "steel", "leather", "powder")
+    for index, (x, z) in enumerate(((0.6, 1.4), (13.2, 1.4), (0.6, 12.4), (13.2, 12.4))):
+        s.box(f"leg_{index}", (x, 0, z), (x + 2.2, 12, z + 2.2), "wood")
+    s.box("shelf", (1, 3.4, 2), (15, 4.4, 14.4), "wood")
+    s.box("top", (0, 12, 0.6), (16, 14, 15.4), "wood")
+    s.box("apron", (0.4, 10.4, 1.0), (15.6, 12, 1.8), "accent")
+    s.box("back", (0, 14, 14.2), (16, 25, 15.4), "wood")
+    s.box("vise_base", (1.4, 14, 1.4), (4.6, 15.2, 5.4), "iron")
+    s.box("vise_jaw_fixed", (1.2, 15.2, 3.2), (4.8, 17.4, 4.2), "iron")
+    s.box("vise_jaw_moving", (1.2, 15.2, 1.2), (4.8, 17.4, 2.2), "iron")
+    s.box("vise_screw", (2.7, 15.8, -1.4), (3.3, 16.4, 3.2), "steel")
+    s.box("vise_handle", (1.4, 15.9, -1.6), (4.6, 16.3, -1.2), "steel", rz=20)
+    s.bar("work_barrel", (3, 16.4, 2.7), 11, 1.2, "accent")
+    s.box("work_rest", (12.4, 14, 1.8), (13.4, 15.9, 3.6), "wood")
+    for index, (y, texture) in enumerate(((17, "steel"), (19.6, "accent"), (22.2, "steel"))):
+        s.bar(f"rack_barrel_{index}", (1.6, y, 13.2), 9, 1.1, texture)
+        for side, x in enumerate((2.6, 9)):
+            s.box(f"rack_peg_{index}_{side}", (x, y - 1.1, 12.4), (x + 0.6, y - 0.6, 14.2), "iron")
+    s.box("hammer_haft", (12.4, 16.4, 13.6), (13.0, 22, 14.1), "wood")
+    s.box("hammer_head", (11.2, 21.4, 13.1), (14.2, 22.8, 14.3), "iron")
+    for turn in (0, 30, 60):
+        s.box(f"cog_{turn}", (6.6, 14, 8.6), (9.4, 14.5, 11.4), "accent", ry=turn)
+    s.box("file", (10.4, 14, 7.4), (15, 14.4, 8.2), "steel", ry=22)
+    s.box("rag", (1.2, 14, 8), (4.4, 14.2, 11.4), "primary", ry=-14)
+    s.box("crate", (2, 4.4, 6), (7, 8, 12), "wood", ry=6)
+    s.disc("keg", (11.4, 4.4, 9), 4.6, 4.6, "wood")
+    s.disc("keg_band", (11.4, 5.6, 9), 4.9, 0.7, "iron")
+    return s
+
+
+def arms_stall() -> Shape:
+    """Прилавок зброяра: стійка з полотнищем, терези, пістоль і меч на показ. Лицем на північ."""
+    s = materials("reikland", "iron", "steel", "leather", "silver", "lead")
+    s.box("body", (0, 0, 2.4), (16, 13, 14), "wood")
+    s.box("top", (-0.0, 13, 1), (16, 14.4, 15.4), "wood")
+    s.box("cloth", (2, 3.6, 1.7), (14, 13, 2.4), "primary")
+    s.box("cloth_stripe", (6.6, 3.0, 1.6), (9.4, 13, 2.4), "secondary")
+    s.box("runner", (2, 14.4, 0.9), (14, 14.6, 15.5), "primary")
+    for side, x in (("left", 0), ("right", 15)):
+        s.box(f"corner_{side}", (x, 0, 1.8), (x + 1, 13, 2.8), "iron")
+    s.box("sword_blade", (4.4, 14.7, 4.6), (14.6, 15.0, 5.8), "steel", ry=6)
+    s.box("sword_guard", (3.6, 14.6, 3.6), (4.4, 15.2, 6.8), "accent", ry=6)
+    s.box("sword_grip", (1.2, 14.6, 4.9), (3.6, 15.2, 5.7), "leather", ry=6)
+    s.bar("pistol_barrel", (3.4, 15.4, 9.4), 6, 1.0, "steel")
+    s.box("pistol_stock", (1.6, 14.7, 8.8), (5.4, 15.6, 10), "wood", ry=10)
+    s.box("scale_post", (12, 14.6, 10.4), (12.6, 20.4, 11), "accent")
+    s.box("scale_beam", (12, 19.6, 7.4), (12.6, 20.1, 14), "accent", rx=5)
+    for side, z, y in (("near", 7.6, 16.4), ("far", 13.6, 15.8)):
+        s.disc(f"scale_pan_{side}", (12.3, y, z), 2.8, 0.4, "accent")
+        s.box(f"scale_cord_{side}", (12.2, y + 0.4, z - 0.1), (12.4, 19.7, z + 0.1), "leather")
+    s.disc("coins", (12.3, 16.8, 7.6), 1.6, 0.7, "silver")
+    s.disc("weight", (12.3, 16.2, 13.6), 1.4, 1.0, "lead")
+    s.box("ledger", (6.4, 14.6, 11), (10, 15.4, 14), "leather", ry=-10)
+    return s
+
+
+def parts() -> dict[str, Shape]:
+    from generate_shapes import reikland_greatsword, witchhunter_silver_rapier, middenland_ulric_axe, nuln_handgun
+    handgun, pistol = nuln_handgun(), reikland_repeater_pistol()
+    rapier = piece(witchhunter_silver_rapier(), "ricasso", "blade")
+    rapier.textures = rapier.textures | {"silver": "wholdworld:material/steel"}
+    return {
+        "steel_sword_blade": piece(reikland_arming_sword(), "blade_"),
+        "steel_great_blade": piece(reikland_greatsword(), "blade_", "ricasso", "lug"),
+        "steel_rapier_blade": rapier,
+        "steel_spear_point": piece(reikland_spear(), "socket", "lug", "head"),
+        "steel_halberd_head": piece(reikland_halberd(), "socket", "blade_", "hook", "spike"),
+        "steel_axe_head": piece(middenland_ulric_axe(), "socket", "cheek", "blade_", "back_"),
+        "steel_hammer_head": piece(reikland_warhammer(), "head", "face_"),
+        "iron_flail_head": piece(reikland_flail(), "chain_right", "head_right", "spike_right"),
+        "iron_shield_rim": shield_rim(),
+        "steel_crossbow_prod": piece(reikland_crossbow(), "prod"),
+        "iron_pistol_barrel": pistol_barrel(),
+        "iron_gun_barrel": gun_barrel(),
+        "steel_rifle_barrel": piece(middenland_long_rifle(), "barrel", "breech", "muzzle", "bore"),
+        "iron_lock_plate": lock_plate(),
+        "flintlock_mechanism": flintlock_mechanism(),
+        "brass_fittings": brass_fittings(),
+        "brass_bell_barrel": piece(reikland_blunderbuss(), "barrel", "breech", "bell", "bore"),
+        "brass_mortar_barrel": piece(empire_mortar(), "tube", "bore", "trunnion", "vent"),
+        "brass_cannon_barrel": piece(great_cannon(), "tube", "muzzle", "bore", "cascabel", "trunnion", "vent", "dolphin", "lion"),
+        "gun_stock": piece(handgun, "butt", "wrist", "forestock"),
+        "pistol_stock": piece(pistol, "grip_"),
+        "long_shaft": piece(reikland_spear(), "shaft"),
+        "wooden_wheel": lone_wheel(),
+        "gun_carriage": bare_carriage(),
+        "mortar_bed": piece(empire_mortar(), "skid", "cheek", "cap", "crossbeam", "bed"),
+        "iron_bomb_shell": piece(bomb(4.4, flying=False), "shell"),
+    }
+
+
+def gun_barrel() -> Shape:
+    s = materials("nuln", "steel", "iron", "powder")
+    s.bar("barrel", (-3, 1.4, 8), 20, 1.3, "steel")
+    s.bar("breech", (-3.4, 1.4, 8), 4.4, 1.75, "iron")
+    s.bar("muzzle", (16.4, 1.4, 8), 1.2, 1.7, "steel")
+    s.bar("bore", (17.55, 1.4, 8), 0.1, 0.8, "powder")
+    return s
+
+
 def arsenal() -> dict[str, Shape]:
     weapons = {
         "reikland_arming_sword": reikland_arming_sword(),
@@ -718,7 +934,10 @@ def arsenal() -> dict[str, Shape]:
         "middenland_long_rifle": middenland_long_rifle(),
         "gunners_quadrant": gunners_quadrant(),
     }
-    return {f"item/weapon/{code}": shape for code, shape in weapons.items()} | {
+    molds = {f"block/casting_mold/{name}-{stage}": mold(name, stage == "fired") for name in MOLDS for stage in ("raw", "fired")}
+    return {f"item/weapon/{code}": shape for code, shape in weapons.items()} | {f"item/part/{code}": shape for code, shape in parts().items()} | molds | {
+        "block/armourers_bench": armourers_bench(),
+        "block/arms_stall": arms_stall(),
         "item/ammo/crossbow_bolt": bolt_bundle(),
         "item/ammo/blackpowder_grenade": bomb(3.2, flying=False),
         "item/ammo/cannonball": cannonball(),

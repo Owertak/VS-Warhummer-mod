@@ -1,0 +1,619 @@
+[
+  {
+    "code": "wholdworld:reikland_arming_sword",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland",
+      "empire_nuln"
+    ],
+    "stock": 2
+  },
+  {
+    "code": "wholdworld:reikland_spear",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland",
+      "empire_nuln",
+      "empire_middenland"
+    ],
+    "stock": 2
+  },
+  {
+    "code": "wholdworld:reikland_shield",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland"
+    ],
+    "stock": 2
+  },
+  {
+    "code": "wholdworld:reikland_crossbow",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland"
+    ]
+  },
+  {
+    "code": "wholdworld:reikland_flintlock_pistol",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland",
+      "empire_nuln"
+    ]
+  },
+  {
+    "code": "wholdworld:reikland_blunderbuss",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland"
+    ]
+  },
+  {
+    "code": "wholdworld:reikland_halberd",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland"
+    ]
+  },
+  {
+    "code": "wholdworld:reikland_flail",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland"
+    ]
+  },
+  {
+    "code": "wholdworld:reikland_greatsword",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:reikland_warhammer",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:witchhunter_silver_rapier",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:reikland_lance",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:reikland_repeater_pistol",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:nuln_handgun",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "stock": 2
+  },
+  {
+    "code": "wholdworld:nuln_repeater_handgun",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:nuln_grenade_launcher",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:middenland_ulric_axe",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_middenland"
+    ]
+  },
+  {
+    "code": "wholdworld:middenland_shield",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_middenland"
+    ],
+    "stock": 2
+  },
+  {
+    "code": "wholdworld:middenland_wolf_hammer",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_middenland"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:middenland_long_rifle",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_middenland"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:gunners_quadrant",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_nuln",
+      "empire_reikland"
+    ]
+  },
+  {
+    "code": "wholdworld:empire_mortar",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland",
+      "empire_nuln"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:great_cannon",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "standing": "Allied"
+  },
+  {
+    "code": "wholdworld:helblaster",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "standing": "Allied"
+  },
+  {
+    "code": "wholdworld:helstorm_battery",
+    "category": "Weapons",
+    "value": 0,
+    "stateIds": [
+      "empire_reikland"
+    ],
+    "standing": "Allied"
+  },
+  {
+    "code": "wholdworld:steel_sword_blade",
+    "category": "Parts",
+    "value": 24,
+    "stateIds": [
+      "empire_reikland"
+    ],
+    "stock": 2
+  },
+  {
+    "code": "wholdworld:steel_great_blade",
+    "category": "Parts",
+    "value": 40,
+    "stateIds": [
+      "empire_reikland"
+    ]
+  },
+  {
+    "code": "wholdworld:steel_rapier_blade",
+    "category": "Parts",
+    "value": 22,
+    "stateIds": [
+      "empire_reikland"
+    ]
+  },
+  {
+    "code": "wholdworld:steel_spear_point",
+    "category": "Parts",
+    "value": 12,
+    "stateIds": [
+      "empire_reikland",
+      "empire_middenland"
+    ],
+    "stock": 2
+  },
+  {
+    "code": "wholdworld:steel_halberd_head",
+    "category": "Parts",
+    "value": 32,
+    "stateIds": [
+      "empire_reikland"
+    ]
+  },
+  {
+    "code": "wholdworld:steel_axe_head",
+    "category": "Parts",
+    "value": 28,
+    "stateIds": [
+      "empire_middenland"
+    ]
+  },
+  {
+    "code": "wholdworld:steel_hammer_head",
+    "category": "Parts",
+    "value": 36,
+    "stateIds": [
+      "empire_reikland",
+      "empire_middenland"
+    ]
+  },
+  {
+    "code": "wholdworld:iron_flail_head",
+    "category": "Parts",
+    "value": 14,
+    "stateIds": [
+      "empire_reikland"
+    ],
+    "stock": 2
+  },
+  {
+    "code": "wholdworld:iron_shield_rim",
+    "category": "Parts",
+    "value": 14,
+    "stateIds": [
+      "empire_reikland",
+      "empire_middenland"
+    ],
+    "stock": 2
+  },
+  {
+    "code": "wholdworld:steel_crossbow_prod",
+    "category": "Parts",
+    "value": 20,
+    "stateIds": [
+      "empire_reikland"
+    ],
+    "stock": 2
+  },
+  {
+    "code": "wholdworld:iron_pistol_barrel",
+    "category": "Parts",
+    "value": 12,
+    "stateIds": [
+      "empire_reikland",
+      "empire_nuln"
+    ],
+    "stock": 4
+  },
+  {
+    "code": "wholdworld:iron_gun_barrel",
+    "category": "Parts",
+    "value": 22,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "stock": 4
+  },
+  {
+    "code": "wholdworld:steel_rifle_barrel",
+    "category": "Parts",
+    "value": 45,
+    "stateIds": [
+      "empire_nuln",
+      "empire_middenland"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:iron_lock_plate",
+    "category": "Parts",
+    "value": 8,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "stock": 4
+  },
+  {
+    "code": "wholdworld:flintlock_mechanism",
+    "category": "Parts",
+    "value": 14,
+    "stateIds": [
+      "empire_nuln",
+      "empire_reikland",
+      "empire_middenland"
+    ],
+    "stock": 2
+  },
+  {
+    "code": "wholdworld:brass_fittings",
+    "category": "Parts",
+    "value": 10,
+    "stateIds": [
+      "empire_reikland",
+      "empire_nuln",
+      "empire_middenland"
+    ],
+    "stock": 4
+  },
+  {
+    "code": "wholdworld:brass_bell_barrel",
+    "category": "Parts",
+    "value": 48,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:brass_mortar_barrel",
+    "category": "Parts",
+    "value": 160,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:brass_cannon_barrel",
+    "category": "Parts",
+    "value": 240,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:gun_stock",
+    "category": "Parts",
+    "value": 8,
+    "stateIds": [
+      "empire_reikland",
+      "empire_nuln",
+      "empire_middenland"
+    ],
+    "stock": 3
+  },
+  {
+    "code": "wholdworld:pistol_stock",
+    "category": "Parts",
+    "value": 6,
+    "stateIds": [
+      "empire_reikland",
+      "empire_nuln"
+    ],
+    "stock": 3
+  },
+  {
+    "code": "wholdworld:long_shaft",
+    "category": "Parts",
+    "value": 4,
+    "stateIds": [
+      "empire_reikland",
+      "empire_middenland"
+    ],
+    "stock": 4
+  },
+  {
+    "code": "wholdworld:wooden_wheel",
+    "category": "Parts",
+    "value": 14,
+    "stateIds": [
+      "empire_nuln",
+      "empire_reikland"
+    ],
+    "stock": 2
+  },
+  {
+    "code": "wholdworld:gun_carriage",
+    "category": "Parts",
+    "value": 60,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:mortar_bed",
+    "category": "Parts",
+    "value": 45,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "standing": "Friendly"
+  },
+  {
+    "code": "wholdworld:blackpowder",
+    "category": "Supplies",
+    "value": 1.2,
+    "stateIds": [
+      "empire_reikland",
+      "empire_nuln",
+      "empire_middenland"
+    ],
+    "lot": 8,
+    "stock": 4
+  },
+  {
+    "code": "wholdworld:lead_shot",
+    "category": "Supplies",
+    "value": 0.8,
+    "stateIds": [
+      "empire_reikland",
+      "empire_nuln",
+      "empire_middenland"
+    ],
+    "lot": 8,
+    "stock": 4
+  },
+  {
+    "code": "wholdworld:paper_cartridge",
+    "category": "Supplies",
+    "value": 2.4,
+    "stateIds": [
+      "empire_reikland",
+      "empire_nuln"
+    ],
+    "lot": 8,
+    "stock": 2
+  },
+  {
+    "code": "wholdworld:crossbow_bolt",
+    "category": "Supplies",
+    "value": 1.5,
+    "stateIds": [
+      "empire_reikland",
+      "empire_middenland"
+    ],
+    "lot": 8,
+    "stock": 3
+  },
+  {
+    "code": "wholdworld:blackpowder_grenade",
+    "category": "Supplies",
+    "value": 9,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "lot": 2,
+    "stock": 3
+  },
+  {
+    "code": "wholdworld:cannonball",
+    "category": "Supplies",
+    "value": 9,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "lot": 2,
+    "stock": 4
+  },
+  {
+    "code": "wholdworld:mortar_bomb",
+    "category": "Supplies",
+    "value": 16,
+    "stateIds": [
+      "empire_nuln",
+      "empire_reikland"
+    ],
+    "stock": 4
+  },
+  {
+    "code": "wholdworld:helstorm_rocket",
+    "category": "Supplies",
+    "value": 10,
+    "stateIds": [
+      "empire_reikland"
+    ],
+    "lot": 2,
+    "stock": 3
+  },
+  {
+    "code": "wholdworld:iron_bomb_shell",
+    "category": "Supplies",
+    "value": 5,
+    "stateIds": [
+      "empire_nuln"
+    ],
+    "lot": 2,
+    "stock": 3
+  },
+  {
+    "code": "wholdworld:silvered_ingot",
+    "category": "Supplies",
+    "value": 16,
+    "stateIds": [
+      "empire_reikland"
+    ],
+    "stock": 2
+  },
+  {
+    "code": "game:leather-normal-plain",
+    "category": "Supplies",
+    "value": 4,
+    "stateIds": []
+  },
+  {
+    "code": "game:metalnailsandstrips-iron",
+    "category": "Supplies",
+    "value": 2,
+    "stateIds": []
+  },
+  {
+    "code": "game:cloth-red",
+    "category": "Supplies",
+    "value": 2,
+    "stateIds": []
+  },
+  {
+    "code": "game:cloth-white",
+    "category": "Supplies",
+    "value": 2,
+    "stateIds": []
+  },
+  {
+    "code": "game:cloth-blue",
+    "category": "Supplies",
+    "value": 2,
+    "stateIds": []
+  },
+  {
+    "code": "game:flaxtwine",
+    "category": "Supplies",
+    "value": 1,
+    "stateIds": []
+  },
+  {
+    "code": "game:hide-pelt-small",
+    "category": "Supplies",
+    "value": 3,
+    "stateIds": []
+  },
+  {
+    "code": "game:paper-parchment",
+    "category": "Supplies",
+    "value": 1,
+    "stateIds": []
+  },
+  {
+    "code": "game:plank-oak",
+    "category": "Supplies",
+    "value": 0.5,
+    "stateIds": []
+  }
+]

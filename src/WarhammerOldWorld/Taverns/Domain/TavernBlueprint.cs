@@ -195,6 +195,7 @@ public sealed class TavernBlueprint
 
         // Шинквас і бочки біля задньої стіни. Прохід лишається з боку комина.
         for (int x = 2; x <= 7; x++) Put(x, 1, Depth - 4, TavernRole.Counter, TavernSide.East);
+        Put(4, 1, Depth - 4, TavernRole.ArmsStall, TavernSide.North);
         foreach (int x in new[] { 2, 3, 5, 6 }) Put(x, 1, Depth - 2, TavernRole.Barrel, TavernSide.North);
         Put(3, 2, Depth - 2, TavernRole.Barrel, TavernSide.North);
         Put(4, 3, Depth - 2, TavernRole.Banner, TavernSide.South);
