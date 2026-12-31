@@ -1,0 +1,33 @@
+{
+  "code": "brass_fittings",
+  "maxstacksize": 16,
+  "shape": { "base": "item/part/brass_fittings" },
+  "attributes": {
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-part-title", "text": "wholdworld:handbook-part-text"}] }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 145, "y": 35, "z": 0 },
+    "origin": { "x": 0.552, "y": 0.04, "z": 0.534 },
+    "scale": 1.36
+  },
+  "tpHandTransform": {
+    "translation": { "x": -0.9, "y": -0.1, "z": -0.6 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.5
+  },
+  "fpHandTransform": {
+    "translation": { "x": -0.9, "y": -0.1, "z": -0.6 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.5
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 2.5
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

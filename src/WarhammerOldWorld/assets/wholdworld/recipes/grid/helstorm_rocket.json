@@ -1,0 +1,11 @@
+{
+  "ingredientPattern": "A,P,S",
+  "width": 1,
+  "height": 3,
+  "ingredients": {
+    "A": { "type": "item", "code": "game:paper-parchment", "quantity": 1 },
+    "P": { "type": "item", "code": "wholdworld:blackpowder", "quantity": 6 },
+    "S": { "type": "item", "code": "game:stick", "quantity": 2 }
+  },
+  "output": { "type": "item", "code": "wholdworld:helstorm_rocket", "quantity": 1 }
+}

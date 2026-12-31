@@ -1,0 +1,20 @@
+{
+  "ingredient": { "type": "item", "code": "game:ingot-iron" },
+  "pattern": [
+    [
+      "__######__",
+      "_#______#_",
+      "#________#",
+      "#________#",
+      "#___##___#",
+      "#___##___#",
+      "#________#",
+      "#________#",
+      "_#______#_",
+      "__######__"
+    ]
+  ],
+  "name": "wholdworld:iron_shield_rim",
+  "code": "wholdworld:iron_shield_rim",
+  "output": { "type": "item", "code": "wholdworld:iron_shield_rim", "quantity": 1 }
+}

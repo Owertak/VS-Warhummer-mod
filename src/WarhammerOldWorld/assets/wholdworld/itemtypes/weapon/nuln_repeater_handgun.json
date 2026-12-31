@@ -1,0 +1,40 @@
+{
+  "code": "nuln_repeater_handgun",
+  "class": "ItemBlackpowderWeapon",
+  "tags": ["weapon", "weapon-ranged"],
+  "maxstacksize": 1,
+  "shape": { "base": "item/weapon/nuln_repeater_handgun" },
+  "damagedby": ["attacking"],
+  "durability": 380,
+  "attackpower": 1.5,
+  "heldRightTpIdleAnimation": "holdunderarm",
+  "attributes": {
+    "heldItemPitchFollow": 0.9,
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-bench-title", "text": "wholdworld:handbook-bench-text"}] }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 195, "y": 195, "z": 38 },
+    "origin": { "x": 0.373, "y": 0.079, "z": 0.472 },
+    "scale": 0.8
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1.124, "y": -0.01, "z": -0.622 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.8
+  },
+  "fpHandTransform": {
+    "translation": { "x": -1.124, "y": -0.01, "z": -0.622 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.8
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 3.2
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

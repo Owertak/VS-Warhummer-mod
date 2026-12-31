@@ -1,0 +1,36 @@
+{
+  "code": "helblaster",
+  "class": "ItemFieldGun",
+  "maxstacksize": 1,
+  "shape": { "base": "entity/artillery/helblaster" },
+  "heldTpIdleAnimation": "holdbothhandslarge",
+  "heldTpUseAnimation": "twohandplaceblock",
+  "attributes": {
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-bench-title", "text": "wholdworld:handbook-bench-text"}] }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 158, "y": 40, "z": 0 },
+    "origin": { "x": 0.318, "y": 0.62, "z": 0.502 },
+    "scale": 0.42
+  },
+  "tpHandTransform": {
+    "translation": { "x": -0.75, "y": -0.1, "z": -0.5 },
+    "rotation": { "x": -77, "y": 14, "z": -102 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.4
+  },
+  "fpHandTransform": {
+    "translation": { "x": -0.75, "y": -0.1, "z": -0.5 },
+    "rotation": { "x": -77, "y": 14, "z": -102 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.4
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 1.6
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

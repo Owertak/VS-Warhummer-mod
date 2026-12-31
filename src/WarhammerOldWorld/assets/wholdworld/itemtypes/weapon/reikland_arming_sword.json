@@ -1,0 +1,43 @@
+{
+  "code": "reikland_arming_sword",
+  "class": "ItemStateWeapon",
+  "tags": ["weapon", "weapon-melee", "weapon-sword"],
+  "maxstacksize": 1,
+  "shape": { "base": "item/weapon/reikland_arming_sword" },
+  "damagedby": ["attacking"],
+  "durability": 1000,
+  "tooltier": 4,
+  "attackpower": 4.5,
+  "attackRange": 2.6,
+  "heldTpHitAnimation": "falx",
+  "behaviors": [{"name": "AnimationAuthoritative"}],
+  "attributes": {
+    "heldItemPitchFollow": 0.9,
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-bench-title", "text": "wholdworld:handbook-bench-text"}] }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": -78, "y": 45, "z": -8 },
+    "origin": { "x": 0.562, "y": 0.059, "z": 0.5 },
+    "scale": 0.98
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1.046, "y": -0.01, "z": -0.545 },
+    "rotation": { "x": -90, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.82
+  },
+  "fpHandTransform": {
+    "translation": { "x": -1.046, "y": -0.01, "z": -0.545 },
+    "rotation": { "x": -90, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.82
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 3.2
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

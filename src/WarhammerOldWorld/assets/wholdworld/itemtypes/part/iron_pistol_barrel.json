@@ -1,0 +1,33 @@
+{
+  "code": "iron_pistol_barrel",
+  "maxstacksize": 8,
+  "shape": { "base": "item/part/iron_pistol_barrel" },
+  "attributes": {
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-part-title", "text": "wholdworld:handbook-part-text"}] }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": -78, "y": 45, "z": -8 },
+    "origin": { "x": 0.481, "y": 0.073, "z": 0.5 },
+    "scale": 2.1
+  },
+  "tpHandTransform": {
+    "translation": { "x": -0.9, "y": -0.1, "z": -0.6 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.5
+  },
+  "fpHandTransform": {
+    "translation": { "x": -0.9, "y": -0.1, "z": -0.6 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.5
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 2.5
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

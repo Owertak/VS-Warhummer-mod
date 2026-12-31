@@ -1,0 +1,33 @@
+{
+  "code": "steel_halberd_head",
+  "maxstacksize": 4,
+  "shape": { "base": "item/part/steel_halberd_head" },
+  "attributes": {
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-part-title", "text": "wholdworld:handbook-part-text"}] }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": -78, "y": 45, "z": -8 },
+    "origin": { "x": 1.81, "y": 0.063, "z": 0.46 },
+    "scale": 1.01
+  },
+  "tpHandTransform": {
+    "translation": { "x": -0.9, "y": -0.1, "z": -0.6 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.5
+  },
+  "fpHandTransform": {
+    "translation": { "x": -0.9, "y": -0.1, "z": -0.6 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.5
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 2.5
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

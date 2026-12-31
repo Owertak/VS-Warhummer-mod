@@ -1,0 +1,15 @@
+{
+  "code": "flying_rocket",
+  "class": "EntityArtilleryShot",
+  "tags": ["inanimate", "projectile"],
+  "attributes": { "isProjectile": true },
+  "hitboxSize": { "x": 0.2, "y": 0.2 },
+  "client": {
+    "size": 1,
+    "renderer": "Shape",
+    "shape": { "base": "entity/flying_rocket", "rotateY": 180 },
+    "behaviors": [{"code": "interpolateposition"}]
+  },
+  "server": { "behaviors": [{"code": "entitystatetags"}] },
+  "sounds": {}
+}

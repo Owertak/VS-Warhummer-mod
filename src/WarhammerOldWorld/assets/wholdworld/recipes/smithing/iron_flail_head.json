@@ -1,0 +1,10 @@
+{
+  "ingredient": { "type": "item", "code": "game:ingot-iron" },
+  "pattern": [
+    ["____##__", "_#_####_", "_#######", "_#_####_", "____##__"],
+    ["____##__", "_#_####_", "_#######", "_#_####_", "____##__"]
+  ],
+  "name": "wholdworld:iron_flail_head",
+  "code": "wholdworld:iron_flail_head",
+  "output": { "type": "item", "code": "wholdworld:iron_flail_head", "quantity": 1 }
+}

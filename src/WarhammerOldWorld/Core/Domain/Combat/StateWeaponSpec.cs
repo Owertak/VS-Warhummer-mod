@@ -8,6 +8,7 @@ namespace WarhammerOldWorld.Core.Domain.Combat;
 /// <param name="SweepRadius">Радіус дуги, що зачіпає сусідні цілі; 0 вимикає розмах.</param>
 /// <param name="SweepDamageShare">Частка шкоди для сусідніх цілей.</param>
 /// <param name="CorruptionPerMinute">Вампірська Порча власника за хвилину носіння на поясі.</param>
+/// <param name="MountedMultiplier">У скільки разів сильніший удар із сідла; 1 означає без різниці.</param>
 public sealed record StateWeaponSpec(
     string Code,
     string StateId,
@@ -15,7 +16,8 @@ public sealed record StateWeaponSpec(
     float StaggerBonus,
     float SweepRadius,
     float SweepDamageShare,
-    float CorruptionPerMinute);
+    float CorruptionPerMinute,
+    float MountedMultiplier = 1);
 
 public static class StateWeaponRegistry
 {

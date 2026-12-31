@@ -1,0 +1,40 @@
+{
+  "code": "sylvania_wraith_scythe",
+  "class": "ItemStateWeapon",
+  "tags": ["weapon", "weapon-melee"],
+  "maxstacksize": 1,
+  "shape": { "base": "item/weapon/sylvania_wraith_scythe" },
+  "damagedby": ["attacking"],
+  "durability": 900,
+  "tooltier": 4,
+  "attackpower": 5.5,
+  "attackRange": 3.4,
+  "heldTpHitAnimation": "axehit",
+  "behaviors": [{"name": "AnimationAuthoritative"}],
+  "attributes": { "heldItemPitchFollow": 0.9 },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 102, "y": -45, "z": -8 },
+    "origin": { "x": 0.558, "y": 0.059, "z": 0.361 },
+    "scale": 0.49
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1.061, "y": -0.01, "z": -0.669 },
+    "rotation": { "x": 90, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.8
+  },
+  "fpHandTransform": {
+    "translation": { "x": -1.061, "y": -0.01, "z": -0.669 },
+    "rotation": { "x": 90, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.8
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 3.2
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

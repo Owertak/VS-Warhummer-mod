@@ -31,6 +31,7 @@ public sealed class ItemStateWeapon : Item
         if (world.Side != EnumAppSide.Server || attackedEntity is null || power <= 0) return;
 
         if (MeleeTargets.MayAttack(byEntity, attackedEntity)) Stagger(world, attackedEntity, power);
+        if (byEntity is EntityAgent { MountedOn: not null } && MeleeTargets.MayAttack(byEntity, attackedEntity)) Charge(byEntity, attackedEntity, power);
         if (Spec.SweepRadius > 0) Sweep(world, byEntity, attackedEntity, power * Spec.SweepDamageShare);
     }
 
@@ -40,6 +41,7 @@ public sealed class ItemStateWeapon : Item
         dsc.AppendLine(Lang.Get("wholdworld:weapon-damage-type", Lang.Get(LangKeys.Of(Spec.DamageType))));
         if (Spec.SweepRadius > 0) dsc.AppendLine(Lang.Get("wholdworld:weapon-sweep", Spec.SweepRadius, Percent(Spec.SweepDamageShare)));
         if (Spec.StaggerBonus > 0) dsc.AppendLine(Lang.Get("wholdworld:weapon-stagger", Percent(Spec.StaggerBonus)));
+        if (Spec.MountedMultiplier > 1) dsc.AppendLine(Lang.Get("wholdworld:weapon-mounted", Spec.MountedMultiplier));
         if (Spec.CorruptionPerMinute > 0) dsc.AppendLine(Lang.Get("wholdworld:weapon-corrupting"));
     }
 
@@ -53,6 +55,23 @@ public sealed class ItemStateWeapon : Item
         world.Api.ModLoader.GetModSystem<StaggerSystem>().Stagger(target, result.Seconds);
     }
 
+    private void Charge(Entity byEntity, Entity target, float power)
+    {
+        float bonus = MountedCharge.Bonus(power, Spec.MountedMultiplier, mounted: true) * byEntity.Stats.GetBlended("meleeWeaponsDamage");
+        if (bonus <= 0) return;
+        DamageSource source = MeleeSource(byEntity, EnumDamageType.PiercingAttack);
+        source.IgnoreInvFrames = true; // звичайний удар щойно влучив у ту саму ціль
+        target.ReceiveDamage(source, CreatureProfile.ApplyDefense(bonus, Spec.DamageType, target));
+    }
+
+    private DamageSource MeleeSource(Entity byEntity, EnumDamageType type) => new()
+    {
+        Source = byEntity is EntityPlayer ? EnumDamageSource.Player : EnumDamageSource.Entity,
+        SourceEntity = byEntity,
+        Type = type,
+        DamageTier = ToolTier
+    };
+
     private void Sweep(IWorldAccessor world, Entity byEntity, Entity mainTarget, float power)
     {
         Vec3d center = byEntity.Pos.XYZ;
@@ -64,15 +83,8 @@ public sealed class ItemStateWeapon : Item
 
         foreach (Entity neighbour in neighbours)
         {
-            var source = new DamageSource
-            {
-                Source = byEntity is EntityPlayer ? EnumDamageSource.Player : EnumDamageSource.Entity,
-                SourceEntity = byEntity,
-                Type = EnumDamageType.SlashingAttack,
-                DamageTier = ToolTier
-            };
             float damage = power * byEntity.Stats.GetBlended("meleeWeaponsDamage");
-            neighbour.ReceiveDamage(source, CreatureProfile.ApplyDefense(damage, Spec.DamageType, neighbour));
+            neighbour.ReceiveDamage(MeleeSource(byEntity, EnumDamageType.SlashingAttack), CreatureProfile.ApplyDefense(damage, Spec.DamageType, neighbour));
         }
     }
 }

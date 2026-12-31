@@ -26,7 +26,10 @@ public enum TavernRole
     WallLantern,
     Sign,
     Banner,
-    ContractBoard
+    ContractBoard,
+
+    /// <summary>Прилавок зброяра посеред шинквасу.</summary>
+    ArmsStall
 }
 
 /// <summary>Сторони за годинниковою стрілкою; північ це -Z, схід це +X.</summary>

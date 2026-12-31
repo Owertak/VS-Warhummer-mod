@@ -1,0 +1,13 @@
+{
+  "ingredientPattern": "SPH,PMP,NPN",
+  "width": 3,
+  "height": 3,
+  "ingredients": {
+    "S": { "type": "item", "code": "game:saw-*", "isTool": true },
+    "H": { "type": "item", "code": "game:hammer-*", "isTool": true },
+    "P": { "type": "item", "code": "game:plank-*", "quantity": 4 },
+    "N": { "type": "item", "code": "game:metalnailsandstrips-iron", "quantity": 4 },
+    "M": { "type": "item", "code": "game:metalplate-iron" }
+  },
+  "output": { "type": "item", "code": "wholdworld:mortar_bed", "quantity": 1 }
+}

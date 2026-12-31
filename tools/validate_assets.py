@@ -43,7 +43,8 @@ ASSET_CHECKS = (
     "playstyle має тексти меню", "у C# немає текстів для гравця", "ключі з C# перекладені", "ключі з таблиць перекладені",
     "немає локальних шляхів Windows", "назва є в кожного варіанта", "групи варіантів відомі", "модель має guiTransform",
     "файли текстур і моделей існують", "модель має елементи й текстури", "елементи моделі не вивернуті", "UV у межах текстури",
-    "предмети рецептів існують", "візерунок рецепта збігається з інгредієнтами")
+    "предмети рецептів існують", "візерунок рецепта збігається з інгредієнтами",
+    "предмети й блоки з таблиць data існують")
 
 
 class Report:
@@ -373,12 +374,17 @@ def check_recipes(documents, codes: set[str], domains, report: Report) -> int:
         for recipe in document if isinstance(document, list) else [document]:
             count += 1
             stacks = [recipe.get("output", {}), *recipe.get("ingredients", {}).values()]
+            if "ingredient" in recipe:
+                stacks.append(recipe["ingredient"])
             for code in (stack.get("code", "") for stack in stacks):
                 domain, _, _ = code.partition(":")
                 if domain in domains and code not in codes and "*" not in code:
                     report.error(path, f"у рецепті невідомий предмет '{code}'")
                 elif ":" not in code:
                     report.error(path, f"код '{code}' у рецепті має починатися з домену, наприклад game:")
+            if "pattern" in recipe:
+                check_layers(path, recipe["pattern"], report)
+                continue
             letters = set("".join(recipe.get("ingredientPattern", "").replace(",", ""))) - {"_", " "}
             if letters != set(recipe.get("ingredients", {})):
                 report.error(path, f"візерунок '{recipe.get('ingredientPattern')}' не збігається з інгредієнтами")
@@ -386,6 +392,34 @@ def check_recipes(documents, codes: set[str], domains, report: Report) -> int:
             if len(recipe.get("ingredientPattern", "").replace(",", "")) != recipe.get("width", 3) * recipe.get("height", 3):
                 report.error(path, f"візерунок '{recipe.get('ingredientPattern')}' не відповідає width і height")
     return count
+
+
+def check_layers(path: Path, layers: list[list[str]], report: Report) -> None:
+    """Шари кування або ліплення: однакові прямокутники з # і _, не більші за ковадло чи глиняну основу."""
+    height = 6 if "smithing" in path.parts else 16
+    sizes = {(len(layer), len(row)) for layer in layers for row in layer}
+    if len(sizes) != 1 or max(next(iter(sizes))) > 16 or len(layers) > height:
+        report.error(path, "шари рецепта мають бути однаковими, до 16×16, і вміщатися по висоті")
+    if set("".join("".join(layer) for layer in layers)) - {"#", "_"}:
+        report.error(path, "у шарах рецепта дозволено лише # і _")
+
+
+def check_table_codes(documents, codes: set[str], domains, report: Report) -> None:
+    """Коди предметів у таблицях data/ мають вести на справжні предмети мода."""
+    def walk(path, node):
+        if isinstance(node, list):
+            for child in node:
+                walk(path, child)
+        elif isinstance(node, dict):
+            for value in node.values():
+                walk(path, value)
+            for code in (node.get(field) for field in ("code", "output")):
+                if isinstance(code, str) and code.partition(":")[0] in domains and ":" in code and code not in codes:
+                    report.error(path, f"у таблиці невідомий предмет '{code}'")
+
+    for path, document in documents.items():
+        if path.parent.name == "data":
+            walk(path, document)
 
 
 def validate(root: Path, game: Path | None = None) -> tuple[list[str], str]:
@@ -403,6 +437,7 @@ def validate(root: Path, game: Path | None = None) -> tuple[list[str], str]:
     recipes = check_recipes(documents, codes, domains, report)
     world_checks = sum(validate_world(index.folders[name], documents, codes, tables, report)
                        for name, tables in domains.items() if name in index.folders)
+    check_table_codes(documents, codes, domains, report)
     lines = sum(len(tables["uk"]) for tables in domains.values())
     return report.errors, (
         f"JSON: {len(documents)}, ключів локалізації: {lines}, з них у C#: {keys}, у таблицях: {data_keys}, "

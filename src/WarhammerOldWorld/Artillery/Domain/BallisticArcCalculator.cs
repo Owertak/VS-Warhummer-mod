@@ -38,10 +38,14 @@ public static class BallisticArcCalculator
     /// <summary>Кут наведення конкретної гармати або null, якщо ціль поза її можливостями.</summary>
     public static double? Aim(ArtilleryPieceSpec piece, double distance, double height)
     {
-        if (Solve(piece.MuzzleVelocity, distance, height) is not { } solution) return null;
-        double angle = piece.FiresHighArc ? solution.HighAngle : solution.LowAngle;
-        return angle >= piece.MinElevation && angle <= piece.MaxElevation ? angle : null;
+        return WantedAngle(piece, distance, height) is { } angle && angle >= piece.MinElevation && angle <= piece.MaxElevation ? angle : null;
     }
+
+    /// <summary>Кут, що влучив би в ціль, навіть якщо лафет стільки не піднімає. null, якщо не вистачає швидкості.</summary>
+    public static double? WantedAngle(ArtilleryPieceSpec piece, double distance, double height)
+        => Solve(piece.MuzzleVelocity, distance, height) is { } solution
+            ? piece.FiresHighArc ? solution.HighAngle : solution.LowAngle
+            : null;
 
     private static double ToRadians(double degrees) => degrees * Math.PI / 180;
 

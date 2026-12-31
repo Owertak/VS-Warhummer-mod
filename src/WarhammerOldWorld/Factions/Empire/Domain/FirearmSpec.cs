@@ -10,6 +10,10 @@ namespace WarhammerOldWorld.Factions.Empire.Domain;
 /// <param name="MovingSpread">Додатковий розкид на ходу.</param>
 /// <param name="NoiseRadius">Радіус у блоках, у якому постріл привертає ворогів.</param>
 /// <param name="LongGun">true для рушниць, що спираються на плече.</param>
+/// <param name="Ammo">Чим заряджають ствол після пороху; для арбалета це болт після натягування.</param>
+/// <param name="Pellets">Скільки снарядів вилітає за один постріл, шкода вказана за кожен.</param>
+/// <param name="Capacity">Скільки пострілів дає одне заряджання; стільки ж матеріалів воно забирає.</param>
+/// <param name="BlastRadius">Радіус вибуху гранати в блоках; 0 для звичайних куль.</param>
 public sealed record FirearmSpec(
     string Code,
     string StateId,
@@ -27,7 +31,20 @@ public sealed record FirearmSpec(
     float DryMisfireChance,
     float RainMisfireChance,
     float NoiseRadius,
-    bool LongGun);
+    bool LongGun,
+    WeaponMechanism Mechanism = WeaponMechanism.Flintlock,
+    LoadingMaterial Ammo = LoadingMaterial.LeadShot,
+    int Pellets = 1,
+    int Capacity = 1,
+    float BlastRadius = 0);
+
+public enum WeaponMechanism
+{
+    Flintlock,
+
+    /// <summary>Без пороху: спершу натягують тятиву, тоді кладуть болт. Дощу не боїться.</summary>
+    Crossbow
+}
 
 public static class FirearmRegistry
 {

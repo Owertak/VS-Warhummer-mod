@@ -1,0 +1,50 @@
+{
+  "code": "reikland_shield",
+  "class": "ItemShield",
+  "maxstacksize": 1,
+  "storageFlags": 257,
+  "shape": { "base": "item/weapon/reikland_shield" },
+  "durability": 900,
+  "damagedby": ["attacking"],
+  "attributes": {
+    "shield": {
+      "blockSoundLight": "game:held/shieldblock-wood-light",
+      "blockSoundHeavy": "game:held/shieldblock-wood-heavy",
+      "protectionChance": { "passive-projectile": 0.25, "active-projectile": 1, "passive": 0.2, "active": 0.9 },
+      "projectileDamageAbsorption": 6,
+      "damageAbsorption": 4
+    },
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-bench-title", "text": "wholdworld:handbook-bench-text"}] }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 34, "y": 32, "z": -163 },
+    "origin": { "x": 0.13, "y": 0, "z": 0.17 },
+    "scale": 1.25
+  },
+  "tpHandTransform": {
+    "translation": { "x": -0.93, "y": 0.04, "z": -0.92 },
+    "rotation": { "x": 0, "y": 1, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 1
+  },
+  "tpOffHandTransform": {
+    "translation": { "x": -0.12, "y": 0.05, "z": -0.078 },
+    "rotation": { "x": 0, "y": 180, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 1
+  },
+  "fpHandTransform": {
+    "translation": { "x": -0.93, "y": 0.04, "z": -0.92 },
+    "rotation": { "x": 0, "y": 1, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 1
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0.37, "z": 0 },
+    "rotation": { "x": -93, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 4
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

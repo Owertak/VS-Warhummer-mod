@@ -1,0 +1,40 @@
+{
+  "code": "reikland_crossbow",
+  "class": "ItemBlackpowderWeapon",
+  "tags": ["weapon", "weapon-ranged"],
+  "maxstacksize": 1,
+  "shape": { "base": "item/weapon/reikland_crossbow" },
+  "damagedby": ["attacking"],
+  "durability": 500,
+  "attackpower": 1.5,
+  "heldRightTpIdleAnimation": "holdunderarm",
+  "attributes": {
+    "heldItemPitchFollow": 0.9,
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-bench-title", "text": "wholdworld:handbook-bench-text"}] }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 195, "y": 195, "z": 38 },
+    "origin": { "x": 0.355, "y": -0.003, "z": 0.346 },
+    "scale": 0.82
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1.124, "y": -0.01, "z": -0.622 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.8
+  },
+  "fpHandTransform": {
+    "translation": { "x": -1.124, "y": -0.01, "z": -0.622 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.8
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 3.2
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

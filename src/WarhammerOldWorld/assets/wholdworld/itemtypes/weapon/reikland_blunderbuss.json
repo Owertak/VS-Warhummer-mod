@@ -1,0 +1,40 @@
+{
+  "code": "reikland_blunderbuss",
+  "class": "ItemBlackpowderWeapon",
+  "tags": ["weapon", "weapon-ranged"],
+  "maxstacksize": 1,
+  "shape": { "base": "item/weapon/reikland_blunderbuss" },
+  "damagedby": ["attacking"],
+  "durability": 400,
+  "attackpower": 1.5,
+  "heldRightTpIdleAnimation": "holdunderarm",
+  "attributes": {
+    "heldItemPitchFollow": 0.9,
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-bench-title", "text": "wholdworld:handbook-bench-text"}] }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 195, "y": 195, "z": 38 },
+    "origin": { "x": 0.236, "y": 0.067, "z": 0.473 },
+    "scale": 0.92
+  },
+  "tpHandTransform": {
+    "translation": { "x": -1.124, "y": -0.01, "z": -0.622 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.8
+  },
+  "fpHandTransform": {
+    "translation": { "x": -1.124, "y": -0.01, "z": -0.622 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.8
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 3.2
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

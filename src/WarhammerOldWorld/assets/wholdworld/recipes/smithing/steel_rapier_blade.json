@@ -1,0 +1,10 @@
+{
+  "ingredient": { "type": "item", "code": "game:ingot-steel" },
+  "pattern": [
+    ["__#_____________", "################", "__#_____________"],
+    ["__#_____________", "################", "__#_____________"]
+  ],
+  "name": "wholdworld:steel_rapier_blade",
+  "code": "wholdworld:steel_rapier_blade",
+  "output": { "type": "item", "code": "wholdworld:steel_rapier_blade", "quantity": 1 }
+}

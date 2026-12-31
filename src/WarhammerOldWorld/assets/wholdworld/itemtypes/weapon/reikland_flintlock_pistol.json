@@ -7,7 +7,10 @@
   "damagedby": ["attacking"],
   "durability": 360,
   "attackpower": 1.5,
-  "attributes": { "heldItemPitchFollow": 0.9 },
+  "attributes": {
+    "heldItemPitchFollow": 0.9,
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-bench-title", "text": "wholdworld:handbook-bench-text"}] }
+  },
   "guiTransform": {
     "translation": { "x": 0, "y": 0, "z": 0 },
     "rotation": { "x": 195, "y": 195, "z": 25 },

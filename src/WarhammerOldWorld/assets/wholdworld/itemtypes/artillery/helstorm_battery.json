@@ -1,0 +1,36 @@
+{
+  "code": "helstorm_battery",
+  "class": "ItemFieldGun",
+  "maxstacksize": 1,
+  "shape": { "base": "entity/artillery/helstorm_battery" },
+  "heldTpIdleAnimation": "holdbothhandslarge",
+  "heldTpUseAnimation": "twohandplaceblock",
+  "attributes": {
+    "handbook": { "extraSections": [{"title": "wholdworld:handbook-bench-title", "text": "wholdworld:handbook-bench-text"}] }
+  },
+  "guiTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 158, "y": 40, "z": 0 },
+    "origin": { "x": 0.157, "y": 0.698, "z": 0.47 },
+    "scale": 0.52
+  },
+  "tpHandTransform": {
+    "translation": { "x": -0.75, "y": -0.1, "z": -0.5 },
+    "rotation": { "x": -77, "y": 14, "z": -102 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.4
+  },
+  "fpHandTransform": {
+    "translation": { "x": -0.75, "y": -0.1, "z": -0.5 },
+    "rotation": { "x": -77, "y": 14, "z": -102 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 0.4
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0, "z": 0 },
+    "rotation": { "x": 0, "y": 0, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 1.6
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

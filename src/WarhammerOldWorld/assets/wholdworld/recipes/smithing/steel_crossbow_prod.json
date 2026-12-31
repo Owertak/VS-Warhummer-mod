@@ -1,0 +1,10 @@
+{
+  "ingredient": { "type": "item", "code": "game:ingot-steel" },
+  "pattern": [
+    ["______####______", "___###____###___", "_##__________##_", "#______________#"],
+    ["______####______", "___###____###___", "_##__________##_", "#______________#"]
+  ],
+  "name": "wholdworld:steel_crossbow_prod",
+  "code": "wholdworld:steel_crossbow_prod",
+  "output": { "type": "item", "code": "wholdworld:steel_crossbow_prod", "quantity": 1 }
+}
