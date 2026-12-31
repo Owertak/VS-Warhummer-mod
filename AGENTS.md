@@ -1,0 +1,80 @@
+# Інструкція для ШІ-агентів
+
+Мод «Warhammer: The Old World» для Vintage Story. Один мод `wholdworld`, одна DLL, один ZIP. Власник Артем, усе спілкування, коментарі та коміти українською.
+
+Перед роботою прочитайте `docs/ANTIGRAVITY_HANDOFF.md` (що зроблено й що далі) і верхній запис у `docs/SESSION_LOG.md`.
+
+## Версії
+
+- Гра: **Vintage Story 1.22.8**, лише вона.
+- Платформа: **.NET 10**. Гра 1.22 працює на ньому, збірка під .NET 8 неможлива.
+
+## Структура
+
+| Шлях | Що там |
+| --- | --- |
+| `src/WarhammerOldWorld/<Модуль>/Domain/` | чиста логіка без `Vintagestory.*`, її компілюють тести |
+| `src/WarhammerOldWorld/<Модуль>/Systems`, `Items`, `Blocks`, `Client`, `Network` | зв'язок із рушієм |
+| `src/WarhammerOldWorld/data/*.json` | таблиці: зброя, контракти, таверни, держави, судна, супутники |
+| `src/WarhammerOldWorld/assets/wholdworld/` | предмети, блоки, рецепти, патчі, мови, згенеровані моделі й текстури |
+| `tests/WarhammerOldWorld.Tests/` | xUnit |
+| `tests/tools/` | тести самого валідатора |
+| `tools/` | генератори, валідатор, збірка ZIP, перевірка на сервері |
+| `docs/` | GDD, архітектура, передача справ, журнал сесій |
+
+Правила модулів і місця збереження стану описані в `docs/ARCHITECTURE.md`.
+
+## Команди
+
+Windows, PowerShell (на Linux `export VINTAGE_STORY=/шлях/до/гри`):
+
+```powershell
+$env:VINTAGE_STORY = "$env:APPDATA\Vintagestory"   # папка, де лежить VintagestoryAPI.dll
+
+python tools/generate_shapes.py
+python tools/generate_textures.py
+python tools/validate_assets.py                    # має бути 0 localization defects
+python -m unittest discover -s tests/tools
+dotnet test WarhammerOldWorld.sln
+dotnet build WarhammerOldWorld.sln -c Release
+python tools/build_mods.py                         # dist/Mods/wholdworld_<версія>.zip
+python tools/colab_smoke_test.py                   # Linux або Colab: справжній сервер, три таверни, /wh_selftest
+```
+
+Поки правите, запускайте лише потрібний тест: `dotnet test tests/WarhammerOldWorld.Tests --filter ContractTests`. Повний прогін один раз наприкінці.
+
+## Еталон якості (рівнятися на Claude Code)
+
+Перед першою зміною відкрийте всі п'ять файлів і пишіть так само.
+
+| Золотий зразок | Чого вчитися |
+| --- | --- |
+| `src/WarhammerOldWorld/Contracts/Domain/PlayerContractLog.cs` | чиста логіка: маленькі методи, результат-перелічення замість винятків, жодного рушія |
+| `src/WarhammerOldWorld/Contracts/Systems/ContractSystem.cs` | сервер вирішує: дані клієнта перевірено, стан збережено, клієнт лише показує |
+| `src/WarhammerOldWorld/data/contracts.json` | таблиця: рядок даних замість нового класу, ключі локалізації в полях `*Key` |
+| `src/WarhammerOldWorld/assets/wholdworld/lang/uk.json` | живі короткі тексти, ключі через дефіс, назви всіх варіантів блока одним шаблоном `block-contract_board-*` |
+| `tests/WarhammerOldWorld.Tests/ContractTests.cs` | тест перевіряє поведінку, а назва говорить, яку саме |
+
+Коментар пояснює **чому**, а не що робить рядок.
+
+## Залізні правила
+
+- Ніколи не послаблюйте, не вимикайте й не підганяйте тест під помилку. Якщо тест правий, правте код.
+- Фікс не вдався тричі поспіль: зупиніться, запишіть діагностику в `docs/SESSION_LOG.md`, не чіпайте сусідній код.
+- Не вигадуйте API гри. Перевіряйте в DLL версії 1.22.8. Фейкові класи рушія в `src/` заборонені.
+- DLL та файли гри ніколи не потрапляють у git. `Directory.Build.props` не змінюйте без потреби.
+- Без механік ARK і без читерських кнопок телепорту.
+- Окрема гілка на велику задачу, локальний коміт після кожного завершеного кроку.
+- Без прямого дозволу Артема: не пушити, не публікувати релізів, не видаляти його файлів, не чіпати ключів і налаштувань входу.
+- Google Colab: лише CPU High-RAM без GPU. Сесію завжди завершуйте: `from google.colab import runtime; runtime.unassign()`.
+- Не змішуйте цей репозиторій із проєктом CrusadeRealm.
+
+## Готово, коли
+
+- [ ] У C# немає жодного тексту для гравця, лише ключі `wholdworld:*`.
+- [ ] `uk.json` і `en.json` мають однакові ключі й підстановки, валідатор показує 0 дефектів.
+- [ ] Усі старі тести зелені, для нової поведінки є нові.
+- [ ] `dotnet build -c Release` без попереджень, ZIP один і без файлів гри.
+- [ ] Якщо змінилася серверна логіка чи асети, `colab_smoke_test.py` показав PASS.
+- [ ] Оновлено `docs/SESSION_LOG.md` (новий запис угорі) та `docs/ANTIGRAVITY_HANDOFF.md`.
+- [ ] `git diff` містить лише потрібне: без чужих правок, тимчасових файлів і локальних шляхів.

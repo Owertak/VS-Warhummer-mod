@@ -8,6 +8,14 @@ dist/
 __pycache__/
 TestResults/
 
+# Кеш, пам'ять і локальні налаштування ШІ-агентів
+.claude/
+.gemini/
+.antigravity/
+.cache/
+.pytest_cache/
+*.log
+
 # Файли гри ніколи не потрапляють у репозиторій
 VintagestoryAPI.dll
 VintagestoryLib.dll
