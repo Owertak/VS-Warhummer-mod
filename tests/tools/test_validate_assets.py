@@ -34,7 +34,8 @@ class ValidatorTest(unittest.TestCase):
             self.write(self.mod / "assets" / "game" / "lang" / f"worldconfig-{language}.json",
                        {"playstyle-w": "W", "playstyle-desc-w": "D"})
         self.write(self.mod / "worldconfig.json", {"playstyles": [{"code": "w", "langCode": "w"}]})
-        self.write(self.assets / "itemtypes" / "sword.json", {"code": "sword", "shape": {"base": "item/sword"}})
+        self.write(self.assets / "itemtypes" / "sword.json", {
+            "code": "sword", "shape": {"base": "item/sword"}, "guiTransform": {"scale": 1}})
         self.write(self.assets / "shapes" / "item" / "sword.json", SHAPE)
         texture = self.assets / "textures" / "item" / "steel.png"
         texture.parent.mkdir(parents=True)
@@ -118,6 +119,35 @@ class ValidatorTest(unittest.TestCase):
         child = {"name": "tip", "from": [2, 0, 0], "to": [1, 1, 1], "faces": {}}
         self.write_shape(lambda s: s["elements"][0].update(children=[child]))
         self.assert_error("елемент 'tip' вивернутий")
+
+    def write_board(self, **changes):
+        self.write(self.assets / "blocktypes" / "board.json", {
+            "code": "board", "shape": {"base": "item/sword"}, "guiTransformByType": {"*-north": {}, "*": {"scale": 1}},
+            "variantgroups": [{"code": "side", "loadFromProperties": "game:abstract/horizontalorientation"}], **changes})
+
+    def write_names(self, *names):
+        for language in ("uk", "en"):
+            path = self.assets / "lang" / f"{language}.json"
+            self.write(path, {**json.loads(path.read_text(encoding="utf-8")), **{name: "x" for name in names}})
+
+    def test_every_side_of_an_oriented_block_needs_a_name(self):
+        self.write_board(guiTransform={"scale": 1}, guiTransformByType={})
+        self.write_names("block-board-north", "block-board-east", "block-board-south")
+        self.assert_error("немає назви 'block-board-west' у uk.json")
+
+    def test_wildcard_name_covers_all_sides(self):
+        self.write_board(guiTransform={"scale": 1}, guiTransformByType={})
+        self.write_names("block-board-*")
+        self.assertEqual([], validate_assets.validate(self.root)[0])
+
+    def test_model_without_gui_transform(self):
+        self.write_board()
+        self.write_names("block-board-*")
+        self.assert_error("'board-north' має модель, але не має guiTransform")
+
+    def test_unknown_variant_property(self):
+        self.write_board(variantgroups=[{"code": "wood", "loadFromProperties": "game:block/wood"}])
+        self.assert_error("невідома група варіантів")
 
     def test_recipe_with_unknown_item(self):
         self.write(self.assets / "recipes" / "grid" / "a.json", {

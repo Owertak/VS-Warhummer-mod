@@ -24,6 +24,18 @@ public sealed class OldWorldMapSystem
 
     public bool IsReady => center is not null;
 
+    private MapCenter Center => center ?? throw new InvalidOperationException("The Old World map is not ready before the RunGame phase.");
+
+    /// <summary>Виконує дію, щойно карту прив'язано до світу.</summary>
+    public void WhenReady(Action action) => api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, action);
+
+    /// <summary>Провінція на поверхні, незалежно від висоти.</summary>
+    public ProvinceDefinition GetSurfaceProvinceAt(double worldX, double worldZ)
+    {
+        (double x, double z) = ToMapCoordinates(worldX, worldZ);
+        return Registry.GetProvinceAt(x, OldWorldProvinceRegistry.UnderEmpireCeilingY, z);
+    }
+
     public ProvinceDefinition GetProvinceAt(EntityPos pos)
     {
         (double x, double z) = ToMapCoordinates(pos);
@@ -54,10 +66,12 @@ public sealed class OldWorldMapSystem
         save.StoreData(SaveKey, center);
     }
 
-    private (double X, double Z) ToMapCoordinates(EntityPos pos)
-        => center is null
-            ? throw new InvalidOperationException("The Old World map is not ready before the RunGame phase.")
-            : (pos.X - center.X, pos.Z - center.Z);
+    /// <summary>Координати світу в координати карти, де нуль це центр Старого Світу.</summary>
+    public (double X, double Z) ToMapCoordinates(double worldX, double worldZ) => (worldX - Center.X, worldZ - Center.Z);
+
+    public (double X, double Z) ToWorldCoordinates(double mapX, double mapZ) => (mapX + Center.X, mapZ + Center.Z);
+
+    private (double X, double Z) ToMapCoordinates(EntityPos pos) => ToMapCoordinates(pos.X, pos.Z);
 
     [ProtoContract]
     private sealed class MapCenter

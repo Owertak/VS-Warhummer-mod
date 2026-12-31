@@ -8,12 +8,15 @@ import json
 import os
 import re
 import sys
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LANGUAGES = ("uk", "en")
 GAME_DOMAINS = ("game", "survival", "creative")
 BUILD_DIRS = {"bin", "obj"}
+# Групи варіантів, що гра бере з assets/survival/worldproperties.
+WORLD_PROPERTIES = {"game:abstract/horizontalorientation": ("north", "east", "south", "west")}
 
 LANG_CALL = re.compile(r'\bLang\.Get\w*\(\s*(?:[\w.]+\s*,\s*)?"([^"]+)"')
 # Домовленість: ключі локалізації пишуться через дефіс, а ключі атрибутів і збережень через підкреслення.
@@ -180,11 +183,30 @@ def assets_folder(path: Path) -> Path:
 
 
 def variants(document: dict) -> list[dict[str, str]]:
-    """Усі комбінації variantgroups. Групи з властивостей гри (loadFromProperties) не розгортаються."""
+    """Усі комбінації variantgroups разом із відомими властивостями гри."""
     result = [{}]
     for group in document.get("variantgroups", []):
-        result = [{**known, group["code"]: state} for known in result for state in group.get("states", [])]
+        states = group.get("states") or WORLD_PROPERTIES[group["loadFromProperties"]]
+        result = [{**known, group["code"]: state} for known in result for state in states]
     return result
+
+
+def unknown_properties(document: dict) -> list[str]:
+    return [group.get("loadFromProperties", "") for group in document.get("variantgroups", [])
+            if not group.get("states") and group.get("loadFromProperties") not in WORLD_PROPERTIES]
+
+
+def has_name(table: dict[str, str], key: str) -> bool:
+    """Гра шукає назву за точним кодом, а потім за шаблоном, наприклад block-contract_board-*."""
+    return key in table or any("*" in name and fnmatchcase(key, name) for name in table)
+
+
+def by_type(document: dict, field: str, code: str):
+    """Значення поля для варіанта: перший збіг у <поле>ByType, інакше саме поле."""
+    for pattern, value in document.get(field + "ByType", {}).items():
+        if fnmatchcase(code, pattern):
+            return value
+    return document.get(field)
 
 
 def full_code(document: dict, variant: dict[str, str]) -> str:
@@ -247,13 +269,20 @@ def check_types(documents, domains, index: AssetIndex, report: Report) -> tuple[
         domain = assets_folder(path).name
         prefix = kind.removesuffix("types")
 
+        unknown = unknown_properties(document)
+        if unknown:
+            report.error(path, f"невідома група варіантів {unknown}, додайте її до WORLD_PROPERTIES")
+            continue
+
         for variant in variants(document):
             code = full_code(document, variant)
             codes.add(f"{domain}:{code}")
             name_key = f"{prefix}-{code}"
             for language in LANGUAGES:
-                if name_key not in domains[domain][language]:
+                if not has_name(domains[domain][language], name_key):
                     report.error(path, f"немає назви '{name_key}' у {language}.json")
+            if by_type(document, "shape", code) and not by_type(document, "guiTransform", code):
+                report.error(path, f"'{code}' має модель, але не має guiTransform: іконка в інвентарі буде зсунута")
 
             for fields, folder, suffix in ((("texture", "textures", "textureByType", "texturesByType"), "textures", ".png"),
                                            (("shape", "shapeByType", "shapeInventory"), "shapes", ".json")):

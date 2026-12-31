@@ -23,6 +23,7 @@ public sealed class ItemBlackpowderWeapon : Item
     private const string ModeAttribute = "wholdworld:firearm_mode";
     private const string LoadAnimation = "holdbothhandslarge";
     private const string LongGunAim = "wholdworld-aimlonggun";
+    private const string MisfireErrorCode = "wholdworld-misfire";
     private const string PistolAim = "wholdworld-aimpistol";
 
     // Сервер отримує завершення на мить раніше чи пізніше за клієнт.
@@ -238,7 +239,7 @@ public sealed class ItemBlackpowderWeapon : Item
         string key = conditions.Submerged ? "wholdworld:firearm-misfire-water"
             : conditions.Rain > 0 ? "wholdworld:firearm-misfire-rain"
             : "wholdworld:firearm-misfire-dry";
-        player.SendIngameError("wholdworld-misfire", Lang.GetL(player.LanguageCode, key));
+        player.SendIngameError(MisfireErrorCode, Lang.GetL(player.LanguageCode, key));
     }
 
     private static void ShowMissingMaterial(ICoreClientAPI client, ItemStack stack)
@@ -266,7 +267,7 @@ public sealed class ItemBlackpowderWeapon : Item
 
     private static AssetLocation CodeOf(LoadingMaterial material) => material switch
     {
-        LoadingMaterial.Blackpowder => new AssetLocation("wholdworld:blackpowder"),
+        LoadingMaterial.Blackpowder => new AssetLocation("wholdworld", "blackpowder"),
         LoadingMaterial.LeadShot => new AssetLocation("wholdworld:lead_shot"),
         LoadingMaterial.PaperCartridge => new AssetLocation("wholdworld:paper_cartridge"),
         _ => throw new ArgumentOutOfRangeException(nameof(material), material, null)

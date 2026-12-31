@@ -1,3 +1,4 @@
+using WarhammerOldWorld.Contracts.Domain;
 using WarhammerOldWorld.Core.Domain.Combat;
 using WarhammerOldWorld.Core.Domain.Corruption;
 using WarhammerOldWorld.Core.Domain.Factions;
@@ -29,7 +30,10 @@ public static class LangKeys
         .. Enum.GetValues<CorruptionType>().Select(Of),
         .. Enum.GetValues<FactionStanding>().Select(Of),
         .. Enum.GetValues<WarhammerDamageType>().Select(Of),
-        .. Enum.GetValues<BlackpowderLoadState>().Select(Of)
+        .. Enum.GetValues<BlackpowderLoadState>().Select(Of),
+        .. Enum.GetValues<ContractStatus>().Select(Of),
+        .. Enum.GetValues<ContractResult>().Select(Of),
+        .. ContractRegistry.All.SelectMany(c => new[] { c.TitleKey, c.DescriptionKey })
     ];
 
     public static string Of(ProvinceId id) => id switch
@@ -157,5 +161,29 @@ public static class LangKeys
         BlackpowderLoadState.BallLoaded => "wholdworld:loadstate-ball",
         BlackpowderLoadState.Ready => "wholdworld:loadstate-ready",
         _ => throw new ArgumentOutOfRangeException(nameof(state), state, null)
+    };
+
+    public static string Of(ContractStatus status) => status switch
+    {
+        ContractStatus.Available => "wholdworld:contract-status-available",
+        ContractStatus.Active => "wholdworld:contract-status-active",
+        ContractStatus.ReadyToTurnIn => "wholdworld:contract-status-ready",
+        ContractStatus.Completed => "wholdworld:contract-status-completed",
+        ContractStatus.Locked => "wholdworld:contract-status-locked",
+        _ => throw new ArgumentOutOfRangeException(nameof(status), status, null)
+    };
+
+    public static string Of(ContractResult result) => result switch
+    {
+        ContractResult.Ok => "wholdworld:contract-result-ok",
+        ContractResult.NotOffered => "wholdworld:contract-result-not-offered",
+        ContractResult.AlreadyActive => "wholdworld:contract-result-already-active",
+        ContractResult.AlreadyCompleted => "wholdworld:contract-result-already-completed",
+        ContractResult.TooManyActive => "wholdworld:contract-result-too-many",
+        ContractResult.Locked => "wholdworld:contract-result-locked",
+        ContractResult.NotActive => "wholdworld:contract-result-not-active",
+        ContractResult.NotFinished => "wholdworld:contract-result-not-finished",
+        ContractResult.WrongState => "wholdworld:contract-result-wrong-state",
+        _ => throw new ArgumentOutOfRangeException(nameof(result), result, null)
     };
 }

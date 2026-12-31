@@ -4,7 +4,9 @@ using WarhammerOldWorld.Core.Domain.Combat;
 using WarhammerOldWorld.Core.Domain.Corruption;
 using WarhammerOldWorld.Core.Domain.Factions;
 using WarhammerOldWorld.Core.Domain.Map;
+using WarhammerOldWorld.Core.Domain.VisualIdentity;
 using WarhammerOldWorld.Core.Systems;
+using WarhammerOldWorld.Factions.Empire.Domain;
 
 namespace WarhammerOldWorld.Core.Diagnostics;
 
@@ -12,13 +14,27 @@ namespace WarhammerOldWorld.Core.Diagnostics;
 /// Перевірка живого сервера для /wh_selftest. Рядки з маркерами читає tools/colab_smoke_test.py,
 /// тому їхній формат не локалізується.
 /// </summary>
-public sealed class SelfTest(ILogger logger, OldWorldMapSystem map, FactionRegistry factions, WarhammerCoreConfig config)
+public sealed class SelfTest(
+    ICoreAPI api, ILogger logger, OldWorldMapSystem map, FactionRegistry factions, WarhammerCoreConfig config,
+    IReadOnlyList<(string Name, Func<(bool Ok, string Detail)> Check)> moduleChecks)
 {
     public const string PassMarker = "[WH_SELFTEST_PASS]";
     public const string FailMarker = "[WH_SELFTEST_FAIL]";
 
+    private const string Domain = "wholdworld";
     private const double SurfaceY = 110;
     private static readonly string[] RequiredLanguages = ["uk", "en"];
+    private static readonly string[] RequiredItems =
+    [
+        .. FirearmRegistry.All.Select(f => f.Code), .. StateWeaponRegistry.All.Select(w => w.Code),
+        "blackpowder", "lead_shot", "paper_cartridge", "silvered_ingot", "gold_crown", "silver_shilling"
+    ];
+    private static readonly string[] RequiredBlocks =
+    [
+        "contract_board-north", "tavern_sign_reikland-north", "imperial_lantern-up",
+        "heraldic_banner-reikland-wall-north", "heraldic_banner-nuln-wall-north",
+        "heraldic_banner-middenland-standing-north", "heraldic_banner-sylvania-standing-north"
+    ];
 
     public (int Passed, int Total) Run()
     {
@@ -28,7 +44,10 @@ public sealed class SelfTest(ILogger logger, OldWorldMapSystem map, FactionRegis
             ("factions", CheckFactions),
             ("localization", CheckLocalization),
             ("corruption", CheckCorruption),
-            ("combat", CheckCombat)
+            ("combat", CheckCombat),
+            ("visual-identity", CheckVisualIdentity),
+            ("content", CheckContent),
+            .. moduleChecks
         ];
 
         int passed = 0;
@@ -101,5 +120,26 @@ public sealed class SelfTest(ILogger logger, OldWorldMapSystem map, FactionRegis
     {
         var stamina = new CombatStaminaState(config.CombatStamina);
         return (stamina.TryDodge() && stamina.IsInvulnerable, $"stamina={stamina.Current:0}/{config.CombatStamina.Max:0}");
+    }
+
+    private (bool, string) CheckVisualIdentity()
+    {
+        string[] missing = [.. factions.All.Select(f => f.Id).Where(id => !StateVisualRegistry.TryGet(id, out _))];
+        return missing.Length > 0
+            ? (false, "factions without a profile: " + string.Join(',', missing))
+            : (true, $"profiles={StateVisualRegistry.All.Count}");
+    }
+
+    private (bool, string) CheckContent()
+    {
+        string[] missing =
+        [
+            .. RequiredItems.Where(code => api.World.GetItem(new AssetLocation(Domain, code)) is null or { Id: 0 }),
+            .. RequiredBlocks.Where(code => api.World.GetBlock(new AssetLocation(Domain, code)) is null or { Id: 0 })
+        ];
+        bool shot = api.World.GetEntityType(new AssetLocation(Domain, "blackpowder_shot")) is not null;
+        return missing.Length > 0 || !shot
+            ? (false, "missing: " + string.Join(',', missing) + (shot ? "" : " blackpowder_shot"))
+            : (true, $"items={RequiredItems.Length} blocks={RequiredBlocks.Length}");
     }
 }

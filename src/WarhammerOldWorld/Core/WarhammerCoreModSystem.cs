@@ -30,6 +30,12 @@ public sealed class WarhammerCoreModSystem : ModSystem
     /// <summary>Репутація. Лише на сервері.</summary>
     public ReputationSystem? Reputation { get; private set; }
 
+    /// <summary>Налаштування сервера. Лише на сервері.</summary>
+    public WarhammerCoreConfig Config { get; private set; } = new();
+
+    /// <summary>Перевірки модулів для /wh_selftest. Модуль додає їх у StartServerSide.</summary>
+    public List<(string Name, Func<(bool Ok, string Detail)> Check)> SelfTests { get; } = [];
+
     /// <summary>Стан, отриманий від сервера. Лише на клієнті.</summary>
     public ClientSync? Client { get; private set; }
 
@@ -46,14 +52,14 @@ public sealed class WarhammerCoreModSystem : ModSystem
 
     public override void StartServerSide(ICoreServerAPI api)
     {
-        WarhammerCoreConfig config = LoadConfig(api);
+        Config = LoadConfig(api);
 
-        Map = new OldWorldMapSystem(api, new OldWorldProvinceRegistry(config.WorldScale));
-        Corruption = new CorruptionSystem(api, Map, new CorruptionCalculator(config.Corruption));
+        Map = new OldWorldMapSystem(api, new OldWorldProvinceRegistry(Config.WorldScale));
+        Corruption = new CorruptionSystem(api, Map, new CorruptionCalculator(Config.Corruption));
         Reputation = new ReputationSystem();
         _ = new ServerSync(api, Corruption, Reputation);
 
-        var selfTest = new SelfTest(Mod.Logger, Map, Factions, config);
+        var selfTest = new SelfTest(api, Mod.Logger, Map, Factions, Config, SelfTests);
         new WarhammerCommands(Map, Corruption, Reputation, Factions, selfTest).Register(api);
     }
 
