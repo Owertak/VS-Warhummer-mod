@@ -1,0 +1,206 @@
+{
+ "code": "city_flag",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  },
+  {
+   "code": "city",
+   "states": [
+    "akendorf",
+    "altar_of_crimson_harvest",
+    "altdorf",
+    "averheim",
+    "barak_varr",
+    "bay_of_blades",
+    "bechafen",
+    "black_crag",
+    "bordeleaux",
+    "brass_keep",
+    "carcassonne",
+    "carroburg",
+    "couronne",
+    "drakenhof",
+    "eldertholl",
+    "erengrad",
+    "eschen",
+    "grunburg",
+    "hell_pit",
+    "helmgart",
+    "hergig",
+    "inevitable_city",
+    "karak_eight_peaks",
+    "karak_hirn",
+    "karak_izor",
+    "karak_kadrin",
+    "karak_norn",
+    "karak_ziflin",
+    "karaz_a_karak",
+    "kings_glade",
+    "kislev",
+    "kraka_drak",
+    "la_maisontaal",
+    "longship_graveyard",
+    "magritta",
+    "marienburg",
+    "middenheim",
+    "miragliano",
+    "mousillon",
+    "myrmidens",
+    "nuln",
+    "oak_of_ages",
+    "parravon",
+    "pfeildorf",
+    "praag",
+    "salzenmund",
+    "sartosa",
+    "silver_pinnacle",
+    "skavenblight",
+    "talabheim",
+    "templehof",
+    "tower_of_khrakk",
+    "ubersreik",
+    "vauls_anvil_athel",
+    "waldenhof",
+    "waterfall_palace",
+    "winter_pyre",
+    "wissenburg",
+    "wolfenburg",
+    "wurtbad",
+    "zhufbar"
+   ]
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 4,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "construction": [
+   "*-north-*"
+  ],
+  "wholdworld": [
+   "*-north-*"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north-*": {
+   "base": "block/settlement/city_flag",
+   "rotateY": 180
+  },
+  "*-east-*": {
+   "base": "block/settlement/city_flag",
+   "rotateY": 90
+  },
+  "*-south-*": {
+   "base": "block/settlement/city_flag",
+   "rotateY": 0
+  },
+  "*-west-*": {
+   "base": "block/settlement/city_flag",
+   "rotateY": 270
+  }
+ },
+ "textures": {
+  "banner": {
+   "base": "block/city/{city}/banner"
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-north-*": [
+   {
+    "x1": 0.375,
+    "y1": 0.0,
+    "z1": 0.375,
+    "x2": 0.625,
+    "y2": 1.0,
+    "z2": 0.625,
+    "rotateY": 180
+   }
+  ],
+  "*-east-*": [
+   {
+    "x1": 0.375,
+    "y1": 0.0,
+    "z1": 0.375,
+    "x2": 0.625,
+    "y2": 1.0,
+    "z2": 0.625,
+    "rotateY": 90
+   }
+  ],
+  "*-south-*": [
+   {
+    "x1": 0.375,
+    "y1": 0.0,
+    "z1": 0.375,
+    "x2": 0.625,
+    "y2": 1.0,
+    "z2": 0.625
+   }
+  ],
+  "*-west-*": [
+   {
+    "x1": 0.375,
+    "y1": 0.0,
+    "z1": 0.375,
+    "x2": 0.625,
+    "y2": 1.0,
+    "z2": 0.625,
+    "rotateY": 270
+   }
+  ]
+ },
+ "attributes": {
+  "animation": {
+   "code": "wave",
+   "speed": 1,
+   "wind": 0.6
+  },
+  "handbook": {
+   "groupBy": [
+    "city_flag-*"
+   ]
+  }
+ },
+ "entityClass": "BEAnimatedDecor",
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.312,
+   "y": 2.094,
+   "z": 0.312
+  },
+  "scale": 0.24
+ }
+}

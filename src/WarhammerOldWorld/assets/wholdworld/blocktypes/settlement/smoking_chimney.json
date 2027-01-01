@@ -5,7 +5,8 @@
    "code": "kind",
    "states": [
     "shaft",
-    "top"
+    "top",
+    "foundry"
    ]
   }
  ],
@@ -119,6 +120,144 @@
     },
     "particleModel": "Quad",
     "windAffectednes": 0.8
+   }
+  ],
+  "*-foundry": [
+   {
+    "hsvaColor": [
+     {
+      "avg": 0,
+      "var": 0
+     },
+     {
+      "avg": 0,
+      "var": 0
+     },
+     {
+      "avg": 25,
+      "var": 18
+     },
+     {
+      "avg": 190,
+      "var": 30
+     }
+    ],
+    "opacityEvolve": {
+     "transform": "quadratic",
+     "factor": -16
+    },
+    "gravityEffect": {
+     "avg": -0.02,
+     "var": 0
+    },
+    "posOffset": [
+     {
+      "avg": 0,
+      "var": 0.12
+     },
+     {
+      "avg": 0.8,
+      "var": 0
+     },
+     {
+      "avg": 0,
+      "var": 0.12
+     }
+    ],
+    "velocity": [
+     {
+      "avg": 0,
+      "var": 0.1
+     },
+     {
+      "avg": 0.9,
+      "var": 0.25
+     },
+     {
+      "avg": 0,
+      "var": 0.1
+     }
+    ],
+    "quantity": {
+     "avg": 0.3
+    },
+    "size": {
+     "avg": 1.2,
+     "var": 0.4
+    },
+    "sizeEvolve": {
+     "transform": "linear",
+     "factor": 1.4
+    },
+    "lifeLength": {
+     "avg": 7
+    },
+    "particleModel": "Quad",
+    "windAffectednes": 0.8
+   },
+   {
+    "hsvaColor": [
+     {
+      "avg": 22,
+      "var": 10
+     },
+     {
+      "avg": 230,
+      "var": 25
+     },
+     {
+      "avg": 255,
+      "var": 0
+     },
+     {
+      "avg": 255,
+      "var": 0
+     }
+    ],
+    "gravityEffect": {
+     "avg": 0.12,
+     "var": 0.1
+    },
+    "posOffset": [
+     {
+      "avg": 0,
+      "var": 0.25
+     },
+     {
+      "avg": 0.8,
+      "var": 0
+     },
+     {
+      "avg": 0,
+      "var": 0.25
+     }
+    ],
+    "velocity": [
+     {
+      "avg": 0,
+      "var": 0.6
+     },
+     {
+      "avg": 1.6,
+      "var": 0.6
+     },
+     {
+      "avg": 0,
+      "var": 0.6
+     }
+    ],
+    "quantity": {
+     "avg": 0.12
+    },
+    "size": {
+     "avg": 0.25,
+     "var": 0.1
+    },
+    "lifeLength": {
+     "avg": 1.8
+    },
+    "vertexFlags": 200,
+    "windAffectednes": 0.5
    }
   ]
  },

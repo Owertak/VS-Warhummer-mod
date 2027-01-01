@@ -1,0 +1,168 @@
+{
+ "code": "harbour_crane",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 4,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-south"
+  ],
+  "decorative": [
+   "*-south"
+  ],
+  "wholdworld": [
+   "*-south"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north": {
+   "base": "block/settlement/harbour_crane",
+   "rotateY": 180
+  },
+  "*-east": {
+   "base": "block/settlement/harbour_crane",
+   "rotateY": 90
+  },
+  "*-south": {
+   "base": "block/settlement/harbour_crane",
+   "rotateY": 0
+  },
+  "*-west": {
+   "base": "block/settlement/harbour_crane",
+   "rotateY": 270
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-north": [
+   {
+    "x1": -0.5,
+    "y1": 0.0,
+    "z1": -0.5,
+    "x2": 1.5,
+    "y2": 0.25,
+    "z2": 1.5,
+    "rotateY": 180
+   },
+   {
+    "x1": 0.25,
+    "y1": 0.25,
+    "z1": 0.25,
+    "x2": 0.75,
+    "y2": 1.0,
+    "z2": 0.75,
+    "rotateY": 180
+   }
+  ],
+  "*-east": [
+   {
+    "x1": -0.5,
+    "y1": 0.0,
+    "z1": -0.5,
+    "x2": 1.5,
+    "y2": 0.25,
+    "z2": 1.5,
+    "rotateY": 90
+   },
+   {
+    "x1": 0.25,
+    "y1": 0.25,
+    "z1": 0.25,
+    "x2": 0.75,
+    "y2": 1.0,
+    "z2": 0.75,
+    "rotateY": 90
+   }
+  ],
+  "*-south": [
+   {
+    "x1": -0.5,
+    "y1": 0.0,
+    "z1": -0.5,
+    "x2": 1.5,
+    "y2": 0.25,
+    "z2": 1.5
+   },
+   {
+    "x1": 0.25,
+    "y1": 0.25,
+    "z1": 0.25,
+    "x2": 0.75,
+    "y2": 1.0,
+    "z2": 0.75
+   }
+  ],
+  "*-west": [
+   {
+    "x1": -0.5,
+    "y1": 0.0,
+    "z1": -0.5,
+    "x2": 1.5,
+    "y2": 0.25,
+    "z2": 1.5,
+    "rotateY": 270
+   },
+   {
+    "x1": 0.25,
+    "y1": 0.25,
+    "z1": 0.25,
+    "x2": 0.75,
+    "y2": 1.0,
+    "z2": 0.75,
+    "rotateY": 270
+   }
+  ]
+ },
+ "entityClass": "BEAnimatedDecor",
+ "attributes": {
+  "animation": {
+   "code": "slew",
+   "speed": 1.0,
+   "wind": 0.0
+  }
+ },
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 3.125,
+   "z": 0.5
+  },
+  "scale": 0.16
+ }
+}

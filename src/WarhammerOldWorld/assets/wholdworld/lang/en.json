@@ -1665,5 +1665,12 @@
   "place-mother-of-wrath": "The Mother of Wrath",
   "place-logger-graves": "The Loggers' Graves",
   "special-drychas-grove": "Drycha's Grove",
-  "lore-drychas-grove": "The wrathful dryad came to the Gryphon Wood to avenge every felled oak. Leave your axe at home."
+  "lore-drychas-grove": "The wrathful dryad came to the Gryphon Wood to avenge every felled oak. Leave your axe at home.",
+  "block-portcullis_bars-*": "Lowered portcullis",
+  "block-smoking_chimney-foundry": "Foundry chimney",
+  "block-water_wheel-*": "Water wheel",
+  "block-windmill_sails-*": "Windmill sails",
+  "block-harbour_crane-*": "Slewing harbour crane",
+  "block-city_flag-*": "Flag on a mast",
+  "blockhelp-portcullis": "Call the guard"
 }

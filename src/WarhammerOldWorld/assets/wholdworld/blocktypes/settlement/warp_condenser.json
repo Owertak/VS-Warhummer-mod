@@ -45,6 +45,78 @@
    "z2": 0.875
   }
  ],
+ "particleProperties": [
+  {
+   "hsvaColor": [
+    {
+     "avg": 85,
+     "var": 6
+    },
+    {
+     "avg": 210,
+     "var": 30
+    },
+    {
+     "avg": 190,
+     "var": 30
+    },
+    {
+     "avg": 90,
+     "var": 22.5
+    }
+   ],
+   "opacityEvolve": {
+    "transform": "quadratic",
+    "factor": -12
+   },
+   "gravityEffect": {
+    "avg": 0,
+    "var": 0
+   },
+   "posOffset": [
+    {
+     "avg": 0,
+     "var": 0.9
+    },
+    {
+     "avg": 0.3,
+     "var": 0.45
+    },
+    {
+     "avg": 0,
+     "var": 0.9
+    }
+   ],
+   "velocity": [
+    {
+     "avg": 0,
+     "var": 0.12
+    },
+    {
+     "avg": 0.05,
+     "var": 0.06
+    },
+    {
+     "avg": 0,
+     "var": 0.12
+    }
+   ],
+   "quantity": {
+    "avg": 0.07
+   },
+   "size": {
+    "avg": 0.9,
+    "var": 0.3
+   },
+   "lifeLength": {
+    "avg": 5
+   },
+   "particleModel": "Quad",
+   "vertexFlags": 90,
+   "windAffectednes": 0.25,
+   "selfPropelled": false
+  }
+ ],
  "guiTransform": {
   "translation": {
    "x": 0,

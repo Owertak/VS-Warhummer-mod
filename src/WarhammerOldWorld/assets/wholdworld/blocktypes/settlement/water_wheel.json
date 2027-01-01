@@ -1,0 +1,133 @@
+{
+ "code": "water_wheel",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 3,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-south"
+  ],
+  "decorative": [
+   "*-south"
+  ],
+  "wholdworld": [
+   "*-south"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north": {
+   "base": "block/settlement/water_wheel",
+   "rotateY": 180
+  },
+  "*-east": {
+   "base": "block/settlement/water_wheel",
+   "rotateY": 90
+  },
+  "*-south": {
+   "base": "block/settlement/water_wheel",
+   "rotateY": 0
+  },
+  "*-west": {
+   "base": "block/settlement/water_wheel",
+   "rotateY": 270
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-north": [
+   {
+    "x1": 0.1875,
+    "y1": 0.1875,
+    "z1": 0.0,
+    "x2": 0.8125,
+    "y2": 0.8125,
+    "z2": 1.0,
+    "rotateY": 180
+   }
+  ],
+  "*-east": [
+   {
+    "x1": 0.1875,
+    "y1": 0.1875,
+    "z1": 0.0,
+    "x2": 0.8125,
+    "y2": 0.8125,
+    "z2": 1.0,
+    "rotateY": 90
+   }
+  ],
+  "*-south": [
+   {
+    "x1": 0.1875,
+    "y1": 0.1875,
+    "z1": 0.0,
+    "x2": 0.8125,
+    "y2": 0.8125,
+    "z2": 1.0
+   }
+  ],
+  "*-west": [
+   {
+    "x1": 0.1875,
+    "y1": 0.1875,
+    "z1": 0.0,
+    "x2": 0.8125,
+    "y2": 0.8125,
+    "z2": 1.0,
+    "rotateY": 270
+   }
+  ]
+ },
+ "entityClass": "BEAnimatedDecor",
+ "attributes": {
+  "animation": {
+   "code": "turn",
+   "speed": 0.3,
+   "wind": 0.0
+  }
+ },
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.312,
+   "y": 0.312,
+   "z": 0.5
+  },
+  "scale": 0.84
+ }
+}

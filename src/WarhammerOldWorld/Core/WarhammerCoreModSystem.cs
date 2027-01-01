@@ -1,6 +1,7 @@
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Server;
+using WarhammerOldWorld.Core.Animations.Systems;
 using WarhammerOldWorld.Core.Commands;
 using WarhammerOldWorld.Core.Diagnostics;
 using WarhammerOldWorld.Core.Domain.Corruption;
@@ -48,6 +49,9 @@ public sealed class WarhammerCoreModSystem : ModSystem
     {
         api.RegisterItemClass(nameof(ItemStateWeapon), typeof(ItemStateWeapon));
         api.RegisterBlockClass(nameof(BlockWaySign), typeof(BlockWaySign));
+        api.RegisterBlockClass(nameof(BlockPortcullis), typeof(BlockPortcullis));
+        api.RegisterBlockEntityClass(nameof(BEPortcullis), typeof(BEPortcullis));
+        api.RegisterBlockEntityClass(nameof(BEAnimatedDecor), typeof(BEAnimatedDecor));
         api.Network.RegisterChannel(WarhammerChannel.Name)
             .RegisterMessageType<CorruptionTierPacket>()
             .RegisterMessageType<ReputationPacket>();

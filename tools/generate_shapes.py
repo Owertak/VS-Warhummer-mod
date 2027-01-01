@@ -31,6 +31,7 @@ class Shape:
     def __init__(self, **textures: str):
         self.textures = {code: f"{DOMAIN}:{path}" for code, path in textures.items()}
         self.elements: list[dict] = []
+        self.animations: list[dict] = []
 
     def box(self, name: str, start: Point, end: Point, texture: str, *, rx: float = 0, ry: float = 0, rz: float = 0,
             origin: Point | None = None, fit: tuple[str, ...] = (), glow: int = 0) -> "Shape":
@@ -99,11 +100,30 @@ class Shape:
         self.elements.append(element | {"faces": {}, "children": group.elements})
         return group
 
+    def animate(self, code: str, frames: int, keys: dict[int, dict[str, dict]], *, loop: bool = True) -> "Shape":
+        """Рух для рушія гри, 30 кадрів на секунду. keys: кадр -> {назва частини: {"ry": кут, "y": зсув}}.
+
+        Оберти лежать на найкоротшому шляху, тому коло з чвертей крутиться без ривка на стику.
+        """
+        def pose(part: dict) -> dict:
+            out = {}
+            if any(key in part for key in ("rx", "ry", "rz")):
+                out |= {f"rotation{axis}": float(part.get(f"r{axis.lower()}", 0)) for axis in "XYZ"} | {f"rotShortestDistance{axis}": True for axis in "XYZ"}
+            if any(key in part for key in "xyz"):
+                out |= {f"offset{axis}": float(part.get(axis.lower(), 0)) for axis in "XYZ"}
+            return out
+        self.animations.append({
+            "name": code, "code": code, "quantityframes": frames, "onActivityStopped": "Stop", "onAnimationEnd": "Repeat" if loop else "Hold",
+            "keyframes": [{"frame": frame, "elements": {name: pose(part) for name, part in parts.items()}} for frame, parts in keys.items()]})
+        return self
+
     def every(self):
         """Усі елементи разом із вкладеними."""
-        for element in self.elements:
-            yield element
-            yield from element.get("children", [])
+        def walk(elements):
+            for element in elements:
+                yield element
+                yield from walk(element.get("children", []))
+        return walk(self.elements)
 
     def build(self) -> dict:
         names = [element["name"] for element in self.every()]
@@ -115,7 +135,7 @@ class Shape:
             "textureHeight": TEXTURE_SPAN,
             "textures": self.textures,
             "elements": self.elements,
-        }
+        } | ({"animations": self.animations} if self.animations else {})
 
 
 def rounded(values) -> list[float]:

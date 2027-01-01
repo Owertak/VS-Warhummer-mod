@@ -465,6 +465,112 @@ def portcullis() -> Shape:
     return s
 
 
+def portcullis_moving() -> Shape:
+    """Решітка в русі: десять ланок сховано в мурі над проходом, вони виїжджають униз."""
+    s = look("rusty_iron", "black_iron")
+    grate = s.pivot("grate", (8, 0, 8))
+    for i in range(4):
+        x = 1.2 + i * 4
+        for row in range(10):
+            grate.box(f"bar{i}_{row}", (x, 16 * row, 7), (x + 1.6, 16 * (row + 1), 9), "rusty_iron")
+        grate.box(f"tip{i}", (x + 0.3, -1.6, 7.3), (x + 1.3, 0, 8.7), "black_iron")
+    for row in range(40):
+        grate.box(f"stripe{row}", (0, 1.4 + row * 4, 7.3), (16, 2.6 + row * 4, 8.7), "black_iron")
+    for drop in range(1, 13):
+        s.animate(f"lower{drop}", 90, {0: {"grate": {"y": 0}}, 70: {"grate": {"y": -16 * drop + 2}}, 76: {"grate": {"y": -16 * drop}}}, loop=False)
+        s.animate(f"raise{drop}", 90, {0: {"grate": {"y": -16 * drop}}, 89: {"grate": {"y": 0}}}, loop=False)
+    return s
+
+
+# ---------- Рухомі механізми ----------
+
+QUARTERS = {0: 0, 30: 90, 60: 180, 90: 270}
+
+
+def windmill_sails() -> Shape:
+    """Чотири крила з ґратами й полотном, розмах сімнадцять блоків. Вісь дивиться на південь."""
+    s = look("oak", "dark_oak", "canvas", "black_iron")
+    s.box("axle", (6.4, 6.4, -6), (9.6, 9.6, 8), "dark_oak")
+    rotor = s.pivot("rotor", (8, 8, 8))
+    rotor.box("hub", (4, 4, 7), (12, 12, 12), "dark_oak").box("cap", (5.6, 5.6, 12), (10.4, 10.4, 13.4), "black_iron")
+    for arm in range(4):
+        sail = rotor.pivot(f"arm{arm}", (8, 8, 8), rz=90 * arm)
+        for part in range(8):
+            low = 12 + part * 15
+            sail.box(f"spar{arm}_{part}", (7, low, 8.4), (9, low + 15, 10.4), "oak")
+            if part:
+                sail.box(f"lath{arm}_{part}", (2, low, 8.8), (26, low + 1, 9.8), "dark_oak")
+            if 0 < part < 8:
+                sail.box(f"cloth{arm}_{part}", (9, low + 0.6, 9.2), (25, low + 15, 9.6), "canvas")
+        for i, x in enumerate((16.4, 25)):
+            for part in range(1, 8):
+                sail.box(f"rail{arm}_{i}_{part}", (x, 12 + part * 15, 8.9), (x + 1, 27 + part * 15, 9.9), "oak")
+        sail.box(f"tip{arm}", (2, 131, 8.8), (26, 132.4, 9.8), "dark_oak")
+    return s.animate("turn", 120, {frame: {"rotor": {"rz": angle}} for frame, angle in QUARTERS.items()})
+
+
+def water_wheel() -> Shape:
+    """Колесо з лопатями, сім блоків упоперек. Вісь дивиться на південь."""
+    s = look("oak", "dark_oak", "black_iron", "elf_moss")
+    s.box("axle", (6, 6, -6), (10, 10, 22), "dark_oak")
+    rotor = s.pivot("rotor", (8, 8, 8))
+    rotor.box("hub", (3.4, 3.4, 1), (12.6, 12.6, 15), "dark_oak").box("band", (3, 3, 6), (13, 13, 10), "black_iron")
+    for arm in range(12):
+        spoke = rotor.pivot(f"spoke{arm}", (8, 8, 8), rz=30 * arm)
+        for i, z in enumerate((1.4, 12.6)):
+            spoke.box(f"beam{arm}_{i}", (7, 12, z), (9, 54, z + 2), "oak")
+            spoke.box(f"rim{arm}_{i}", (-6, 50, z + 0.2), (22, 53, z + 1.8), "dark_oak")
+        spoke.box(f"paddle{arm}", (7.2, 44, 1), (8.8, 58, 15), "elf_moss" if arm % 4 == 1 else "oak")
+    return s.animate("turn", 120, {frame: {"rotor": {"rz": angle}} for frame, angle in QUARTERS.items()})
+
+
+def harbour_crane() -> Shape:
+    """Портовий кран: вежа стоїть, стріла з вантажем повільно ходить між кораблем і причалом."""
+    s = look("oak", "dark_oak", "black_iron", "rope", "crate_wood")
+    s.box("sole", (-8, 0, -8), (24, 4, 24), "dark_oak")
+    for row in range(6):
+        s.box(f"mast{row}", (4, 4 + row * 16, 4), (12, 20 + row * 16, 12), "oak")
+    for i, (x, z) in enumerate(((-7, -7), (20, -7), (-7, 20), (20, 20))):
+        s.box(f"leg{i}", (x, 4, z), (x + 3, 44, z + 3), "dark_oak", rz=-14 if x < 0 else 14, rx=14 if z < 0 else -14, origin=(x + 1.5, 4, z + 1.5))
+    s.disc("ring", (8, 96, 8), 20, 3, "black_iron")
+    jib = s.pivot("jib", (8, 100, 8))
+    jib.box("cabin", (-2, 99, -12), (18, 118, 12), "crate_wood").box("cabin_roof", (-4, 118, -14), (20, 121, 14), "dark_oak").disc("drum", (8, 121, 2), 10, 6, "dark_oak")
+    for part in range(8):
+        jib.box(f"boom{part}", (6, 104 + part * 6, 10 + part * 15), (10, 109 + part * 6, 26 + part * 15), "oak", rx=-21)
+    jib.box("stay", (7.4, 126, 6), (8.6, 127.2, 128), "rope", rx=-11, origin=(8, 126, 6)).box("wheel", (5, 148, 126), (11, 156, 134), "black_iron")
+    load = jib.pivot("load", (8, 150, 130))
+    for part in range(6):
+        load.box(f"line{part}", (7.5, 60 + part * 15, 129.5), (8.5, 75 + part * 15, 130.5), "rope")
+    load.box("hook", (6.8, 56, 129), (9.2, 60, 131), "black_iron").box("crate", (0, 40, 122), (16, 56, 138), "crate_wood")
+    load.box("sling_a", (-0.4, 47, 129), (16.4, 57, 131), "rope").box("sling_b", (7, 47, 121.6), (9, 57, 138.4), "rope")
+    sway = lambda angle: {"rx": angle, "rz": angle * 0.6}
+    return s.animate("slew", 900, {
+        0: {"jib": {"ry": -38}, "load": sway(0)}, 120: {"jib": {"ry": -38}, "load": sway(1)}, 240: {"jib": {"ry": 0}, "load": sway(-4)}, 360: {"jib": {"ry": 38}, "load": sway(3)},
+        480: {"jib": {"ry": 38}, "load": sway(-1)}, 570: {"jib": {"ry": 38}, "load": sway(0)}, 690: {"jib": {"ry": 0}, "load": sway(4)}, 810: {"jib": {"ry": -38}, "load": sway(-3)}})
+
+
+FLAG_PARTS = 6
+
+
+def city_flag() -> Shape:
+    """Прапор на щоглі. Полотнище з шести ланок, кожна гойдається слідом за попередньою."""
+    s = Shape(banner="block/city/altdorf/banner", oak=MATERIAL + "oak", bronze=MATERIAL + "bronze", black_iron=MATERIAL + "black_iron")
+    for part in range(4):
+        s.box(f"pole{part}", (7.2, part * 16, 7.2), (8.8, part * 16 + 16, 8.8), "oak")
+    s.box("knob", (6.4, 64, 6.4), (9.6, 67, 9.6), "bronze").box("socket", (6, 0, 6), (10, 3, 10), "black_iron")
+    width, holder = 7.0, s
+    for part in range(FLAG_PARTS):
+        left = 8.8 + part * width
+        holder = holder.pivot(f"cloth{part}", (left, 48, 8))
+        holder.box(f"field{part}", (left, 34, 7.75), (left + width + 0.05, 62, 8.25), "banner")
+        faces, step = holder.elements[-1]["faces"], 16 / FLAG_PARTS
+        # Герб один на все полотнище, зі зворотного боку він дзеркальний, як на справжньому прапорі.
+        faces["south"]["uv"] = [round(part * step, 3), 0, round((part + 1) * step, 3), 16]
+        faces["north"]["uv"] = [round((part + 1) * step, 3), 0, round(part * step, 3), 16]
+    keys = {frame: {f"cloth{part}": {"ry": round((4 + part * 2.4) * math.sin(frame / 80 * math.tau - part * 0.95), 2)} for part in range(FLAG_PARTS)} for frame in range(0, 80, 10)}
+    return s.animate("wave", 80, keys)
+
+
 # ---------- Скавени й орки ----------
 
 def warpstone_cluster() -> Shape:
@@ -685,12 +791,36 @@ def particles(kind: str, height: float) -> list[dict]:
     }
     if kind == "smoke":
         return [smoke]
+    if kind == "foundry":
+        # Ливарня: густий чорний дим високо вгору і снопи іскор.
+        soot = smoke | {"hsvaColor": [{"avg": 0, "var": 0}, {"avg": 0, "var": 0}, {"avg": 25, "var": 18}, {"avg": 190, "var": 30}], "quantity": {"avg": 0.3}, "size": {"avg": 1.2, "var": 0.4},
+                        "velocity": [{"avg": 0, "var": 0.1}, {"avg": 0.9, "var": 0.25}, {"avg": 0, "var": 0.1}], "lifeLength": {"avg": 7}}
+        sparks = {"hsvaColor": [{"avg": 22, "var": 10}, {"avg": 230, "var": 25}, {"avg": 255, "var": 0}, {"avg": 255, "var": 0}], "gravityEffect": {"avg": 0.12, "var": 0.1},
+                  "posOffset": [{"avg": 0, "var": 0.25}, {"avg": height, "var": 0}, {"avg": 0, "var": 0.25}], "velocity": [{"avg": 0, "var": 0.6}, {"avg": 1.6, "var": 0.6}, {"avg": 0, "var": 0.6}],
+                  "quantity": {"avg": 0.12}, "size": {"avg": 0.25, "var": 0.1}, "lifeLength": {"avg": 1.8}, "vertexFlags": 200, "windAffectednes": 0.5}
+        return [soot, sparks]
     ember = {
         "hsvaColor": [{"avg": 20, "var": 15}, {"avg": 255, "var": 40}, {"avg": 255, "var": 40}, {"avg": 255, "var": 0}], "gravityEffect": {"avg": -0.06, "var": 0.2},
         "posOffset": [{"avg": 0, "var": 0.18}, {"avg": height, "var": 0}, {"avg": 0, "var": 0.18}], "velocity": [{"avg": 0, "var": 0.15}, {"avg": 0.5, "var": 0.15}, {"avg": 0, "var": 0.15}],
         "quantity": {"avg": 0.05}, "size": {"avg": 0.4, "var": 0}, "sizeEvolve": {"transform": "quadratic", "factor": -0.7}, "lifeLength": {"avg": 1.5}, "vertexFlags": 128, "windAffectednes": 0.2,
     }
     return [ember, smoke | {"quantity": {"avg": 0.05}}]
+
+
+def drifting(color, spread: float, height: float, *, rise: float, count: float, size: float, life: float, glow: int) -> list[dict]:
+    """Повільні світні порошинки чи димка. color: відтінок, насиченість, яскравість, видимість від 0 до 255."""
+    hue, saturation, value, alpha = color
+    return [{
+        "hsvaColor": [{"avg": hue, "var": 6}, {"avg": saturation, "var": 30}, {"avg": value, "var": 30}, {"avg": alpha, "var": alpha / 4}], "opacityEvolve": {"transform": "quadratic", "factor": -12},
+        "gravityEffect": {"avg": 0, "var": 0}, "posOffset": [{"avg": 0, "var": spread}, {"avg": height, "var": spread / 2}, {"avg": 0, "var": spread}],
+        "velocity": [{"avg": 0, "var": 0.12}, {"avg": rise, "var": 0.06}, {"avg": 0, "var": 0.12}], "quantity": {"avg": count}, "size": {"avg": size, "var": size / 3},
+        "lifeLength": {"avg": life}, "particleModel": "Quad", "vertexFlags": glow, "windAffectednes": 0.25, "selfPropelled": False}]
+
+
+WARP_HAZE = drifting((85, 210, 190, 90), 0.9, 0.3, rise=0.05, count=0.07, size=0.9, life=5, glow=90)
+WITCH_MIST = drifting((78, 120, 200, 70), 0.5, 0.2, rise=-0.06, count=0.05, size=0.8, life=4, glow=70)
+GOLD_DUST = drifting((32, 190, 255, 220), 2.2, 1.2, rise=-0.05, count=0.05, size=0.18, life=7, glow=160)
+COLD_SPARKS = drifting((142, 110, 255, 200), 0.3, 0.5, rise=0.35, count=0.06, size=0.2, life=2.5, glow=160)
 
 
 def sounds(material: str) -> dict:
@@ -808,6 +938,7 @@ def city_blocks(cities: list[str]) -> dict[str, dict]:
         "city_merlon": city_family("city_merlon", cities, ("wall", "trim"), "Stone", [(0, 0, 0, 16, 14, 16)]),
         "city_window": city_family("city_window", cities, ("window", "frame", "trim"), "Wood", PANE, axis=AXIS_NORMAL),
         "city_banner": city_family("city_banner", cities, ("banner",), "Cloth", [(1, 0, 0, 15, 16, 2.4)], turn=FACING, walk=True),
+        "city_flag": city_family("city_flag", cities, ("banner",), "Wood", [(6, 0, 6, 10, 16, 10)], turn=FACING, extra={"entityClass": "BEAnimatedDecor", "attributes": {"animation": {"code": "wave", "speed": 1, "wind": 0.6}, "handbook": {"groupBy": ["city_flag-*"]}}}),
         "city_pillar": city_family("city_pillar", cities, ("trim", "base"), "Stone", [(2, 0, 2, 14, 16, 14)]),
         "city_rail": city_family("city_rail", cities, ("trim", "wall"), "Stone", [(0, 0, 0, 16, 12, 16)]),
     }
@@ -857,7 +988,8 @@ def unique_blocks() -> tuple[dict[str, dict], dict[str, Shape]]:
     add("street_lamp", lambda kind: street_lamp(), "Metal", 2, small, kinds=["oil"], light=WARM_LIGHT)
     add("cargo_crate", crate, "Wood", 2, (1, 0, 1, 15, 14, 15))
     add("powder_barrel", barrel, "Wood", 2, (1.5, 0, 1.5, 14.5, 16, 14.5))
-    add("smoking_chimney", lambda kind: chimney(kind == "top"), "Stone", 4, (1, 0, 1, 15, 16, 15), kinds=["shaft", "top"], smoke=("*-top", 0.6))
+    add("smoking_chimney", lambda kind: chimney(kind != "shaft"), "Stone", 4, (1, 0, 1, 15, 16, 15), kinds=["shaft", "top", "foundry"], smoke=("*-top", 0.6))
+    blocks["smoking_chimney"]["particlePropertiesByType"]["*-foundry"] = particles("foundry", 0.8)
     add("pier_post", pier_post, "Wood", 3, (4, 0, 4, 12, 15, 12))
     add("port_bollard", bollard, "Metal", 3, (3, 0, 3, 13, 10.6, 13))
     add("milestone", milestone, "Stone", 4, (3, 0, 4, 13, 15, 12), extra={"class": "BlockWaySign"})
@@ -868,6 +1000,7 @@ def unique_blocks() -> tuple[dict[str, dict], dict[str, Shape]]:
     add("iron_brazier", iron_brazier, "Metal", 3, (2.5, 0, 2.5, 13.5, 11, 13.5), light=FIRE_LIGHT, fire=0.35)
     add("wolf_brazier", wolf_brazier, "Stone", 4, (2, 0, 2, 14, 12, 14), turn=FACING, light=FIRE_LIGHT, fire=0.4)
     add("eternal_flame", eternal_flame, "Stone", 4, (1, 0, 1, 15, 4, 15), light=[4, 5, 22], fire=0.3)
+    blocks["eternal_flame"]["particleProperties"] += COLD_SPARKS  # Вічний Вогонь Ульріка горить холодом
     add("market_stall", market_stall, "Wood", 2, [(0, 0, 3, 16, 9, 15), (0, 13, 0, 16, 15, 16)], kinds=["red", "blue", "green", "gold"])
     add("steam_pipe", steam_pipe, "Metal", 4, (3, 3, 3, 13, 13, 13), kinds=["ud", "we", "ns"])
     blocks["steam_pipe"] |= {"shapeByType": {"*-ud": {"base": "block/settlement/steam_pipe/ud"}, "*-we": {"base": "block/settlement/steam_pipe/we"}, "*-ns": {"base": "block/settlement/steam_pipe/we", "rotateY": 90}},
@@ -886,16 +1019,23 @@ def unique_blocks() -> tuple[dict[str, dict], dict[str, Shape]]:
     add("rune_column", rune_column, "Stone", 6, (1, 0, 1, 15, 16, 15), light=[27, 4, 6])
     add("dwarf_ancestor_head", ancestor_head, "Stone", 6, (1, 0, 0, 15, 16, 9), turn=FACING)
     add("dwarf_rune_lamp", dwarf_rune_lamp, "Metal", 3, (3, 0, 3, 13, 16, 13), light=RUNE_LIGHT)
-    add("witchfire_lantern", witchfire_lantern, "Metal", 2, (4.5, 0, 4.5, 11.5, 16, 11.5), light=WITCH_LIGHT)
+    add("witchfire_lantern", witchfire_lantern, "Metal", 2, (4.5, 0, 4.5, 11.5, 16, 11.5), light=WITCH_LIGHT, extra={"particleProperties": WITCH_MIST})
     add("gargoyle", gargoyle, "Stone", 5, (2, 0, 0, 14, 14, 13), turn=FACING)
     add("gravestone", gravestone, "Stone", 4, (3, 0, 1.4, 13, 13, 5), kinds=["cross", "slab"], turn=FACING)
     add("cemetery_fence", cemetery_fence, "Metal", 3, (0, 0, 7, 16, 14, 9), axis=AXIS_NORMAL)
     add("gothic_arch_window", gothic_window, "Stone", 3, PANE, axis=AXIS_NORMAL)
     add("gibbet", gibbet, "Metal", 3, (4, 1, 4, 12, 16, 12))
     add("skull_frieze", skull_frieze, "Stone", 5, (0, 0, 0, 16, 16, 5), turn=FACING)
-    add("portcullis", portcullis, "Metal", 7, (0, 0, 6.5, 16, 16, 9.5), axis=AXIS_NORMAL)
-    add("warpstone_cluster", warpstone_cluster, "Stone", 5, (3, 0, 3, 13, 14, 13), light=WARP_LIGHT)
-    add("warp_condenser", warp_condenser, "Metal", 5, (2, 0, 2, 14, 16, 14), light=WARP_LIGHT)
+    gate = {"class": "BlockPortcullis"}
+    add("portcullis", portcullis, "Metal", 7, (0, 0, 6.5, 16, 16, 9.5), axis=AXIS_NORMAL, extra=gate | {"entityClass": "BEPortcullis"})
+    add("portcullis_bars", portcullis, "Metal", 7, (0, 0, 6.5, 16, 16, 9.5), axis=AXIS_NORMAL, extra=gate | {"drops": []})
+    models["portcullis_moving"] = portcullis_moving()
+    moving = lambda code, speed=1.0, wind=0.0: {"entityClass": "BEAnimatedDecor", "attributes": {"animation": {"code": code, "speed": speed, "wind": wind}}}
+    add("windmill_sails", windmill_sails, "Wood", 3, (3, 3, 0, 13, 13, 13), turn=FACING, extra=moving("turn", 0.35, 0.8))
+    add("water_wheel", water_wheel, "Wood", 3, (3, 3, 0, 13, 13, 16), turn=FACING, extra=moving("turn", 0.3))
+    add("harbour_crane", harbour_crane, "Wood", 4, [(-8, 0, -8, 24, 4, 24), (4, 4, 4, 12, 16, 12)], turn=FACING, extra=moving("slew"))
+    add("warpstone_cluster", warpstone_cluster, "Stone", 5, (3, 0, 3, 13, 14, 13), light=WARP_LIGHT, extra={"particleProperties": WARP_HAZE})
+    add("warp_condenser", warp_condenser, "Metal", 5, (2, 0, 2, 14, 16, 14), light=WARP_LIGHT, extra={"particleProperties": WARP_HAZE})
     add("skaven_rune_sign", skaven_rune_sign, "Wood", 2, (2, 0, 0, 14, 16, 4), turn=FACING, walk=True)
     add("skaven_scaffold", skaven_scaffold, "Wood", 2, [(0, 13.6, 0, 16, 15.4, 16), (0, 0, 0, 3, 14, 3), (13, 0, 13, 16, 14, 16)])
     add("disguised_hatch", disguised_hatch, "Wood", 2, (0, 0, 0, 16, 3, 16), walk=True, extra={"climbable": True})
@@ -907,9 +1047,9 @@ def unique_blocks() -> tuple[dict[str, dict], dict[str, Shape]]:
     add("norsca_chaos_monolith", chaos_monolith, "Stone", 8, (1, 0, 1, 15, 16, 15), kinds=["khorne", "nurgle", "tzeentch", "slaanesh"], extra={"lightHsvByType": {"*-khorne": [0, 7, 11], "*-nurgle": [14, 6, 10], "*-tzeentch": [35, 6, 11], "*-slaanesh": [52, 5, 11]}})
     add("norsca_shield_wall", shield_wall, "Wood", 3, (0, 0, 0, 16, 15, 4), turn=FACING)
     add("norsca_fjord_brazier", fjord_brazier, "Metal", 3, (2, 0, 2, 14, 11, 14), light=FIRE_LIGHT, fire=0.4)
-    add("woodelf_waystone", waystone, "Stone", 6, (3, 0, 4, 13, 16, 12), light=SPIRIT_LIGHT)
+    add("woodelf_waystone", waystone, "Stone", 6, (3, 0, 4, 13, 16, 12), light=SPIRIT_LIGHT, extra={"particleProperties": GOLD_DUST})
     add("woodelf_canopy_bridge", canopy_bridge, "Wood", 3, (0, 0, 5.6, 16, 13, 9.6), axis=AXIS_ALONG)
-    add("woodelf_spirit_lantern", spirit_lantern, "Wood", 2, (4, 0, 4, 12, 16, 12), light=SPIRIT_LIGHT)
+    add("woodelf_spirit_lantern", spirit_lantern, "Wood", 2, (4, 0, 4, 12, 16, 12), light=SPIRIT_LIGHT, extra={"particleProperties": GOLD_DUST})
     add("vaul_anvil", vaul_anvil, "Metal", 8, (0, 0, 2, 16, 13, 14), light=[5, 5, 12])
     add("southern_terracotta_roof", southern_roof, "Stone", 4, RISE_BOXES, turn=RISING, extra=closed_sides(RISING, ""))
     add("southern_marble_column", southern_column, "Stone", 5, (2, 0, 2, 14, 16, 14))
@@ -929,7 +1069,7 @@ def city_ids() -> list[str]:
 
 
 def shapes() -> dict[str, Shape]:
-    families = {"city_roof": city_roof, "city_step": city_step, "city_slab": city_slab, "city_merlon": city_merlon, "city_window": city_window, "city_banner": city_banner, "city_pillar": city_pillar, "city_rail": city_rail}
+    families = {"city_roof": city_roof, "city_step": city_step, "city_slab": city_slab, "city_merlon": city_merlon, "city_window": city_window, "city_banner": city_banner, "city_flag": city_flag, "city_pillar": city_pillar, "city_rail": city_rail}
     out = {f"block/settlement/{name}": function() for name, function in families.items()}
     out |= {f"block/settlement/{name}": shape for name, shape in unique_blocks()[1].items()}
     return {name: only_used(shape) for name, shape in out.items()}

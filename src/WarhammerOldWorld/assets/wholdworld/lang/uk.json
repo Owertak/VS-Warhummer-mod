@@ -1665,5 +1665,12 @@
   "place-mother-of-wrath": "Мати Гніву",
   "place-logger-graves": "Могили лісорубів",
   "special-drychas-grove": "Гай Дрихи",
-  "lore-drychas-grove": "Гнівна дріада прийшла в Гріфонів ліс помститися за кожен зрубаний дуб. Сокиру краще лишити вдома."
+  "lore-drychas-grove": "Гнівна дріада прийшла в Гріфонів ліс помститися за кожен зрубаний дуб. Сокиру краще лишити вдома.",
+  "block-portcullis_bars-*": "Опущена решітка",
+  "block-smoking_chimney-foundry": "Комин ливарні",
+  "block-water_wheel-*": "Водяне колесо",
+  "block-windmill_sails-*": "Крила вітряка",
+  "block-harbour_crane-*": "Поворотний портовий кран",
+  "block-city_flag-*": "Прапор на щоглі",
+  "blockhelp-portcullis": "Гукнути варту"
 }
