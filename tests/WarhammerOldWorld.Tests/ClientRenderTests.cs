@@ -45,7 +45,7 @@ public sealed partial class ClientRenderTests
         }
     }
 
-    [GeneratedRegex(@"\boverride\s+void\s+PostRender\w*\s*\([^)]*\)")]
+    [GeneratedRegex(@"\boverride\s+void\s+(?:PostRender\w*|OnFinalizeFrame)\s*\([^)]*\)")]
     private static partial Regex LateRender();
 
     [GeneratedRegex(@"\bRender2D\w*\s*\(|\bRender2DTexture")]
@@ -79,6 +79,21 @@ public sealed partial class ClientRenderTests
         }
 
         Assert.Empty(bad.Distinct());
+    }
+
+    [Fact]
+    public void Fonts_are_never_disposed_by_hand()
+    {
+        // CairoFont.Dispose гри падає на ненамальованому шрифті, а сама гра його не викликає.
+        Assert.All(Files, file => Assert.DoesNotMatch(@"[Ff]ont\??\.Dispose\(\)", File.ReadAllText(file)));
+    }
+
+    [Fact]
+    public void Worldgen_writes_blocks_only_through_the_safe_helper()
+    {
+        string[] direct = [.. Files.Where(f => File.ReadAllText(f).Contains("SetBlockUnsafe(", StringComparison.Ordinal)).Select(f => Path.GetFileName(f)!)];
+        Assert.Equal(["ChunkWrite.cs"], direct);
+        Assert.Contains("id == 0 && data.GetBlockIdUnsafe(index) == 0", File.ReadAllText(Files.Single(f => Path.GetFileName(f) == "ChunkWrite.cs")));
     }
 
     [Fact]

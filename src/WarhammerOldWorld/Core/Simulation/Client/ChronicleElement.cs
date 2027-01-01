@@ -60,8 +60,7 @@ public sealed class ChronicleElement : GuiElement
     public override void Dispose()
     {
         texture.Dispose();
-        dateFont.Dispose();
-        textFont.Dispose();
+        // Шрифти тут не звільняємо: CairoFont.Dispose у 1.22.8 падає на шрифті, яким ще не малювали, і обриває решту прибирання.
         base.Dispose();
     }
 

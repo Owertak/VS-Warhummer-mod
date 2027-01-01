@@ -233,6 +233,8 @@ public sealed class StrategicSystem
             Places = [.. built.Places.Select(p => new PlacePacket { Name = p.Name, Icon = p.Icon, X = p.X, Z = p.Z, Detail = p.Detail, Tier = p.Tier })],
             Roads = [.. built.Roads.Select(Line)],
             Rivers = [.. built.Rivers.Select(Line)],
+            Passes = [.. built.Passes.Select(Line)],
+            Captions = [.. built.Captions.Select(c => new CaptionPacket { Name = c.Name, X = c.X, Z = c.Z, Sea = c.Sea })],
             Corruption = [.. built.Corruption.Select(c => new CorruptionZonePacket { X = c.X, Z = c.Z, Radius = c.Radius, Strength = c.Strength })]
         };
 

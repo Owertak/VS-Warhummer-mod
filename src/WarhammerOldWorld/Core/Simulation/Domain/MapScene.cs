@@ -61,7 +61,7 @@ public sealed class MapScene(StrategicAtlas atlas)
         List<MapIcon> icons = [];
         foreach (MapPlace place in Atlas.Places.OrderBy(p => p.Tier))
         {
-            if (place.Detail > view.Detail) continue;
+            if (place.Detail > view.Detail || view.Zoom < MinZoomOf(place)) continue;
             Add("", null, place.Icon, place.X, place.Z, SizeOf(place, view.Detail), place.Name, "", 0);
         }
 
@@ -96,6 +96,16 @@ public sealed class MapScene(StrategicAtlas atlas)
         MarkerKind.WildPlace => MapDetail.Wilds,
         _ => MapDetail.Realm
     };
+
+    /// <summary>Менші міста й форти видно вже на огляді, села лише зблизька.</summary>
+    public static double MinZoomOf(MapPlace place) => place switch
+    {
+        { Tier: StrategicAtlas.TownTier } => TownZoom,
+        { Icon: "village" } => VillageZoom,
+        _ => 0
+    };
+
+    public const double TownZoom = 0.18, VillageZoom = 0.75;
 
     private static double SizeOf(MapPlace place, MapDetail detail) => place.Tier switch
     {

@@ -70,6 +70,22 @@ public sealed class LinePacket
     public int Width { get; set; }
 }
 
+[ProtoContract]
+public sealed class CaptionPacket
+{
+    [ProtoMember(1)]
+    public string Name { get; set; } = "";
+
+    [ProtoMember(2)]
+    public int X { get; set; }
+
+    [ProtoMember(3)]
+    public int Z { get; set; }
+
+    [ProtoMember(4)]
+    public bool Sea { get; set; }
+}
+
 /// <summary>Коло Порчі, що слабшає від середини до краю.</summary>
 [ProtoContract]
 public sealed class CorruptionZonePacket
@@ -120,6 +136,12 @@ public sealed class MapAtlasPacket
 
     [ProtoMember(9)]
     public CorruptionZonePacket[] Corruption { get; set; } = [];
+
+    [ProtoMember(10)]
+    public List<LinePacket> Passes { get; set; } = [];
+
+    [ProtoMember(11)]
+    public List<CaptionPacket> Captions { get; set; } = [];
 }
 
 [ProtoContract]

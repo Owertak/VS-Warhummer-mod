@@ -113,7 +113,11 @@ public sealed class StrategicMapClient : IMapModel
             [.. packet.Places.Select(p => new MapPlace(p.Name, p.Icon, p.X, p.Z, p.Detail, p.Tier))],
             [.. packet.Roads.Select(Line)],
             [.. packet.Rivers.Select(Line)],
-            [.. packet.Corruption.Select(Zone)]));
+            [.. packet.Corruption.Select(Zone)])
+        {
+            Passes = [.. (packet.Passes ?? []).Select(Line)],
+            Captions = [.. (packet.Captions ?? []).Select(c => new MapCaption(c.Name, c.X, c.Z, c.Sea))]
+        });
         view = new StrategicMapView(packet.Size, packet.OriginU, packet.OriginV, api.Render.FrameWidth, api.Render.FrameHeight);
         view.LookAt(Player.X, Player.Z, 0.5);
         foreach (MapStatePacket state in early) Apply(state);

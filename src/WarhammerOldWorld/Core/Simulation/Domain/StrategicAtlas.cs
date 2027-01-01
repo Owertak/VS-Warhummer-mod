@@ -9,12 +9,26 @@ public sealed record MapPlace(string Name, string Icon, int X, int Z, MapDetail 
 
 public sealed record MapLine(IReadOnlyList<(int X, int Z)> Points, int Width);
 
+/// <summary>Назва моря чи хребта, що лежить на карті без знака.</summary>
+public sealed record MapCaption(string Name, int X, int Z, bool Sea);
+
 /// <param name="Strength">0..1.</param>
 public sealed record CorruptionZone(double X, double Z, double Radius, double Strength);
 
 /// <summary>Усе на карті, що не рухається: міста, заїзди, мости, тракти, річки, осередки Порчі.</summary>
 public sealed record StrategicAtlas(IReadOnlyList<MapPlace> Places, IReadOnlyList<MapLine> Roads, IReadOnlyList<MapLine> Rivers, IReadOnlyList<CorruptionZone> Corruption)
 {
+    /// <summary>Гірські перевали.</summary>
+    public IReadOnlyList<MapLine> Passes { get; init; } = [];
+
+    public IReadOnlyList<MapCaption> Captions { get; init; } = [];
+
+    /// <summary>Рівні знаків міст: столиці видно завжди, менші міста й форти трохи ближче.</summary>
+    public const int CapitalTier = 3, TownTier = 2;
+
+    /// <summary>Хребти, що мають підпис. Решта надто дрібні для всієї карти.</summary>
+    private static readonly string[] NamedRanges = ["grey_mountains", "black_mountains", "worlds_edge"];
+
     /// <summary>На стільки блоків лінія може відступити від справжньої: на найбільшому наближенні це п'ять пікселів.</summary>
     private const double RoadTolerance = 10, RiverTolerance = 12;
 
@@ -34,7 +48,7 @@ public sealed record StrategicAtlas(IReadOnlyList<MapPlace> Places, IReadOnlyLis
         foreach (SettlementSite site in engine.Sites.Where(s => s.Kind is SiteKind.City or SiteKind.Village))
         {
             places.Add(site.IsCity
-                ? new MapPlace(site.NameKey, "crest-" + site.Id, site.X, site.Z, site.Tier >= 3 ? MapDetail.Realm : MapDetail.Roads, site.Tier)
+                ? new MapPlace(site.NameKey, "crest-" + site.Id, site.X, site.Z, MapDetail.Realm, realm.Atlas.FindCity(site.Id)!.Flagship ? CapitalTier : TownTier)
                 : new MapPlace(site.NameKey, "village", site.X, site.Z, MapDetail.Roads));
         }
 
@@ -53,7 +67,23 @@ public sealed record StrategicAtlas(IReadOnlyList<MapPlace> Places, IReadOnlyLis
             places,
             [.. engine.Roads.Roads.Select(r => new MapLine(Simplify([.. r.Line.Select(p => (p[0], p[1]))], RoadTolerance), r.Width))],
             [.. realm.Terrain.Hydrology.Courses.Select(c => new MapLine(Simplify(c.Line, RiverTolerance), (int)c.River.Width))],
-            [.. CorruptionOf(realm)]);
+            [.. CorruptionOf(realm)])
+        {
+            Passes = [.. realm.Atlas.Passes.Select(p => new MapLine([.. p.Line.Select(Blocks).Select(q => ((int)q.X, (int)q.Z))], (int)p.Width))],
+            Captions =
+            [
+                .. realm.Atlas.Seas.Select(s => Caption(s.NameKey, s.At, true)),
+                .. realm.Atlas.Mountains.Where(m => NamedRanges.Contains(m.Id)).Select(m => Caption(m.NameKey, m.Line[m.Line.Count / 2], false))
+            ]
+        };
+
+        (double X, double Z) Blocks(double[] at) => realm.Terrain.Projection.ToBlocks(at[0], at[1]);
+
+        MapCaption Caption(string name, double[] at, bool sea)
+        {
+            (double x, double z) = Blocks(at);
+            return new MapCaption(name, (int)x, (int)z, sea);
+        }
     }
 
     /// <summary>Алгоритм Рамера-Дугласа-Пойкера: пряма дорога лишається двома точками.</summary>

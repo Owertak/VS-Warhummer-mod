@@ -2,6 +2,7 @@ using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using Vintagestory.ServerMods;
+using WarhammerOldWorld.Core.OldWorldMap.Systems;
 using WarhammerOldWorld.Core.Settlements.Domain;
 using WarhammerOldWorld.Core.Systems;
 
@@ -54,12 +55,12 @@ public sealed class SettlementWorldgen
             IChunkBlocks data = chunks[y / Chunk].Data;
             if (block.ForFluidsLayer)
             {
-                data.SetBlockUnsafe(index, 0);
+                ChunkWrite.Block(data, index, 0);
                 data.SetFluid(index, block.Id);
             }
             else
             {
-                data.SetBlockUnsafe(index, block.Id);
+                ChunkWrite.Block(data, index, block.Id);
                 // Паля чи драбина стоять у воді, а мур і повітря воду витісняють.
                 if (block.Id == 0 || block.SideSolid.All) data.SetFluid(index, 0);
             }
@@ -86,7 +87,7 @@ public sealed class SettlementWorldgen
                 if (id != 0 && !stamped[y * Chunk * Chunk + column] && stamped[(y - 1) * Chunk * Chunk + column]
                     && world.Blocks[id].BlockMaterial is EnumBlockMaterial.Plant or EnumBlockMaterial.Snow)
                 {
-                    data.SetBlockUnsafe(index, 0);
+                    ChunkWrite.Block(data, index, 0);
                     id = 0;
                 }
 

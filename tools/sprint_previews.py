@@ -46,7 +46,7 @@ def map_picture(folder: Path, place: str, zoom: float, width: int, height: int) 
         picture.alpha_composite(layer)
     arrow = Image.open(folder / "arrow.png").convert("RGBA")
     at = tuple(round(v - 17) for v in scene["player"])
-    if 0 <= at[0] < width - 34 and 0 <= at[1] < height - 34:
+    if place != "all" and 0 <= at[0] < width - 34 and 0 <= at[1] < height - 34:
         picture.alpha_composite(arrow, at)
     return picture.convert("RGB"), scene
 
@@ -62,23 +62,11 @@ def wrap(draw, text: str, width: int, size: int) -> list[str]:
     return [*lines, line]
 
 
-def clean_map(_: Path) -> Image.Image:
+def clean_map(folder: Path) -> Image.Image:
     side = 2048
     image, draw = sheet(side + 80, side + 250, "Стратегічна карта Старого Світу",
-                        "Пергамент 4096×4096 із гри, зменшений удвічі. Світ 280 000 × 280 000 блоків, один піксель карти це 68 блоків. Знаки й підписи накладено поверх: на самій картинці тексту немає.")
-    chart = Image.open(PARCHMENT).convert("RGB").resize((side, side), Image.LANCZOS)
-    pen = ImageDraw.Draw(chart)
-    special = json.loads((WORLDGEN / "oldworld" / "special_world_sites.json").read_text(encoding="utf-8"))["sites"]
-    signs = [(c["at"], f"crest-{c['id']}", name(c["nameKey"]), 40) for c in CITIES.values() if c["flagship"]] + [(s["at"], f"site-{s['icon']}", name(s["nameKey"]), 32) for s in special]
-    signs += [(w["at"], "wood", name(w["nameKey"]), 32) for w in ATLAS["woods"]]
-    labels = Labels(pen, side)
-    for (u, v), icon, _, size in signs:
-        x, y = round(u * side), round(v * side)
-        sign = Image.open(GUI / "map" / f"{icon}.png").convert("RGBA").resize((size, size), Image.LANCZOS)
-        chart.paste(sign, (x - size // 2, y - size // 2), sign)
-        labels.block((x - size / 2, y - size / 2, x + size / 2, y + size / 2))
-    for (u, v), _, title, size in signs:
-        labels.put(u * side, v * side, title, 19 if size == 40 else 15, (255, 246, 220) if size == 40 else (255, 206, 130), size == 40, gap=size // 2 + 2, force=True)
+                        "Пергамент 4096×4096 із гри, зменшений удвічі. Світ 280 000 × 280 000 блоків, один піксель карти це 68 блоків. Знаки й підписи малює той самий художник, що й у грі.")
+    chart, _ = map_picture(folder, "all", side / 4096, side, side)
     image.paste(chart, (40, 130))
     step = side * 50000 / 280000
     y = side + 190

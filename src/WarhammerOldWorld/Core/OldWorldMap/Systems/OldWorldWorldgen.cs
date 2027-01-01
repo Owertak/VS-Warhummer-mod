@@ -116,7 +116,7 @@ public sealed class OldWorldWorldgen
                 foreach (RockLayer layer in World.NearestRealm(mapX + x, mapZ + z).Strata.LayersAt(mapX + x, mapZ + z))
                 {
                     int rock = rocks[layer.Rock];
-                    for (int bottom = Math.Max(1, y - layer.Thickness + 1); y >= bottom; y--) chunks[y / Chunk].Data.SetBlockUnsafe(y % Chunk * Chunk * Chunk + column, rock);
+                    for (int bottom = Math.Max(1, y - layer.Thickness + 1); y >= bottom; y--) ChunkWrite.Block(chunks[y / Chunk].Data, y % Chunk * Chunk * Chunk + column, rock);
                     if (y < 1) break;
                 }
 
@@ -143,8 +143,8 @@ public sealed class OldWorldWorldgen
             int x = column % Chunk, z = column / Chunk, top = TopOf(mapX + x, mapZ + z, chunks.Length * Chunk);
             int above = top + 1;
             if (above >= SeaLevel || chunks[above / Chunk].Data.GetBlockIdUnsafe(above % Chunk * Chunk * Chunk + column) == 0) continue;
-            for (int y = above; y < SeaLevel; y++) chunks[y / Chunk].Data.SetBlockUnsafe(y % Chunk * Chunk * Chunk + column, 0);
-            chunks[top / Chunk].Data.SetBlockUnsafe(top % Chunk * Chunk * Chunk + column, SeaLevel - top < 5 ? sand : gravel);
+            for (int y = above; y < SeaLevel; y++) ChunkWrite.Block(chunks[y / Chunk].Data, y % Chunk * Chunk * Chunk + column, 0);
+            ChunkWrite.Block(chunks[top / Chunk].Data, top % Chunk * Chunk * Chunk + column, SeaLevel - top < 5 ? sand : gravel);
             cold ??= ChunkTemperatures(mapX, mapZ);
             FillWater(chunks, column, top, mapX + x, mapZ + z, Lerp(cold, x, z));
             mapChunk.WorldGenTerrainHeightMap[column] = (ushort)top;

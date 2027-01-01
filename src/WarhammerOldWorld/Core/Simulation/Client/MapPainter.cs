@@ -29,11 +29,13 @@ public sealed class MapPainter(MapPainterText text)
         ctx.LineJoin = LineJoin.Round;
         ctx.LineCap = LineCap.Round;
         if (view.Detail >= MapDetail.Wayside) Lines(ctx, scene.Atlas.Rivers, view, Water);
-        if (view.Detail >= MapDetail.Roads) Lines(ctx, scene.Atlas.Roads, view, Road);
+        Lines(ctx, scene.Atlas.Roads, view, view.Detail >= MapDetail.Roads ? Road : Track);
+        Lines(ctx, scene.Atlas.Passes, view, Pass);
+        if (view.Zoom < MapScene.VillageZoom) Dots(ctx, scene.Atlas.Places, view, scale);
         if (corruption) Corruption(ctx, scene, view);
         Circles(ctx, icons, view, scale);
         if (player is { } from && scene.Waypoint is { } goal) Way(ctx, view, from, (goal.X, goal.Z), scale);
-        Labels(ctx, icons, view, scale);
+        Labels(ctx, scene.Atlas.Captions, icons, view, scale);
         Ruler(ctx, view, scale);
         ctx.Restore();
     }
@@ -79,6 +81,41 @@ public sealed class MapPainter(MapPainterText text)
         ctx.SetSourceRGBA(0.80, 0.66, 0.43, 1);
         ctx.LineWidth = width;
         ctx.Stroke();
+    }
+
+    /// <summary>Тракт на огляді: тонка коричнева нитка.</summary>
+    private static void Track(Context ctx, MapLine line, StrategicMapView view)
+    {
+        ctx.SetSourceRGBA(0.40, 0.26, 0.14, 0.7);
+        ctx.LineWidth = 1.1;
+        ctx.Stroke();
+    }
+
+    private static void Pass(Context ctx, MapLine line, StrategicMapView view)
+    {
+        ctx.SetDash([6, 4], 0);
+        ctx.SetSourceRGBA(0.33, 0.22, 0.06, 0.8);
+        ctx.LineWidth = 3.6;
+        ctx.StrokePreserve();
+        ctx.SetSourceRGBA(0.95, 0.76, 0.22, 1);
+        ctx.LineWidth = 2;
+        ctx.Stroke();
+        ctx.SetDash([], 0);
+    }
+
+    /// <summary>Поки села не мають знаків, вони лежать крапками вздовж трактів.</summary>
+    private static void Dots(Context ctx, IReadOnlyList<MapPlace> places, StrategicMapView view, double scale)
+    {
+        ctx.SetSourceRGBA(InkRed, InkGreen, InkBlue, 0.65);
+        foreach (MapPlace place in places.Where(p => p.Icon == "village"))
+        {
+            (double x, double y) = view.WorldToScreen(place.X, place.Z);
+            if (x < 0 || y < 0 || x > view.Width || y > view.Height) continue;
+            ctx.NewSubPath();
+            ctx.Arc(x, y, 1.6 * scale, 0, Math.PI * 2);
+        }
+
+        ctx.Fill();
     }
 
     private void Lines(Context ctx, IReadOnlyList<MapLine> lines, StrategicMapView view, Action<Context, MapLine, StrategicMapView> stroke)
@@ -185,37 +222,62 @@ public sealed class MapPainter(MapPainterText text)
     }
 
     // Важливіші підписи стають першими, решта лягає лише туди, де лишилося місце.
-    private void Labels(Context ctx, IReadOnlyList<MapIcon> icons, StrategicMapView view, double scale)
+    private void Labels(Context ctx, IReadOnlyList<MapCaption> captions, IReadOnlyList<MapIcon> icons, StrategicMapView view, double scale)
     {
-        List<(double X0, double Y0, double X1, double Y1)> taken = [.. icons.Where(i => i.Size >= 20 * scale).Select(i => (Icon: i, Half: i.Size * (i.Pulses ? 0.85 : 0.4)))
-            .Select(i => (i.Icon.ScreenX - i.Half, i.Icon.ScreenY - i.Half, i.Icon.ScreenX + i.Half, i.Icon.ScreenY + i.Half))];
-        foreach (MapIcon icon in icons.Where(i => i.Name.Length > 0 && Labelled(i, view.Detail)).OrderByDescending(Importance))
+        List<LabelRequest> requests = [];
+        List<(FontSlant Slant, FontWeight Weight, double Size, int Kind)> looks = [];
+        foreach (MapIcon icon in icons.Where(i => i.Name.Length > 0 && Labelled(i, view.Detail)))
         {
             bool mark = icon.Kind is not null || icon.Icon == StrategicAtlas.WoodIcon;
-            double size = (Importance(icon) >= 30 ? 15 : icon.Kind is null && icon.Size < 26 * scale ? 11.5 : 13) * scale;
-            ctx.SelectFontFace(text.Font, mark ? FontSlant.Italic : FontSlant.Normal, FontWeight.Bold);
-            ctx.SetFontSize(size);
-            string name = text.NameOf(icon.Name);
-            TextExtents extents = ctx.TextExtents(name);
-            double x = icon.ScreenX - extents.Width / 2 - extents.XBearing;
+            double size = (Importance(icon) >= 30 * scale ? 15 : icon.Kind is null && icon.Size < 26 * scale ? 11.5 : 13) * scale;
             // Подія світиться кільцем, ширшим за знак: підпис має лягти поза ним.
-            double half = icon.Size * (icon.Pulses ? 0.95 : 0.5);
-            double[] lines = [icon.ScreenY + half + size * 0.95, icon.ScreenY - half - size * 0.35];
-            foreach (double y in lines)
+            Ask(text.NameOf(icon.Name), icon.ScreenX, icon.ScreenY, icon.Size * (icon.Pulses ? 0.85 : 0.42), Importance(icon),
+                mark ? FontSlant.Italic : FontSlant.Normal, FontWeight.Bold, size, icon.Kind == MarkerKind.Event ? 1 : 0);
+        }
+
+        foreach (MapCaption caption in captions)
+        {
+            (double x, double y) = view.WorldToScreen(caption.X, caption.Z);
+            if (x < 0 || y < 0 || x > view.Width || y > view.Height) continue;
+            Ask(text.NameOf(caption.Name), x, y, 0, 0.5, FontSlant.Italic, FontWeight.Normal, 17 * scale, caption.Sea ? 2 : 3);
+        }
+
+        IEnumerable<LabelBox> signs = icons.Where(i => i.Size >= 20 * scale).Select(i => (Icon: i, Half: i.Size * (i.Pulses ? 0.85 : 0.42)))
+            .Select(i => new LabelBox(i.Icon.ScreenX - i.Half, i.Icon.ScreenY - i.Half, i.Icon.ScreenX + i.Half, i.Icon.ScreenY + i.Half));
+        foreach (PlacedLabel label in LabelLayout.Place(requests, signs, view.Width, view.Height))
+        {
+            LabelRequest request = requests[label.Index];
+            (FontSlant slant, FontWeight weight, double size, int kind) = looks[label.Index];
+            if (label.Leader)
             {
-                (double X0, double Y0, double X1, double Y1) box = (x - 3, y - size, x + extents.Width + 3, y + size * 0.3);
-                if (taken.Any(t => t.X0 < box.X1 && t.X1 > box.X0 && t.Y0 < box.Y1 && t.Y1 > box.Y0)) continue;
-                taken.Add(box);
-                ctx.MoveTo(x, y);
-                ctx.TextPath(name);
-                ctx.SetSourceRGBA(PaperRed, PaperGreen, PaperBlue, 0.9);
-                ctx.LineWidth = 3.4 * scale;
-                ctx.StrokePreserve();
-                if (icon.Kind == MarkerKind.Event) ctx.SetSourceRGBA(0.55, 0.07, 0.05, 1);
-                else ctx.SetSourceRGBA(InkRed, InkGreen, InkBlue, 1);
-                ctx.Fill();
-                break;
+                ctx.MoveTo(request.X, request.Y);
+                ctx.LineTo(Math.Clamp(request.X, label.Box.X0, label.Box.X1), Math.Clamp(request.Y, label.Box.Y0, label.Box.Y1));
+                ctx.SetSourceRGBA(InkRed, InkGreen, InkBlue, 0.6);
+                ctx.LineWidth = 1;
+                ctx.Stroke();
             }
+
+            ctx.SelectFontFace(text.Font, slant, weight);
+            ctx.SetFontSize(size);
+            ctx.NewPath();
+            ctx.MoveTo(label.Box.X0 + 2 - ctx.TextExtents(request.Text).XBearing, label.Box.Y1 - size * 0.28);
+            ctx.TextPath(request.Text);
+            ctx.SetSourceRGBA(PaperRed, PaperGreen, PaperBlue, kind >= 2 ? 0.55 : 0.9);
+            ctx.LineWidth = 3.4 * scale;
+            ctx.StrokePreserve();
+            if (kind == 1) ctx.SetSourceRGBA(0.55, 0.07, 0.05, 1);
+            else if (kind == 2) ctx.SetSourceRGBA(0.14, 0.28, 0.36, 0.85);
+            else if (kind == 3) ctx.SetSourceRGBA(0.33, 0.24, 0.16, 0.85);
+            else ctx.SetSourceRGBA(InkRed, InkGreen, InkBlue, 1);
+            ctx.Fill();
+        }
+
+        void Ask(string name, double x, double y, double half, double priority, FontSlant slant, FontWeight weight, double size, int kind)
+        {
+            ctx.SelectFontFace(text.Font, slant, weight);
+            ctx.SetFontSize(size);
+            requests.Add(new LabelRequest(name, x, y, half, ctx.TextExtents(name).Width + 4, size * 1.2, priority));
+            looks.Add((slant, weight, size, kind));
         }
     }
 

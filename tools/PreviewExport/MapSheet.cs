@@ -30,11 +30,15 @@ internal static class MapSheet
         engine.Trigger(WorldEventType.ChaosInvasion, "praag");
 
         // «altdorf+middenheim»: карта стає посередині між двома містами.
-        SimulationPlace[] ends = [.. city.Split('+').Select(id => engine.Map.Find(id)!)];
+        // «all»: увесь материк без подій і гравця, чистий аркуш для перегляду.
+        bool whole = city == "all";
+        SimulationPlace[] ends = [.. (whole ? "altdorf" : city).Split('+').Select(id => engine.Map.Find(id)!)];
         SimulationPlace home = ends[0], far = ends[^1];
         var view = new StrategicMapView(realm.Terrain.Projection.Size, realm.Atlas.Origin[0], realm.Atlas.Origin[1], width, height);
         view.LookAt((home.X + far.X) / 2, (home.Z + far.Z) / 2, zoom);
-        var known = new PlayerMapKnowledge { Discovered = ["mordheim", "black_fire_pass", "blood_keep"] };
+        double size = realm.Terrain.Projection.Size;
+        if (whole) view.LookAt((0.5 - realm.Atlas.Origin[0]) * size, (0.5 - realm.Atlas.Origin[1]) * size, zoom);
+        var known = new PlayerMapKnowledge { Discovered = whole ? [.. realm.Settlements.Catalog.SpecialSites.Select(s => s.Id)] : ["mordheim", "black_fire_pass", "blood_keep"] };
         IMapMarkerProvider[] providers =
         [
             new SimulationMarkers(engine),
@@ -45,7 +49,8 @@ internal static class MapSheet
         StrategicAtlas atlas = StrategicAtlas.Build(realm);
         Console.WriteLine($"atlas places={atlas.Places.Count} roads={atlas.Roads.Sum(r => r.Points.Count)} rivers={atlas.Rivers.Sum(r => r.Points.Count)}");
         var scene = new MapScene(atlas);
-        scene.Apply(true, [.. providers.SelectMany(p => p.Markers("me")), new MapMarker("w", MarkerKind.Waypoint, goal.X, goal.Z, "waypoint", ""), new MapMarker("p-2", MarkerKind.Player, home.X - 5200, home.Z + 3900, "player", "Ґотрек")],
+        if (whole) scene.Apply(true, [.. providers[1].Markers("me")], [], [], []);
+        else scene.Apply(true, [.. providers.SelectMany(p => p.Markers("me")), new MapMarker("w", MarkerKind.Waypoint, goal.X, goal.Z, "waypoint", ""), new MapMarker("p-2", MarkerKind.Player, home.X - 5200, home.Z + 3900, "player", "Ґотрек")],
             [], engine.State.Chronicle, [.. engine.State.Events.Select(e => new CorruptionZone(e.X, e.Z, engine.DefinitionOf(e).Radius, Math.Clamp(engine.DefinitionOf(e).Corruption, 0, 1)))]);
 
         List<MapIcon> icons = scene.Icons(view);
@@ -53,7 +58,7 @@ internal static class MapSheet
         using (var ctx = new Context(surface))
         {
             var clock = System.Diagnostics.Stopwatch.StartNew();
-            new MapPainter(new MapPainterText("DejaVu Serif", Name, blocks => $"{blocks:#,0} блоків".Replace(',', ' '))).Paint(ctx, scene, view, icons, player, true, 1);
+            new MapPainter(new MapPainterText("DejaVu Serif", Name, blocks => $"{blocks:#,0} блоків".Replace(',', ' '))).Paint(ctx, scene, view, icons, whole ? null : player, !whole, 1);
             Console.WriteLine($"painted in {clock.ElapsedMilliseconds} ms, icons={icons.Count}");
         }
 

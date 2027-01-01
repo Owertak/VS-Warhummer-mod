@@ -122,6 +122,8 @@ def outline(kind: str) -> Image.Image:
         draw.polygon([v * s for v in (21, 4, 43, 4, 60, 21, 60, 43, 43, 60, 21, 60, 4, 43, 4, 21)], fill=255)
     elif kind == "triangle":
         draw.polygon([v * s for v in (4, 8, 32, 13, 60, 8, 52, 34, 32, 61, 12, 34)], fill=255)
+    elif kind == "square":
+        draw.rounded_rectangle([7 * s, 7 * s, 57 * s, 57 * s], 9 * s, fill=255)
     elif kind == "jagged":
         draw.polygon([v * s for v in (6, 10, 16, 5, 24, 11, 32, 3, 40, 11, 48, 5, 58, 10, 55, 36, 44, 47, 40, 55, 32, 62, 24, 53, 18, 49, 8, 35)], fill=255)
     else:
@@ -203,6 +205,37 @@ def halo() -> Image.Image:
 SHIELDS = {"norsca": "round", "dwarf": "octagon", "skaven": "triangle", "greenskin": "jagged", "orc": "jagged", "wood_elf": "kite", "athel": "kite", "eonir": "kite", "chaos": "round", "kislev": "kite"}
 
 
+# Силуети менших міст на полі 32×32: замок, форт, карак, порт і звичайне місто.
+TOWNS = {
+    "castle": "p 5 27 5 12 8 12 8 15 10 15 10 12 12 12 12 27;p 20 27 20 12 22 12 22 15 24 15 24 12 27 12 27 27;p 11 27 11 17 13 17 13 19 15 19 15 17 17 17 17 19 19 19 19 17 21 17 21 27;p 14 11 16 5 18 11;l 1.5 16 5 16 17",
+    "fort": "p 4 13 10 13 10 10 13 10 13 13 19 13 19 10 22 10 22 13 28 13 25 27 7 27",
+    "karak": "p 3 27 13 7 16 12 19 7 29 27;-p 13 27 13 20 16 17 19 20 19 27",
+    "port": "c 16 8 3;-c 16 8 1;l 2.6 16 10 16 26;l 2.4 11 14 21 14;l 2.6 7 19 9 24 16 27 23 24 25 19",
+    "town": "p 5 27 5 17 10 12 15 17 15 27;p 17 27 17 12 22 6 27 12 27 27;-p 9 21 11 21 11 27 9 27",
+}
+
+
+GLYPHS.update({f"town_{kind}": path for kind, path in TOWNS.items()})
+
+
+def town_kind(city: dict) -> str:
+    layout = city["layoutType"]
+    if "dwarfs" in city["styleId"]:
+        return "karak"
+    if city.get("portSide") or "Harbour" in layout or "Cliff" in layout and "southern" in city["styleId"]:
+        return "port"
+    if any(word in layout for word in ("Fort", "Redoubt", "Bastion", "Crag", "Star", "Camp", "Hold")):
+        return "fort"
+    if any(word in layout for word in ("Castle", "Court", "Keep", "Citadel", "Abbey", "Crown", "Mere")):
+        return "castle"
+    return "town"
+
+
+def town(field: str, mark: str, kind: str) -> Image.Image:
+    """Менше місто: квадратний щиток кольору держави з обрисом того, чим воно є."""
+    return shield(field, mark, f"town_{kind}", "square", False)
+
+
 def save_icons() -> int:
     folder = GUI / "map"
     folder.mkdir(parents=True, exist_ok=True)
@@ -211,7 +244,10 @@ def save_icons() -> int:
     for city in atlas["cities"]:
         look = json.loads((WORLD / "cities" / f"{city['id']}.json").read_text(encoding="utf-8"))["textures"]
         kind = next((shape for word, shape in SHIELDS.items() if word in city["styleId"]), "heater")
-        jobs[f"crest-{city['id']}"] = (shield, look["banner"][0], look["banner"][1], look["motif"], kind, city["tier"] >= 3, *look["banner"][2:])
+        if city["flagship"]:
+            jobs[f"crest-{city['id']}"] = (shield, look["banner"][0], look["banner"][1], look["motif"], kind, city["tier"] >= 3, *look["banner"][2:])
+        else:
+            jobs[f"crest-{city['id']}"] = (town, look["banner"][0], look["banner"][1], town_kind(city))
     data = ROOT / "src" / "WarhammerOldWorld" / "data"
     for event in json.loads((data / "world_events.json").read_text(encoding="utf-8")):
         jobs[event["icon"]] = (token, event["icon"], "event")

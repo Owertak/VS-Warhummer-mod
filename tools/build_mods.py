@@ -2,9 +2,13 @@
 """Збирає мод у Release і пакує один клієнт-серверний ZIP у dist/Mods.
 
     python tools/build_mods.py                  зібрати й запакувати
-    python tools/build_mods.py --install-local  ще й покласти в %APPDATA%/VintagestoryData/Mods
+    python tools/build_mods.py --deploy         ще й покласти в папку модів гри, якщо вона є
+
+Папку шукаємо в порядку: VS_MODS_DIR, %APPDATA%/VintagestoryData/Mods, VintagestoryData/Mods біля VS_INSTALL_DIR.
+Старий --install-local означає те саме, що --deploy.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -70,31 +74,65 @@ def build() -> Path:
     return target
 
 
-def install(archive: Path) -> None:
-    appdata = os.environ.get("APPDATA")
-    if not appdata:
-        raise SystemExit("--install-local працює лише у Windows: змінної APPDATA немає")
-    mods = Path(appdata) / "VintagestoryData" / "Mods"
+def mods_folder(env) -> Path | None:
+    """Папка модів гри. VS_MODS_DIR кажуть навмисно, тому її створюємо; решту лише знаходимо."""
+    if env.get("VS_MODS_DIR"):
+        return Path(env["VS_MODS_DIR"])
+    candidates = []
+    if env.get("APPDATA"):
+        candidates.append(Path(env["APPDATA"]) / "VintagestoryData" / "Mods")
+    if env.get("VS_INSTALL_DIR"):
+        install_dir = Path(env["VS_INSTALL_DIR"])
+        candidates += [install_dir / "VintagestoryData" / "Mods", install_dir.parent / "VintagestoryData" / "Mods"]
+    return next((folder for folder in candidates if folder.is_dir()), None)
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def deploy(archive: Path, env=os.environ) -> Path | None:
+    """Кладе ZIP у гру. Без папки гри (CI, хмара) це пропуск, а не помилка."""
+    mods = mods_folder(env)
+    if mods is None:
+        print("[SKIPPED] Папку модів гри не знайдено: задайте VS_MODS_DIR, щоб встановити мод.")
+        return None
     mods.mkdir(parents=True, exist_ok=True)
 
-    # Старі три моди Етапу 0 реєструють ті самі команди, тож разом із новим не працюють.
-    for modid in STAGE_0_MODS:
-        for old in mods.glob(f"{modid}_*.zip"):
-            old.replace(old.with_suffix(".zip.disabled"))
-            print(f"Вимкнено старий мод {old.name}")
-    for old in mods.glob("wholdworld_*.zip"):
-        old.unlink()
-    shutil.copy2(archive, mods)
-    print(f"Встановлено в {mods}")
+    # Спершу копія під тимчасовим ім'ям і звірка: обірване копіювання не повинно лишити гру без мода.
+    part = mods / (archive.name + ".part")
+    shutil.copy2(archive, part)
+    if part.stat().st_size != archive.stat().st_size or digest(part) != digest(archive):
+        part.unlink()
+        raise SystemExit(f"Копія в {mods} не збіглася з архівом: стару версію лишено.")
+
+    # Спершу нова версія стає на місце, і лише тоді прибираємо старі: якщо щось зірветься, гра не лишиться без мода.
+    target = mods / archive.name
+    try:
+        part.replace(target)
+        for old in mods.glob("wholdworld_*.zip"):
+            if old != target:
+                old.unlink()
+        # Старі три моди Етапу 0 реєструють ті самі команди, тож разом із новим не працюють.
+        for modid in STAGE_0_MODS:
+            for old in mods.glob(f"{modid}_*.zip"):
+                old.replace(old.with_suffix(".zip.disabled"))
+                print(f"Вимкнено старий мод {old.name}")
+    except PermissionError as error:
+        raise SystemExit(f"Файл мода зайнятий: закрийте гру й повторіть. ({error})")
+    finally:
+        part.unlink(missing_ok=True)
+    print(f"[DEPLOYED] {target} ({target.stat().st_size / 1024 / 1024:.1f} MB)")
+    return target
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--install-local", action="store_true")
+    parser.add_argument("--deploy", "--install-local", dest="deploy", action="store_true")
     args = parser.parse_args()
     archive = build()
-    if args.install_local:
-        install(archive)
+    if args.deploy:
+        deploy(archive)
 
 
 if __name__ == "__main__":
