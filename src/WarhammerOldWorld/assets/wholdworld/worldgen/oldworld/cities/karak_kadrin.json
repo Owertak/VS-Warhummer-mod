@@ -53,7 +53,9 @@
     {"id": "bastion_2", "at": [-69, -20], "dir": 3, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
     {"id": "quarter_1", "at": [85, -31], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "forge", "foot": false}]},
     {"id": "quarter_2", "at": [-141, 30], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "dwarf_mine", "foot": false}]},
-    {"id": "quarter_3", "at": [-117, 16], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "market", "foot": false}]}
+    {"id": "quarter_3", "at": [-117, 16], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "market", "foot": false}]},
+    {"id": "canon_khaz_drengi", "at": [62, 46], "keep": 12, "parts": [{"kind": "Box", "at": [-10, 0, -7], "size": [21, 11, 15], "block": "base", "hollow": true, "windows": "window", "trim": "trim", "door": "x", "crenel": true}, {"kind": "Figure", "at": [-6, 0, 10], "id": "ancestor", "block": "trim"}, {"kind": "Figure", "at": [6, 0, 10], "id": "ancestor", "block": "trim"}, {"kind": "Box", "at": [-8, 12, 7], "size": [1, 1, 1], "block": "brazier"}, {"kind": "Box", "at": [8, 12, 7], "size": [1, 1, 1], "block": "brazier"}], "nameKey": "wholdworld:place-khaz-drengi"},
+    {"id": "canon_grim_gatehouse", "at": [-2, 70], "keep": 12, "parts": [{"kind": "Box", "at": [-11, 0, -5], "size": [8, 20, 11], "block": "base", "crenel": true}, {"kind": "Box", "at": [4, 0, -5], "size": [8, 20, 11], "block": "base", "crenel": true}, {"kind": "Box", "at": [-3, 13, -3], "size": [7, 5, 7], "block": "base", "crenel": true}, {"kind": "Box", "at": [-8, 21, 0], "size": [1, 1, 1], "block": "cannon"}, {"kind": "Box", "at": [8, 21, 0], "size": [1, 1, 1], "block": "cannon"}], "nameKey": "wholdworld:place-grim-gatehouse"}
   ],
   "textures": {"wall": ["bevel", "#78706a", "#4f4843"], "roof": ["bevel", "#6b2f22", "#4a2018"], "paving": ["slab", "#847a70", "#5e564e"], "house": ["bevel", "#83796e", "#595047"], "base": ["bevel", "#655d57", "#443e39"], "timber": "#43312a", "window": ["#b0702c", "#ff8a3c"], "banner": ["#b3261e", "#e0b04a"], "motif": "axes", "snow": 0.35},
   "squares": []

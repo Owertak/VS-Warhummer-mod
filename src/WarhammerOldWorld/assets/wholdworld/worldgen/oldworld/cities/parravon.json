@@ -54,7 +54,8 @@
     {"id": "bastion_2", "at": [131, 95], "dir": 1, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
     {"id": "quarter_1", "at": [101, 21], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "chapel", "foot": false}]},
     {"id": "quarter_2", "at": [-143, 0], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "orchard", "foot": false}]},
-    {"id": "quarter_3", "at": [140, 51], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "fountain", "foot": false}]}
+    {"id": "quarter_3", "at": [140, 51], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "fountain", "foot": false}]},
+    {"id": "canon_elven_bridge_fort", "at": [18, 142], "keep": 11, "parts": [{"kind": "Box", "at": [-8, 0, -6], "size": [17, 10, 13], "block": "wall", "hollow": true, "floors": 2, "windows": "window", "trim": "trim", "door": "x", "crenel": true}, {"kind": "Tower", "at": [-9, 0, -7], "r": 3, "h": 18, "block": "wall", "crenel": true}, {"kind": "Tower", "at": [9, 0, -7], "r": 3, "h": 18, "block": "wall", "crenel": true}, {"kind": "Box", "at": [-1, 11, 0], "size": [1, 6, 1], "block": "timber"}, {"kind": "Box", "at": [0, 15, 0], "size": [4, 2, 1], "block": "banner"}], "nameKey": "wholdworld:place-elven-bridge-fort"}
   ],
-  "textures": {"wall": ["ashlar", "#cfd2d0", "#8f9490"], "roof": ["slate", "#51617e", "#394660"], "paving": ["slab", "#b3b5ae", "#85877f"], "house": ["plaster", "#e6e3d4", "#6f7f94"], "base": ["ashlar", "#a9aca8", "#777b77"], "timber": "#4f463c", "window": ["#7e8a96", "#a8c8e0"], "banner": ["#5a7fb8", "#f0f0ea"], "motif": "pegasus", "snow": 0.15}
+  "textures": {"wall": ["ashlar", "#cfd2d0", "#8f9490"], "roof": ["slate", "#51617e", "#394660"], "paving": ["slab", "#b3b5ae", "#85877f"], "house": ["plaster", "#e6e3d4", "#6f7f94"], "base": ["ashlar", "#a9aca8", "#777b77"], "timber": "#4f463c", "window": ["#7e8a96", "#a8c8e0"], "banner": ["#17151c", "#e8c14a"], "motif": "pegasus", "snow": 0.15}
 }

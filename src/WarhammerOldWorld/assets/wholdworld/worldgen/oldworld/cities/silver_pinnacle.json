@@ -52,7 +52,8 @@
     {"id": "bastion_2", "at": [-153, 129], "dir": 3, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
     {"id": "quarter_1", "at": [-152, 81], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "graves", "foot": false}]},
     {"id": "quarter_2", "at": [36, 144], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "crypt", "foot": false}]},
-    {"id": "quarter_3", "at": [133, 59], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "dead_tree", "foot": false}]}
+    {"id": "quarter_3", "at": [133, 59], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "dead_tree", "foot": false}]},
+    {"id": "canon_dragon_doors", "at": [-22, 58], "keep": 15, "parts": [{"kind": "Box", "at": [-13, 0, -4], "size": [9, 20, 9], "block": "wall", "trim": "trim"}, {"kind": "Box", "at": [5, 0, -4], "size": [9, 20, 9], "block": "wall", "trim": "trim"}, {"kind": "Box", "at": [-4, 14, -4], "size": [9, 6, 9], "block": "wall"}, {"kind": "Figure", "at": [0, 20, 3], "id": "dragon_head", "block": "trim", "scale": 2}, {"kind": "Box", "at": [-3, 0, 0], "size": [1, 14, 1], "block": "iron"}, {"kind": "Box", "at": [3, 0, 0], "size": [1, 14, 1], "block": "iron"}, {"kind": "Figure", "at": [-10, 0, 10], "id": "eagle", "block": "gold"}, {"kind": "Figure", "at": [10, 0, 10], "id": "wolf", "block": "gold"}, {"kind": "Box", "at": [-9, 17, 5], "size": [1, 1, 1], "block": "gold"}, {"kind": "Box", "at": [9, 17, 5], "size": [1, 1, 1], "block": "gold"}], "nameKey": "wholdworld:place-dragon-doors"}
   ],
   "textures": {"wall": ["bevel", "#8d93a0", "#5a5f6c"], "roof": ["shingle", "#4a2436", "#2c1420"], "paving": ["bevel", "#777b86", "#4d505a"], "house": ["plaster", "#a79fa8", "#3a2c38"], "base": ["granite", "#6b6f7a", "#464a54"], "timber": "#2a1e26", "window": ["#3a3440", "#d0d8ec"], "banner": ["#5b1030", "#d8dce6"], "motif": "bat", "snow": 0.3, "gold": 0.1}
 }

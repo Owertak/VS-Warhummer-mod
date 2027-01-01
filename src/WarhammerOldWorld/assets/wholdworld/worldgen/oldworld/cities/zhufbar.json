@@ -54,8 +54,11 @@
     {"id": "bastion_2", "at": [144, 64], "dir": 1, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
     {"id": "quarter_1", "at": [107, 39], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "forge", "foot": false}]},
     {"id": "quarter_2", "at": [91, 116], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "dwarf_mine", "foot": false}]},
-    {"id": "quarter_3", "at": [135, -19], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "market", "foot": false}]}
+    {"id": "quarter_3", "at": [135, -19], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "market", "foot": false}]},
+    {"id": "canon_water_wheels", "at": [-62, 46], "keep": 13, "parts": [{"kind": "Prefab", "at": [-7, 0, 0], "id": "watermill"}, {"kind": "Prefab", "at": [8, 0, 0], "id": "watermill"}], "nameKey": "wholdworld:place-water-wheels"},
+    {"id": "canon_grimbar_gate", "at": [-42, -62], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "gate_dwarf"}], "nameKey": "wholdworld:place-grimbar-gate"},
+    {"id": "canon_gun_bunkers", "at": [30, 66], "keep": 9, "parts": [{"kind": "Prefab", "at": [-5, 0, 0], "id": "gun_bastion"}, {"kind": "Prefab", "at": [5, 0, 0], "id": "gun_bastion"}], "nameKey": "wholdworld:place-gun-bunkers"}
   ],
-  "textures": {"wall": ["bevel", "#5c5a56", "#3c3a37"], "roof": ["plate", "#6b5a3c", "#4a3d28"], "paving": ["slab", "#6b665c", "#4b4740"], "house": ["bevel", "#6e675b", "#4a453c"], "base": ["bevel", "#4f4d49", "#343230"], "timber": "#3a2f24", "window": ["#a67f36", "#ff9a3a"], "banner": ["#c06a1e", "#20201f"], "motif": "anvil", "soot": 0.5, "snow": 0.1},
+  "textures": {"wall": ["bevel", "#5c5a56", "#3c3a37"], "roof": ["plate", "#6b5a3c", "#4a3d28"], "paving": ["slab", "#6b665c", "#4b4740"], "house": ["bevel", "#6e675b", "#4a453c"], "base": ["bevel", "#4f4d49", "#343230"], "timber": "#3a2f24", "window": ["#a67f36", "#ff9a3a"], "banner": ["#1d2a5c", "#e0b04a"], "motif": "anvil", "soot": 0.5, "snow": 0.1},
   "squares": []
 }

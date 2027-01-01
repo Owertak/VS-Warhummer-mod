@@ -59,7 +59,10 @@
     {"id": "bastion_2", "at": [-153, 0], "dir": 3, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
     {"id": "quarter_1", "at": [102, 45], "dir": 1, "keep": 10, "parts": [{"kind": "Prefab", "id": "barracks", "foot": false}]},
     {"id": "quarter_2", "at": [-97, 61], "dir": 3, "keep": 10, "parts": [{"kind": "Prefab", "id": "training_yard", "foot": false}]},
-    {"id": "quarter_3", "at": [-136, 61], "dir": 3, "keep": 8, "parts": [{"kind": "Prefab", "id": "market", "foot": false}]}
+    {"id": "quarter_3", "at": [-136, 61], "dir": 3, "keep": 8, "parts": [{"kind": "Prefab", "id": "market", "foot": false}]},
+    {"id": "canon_dragon_cliff", "at": [38, -74], "keep": 12, "parts": [{"kind": "Box", "at": [-10, 0, -6], "size": [21, 18, 6], "block": "base"}, {"kind": "Figure", "at": [0, 2, 2], "id": "dragon_head", "block": "trim", "scale": 2}], "nameKey": "wholdworld:place-dragon-cliff"},
+    {"id": "canon_drakschloss", "at": [-94, -62], "keep": 9, "parts": [{"kind": "Box", "at": [-6, 0, -5], "size": [13, 30, 11], "block": "wall", "hollow": true, "floors": 6, "windows": "window", "trim": "trim"}, {"kind": "Pyramid", "at": [-7, 31, -6], "size": [15, 13], "h": 10, "block": "roof"}, {"kind": "Box", "at": [-6, 12, 6], "size": [13, 1, 1], "block": "iron"}, {"kind": "Box", "at": [-6, 20, 6], "size": [13, 1, 1], "block": "iron"}], "nameKey": "wholdworld:place-drakschloss"},
+    {"id": "canon_clio_temple", "at": [70, -22], "keep": 11, "parts": [{"kind": "Box", "at": [-8, 0, -8], "size": [17, 10, 17], "block": "marble", "hollow": true, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Dome", "at": [0, 11, 0], "r": 7, "h": 7, "block": "dome"}], "nameKey": "wholdworld:place-clio-temple"}
   ],
   "textures": {"wall": ["granite", "#7c7f86", "#53565c"], "roof": ["slate", "#5c2f38", "#412027"], "paving": ["slab", "#80838a", "#5c5f65"], "house": ["plaster", "#c9c2b4", "#6c3a3a"], "base": ["rubble", "#696c73", "#484a50"], "timber": "#3a2020", "window": ["#4d4450", "#d6b066"], "banner": ["#6d1826", "#c9cdd4"], "motif": "greatsword"}
 }

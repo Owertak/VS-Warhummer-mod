@@ -61,7 +61,10 @@
     {"id": "bastion_2", "at": [-79, -87], "dir": 0, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
     {"id": "quarter_1", "at": [73, 108], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "chapel", "foot": false}]},
     {"id": "quarter_2", "at": [72, 80], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "fountain", "foot": false}]},
-    {"id": "quarter_3", "at": [41, -126], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "market", "foot": false}]}
+    {"id": "quarter_3", "at": [41, -126], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "market", "foot": false}]},
+    {"id": "canon_grauer_palast", "at": [6, -70], "keep": 12, "parts": [{"kind": "Box", "at": [-9, 0, -7], "size": [19, 12, 15], "block": "wall", "hollow": true, "floors": 2, "windows": "window", "trim": "trim", "door": "x", "crenel": true}], "nameKey": "wholdworld:place-grauer-palast"},
+    {"id": "canon_magnus_tower", "at": [-42, -22], "keep": 7, "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 5, "h": 34, "block": "wall", "trim": "trim", "hollow": true, "floors": 6, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [0, 36, 0], "r": 6, "h": 12, "block": "roof"}], "nameKey": "wholdworld:place-magnus-tower"},
+    {"id": "canon_sigmar_high_temple", "at": [50, 18], "keep": 12, "parts": [{"kind": "Box", "at": [-7, 0, -9], "size": [15, 14, 19], "block": "wall", "hollow": true, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [7, 15, -9], "size": [19, 15], "pitch": 1, "block": "roof", "dir": 1}, {"kind": "Tower", "at": [0, 0, -10], "r": 4, "h": 28, "block": "wall", "trim": "trim"}, {"kind": "Cone", "at": [0, 30, -10], "r": 5, "h": 12, "block": "roof"}], "nameKey": "wholdworld:place-sigmar-high-temple"}
   ],
   "textures": {"wall": ["ashlar", "#97948a", "#67645b"], "roof": ["slate", "#5a4a52", "#413439"], "paving": ["cobble", "#8f897c", "#67625a"], "house": ["plaster", "#ddd2b2", "#8a6a45"], "base": ["ashlar", "#7f7c73", "#57554e"], "timber": "#4e3423", "window": ["#6d6048", "#d8c070"], "banner": ["#7a1f2b", "#d9b14a"], "motif": "bridge"}
 }

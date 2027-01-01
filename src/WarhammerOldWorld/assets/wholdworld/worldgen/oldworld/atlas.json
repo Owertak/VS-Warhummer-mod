@@ -145,7 +145,7 @@
     {"id": "remas", "nameKey": "wholdworld:settlement-remas", "province": "tilea", "at": [0.36, 0.835], "tier": 2, "styleId": "southern_realms", "layoutType": "TwinForumCity", "flagship": false, "portSide": null, "landmark": null},
     {"id": "bilbali", "nameKey": "wholdworld:settlement-bilbali", "province": "estalia", "at": [0.169, 0.714], "tier": 2, "styleId": "southern_realms", "layoutType": "GoldenSpireHarbour", "flagship": false, "portSide": null, "landmark": null},
     {"id": "matorca", "nameKey": "wholdworld:settlement-matorca", "province": "border_princes", "at": [0.547, 0.69], "tier": 2, "styleId": "southern_realms", "layoutType": "MercenaryCross", "flagship": false, "portSide": null, "landmark": null},
-    {"id": "iron_rock", "nameKey": "wholdworld:settlement-iron-rock", "province": "badlands", "at": [0.56, 0.76], "tier": 2, "styleId": "greenskins", "layoutType": "IronCrag", "flagship": false, "portSide": null, "landmark": null},
+    {"id": "iron_rock", "nameKey": "wholdworld:settlement-iron-rock", "province": "badlands", "at": [0.645, 0.778], "tier": 2, "styleId": "greenskins", "layoutType": "IronCrag", "flagship": false, "portSide": null, "landmark": null},
     {"id": "galbaraz", "nameKey": "wholdworld:settlement-galbaraz", "province": "badlands", "at": [0.62, 0.745], "tier": 2, "styleId": "greenskins", "layoutType": "SackedCity", "flagship": false, "portSide": null, "landmark": null},
     {"id": "black_iron", "nameKey": "wholdworld:settlement-black-iron", "province": "badlands", "at": [0.775, 0.86], "tier": 2, "styleId": "greenskins", "layoutType": "AshenBastion", "flagship": false, "portSide": null, "landmark": null}
   ],
@@ -502,7 +502,6 @@
     {"from": "bilbali", "to": "magritta"},
     {"from": "matorca", "to": "myrmidens"},
     {"from": "matorca", "to": "akendorf"},
-    {"from": "iron_rock", "to": "matorca"},
     {"from": "iron_rock", "to": "galbaraz"},
     {"from": "galbaraz", "to": "akendorf"},
     {"from": "galbaraz", "to": "ekrund"},
