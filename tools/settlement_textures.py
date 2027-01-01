@@ -1,8 +1,9 @@
-"""Текстури поселень 32×32: мури, дахи, бруківка, фахверк, вікна й прапори кожного міста та спільні матеріали.
+"""Текстури поселень 64×64: мури, дахи, бруківка, фахверк, вікна й прапори кожного міста та спільні матеріали.
 
 Вигляд міста цілком описує розділ textures у його cities/<id>.json: візерунок і два кольори на кожну частину,
 герб і частки моху, сніжку, кіптяви й золота. Нове місто не потребує змін у цьому файлі.
-Кожна текстура безшовна: шум і мурування замикаються на краях.
+Кожна текстура безшовна: шум і мурування замикаються на краях. Масові частини міста мають ще по два-три варіанти,
+які відрізняються від основи лише посередині, тому стики збігаються в будь-якому порядку.
 """
 import json
 import math
@@ -13,8 +14,24 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-SIZE = 32
-X, Y = np.meshgrid(np.arange(SIZE), np.arange(SIZE))
+from settlement_blocks import ALTERNATES
+
+SIZE = 64  # сторона картинки в пікселях
+FIELD = 32  # сторона в одиницях малюнка: візерунки описано в них, а піксель це пів одиниці
+STEP = FIELD / SIZE
+
+
+class Grid(np.ndarray):
+    """Координати з кроком пів одиниці. «u == 3» означає смужку завширшки одну одиницю."""
+
+    def __eq__(self, other):
+        return np.floor(np.asarray(self)) == other
+
+    __hash__ = None
+
+
+PX, PY = np.meshgrid(np.arange(SIZE), np.arange(SIZE))
+X, Y = (PX * STEP).view(Grid), (PY * STEP).view(Grid)
 MOSS, SNOW, SOOT, GOLD = (88, 108, 58), (232, 238, 242), (34, 30, 30), (206, 164, 72)
 PARTS = ("wall", "trim", "paving", "lane", "facade", "frame", "base", "floor", "loophole", "roof")
 WORLDGEN = Path(__file__).resolve().parent.parent / "src" / "WarhammerOldWorld" / "assets" / "wholdworld" / "worldgen"
@@ -33,7 +50,7 @@ def rgb(value) -> np.ndarray:
 def noise(seed: str, cells: int) -> np.ndarray:
     """Плавний шум 0..1, що замикається на краях."""
     grid = rng(seed).random((cells, cells))
-    fx, fy = X * cells / SIZE, Y * cells / SIZE
+    fx, fy = PX * cells / SIZE, PY * cells / SIZE
     x0, y0 = fx.astype(int), fy.astype(int)
     tx, ty = fx - x0, fy - y0
     tx, ty = tx * tx * (3 - 2 * tx), ty * ty * (3 - 2 * ty)
@@ -45,7 +62,7 @@ def noise(seed: str, cells: int) -> np.ndarray:
 
 def rough(seed: str) -> np.ndarray:
     """Кілька шарів шуму навколо нуля: великі плями, дрібне зерно й окремі пікселі."""
-    return (noise(seed + "a", 4) - 0.5) * 0.9 + (noise(seed + "b", 9) - 0.5) * 0.6 + (noise(seed + "c", 32) - 0.5) * 0.45
+    return (noise(seed + "a", 4) - 0.5) * 0.9 + (noise(seed + "b", 9) - 0.5) * 0.6 + (noise(seed + "c", 32) - 0.5) * 0.35 + (noise(seed + "d", 64) - 0.5) * 0.25
 
 
 def solid(color) -> np.ndarray:
@@ -73,20 +90,21 @@ def courses(seed: str, heights: list[int], widths: tuple[int, int], shift: bool 
     y = number = 0
     for row, height in enumerate(heights):
         cuts, total = [], 0
-        while total < SIZE:
+        while total < FIELD:
             step = int(random.integers(widths[0], widths[1] + 1))
-            if SIZE - total - step < widths[0]:
-                step = SIZE - total
+            if FIELD - total - step < widths[0]:
+                step = FIELD - total
             cuts.append((total, step))
             total += step
-        offset = int(random.integers(0, SIZE)) if shift else 0
+        offset = int(random.integers(0, FIELD)) if shift else 0
         for start, step in cuts:
             number += 1
-            for dx in range(step):
-                x = (start + dx + offset) % SIZE
-                for dy in range(height):
-                    ids[y + dy, x] = number
-                    edges[:, y + dy, x] = dx, dy, step - 1 - dx, height - 1 - dy
+            across = np.arange(round(step / STEP))
+            columns = (round((start + offset) / STEP) + across) % SIZE
+            for down in range(round(height / STEP)):
+                line = round(y / STEP) + down
+                ids[line, columns] = number
+                edges[:, line, columns] = across * STEP, np.full(len(across), down * STEP), step - STEP - across * STEP, np.full(len(across), height - STEP - down * STEP)
         y += height
     return ids, edges
 
@@ -113,8 +131,8 @@ def pebbles(seed: str, main, joint, count: int, *, gap=0.16, relief=0.22, vary=0
     random = rng(seed)
     side = max(2, round(math.sqrt(count)))
     points = np.array([((i % side + 0.5 + (random.random() - 0.5) * 0.75) / side * SIZE, (i // side + 0.5 + (random.random() - 0.5) * 0.75) / side * SIZE) for i in range(side * side)])
-    dx = (X[..., None] - points[:, 0] + SIZE / 2) % SIZE - SIZE / 2
-    dy = ((Y[..., None] - points[:, 1] + SIZE / 2) % SIZE - SIZE / 2) * squash
+    dx = (PX[..., None] - points[:, 0] + SIZE / 2) % SIZE - SIZE / 2
+    dy = ((PY[..., None] - points[:, 1] + SIZE / 2) % SIZE - SIZE / 2) * squash
     distance = np.hypot(dx, dy)
     order = np.argsort(distance, axis=-1)
     first, second = (np.take_along_axis(distance, order[..., k:k + 1], -1)[..., 0] for k in (0, 1))
@@ -131,12 +149,13 @@ def pebbles(seed: str, main, joint, count: int, *, gap=0.16, relief=0.22, vary=0
 def boards(seed: str, main, joint, width: int, *, upright=False, nails=True, vary=0.14, round_=0.0) -> np.ndarray:
     """Дошки або колоди: волокна вздовж, сучки, темний шов."""
     random = rng(seed)
-    count = SIZE // width
+    count = FIELD // width
     along, across = (Y, X) if upright else (X, Y)
-    index = across // width
+    far, near = (PY, PX) if upright else (PX, PY)
+    index = np.asarray(across // width).astype(int)
     inside = across % width
     grain = np.stack([np.roll(noise(seed + str(i), 16)[i % SIZE], int(random.integers(SIZE))) for i in range(SIZE)])
-    fibre = grain[across, along] * 0.6 + rng(seed + "f").random(SIZE)[across] * 0.6 + noise(seed + "w", 6) * 0.3
+    fibre = grain[near, far] * 0.6 + rng(seed + "f").random(SIZE)[near] * 0.6 + noise(seed + "w", 6) * 0.3
     tone = 1 + (random.random(count) - 0.5) * 2 * vary
     image = lit(solid(main), tone[index] * (0.86 + 0.2 * fibre))
     if round_:
@@ -145,24 +164,24 @@ def boards(seed: str, main, joint, width: int, *, upright=False, nails=True, var
     image = blend(image, rgb(joint) * 0.55, (inside == width - 1) * 0.85)
     for i in range(count):
         if random.random() < 0.55:
-            kx, ky = int(random.integers(SIZE)), i * width + width // 2
+            kx, ky = int(random.integers(FIELD)), i * width + width // 2
             d = np.hypot(((along - kx + 16) % 32 - 16) / 1.7, across - ky)
             image = blend(image, rgb(joint) * 0.7, np.clip(1.8 - d, 0, 1) * 0.7)
-        end = int(random.integers(SIZE))
+        end = int(random.integers(FIELD))
         if not round_:
             image = blend(image, rgb(joint) * 0.55, (index == i) * (along == end) * 0.7)
             if nails:
                 for shift in (-2, 2):
-                    image = blend(image, (52, 46, 42), (inside == width // 2 - 1) * (index == i) * (along == (end + shift) % SIZE) * 0.8)
+                    image = blend(image, (52, 46, 42), (inside == width // 2 - 1) * (index == i) * (along == (end + shift) % FIELD) * 0.8)
     return image
 
 
 def scales(seed: str, main, joint, width: int, height: int, *, rounded=False, vary=0.15, grain=0.18) -> np.ndarray:
     """Черепиця, ґонт, сланець: ряди зі зсувом, під кожним рядом тінь."""
-    row = Y // height
-    x = (X + (row % 2) * (width // 2)) % SIZE
-    column, u, v = x // width, x % width, Y % height
-    ids = row * (SIZE // width) + column
+    row = np.asarray(Y // height).astype(int)
+    x = ((X + (row % 2) * (width // 2)) % FIELD).view(Grid)
+    column, u, v = np.asarray(x // width).astype(int), x % width, Y % height
+    ids = row * (FIELD // width) + column
     tone = 1 + (rng(seed).random(ids.max() + 1) - 0.5) * 2 * vary
     image = lit(solid(main), tone[ids] * (1 + rough(seed) * grain))
     image = lit(image, 0.84 + 0.3 * v / height)
@@ -180,10 +199,10 @@ def cracks(image: np.ndarray, seed: str, count: int, color, strength=0.7) -> np.
     random = rng(seed)
     mask = np.zeros((SIZE, SIZE))
     for _ in range(count):
-        x, y, angle = random.random() * 32, random.random() * 32, random.random() * 6.28
-        for _ in range(int(random.integers(8, 20))):
+        x, y, angle = random.random() * SIZE, random.random() * SIZE, random.random() * 6.28
+        for _ in range(int(random.integers(16, 40))):
             mask[int(y) % SIZE, int(x) % SIZE] = 1
-            angle += (random.random() - 0.5) * 1.1
+            angle += (random.random() - 0.5) * 0.9
             x, y = x + math.cos(angle), y + math.sin(angle)
     light = np.roll(mask, 1, 0) * (1 - mask)
     return blend(lit(image, 1 + 0.13 * light), color, mask * strength)
@@ -191,7 +210,7 @@ def cracks(image: np.ndarray, seed: str, count: int, color, strength=0.7) -> np.
 
 def riveted(seed: str, main, dark, *, plate=16, rivet=None) -> np.ndarray:
     u, v = X % plate, Y % plate
-    ids = (Y // plate) * 4 + X // plate
+    ids = np.asarray((Y // plate) * 4 + X // plate).astype(int)
     image = lit(solid(main), (1 + (rng(seed).random(32) - 0.5) * 0.16)[ids] * (1 + rough(seed) * 0.16))
     image = lit(image, 1.08 - 0.12 * v / plate + 0.12 * ((u == 0) | (v == 0)) - 0.2 * ((u == plate - 2) | (v == plate - 2)))
     image = blend(image, rgb(dark) * 0.5, ((u == plate - 1) | (v == plate - 1)) * 0.9)
@@ -205,11 +224,11 @@ def riveted(seed: str, main, dark, *, plate=16, rivet=None) -> np.ndarray:
 def rune(seed: str, index: int = 0) -> np.ndarray:
     """Маска гномської руни 12×16 посеред каменя."""
     signs = ("M10 8V24M10 8L20 14L10 18", "M16 8V24M10 14L16 8L22 14", "M10 8V24M22 8V24M10 12L22 20", "M10 8L22 24M22 8L10 24", "M16 8V24M10 12L16 16L22 12M10 20H22", "M11 8V24M11 16H21M21 8V24")
-    image = Image.new("L", (SIZE, SIZE))
+    image = Image.new("L", (FIELD * 4, FIELD * 4))
     draw = ImageDraw.Draw(image)
     for stroke in signs[(zlib.crc32(seed.encode()) + index) % len(signs)].split("M")[1:]:
-        draw.line(path_points(stroke), fill=255, width=2)
-    return np.asarray(image, float) / 255
+        draw.line([(x * 4, y * 4) for x, y in path_points(stroke)], fill=255, width=9, joint="curve")
+    return np.asarray(image.resize((SIZE, SIZE), Image.Resampling.BOX), float) / 255
 
 
 def path_points(stroke: str) -> list[tuple[int, int]]:
@@ -304,9 +323,9 @@ def pattern(kind: str, seed: str, main, joint) -> np.ndarray:
             return scales(seed, m, j, 8, 8, rounded=True, vary=0.14)
         case "thatch":
             straw = rng(seed).random((SIZE, SIZE)) * 0.35 + noise(seed + "x", 16) * 0.3
-            streak = np.stack([np.roll(straw[:, x], x % 5) for x in range(SIZE)], 1)
-            image = lit(solid(m), 0.74 + (streak + np.roll(streak, 1, 0) + np.roll(streak, 2, 0)) / 3 * 0.95)
-            return blend(image, j * 0.6, ((Y + rng(seed + "e").integers(0, 3, SIZE)[X]) % 16 == 15) * 0.7)
+            streak = np.stack([np.roll(straw[:, x], x % 9) for x in range(SIZE)], 1)
+            image = lit(solid(m), 0.74 + (streak + np.roll(streak, 1, 0) + np.roll(streak, 2, 0) + np.roll(streak, 3, 0)) / 4 * 1.0)
+            return blend(image, j * 0.6, ((Y + rng(seed + "e").integers(0, 3, SIZE)[PX]) % 16 == 15) * 0.7)
         case "leaf":
             return scales(seed, m, j, 8, 4, rounded=True, vary=0.24)
         case "hide":
@@ -337,7 +356,7 @@ def pattern(kind: str, seed: str, main, joint) -> np.ndarray:
 
 
 # ---------- Герби ----------
-# Рядок малюнка: c x y r коло, p полігон, l товщина ламана. Знак мінус вирізає. Поле 32×32, центр 16,16.
+# Рядок малюнка: c x y r коло, p полігон, l товщина ламана. Знак мінус вирізає. Поле 32×32 одиниці, центр 16,16.
 MOTIFS = {
     "anchor": "c 16 7 3;-c 16 7 1.5;l 3 16 9 16 26;l 2 10 13 22 13;l 3 7 19 10 25 16 27 22 25 25 19;p 5 17 11 18 6 23;p 27 17 21 18 26 23",
     "anvil": "p 5 10 26 10 26 14 20 17 20 21 24 25 8 25 12 21 12 17 5 14",
@@ -401,7 +420,7 @@ MOTIFS = {
 
 def motif(name: str) -> np.ndarray:
     scale = 6
-    image = Image.new("L", (SIZE * scale, SIZE * scale))
+    image = Image.new("L", (FIELD * scale, FIELD * scale))
     draw = ImageDraw.Draw(image)
     for command in MOTIFS[name].split(";"):
         fill = 0 if command.startswith("-") else 255
@@ -414,6 +433,56 @@ def motif(name: str) -> np.ndarray:
         else:
             draw.line(v[1:], fill=fill, width=int(v[0]), joint="curve")
     return np.asarray(image.resize((SIZE, SIZE), Image.Resampling.BOX), float) / 255
+
+
+# ---------- Мазок пензля ----------
+
+def smear(image: np.ndarray, seed: str, length: int) -> np.ndarray:
+    """Розтягує колір уздовж плавного поля напрямів: видно мазки, а не цифровий шум."""
+    angle = noise(seed + "flow", 4) * math.pi * 2
+    dx, dy = np.cos(angle), np.sin(angle)
+    total = image.copy()
+    for step in range(1, length + 1):
+        total = total + image[np.round(PY + dy * step).astype(int) % SIZE, np.round(PX + dx * step).astype(int) % SIZE]
+    return total / (length + 1)
+
+
+def painted(image: np.ndarray, seed: str) -> np.ndarray:
+    """Мальований вигляд: мазки, тепле світло й холодні тіні, підкреслені грані."""
+    strokes = smear(image, seed, 3)
+    light = image.mean(-1)
+    soft = sum(np.roll(np.roll(light, dx, 1), dy, 0) for dx in (-2, 0, 2) for dy in (-2, 0, 2)) / 9
+    # Грані лишаємо чіткими, пласкі місця змазуємо.
+    edge = np.clip(np.abs(light - soft) / 14, 0, 1)[..., None]
+    out = strokes * (1 - edge) + image * edge
+    lift = np.clip((light - light.mean()) / 70, -1, 1)[..., None]
+    out = out * (1 + np.maximum(lift, 0) * np.array([0.10, 0.05, -0.05]) - np.minimum(lift, 0) * np.array([-0.10, -0.03, 0.12]))
+    out = out * (1 + np.clip((light - soft) / 100, -0.14, 0.2)[..., None])
+    out = np.where(out > 205, 205 + (out - 205) * 0.5, out)  # білий камінь не вибілюється до плями
+    return blend(out, np.repeat(out.mean(-1, keepdims=True), 3, 2), 0.1)
+
+
+def alternate(image: np.ndarray, seed: str, joint: np.ndarray, part: str) -> np.ndarray:
+    """Варіант тієї самої стіни чи даху. По краях він точнісінько як основа."""
+    rim = np.minimum(np.minimum(PX, SIZE - 1 - PX), np.minimum(PY, SIZE - 1 - PY))
+    inside = np.clip((rim - 3) / 11, 0, 1)
+    tone = (noise(seed + "tone", 5) - 0.5) * 0.34
+    out = lit(image, 1 + tone * inside)
+    stain = np.clip(noise(seed + "stain", 4) * 2.2 - 1.25, 0, 1) * inside
+    if part in ("wall", "facade"):
+        # Потьоки дощу й вибите каміння.
+        drip = np.clip(noise(seed + "drip", 13)[2][None, :] * 1.8 - 1.0, 0, 1) * np.clip(1.1 - PY / SIZE, 0, 1)
+        out = blend(out, joint * 0.5, drip * inside * 0.45)
+        out = blend(out, joint * 0.42, (noise(seed + "hole", 9) > 0.86) * inside * 0.8)
+        out = np.where((inside > 0.5)[..., None], cracks(out, seed + "crack", 2, joint * 0.35, 0.65), out)
+    elif part == "roof":
+        # Новіші й побляклі латки, темні провали на місці втрачених плиток.
+        out = blend(out, out.mean((0, 1)) * 1.22, stain * 0.5)
+        out = blend(out, joint * 0.35, (noise(seed + "gone", 8) > 0.88) * inside * 0.85)
+    else:
+        out = blend(out, (92, 80, 58), stain * 0.55)
+        out = blend(out, MOSS, (noise(seed + "grass", 16) > 0.84) * inside * 0.5)
+    return out
 
 
 # ---------- Шари негоди ----------
@@ -439,7 +508,7 @@ def crushed(color, light: float) -> np.ndarray:
 
 
 def city_textures(city: dict) -> dict[str, np.ndarray]:
-    """Дванадцять текстур міста: частини мурів, вікно й прапор."""
+    """Дванадцять текстур міста й варіанти масових частин: муру, даху, бруківки, фасаду, провулка."""
     look, name = city["textures"], city["id"]
     seed = lambda part: f"{name}/{part}"
     draw = lambda part, key: pattern(look[key][0], seed(part), look[key][1], look[key][2])
@@ -450,7 +519,7 @@ def city_textures(city: dict) -> dict[str, np.ndarray]:
     band = stones(seed("trim"), crushed(main, 1.13), joint, [5, 22, 5], (32, 32), vary=0.02, relief=0.2, chips=0.03, shift=False) if kind not in ("bark", "log", "plate") else draw("trim", "wall") * 1.1
     crest = motif(look["motif"])
     small = np.zeros((SIZE, SIZE))
-    small[6:26, 6:26] = np.asarray(Image.fromarray((crest * 255).astype("uint8")).resize((20, 20), Image.Resampling.BOX), float) / 255
+    small[12:52, 12:52] = np.asarray(Image.fromarray((crest * 255).astype("uint8")).resize((40, 40), Image.Resampling.BOX), float) / 255
     out["trim"] = carve(band, small, GOLD if look.get("gold", 0) >= 0.3 else None, 0.42)
     if look.get("gold", 0):
         out["trim"] = blend(out["trim"], GOLD, ((Y == 3) | (Y == 28)) * 0.85)
@@ -463,7 +532,7 @@ def city_textures(city: dict) -> dict[str, np.ndarray]:
     brace = np.abs(X - Y) < 3.2
     shape = beam | brace
     out["frame"] = np.where(shape[..., None], beams, out["facade"])
-    out["frame"] = lit(out["frame"], 1 - 0.3 * (~shape & (np.roll(shape, 1, 0) | np.roll(shape, 1, 1))) + 0.14 * (shape & ~np.roll(shape, 1, 1)))
+    out["frame"] = lit(out["frame"], 1 - 0.3 * (~shape & (np.roll(shape, 2, 0) | np.roll(shape, 2, 1))) + 0.14 * (shape & ~np.roll(shape, 1, 1)))
     out["floor"] = boards(seed("floor"), crushed(look["timber"], 1.0) * 0.45 + np.array([88, 66, 42]) * 0.75, crushed(look["timber"], 0.6), 8)
 
     slit = (np.abs(X - 15.5) < 2.2) & (Y > 5) & (Y < 27) | (np.abs(Y - 13.5) < 1.6) & (np.abs(X - 15.5) < 5.5)
@@ -471,6 +540,10 @@ def city_textures(city: dict) -> dict[str, np.ndarray]:
     out["loophole"] = blend(np.where((rim & ~slit)[..., None], crushed(main, 1.12) * (1 + rough(seed("rim"))[..., None] * 0.12), out["wall"]), (16, 14, 15), slit * 0.96)
 
     out = {part: weather(image, seed(part), look, part) for part, image in out.items()}
+    out = {part: painted(image, seed(part)) for part, image in out.items()}
+    joints = {"facade": look.get("infill", look["wall"])[2], "lane": look["paving"][2]}
+    for part, count in ALTERNATES.items():
+        out |= {f"{part}_{i}": alternate(out[part], f"{seed(part)}_{i}", rgb(joints[part] if part in joints else look[part][2]), part) for i in range(1, count + 1)}
     out["window"] = window(seed("window"), look["window"][0], look["window"][1])
     out["banner"] = flag(seed("banner"), look["banner"][0], look["banner"][1], crest)
     return out
@@ -479,7 +552,7 @@ def city_textures(city: dict) -> dict[str, np.ndarray]:
 def window(seed: str, frame, glass) -> np.ndarray:
     """Ромбічні шибки у свинцевій сітці. Тепле світло дужче посередині."""
     a, b = (X + Y) % 8, (X - Y) % 8
-    pane = ((X + Y) // 8) * 5 + ((X - Y) // 8 + 8)
+    pane = np.asarray(((X + Y) // 8) * 5 + ((X - Y) // 8 + 8)).astype(int)
     tone = rng(seed).random(128)[pane % 128]
     image = lit(solid(glass), 0.7 + 0.36 * tone + 0.16 * (1 - np.hypot(X - 15.5, Y - 15.5) / 22))
     image = blend(image, (255, 250, 230), ((a == 2) & (b > 3)) * 0.35)
@@ -489,7 +562,7 @@ def window(seed: str, frame, glass) -> np.ndarray:
 
 
 def flag(seed: str, field, mark, crest: np.ndarray) -> np.ndarray:
-    weave = 1 + ((X + Y) % 2 - 0.5) * 0.05 + rough(seed) * 0.12 + 0.09 * np.sin(X * math.pi / 5.3)
+    weave = 1 + ((PX + PY) % 2 - 0.5) * 0.05 + rough(seed) * 0.12 + 0.09 * np.sin(X * math.pi / 5.3)
     image = lit(solid(field), weave)
     border = (X < 2) | (X > 29) | (Y < 2) | (Y > 29)
     image = blend(image, rgb(mark) * weave[..., None], border * 0.9)
@@ -574,7 +647,7 @@ def materials() -> dict[str, np.ndarray]:
 
 
 def textures() -> dict[str, np.ndarray]:
-    out = {f"block/material/{name}": image for name, image in materials().items()}
+    out = {f"block/material/{name}": image if name.startswith("sign_") or "glow" in name else painted(image, name) for name, image in materials().items()}
     for path in sorted([*WORLDGEN.glob("*/cities/*.json"), *WORLDGEN.glob("*/sites/*.json")]):
         city = json.loads(path.read_text(encoding="utf-8"))
         if "textures" in city:

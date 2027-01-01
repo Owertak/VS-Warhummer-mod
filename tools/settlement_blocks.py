@@ -16,6 +16,8 @@ MATERIAL = "block/material/"
 GUN_KINDS = ["great_cannon", "empire_mortar", "helblaster", "helstorm_battery"]
 FACING = {"north": 180, "east": 90, "south": 0, "west": 270}
 RISING = {"north": 0, "west": 90, "south": 180, "east": 270}
+# Скільки варіантів є в кожної масової частини міста, крім основи.
+ALTERNATES = {"wall": 3, "roof": 3, "paving": 3, "facade": 2, "lane": 2}
 WALL_PARTS = ("wall", "trim", "paving", "lane", "facade", "frame", "base", "floor", "loophole", "roof")
 WOODEN = ("facade", "frame", "floor")
 MATERIALS = {
@@ -758,7 +760,7 @@ def city_family(code: str, cities: list[str], parts: tuple[str, ...], material: 
         out["behaviors"] = [{"name": "HorizontalOrientable", "properties": {"dropBlockFace": "north"}}]
     turns, path = turn or axis, f"block/settlement/{code}"
     out |= {"shapeByType": {f"*-{side}-*": {"base": path, "rotateY": angle} for side, angle in turns.items()}} if turns else {"shape": {"base": path}}
-    out["textures"] = {part: {"base": f"block/city/{{city}}/{part}"} for part in parts}
+    out["textures"] = {part: city_texture(part) for part in parts}
     out |= NON_SOLID
     if turns:
         out["selectionBoxesByType" if walk else "collisionSelectionBoxesByType"] = {f"*-{side}-*": [box(*b, angle) for b in boxes] for side, angle in turns.items()}
@@ -781,13 +783,20 @@ def closed_sides(turn: dict[str, int], suffix: str) -> dict:
     return {"sideSolidOpaqueAoByType": {f"*-{side}{suffix}": {"all": False, "down": True, side: True} for side in turn}, "sidesolid": None, "sideopaque": None, "lightAbsorption": 99}
 
 
+def city_texture(part: str) -> dict:
+    """Масова частина міста має варіанти: довга стіна чи дах не повторює одну картинку."""
+    path = f"block/city/{{city}}/{part}"
+    spare = [{"base": f"{path}_{i}"} for i in range(1, ALTERNATES.get(part, 0) + 1)]
+    return {"base": path} | ({"alternates": spare} if spare else {})
+
+
 def city_blocks(cities: list[str]) -> dict[str, dict]:
     cube = base("city_block", "Stone", 5, groups=[{"code": "part", "states": list(WALL_PARTS)}, {"code": "city", "states": cities}])
     cube["creativeinventory"] = {"construction": ["*"], "wholdworld": ["*"]}
     cube |= {
         "blockmaterialByType": {f"*-{part}-*": "Wood" for part in WOODEN} | {"*": "Stone"}, "resistanceByType": {f"*-{part}-*": 3 for part in WOODEN} | {"*": 5},
         "soundsByType": {f"*-{part}-*": sounds("Wood") for part in WOODEN} | {"*": sounds("Stone")},
-        "shape": {"base": "game:block/basic/cube"}, "drawtype": "Cube", "replaceable": 200, "lightAbsorption": 99, "textures": {"all": {"base": "block/city/{city}/{part}"}}, "attributes": {"handbook": {"groupBy": [f"city_block-{part}-*" for part in WALL_PARTS]}},
+        "shape": {"base": "game:block/basic/cube"}, "drawtype": "Cube", "replaceable": 200, "lightAbsorption": 99, "texturesByType": {f"*-{part}-*": {"all": city_texture(part)} for part in WALL_PARTS}, "attributes": {"handbook": {"groupBy": [f"city_block-{part}-*" for part in WALL_PARTS]}},
     }
     for key in ("blockmaterial", "resistance", "sounds"):
         cube.pop(key)

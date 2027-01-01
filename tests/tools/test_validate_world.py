@@ -74,8 +74,25 @@ class WorldValidatorTest(unittest.TestCase):
             (block / "small.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"\0" * 8 + struct.pack(">II", 16, 16))
             (block / "broken.png").write_bytes(b"not a picture")
             world = validate_world.World(Path(folder) / "worldgen", {}, set(), {})
-            self.assertEqual(["розмір 16x16, а має бути 32x32"], [m for _, m in CHECKS["текстура має 32x32"](world)])
+            self.assertEqual(["розмір 16x16, а має бути 64x64"], [m for _, m in CHECKS["текстура має 64x64"](world)])
             self.assertEqual(["broken.png"], [p.name for p, _ in CHECKS["текстура читається як PNG"](world)])
+
+    def test_too_many_texture_pixels_for_the_atlas(self):
+        with tempfile.TemporaryDirectory() as folder:
+            block = Path(folder) / "textures" / "block"
+            block.mkdir(parents=True)
+            header = b"\x89PNG\r\n\x1a\n" + b"\0" * 8
+            (block / "fits.png").write_bytes(header + struct.pack(">II", 64, 64))
+            rule = CHECKS["текстури блоків уміщаються в безпечний атлас"]
+            self.assertEqual([], list(rule(validate_world.World(Path(folder) / "worldgen", {}, set(), {}))))
+            (block / "huge.png").write_bytes(header + struct.pack(">II", 4096, 2048))
+            self.assertIn("TotalBlockTexturePixels", list(rule(validate_world.World(Path(folder) / "worldgen", {}, set(), {})))[0][1])
+
+    def test_real_textures_leave_room_in_the_atlas(self):
+        world = validate_world.World(ASSETS / "worldgen", self.docs, self.codes, self.lang)
+        total = validate_world.total_block_texture_pixels(world.textures)
+        self.assertGreater(total, 1500 * 64 * 64)
+        self.assertLessEqual(total, validate_world.MAX_BLOCK_TEXTURE_PIXELS)
 
     def test_overlapping_continents(self):
         registry = self.edit(ASSETS / "worldgen" / "continents" / "continents_registry.json")

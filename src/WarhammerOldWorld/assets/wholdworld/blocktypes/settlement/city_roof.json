@@ -113,10 +113,29 @@
  },
  "textures": {
   "roof": {
-   "base": "block/city/{city}/roof"
+   "base": "block/city/{city}/roof",
+   "alternates": [
+    {
+     "base": "block/city/{city}/roof_1"
+    },
+    {
+     "base": "block/city/{city}/roof_2"
+    },
+    {
+     "base": "block/city/{city}/roof_3"
+    }
+   ]
   },
   "facade": {
-   "base": "block/city/{city}/facade"
+   "base": "block/city/{city}/facade",
+   "alternates": [
+    {
+     "base": "block/city/{city}/facade_1"
+    },
+    {
+     "base": "block/city/{city}/facade_2"
+    }
+   ]
   }
  },
  "lightAbsorption": 99,

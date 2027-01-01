@@ -132,9 +132,105 @@
  "drawtype": "Cube",
  "replaceable": 200,
  "lightAbsorption": 99,
- "textures": {
-  "all": {
-   "base": "block/city/{city}/{part}"
+ "texturesByType": {
+  "*-wall-*": {
+   "all": {
+    "base": "block/city/{city}/wall",
+    "alternates": [
+     {
+      "base": "block/city/{city}/wall_1"
+     },
+     {
+      "base": "block/city/{city}/wall_2"
+     },
+     {
+      "base": "block/city/{city}/wall_3"
+     }
+    ]
+   }
+  },
+  "*-trim-*": {
+   "all": {
+    "base": "block/city/{city}/trim"
+   }
+  },
+  "*-paving-*": {
+   "all": {
+    "base": "block/city/{city}/paving",
+    "alternates": [
+     {
+      "base": "block/city/{city}/paving_1"
+     },
+     {
+      "base": "block/city/{city}/paving_2"
+     },
+     {
+      "base": "block/city/{city}/paving_3"
+     }
+    ]
+   }
+  },
+  "*-lane-*": {
+   "all": {
+    "base": "block/city/{city}/lane",
+    "alternates": [
+     {
+      "base": "block/city/{city}/lane_1"
+     },
+     {
+      "base": "block/city/{city}/lane_2"
+     }
+    ]
+   }
+  },
+  "*-facade-*": {
+   "all": {
+    "base": "block/city/{city}/facade",
+    "alternates": [
+     {
+      "base": "block/city/{city}/facade_1"
+     },
+     {
+      "base": "block/city/{city}/facade_2"
+     }
+    ]
+   }
+  },
+  "*-frame-*": {
+   "all": {
+    "base": "block/city/{city}/frame"
+   }
+  },
+  "*-base-*": {
+   "all": {
+    "base": "block/city/{city}/base"
+   }
+  },
+  "*-floor-*": {
+   "all": {
+    "base": "block/city/{city}/floor"
+   }
+  },
+  "*-loophole-*": {
+   "all": {
+    "base": "block/city/{city}/loophole"
+   }
+  },
+  "*-roof-*": {
+   "all": {
+    "base": "block/city/{city}/roof",
+    "alternates": [
+     {
+      "base": "block/city/{city}/roof_1"
+     },
+     {
+      "base": "block/city/{city}/roof_2"
+     },
+     {
+      "base": "block/city/{city}/roof_3"
+     }
+    ]
+   }
   }
  },
  "attributes": {

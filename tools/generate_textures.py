@@ -2,7 +2,7 @@
 """Процедурний генератор усіх текстур мода.
 
 Текстури держав фарбуються лише кольорами з src/WarhammerOldWorld/data/state_profiles.json.
-Текстури держав пише стандартна бібліотека, а матеріали 32×32 для міст (settlement_textures.py) потребують numpy і Pillow.
+Текстури держав пише стандартна бібліотека, а матеріали 64×64 для міст (settlement_textures.py) потребують numpy і Pillow.
 Результат детермінований: повторний запуск дає ті самі байти.
 """
 import json
@@ -20,7 +20,8 @@ MOD = ROOT / "src" / "WarhammerOldWorld"
 OUTPUT = MOD / "assets" / "wholdworld" / "textures"
 PROFILES = MOD / "data" / "state_profiles.json"
 ICON_SIZE = 16
-SIZE = 32  # два пікселі на одиницю моделі, як у текстур гри
+SIZE = 64  # чотири пікселі на одиницю моделі
+FIELD = 32  # малюнки описані в полі 32×32, піксель це пів одиниці
 GRAIN = 7  # найбільше відхилення яскравості пікселя
 
 RGB = tuple[int, int, int]
@@ -106,7 +107,7 @@ def paint(function, seed: str, size: int = SIZE) -> list[list[Pixel]]:
     for y in range(size):
         row = []
         for x in range(size):
-            color = function(x, y, rng)
+            color = function(x * FIELD / size, y * FIELD / size, rng) if size == SIZE else function(x, y, rng)
             row.append(CLEAR if color is None else (*color, 255))
         rows.append(row)
     return rows
@@ -118,13 +119,13 @@ def wood(base: RGB, seed: str):
     """Волокна вздовж X, рідкі сучки, темні стики дощок через кожні 16 пікселів."""
     rng = random.Random(seed + "-fibre")
     fibre = [rng.uniform(-14, 10) for _ in range(SIZE)]
-    knots = [(rng.randrange(SIZE), rng.randrange(SIZE)) for _ in range(2)]
+    knots = [(rng.randrange(FIELD), rng.randrange(FIELD)) for _ in range(2)]
 
     def pixel(x, y, noise):
-        tone = fibre[(y + round(1.5 * math.sin(x / 5))) % SIZE] + noise.uniform(-4, 4)
+        tone = fibre[round(y * 2 + 3 * math.sin(x / 5)) % SIZE] + noise.uniform(-4, 4)
         if any((x - kx) ** 2 / 4 + (y - ky) ** 2 < 3 for kx, ky in knots):
             tone -= 20
-        if y % 16 == 15:
+        if y % 16 >= 15:
             tone -= 18
         return shade(base, tone)
     return pixel
@@ -136,7 +137,7 @@ def metal(base: RGB, seed: str, wear: float = 0.03):
     brush = [rng.uniform(-7, 7) for _ in range(SIZE)]
 
     def pixel(x, y, noise):
-        tone = brush[y] + 6 * math.sin((x + y) / 6) + noise.uniform(-3, 3)
+        tone = brush[int(y * 2)] + 6 * math.sin((x + y) / 6) + noise.uniform(-3, 3)
         if noise.random() < wear:
             tone += noise.choice((-22, 20))
         return shade(base, tone)
@@ -145,13 +146,13 @@ def metal(base: RGB, seed: str, wear: float = 0.03):
 
 def cloth(base: RGB, seed: str):
     def pixel(x, y, noise):
-        return shade(base, (4 if (x + y) % 2 else -4) + 5 * math.sin(x / 3) + noise.uniform(-3, 3))
+        return shade(base, (4 if int(x * 2 + y * 2) % 2 else -4) + 5 * math.sin(x / 3) + noise.uniform(-3, 3))
     return pixel
 
 
 def leather(base: RGB, seed: str):
     def pixel(x, y, noise):
-        wrap = -16 if (x + y // 4) % 6 == 0 else 0
+        wrap = -16 if (x + y // 4) % 6 < 1 else 0
         return shade(base, wrap + noise.uniform(-7, 7))
     return pixel
 
@@ -167,9 +168,9 @@ def parchment(base: RGB, seed: str):
     ink = (74, 58, 44)
 
     def pixel(x, y, noise):
-        edge = min(x, y, SIZE - 1 - x, SIZE - 1 - y)
+        edge = min(x, y, FIELD - 0.5 - x, FIELD - 0.5 - y)
         color = shade(base, noise.uniform(-5, 5) - (12 if edge < 1 else 0))
-        written = 4 <= x < 28 - (y * 7) % 9 and 6 <= y < 24 and y % 3 == 0
+        written = 4 <= x < 28 - int(y) * 7 % 9 and 6 <= y < 24 and y % 3 < 1
         return mix(color, ink, 0.75) if written and noise.random() < 0.78 else color
     return pixel
 
@@ -177,7 +178,7 @@ def parchment(base: RGB, seed: str):
 def coin(base: RGB, seed: str):
     """Карбована монета: обідок, двохвоста комета в центрі."""
     def pixel(x, y, noise):
-        dx, dy = x - 15.5, y - 15.5
+        dx, dy = x - 15.75, y - 15.75
         radius = math.hypot(dx, dy)
         tone = noise.uniform(-4, 4) + (dx + dy) * -0.5
         if 13 < radius < 15:
@@ -192,20 +193,32 @@ def coin(base: RGB, seed: str):
 
 # --- Герби держав --------------------------------------------------------------------------------
 
-def comet(x: int, y: int) -> bool:
+def comet(x: float, y: float) -> bool:
     """Двохвоста комета Сігмара."""
-    dx, dy = x - 15.5, y - 11.5
+    dx, dy = x - 15.75, y - 11.5
     star = abs(dx) + abs(dy) < 4.5 or (abs(dx) < 1 and abs(dy) < 7) or (abs(dy) < 1 and abs(dx) < 7)
     tails = 0 < dy < 14 and abs(abs(dx) - 1.5 - dy * 0.28) < 1.3
     return star or tails
 
 
-def cog(x: int, y: int) -> bool:
+def cog(x: float, y: float) -> bool:
     """Шестерня Нульна."""
-    dx, dy = x - 15.5, y - 15.5
+    dx, dy = x - 15.75, y - 15.75
     radius, angle = math.hypot(dx, dy), math.atan2(dy, dx)
     tooth = math.cos(angle * 8) > 0.1
     return 3.5 < radius < (11.5 if tooth else 8.8)
+
+
+def inside(rows: list[str], x: float, y: float) -> bool:
+    """Чи лежить точка в малюнку 16×16. Межа згладжена, тому сходинок не видно."""
+    u, v = x / 2 - 0.375, y / 2 - 0.375
+    column, row = math.floor(u), math.floor(v)
+    share = 0.0
+    for dx, wx in ((0, 1 - (u - column)), (1, u - column)):
+        for dy, wy in ((0, 1 - (v - row)), (1, v - row)):
+            if 0 <= row + dy < 16 and 0 <= column + dx < 16 and rows[row + dy][column + dx] == "#":
+                share += wx * wy
+    return share >= 0.5
 
 
 WOLF = """
@@ -228,9 +241,9 @@ WOLF = """
 """.split()
 
 
-def wolf(x: int, y: int) -> bool:
+def wolf(x: float, y: float) -> bool:
     """Голова вовка Ульріка."""
-    return WOLF[y // 2][x // 2] == "#"
+    return inside(WOLF, x, y)
 
 
 BAT = """
@@ -253,9 +266,9 @@ BAT = """
 """.split()
 
 
-def bat(x: int, y: int) -> bool:
+def bat(x: float, y: float) -> bool:
     """Кажан фон Карштайнів."""
-    return BAT[y // 2][x // 2] == "#"
+    return inside(BAT, x, y)
 
 
 EMBLEMS = {"TwinTailedComet": comet, "BrassCogworks": cog, "UlricWolf": wolf, "VampiricBatGothic": bat}
@@ -280,9 +293,9 @@ def banner(profile: dict, seed: str):
             # Комета лягає на обидва кольори поля, тому для неї потрібен метал; решті герб дає другий колір.
             color = accent if profile["weaponMotif"] in ("TwinTailedComet", "BrassCogworks") else secondary
             if color == accent and not all(emblem(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0))
-                                           if 0 <= x + dx < SIZE):
+                                           if 0 <= x + dx < FIELD):
                 color = shade(accent, -34)
-        return shade(color, (3 if (x + y) % 2 else -3) + 4 * math.sin(x / 4) + noise.uniform(-3, 3))
+        return shade(color, (3 if int(x * 2 + y * 2) % 2 else -3) + 4 * math.sin(x / 4) + noise.uniform(-3, 3))
     return pixel
 
 

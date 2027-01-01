@@ -10,7 +10,12 @@ from collections import Counter
 from itertools import combinations
 from pathlib import Path
 
-TEXTURE_SIZE = (32, 32)
+TEXTURE_SIZE = (64, 64)
+# Сторінка атласу блоків у грі 1.22.8 за замовчуванням має 4096x2048. Усі текстури моду мусять улізти
+# в одну таку сторінку з запасом на відступи: кожна зайва сторінка ділить меш чанка й додає викликів малювання.
+ATLAS_PAGE_PIXELS = 4096 * 2048
+TEXTURE_PADDING = 2
+MAX_BLOCK_TEXTURE_PIXELS = ATLAS_PAGE_PIXELS * 9 // 10
 # Предмети Етапу 1 мають іконки 16x16, блоки й матеріали завжди 32x32.
 TEXTURE_FOLDERS = ("block", "material", "state")
 SIDES = ("north", "east", "south", "west")
@@ -94,12 +99,25 @@ def textures_are_png(world):
     yield from ((p, "це не PNG") for p in world.textures if png_size(p) is None)
 
 
-@check("текстура має 32x32")
-def textures_are_32(world):
+@check("текстура має 64x64")
+def textures_are_64(world):
     for path in world.textures:
         size = png_size(path)
         if size and size != TEXTURE_SIZE:
-            yield path, f"розмір {size[0]}x{size[1]}, а має бути 32x32"
+            yield path, f"розмір {size[0]}x{size[1]}, а має бути 64x64"
+
+
+def total_block_texture_pixels(textures) -> int:
+    """TotalBlockTexturePixels: площа всіх текстур блоків разом із відступами в атласі."""
+    sizes = (png_size(path) for path in textures)
+    return sum((size[0] + TEXTURE_PADDING) * (size[1] + TEXTURE_PADDING) for size in sizes if size)
+
+
+@check("текстури блоків уміщаються в безпечний атлас")
+def textures_fit_the_atlas(world):
+    total = total_block_texture_pixels(world.textures)
+    if total > MAX_BLOCK_TEXTURE_PIXELS:
+        yield world.shared.parent.parent / "textures", f"TotalBlockTexturePixels {total} більше за безпечні {MAX_BLOCK_TEXTURE_PIXELS}"
 
 
 # --- континенти ----------------------------------------------------------------------------------

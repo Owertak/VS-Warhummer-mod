@@ -86,7 +86,18 @@
  },
  "textures": {
   "wall": {
-   "base": "block/city/{city}/wall"
+   "base": "block/city/{city}/wall",
+   "alternates": [
+    {
+     "base": "block/city/{city}/wall_1"
+    },
+    {
+     "base": "block/city/{city}/wall_2"
+    },
+    {
+     "base": "block/city/{city}/wall_3"
+    }
+   ]
   },
   "trim": {
    "base": "block/city/{city}/trim"

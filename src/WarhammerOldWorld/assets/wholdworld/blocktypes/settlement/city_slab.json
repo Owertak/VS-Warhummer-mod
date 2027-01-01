@@ -86,7 +86,18 @@
  },
  "textures": {
   "paving": {
-   "base": "block/city/{city}/paving"
+   "base": "block/city/{city}/paving",
+   "alternates": [
+    {
+     "base": "block/city/{city}/paving_1"
+    },
+    {
+     "base": "block/city/{city}/paving_2"
+    },
+    {
+     "base": "block/city/{city}/paving_3"
+    }
+   ]
   },
   "base": {
    "base": "block/city/{city}/base"
