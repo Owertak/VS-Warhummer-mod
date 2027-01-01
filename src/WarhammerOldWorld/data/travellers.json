@@ -1,0 +1,8 @@
+[
+  {"kind": "Caravan", "nameKey": "wholdworld:traveller-caravan", "icon": "caravan", "speed": 420, "count": 26, "regions": [], "goals": [], "strength": 14},
+  {"kind": "Stagecoach", "nameKey": "wholdworld:traveller-coach", "icon": "coach", "speed": 760, "count": 16, "regions": ["reikland", "wissenland", "middenland", "sylvania", "kislev", "bretonnia"], "goals": [], "strength": 10},
+  {"kind": "Pilgrims", "nameKey": "wholdworld:traveller-pilgrims", "icon": "pilgrims", "speed": 260, "count": 8, "regions": ["reikland", "wissenland", "middenland", "bretonnia", "kislev"], "goals": ["altdorf", "middenheim", "couronne", "kislev", "la_maisontaal", "nuln"], "strength": 3},
+  {"kind": "GoldTrain", "nameKey": "wholdworld:traveller-gold", "icon": "gold", "speed": 340, "count": 5, "regions": ["karaz_ankor"], "goals": ["karaz_a_karak", "zhufbar", "barak_varr", "nuln", "averheim"], "strength": 40},
+  {"kind": "Refugees", "nameKey": "wholdworld:traveller-refugees", "icon": "refugees", "speed": 230, "count": 0, "regions": [], "goals": [], "strength": 4},
+  {"kind": "Raiders", "nameKey": "wholdworld:traveller-raiders", "icon": "raiders", "speed": 380, "count": 7, "regions": ["badlands", "norsca_chaos", "middenland", "sylvania", "southern_realms"], "goals": [], "strength": 22}
+]
