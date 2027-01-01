@@ -100,7 +100,7 @@ public sealed class WarhammerCoreModSystem : ModSystem
         Soundscape = new SoundscapeSystem(api, Map, Strategy);
         SelfTests.AddRange(new AtlasSelfTest(api, Map).Checks);
         SelfTests.AddRange(new StrategicSelfTest(api, Map, Strategy).Checks);
-        SelfTests.Add(("soundscape", () => AudioSelfTest.Check(api, Map, Soundscape.Config)));
+        SelfTests.Add(("soundscape", () => AudioSelfTest.Check(Map, Soundscape)));
 
         var selfTest = new SelfTest(api, Mod.Logger, Map, Factions, Config, SelfTests);
         new AtlasCommands(api, Map, new SettlementSpawner(api, Map)).Register();

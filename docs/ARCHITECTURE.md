@@ -17,7 +17,11 @@
 | Папка | Стан | Вміст |
 | --- | --- | --- |
 | `Core/OldWorldMap` | працює | атлас, рельєф, річки, породи, клімат, генерація землі |
-| `Core/Settlements` | працює | креслення міст і сіл, дороги, варп-тунелі, побудова, вказівники |
+| `Core/Settlements` | працює | креслення міст і сіл, потокове будування, варп-тунелі, вказівники |
+| `Core/Wilderness` | працює | граматика сіл і замків, заїзди, дикі й особливі місця |
+| `Core/Simulation` | працює | каравани, мегаподії, Хроніка, карта на K, дошка листівок |
+| `Core/Animations` | працює | брами, вітряки, крани, прапори, `AnimationLod` |
+| `Core/Audio` | працює | режисер музики, звуки місцевості, гармати здалеку, сигнали |
 | `Core` | працює | прив'язка карти до світу, 8 зон, фракції, репутація, Порча, типи шкоди, оглушення, `VisualIdentity`, команди, `/wh_selftest` |
 | `Factions/Empire` | працює | порохова зброя, куля, шум пострілу, талісман Сігмара |
 | `Factions/Sylvania` | каркас | фракція, фіал проклятої крові |
@@ -42,31 +46,91 @@
 | `goods.json` | `GoodsRegistry` | де що продають, вартість, запас, потрібне ставлення |
 | `contracts.json` | `ContractRegistry` | вид, держави, кількість, нагорода |
 | `tavern_styles.json` | `TavernStyleRegistry` | блоки таверни для кожної ролі |
+| `world_events.json` | `StrategicSimulationEngine.Events` | 17 мегаподій: де, коли, як довго, Порча, рейди |
+| `travellers.json` | `StrategicSimulationEngine.Travellers` | каравани, диліжанси, паломники, біженці, рейди |
 | `vessels.json` | `NavalVesselRegistry` | судна |
 | `companions.json` | `CompanionRegistry` | супутники |
 
 Поле, чия назва закінчується на `Key`, містить ключ локалізації, і `validate_assets.py` перевіряє його в обох мовах.
 
+## Три шари симуляції
+
+```text
+StrategicLayer      Core/Simulation   тик раз на 2 с, без чанків: StrategicSimulationEngine
+      │  події, поля битв, Порча, Хроніка
+LivingSurfaceLayer  Core/OldWorldMap, Settlements, Wilderness, Animations, Audio: лише біля гравця
+      │  входи UnderwayEntranceAnchor, варп-тунелі
+UnderwayLayer       Settlements/Domain/WarpTunnels зараз; каналізація й підземелля у спринті 5, висота 15–55
+```
+
+Правило: вищий шар не знає нижчого. Поверхня питає стратегічний шар (`CorruptionAt`, `State.Events`), а не навпаки. Тому симуляція йде й тестується без гри.
+
+### Точки під'єднання для наступних спринтів
+
+| Спринт | Куди під'єднатися |
+| --- | --- |
+| 2 | якорі `ContractBoard`, `PamphletBoard`, `StagecoachStationAnchor`, `SewerRatCatcherPostAnchor`, `WarehouseAnchor`; `SiteConditionState` і `SiteHeraldry` місця; `PlayerMapKnowledge` для спільної карти |
+| 3 | `FoundryMultiblockAnchor`, `RitualAltarAnchor`; `StrategicSystem.AddProvider(IMapMarkerProvider)` для армій на карті; `AddBattlefield` після битви; `SoundscapeSystem.SetBattle` і `Signal(місце, держава, 1–4)` для наказів |
+| 4 | `ShipyardAnchor` (`SettlementEngine.ShipyardsOf`, `IsAfloat`), судноплавні русла `VectorHydrologySpline`, `IMapMarkerProvider` для кораблів, `TravelTime.Barge` |
+| 5 | `UnderwayEntranceAnchor`, `BossArenaAnchor` і власні якорі особливих місць; `SoundscapeSystem.SetBoss(гравець, фаза)`; `OldWorldMapSystem.GetCorruptionRateAt` |
+
 ## Карта Старого Світу
 
 ```text
-continents_registry.json → manifest.json → atlas.json + три PNG + cities/*.json
+continents_registry.json → oldworld/manifest.json → atlas.json + elevation.png, biomes_strata.png, hydrology.png
+                                                  + rivers_splines.json, roads_splines.json
+                                                  + cities/*.json, sites/*.json, region_landscapes.json, wilderness_pois.json
                                    ↓
 WarhammerWorld → ContinentRealm (по одному на увімкнений континент)
-   ├─ OldWorldTerrainEngine   висота в точці: растр + хребти, перевали, скелі, русла, майданчики міст
-   ├─ OldWorldHydrologyEngine русла, озера, болота
-   ├─ OldWorldStrataMapper    породи провінції
-   ├─ OldWorldClimateProvider температура, дощ, ліс, туман, Порча
-   └─ SettlementEngine        міста й села, RoadNetworkGenerator, WarpTunnels, ChunkBlueprintStamper
+   ├─ OldWorldTerrainEngine    висота в точці: растр + RegionalRelief + VectorPassCarver, скелі, русла, майданчики міст
+   ├─ VectorHydrologySpline    русла Catmull-Rom із точністю до блока
+   ├─ OldWorldStrataMapper     породи провінції
+   ├─ OldWorldClimateProvider  температура, дощ, ліс, туман, Порча
+   └─ SettlementEngine         міста й села
+        ├─ MegaCityDistrictEngine            плани столиць і потокове будування чвертями 64×64
+        ├─ RoadNetwork, VectorRoadSpline     тракти, мости, віадуки
+        ├─ WildernessAndCorridorPopulator    усе поміж містами, через ModularSiteGrammar
+        └─ WarpTunnels
 ```
 
 - Усе це `Domain/`: чисті функції від координат і розміру карти. Один світ завжди однаковий, чанки створюються в будь-якому порядку. З рушієм гри їх зв'язують лише `OldWorldWorldgen` і `SettlementWorldgen`.
-- Розмір обирає гравець під час створення світу, налаштування `wholdworldMapSize`: `compact` 12 000 блоків, `campaign` 24 000, `grand` 40 000, `off` без карти. Стиль гри «Старий Світ» ставить `campaign` і вимикає споруди з лору гри. Вибір зберігається у світі й більше не змінюється. Світи без цього запису лишаються зі звичайною землею.
+- Розмір обирає гравець під час створення світу, налаштування `wholdworldMapSize`: `grandoldworld` 280 000 блоків (типово), `compact` 24 000 для швидких перевірок, `off` без карти. Вибір зберігається у світі й більше не змінюється.
 - Місця в `atlas.json` записано частками карти, тому вони однакові на всіх розмірах. Ширина річок, доріг і міст завжди в блоках.
+- **Потокове будування.** `MegaCityPlan` це легкий перелік деталей із межами. `MegaCityDistrictEngine` малює лише ту чверть 64×64, якої торкається чанк, і тримає останні чверті в обмеженому кеші. Ціле місто в пам'ять не кладеться.
+- **Без клонів.** `ModularSiteGrammar` складає місце з ядра, периметра під рельєф, околиць, геральдики, стану історії й спеціалізації. `SiteGenome` сусідів порівнюється, збіг перекидається. Глушина рахується по клітинках на вимогу й забувається.
+- **Дороги** з PNG не беруться: `roads_splines.json` пише `PreviewExport roads`. Після зміни міст чи рельєфу прокладіть їх заново.
 - `SettlementBuilder` креслить поселення в `BlockCanvas` з ролями матеріалів. `MaterialSet` перекладає роль на блок: стиль культури, потім місто, потім сторона. `ChunkBlueprintStamper` вирізає з креслення рівно один чанк.
 - Рівні `tier1`–`tier3` це той самий план: деталі з більшим `tier` з'являються пізніше.
-- `SettlementAnchor` це точки для інших систем: `ContractBoard`, `ShipyardAnchor`, `Signpost`.
+- `SettlementAnchor` це точки для інших систем: `ContractBoard`, `PamphletBoard`, `Signpost`, `ShipyardAnchor`, `FoundryMultiblockAnchor`, `RitualAltarAnchor`, `WarehouseAnchor`, `StagecoachStationAnchor`, `SewerRatCatcherPostAnchor`, `UnderwayEntranceAnchor`. Координати від центру поселення, висота від рівня моря.
 - Дані описано в `ANTIGRAVITY_HANDOFF.md`, а помилки в них ловить `tools/validate_world.py`, який запускає `validate_assets.py`.
+
+## Стратегічна симуляція і карта на K
+
+- `StrategicSimulationEngine` не знає про рушій: отримує години календаря, рухає мандрівників по `VectorRoadSpline`, запускає події з `world_events.json`, пише Хроніку (100 записів). `StrategicState` це весь запис; порожній або пошкоджений запис дає робочий світ.
+- `StrategicSystem` на сервері тикає раз на 2 секунди. Клієнт, що відкрив карту, дістає незмінну частину (`MapAtlasPacket`, один раз), повний знімок, а далі лише зміни раз на секунду (`MarkerTracker`).
+- Знаки дають `IMapMarkerProvider`. Новий вид знаків не потребує змін ні в пакетах, ні у вікні.
+- На клієнті `MapScene` і `StrategicMapView` (чистий домен) вирішують, що видно. `MapPainter` малює шар підписів через Cairo лише коли камера змінилася. Пергамент і знаки це готові текстури.
+- Знання гравця (`PlayerMapKnowledge`) зберігаються разом із ним. Сервер не надсилає координат того, чого гравець не знайшов: лише зміщене коло чутки.
+- Пергамент і знаки малює `tools/generate_strategic_map.py`.
+
+## Рухомі механізми
+
+`AnimationLod` вирішує, як часто оновлювати модель: до 56 блоків щокадру, до 110 рідше з тією ж швидкістю, далі пауза. `GateCycle` веде браму: зачиняється на ніч, впускає подорожнього, не падає на того, хто стоїть у проході. У рушії це `BEAnimatedDecor` і `BEPortcullis`.
+
+## Звук
+
+```text
+сервер SoundscapeSystem ── SoundscapePacket (на зміну) ──→ клієнт WarhammerAudioDirector
+   край, місто, Порча, облога, бос,                          ├─ AdaptiveMusicDirector   який настрій і мелодія
+   найближчі джерела звуку                                   └─ LivingSoundscapeEngine  які шуми й наскільки гучно
+гармата ── CannonShotPacket ──→ CannonAcoustics: удар, гуркіт, затримка
+```
+
+- Усе описано в `assets/wholdworld/music/soundscapes.json`: настрої, мелодії за `styleId` держави, шуми з годинами й радіусом, сигнали наказів. Новий звук це рядок, а не код.
+- Джерела `SoundscapeMap` бере з плану міста: площі це ринок, якір ливарні це кузня, собор це дзвони, брама це патруль.
+- Мелодії йдуть через `capi.StartTrack` з пріоритетом 5, тому музика гри не грає одночасно, але звучить у паузах.
+- Звук із місцем у світі мусить бути моно: стерео OpenAL у точку не ставить. Валідатор це перевіряє.
+- Теку `music` гра вантажить лише клієнтові, тому таблицю ще й вбудовано в DLL для сервера. Після імпорту музики мод треба зібрати заново.
 
 ## VisualIdentity: як держави виглядають по-різному
 
@@ -139,6 +203,9 @@ WarhammerWorld → ContinentRealm (по одному на увімкнений �
 | Гармата | `WatchedAttributes` сутності, `wholdworld:load_stage`, `wholdworld:barrel_elevation` | автоматична |
 | Центр карти | збереження світу, `wholdworld:map_center` | лише сервер |
 | Розмір карти | збереження світу, `wholdworld:map_size` | лише сервер |
+| Стратегічний світ | збереження світу, `wholdworld:strategic_state` | канал `wholdworld-strategic` |
+| Знання карти й мітка | дані гравця, `wholdworld:map_knowledge` | канал `wholdworld-strategic` |
+| Звук довкола гравця | не зберігається | канал `wholdworld-audio` |
 | Місця таверн | збереження світу, `wholdworld:tavern_sites` | лише сервер |
 
 Центр карти фіксується під час першого запуску світу. `WorldScale` діє лише у світах без карти Старого Світу: там він розсуває провінції.
@@ -154,6 +221,9 @@ WarhammerWorld → ContinentRealm (по одному на увімкнений �
 | `/wh_spawn_tavern [reikland\|nuln\|middenland]` | `controlserver` або консоль сервера |
 | `/wh_atlas [провінція\|місто]` | усі гравці |
 | `/wh_spawn_settlement <код> [tier1\|tier2\|tier3]` | `controlserver` або консоль сервера |
+| `/wh_event list`, `/wh_event trigger <подія> [місто]` | `controlserver` або консоль сервера |
+| `/wh_site_info <особливе місце>` | усі гравці |
+| `.wh_music [настрій\|auto]`, `.wh_signal <1–4> [держава]` | команди клієнта, лише послухати |
 | `/wh_selftest` | `controlserver` або консоль сервера |
 
 Команда на сервері відповідає через `Lang.GetL` з мовою гравця. `Lang.Get` на сервері дав би всім мову сервера.
@@ -168,6 +238,8 @@ WarhammerWorld → ContinentRealm (по одному на увімкнений �
 ```text
 python tools/generate_shapes.py
 python tools/generate_textures.py
+python tools/generate_strategic_map.py
+python tools/generate_sounds.py
 python tools/generate_previews.py
 python tools/validate_assets.py
 python -m unittest discover -s tests/tools

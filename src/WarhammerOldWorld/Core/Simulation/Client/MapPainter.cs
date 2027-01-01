@@ -187,7 +187,8 @@ public sealed class MapPainter(MapPainterText text)
     // Важливіші підписи стають першими, решта лягає лише туди, де лишилося місце.
     private void Labels(Context ctx, IReadOnlyList<MapIcon> icons, StrategicMapView view, double scale)
     {
-        List<(double X0, double Y0, double X1, double Y1)> taken = [.. icons.Where(i => i.Size >= 20 * scale).Select(i => (i.ScreenX - i.Size * 0.4, i.ScreenY - i.Size * 0.4, i.ScreenX + i.Size * 0.4, i.ScreenY + i.Size * 0.4))];
+        List<(double X0, double Y0, double X1, double Y1)> taken = [.. icons.Where(i => i.Size >= 20 * scale).Select(i => (Icon: i, Half: i.Size * (i.Pulses ? 0.85 : 0.4)))
+            .Select(i => (i.Icon.ScreenX - i.Half, i.Icon.ScreenY - i.Half, i.Icon.ScreenX + i.Half, i.Icon.ScreenY + i.Half))];
         foreach (MapIcon icon in icons.Where(i => i.Name.Length > 0 && Labelled(i, view.Detail)).OrderByDescending(Importance))
         {
             bool mark = icon.Kind is not null;
@@ -197,7 +198,9 @@ public sealed class MapPainter(MapPainterText text)
             string name = text.NameOf(icon.Name);
             TextExtents extents = ctx.TextExtents(name);
             double x = icon.ScreenX - extents.Width / 2 - extents.XBearing;
-            double[] lines = [icon.ScreenY + icon.Size / 2 + size * 0.95, icon.ScreenY - icon.Size / 2 - size * 0.35];
+            // Подія світиться кільцем, ширшим за знак: підпис має лягти поза ним.
+            double half = icon.Size * (icon.Pulses ? 0.95 : 0.5);
+            double[] lines = [icon.ScreenY + half + size * 0.95, icon.ScreenY - half - size * 0.35];
             foreach (double y in lines)
             {
                 (double X0, double Y0, double X1, double Y1) box = (x - 3, y - size, x + extents.Width + 3, y + size * 0.3);

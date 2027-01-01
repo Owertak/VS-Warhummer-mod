@@ -1010,7 +1010,7 @@ def unique_blocks() -> tuple[dict[str, dict], dict[str, Shape]]:
     add("hay_cart", hay_cart, "Wood", 2, (0.4, 0, 0, 15.6, 12, 14), turn=FACING)
     add("great_cannon", great_cannon, "Metal", 6, (0.4, 0, 0, 15.6, 12, 16), turn=FACING)
     blocks["garrison_gun"] = garrison_guns()
-    add("pamphlet_board", pamphlet_board, "Wood", 2.5, (0, 0, 5, 16, 28, 11), turn=FACING)
+    add("pamphlet_board", pamphlet_board, "Wood", 2.5, (0, 0, 5, 16, 28, 11), turn=FACING, extra={"class": "BlockPamphletBoard"})
     add("sewer_grate", sewer_grate, "Metal", 5, (0, 0, 0, 16, 16, 16))
     add("mine_rail", mine_rail, "Metal", 5, (0, 0, 0, 16, 16, 16), axis=AXIS_NORMAL)
     add("stained_glass", stained_glass, "Glass", 2, (0, 0, 6.8, 16, 16, 9.2), axis=AXIS_NORMAL, light=[8, 3, 7])

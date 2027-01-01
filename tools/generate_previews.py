@@ -387,10 +387,13 @@ SHEETS = {
 
 
 def main() -> int:
-    wanted = sys.argv[1:] or list(SHEETS)
-    unknown = set(wanted) - set(SHEETS)
+    import sprint_previews  # він сам бере звідси рамки й підписи, тому не на початку файла
+
+    sheets = SHEETS | sprint_previews.SHEETS
+    wanted = sys.argv[1:] or list(sheets)
+    unknown = set(wanted) - set(sheets)
     if unknown:
-        raise SystemExit(f"Невідомий аркуш: {', '.join(unknown)}. Є: {', '.join(SHEETS)}")
+        raise SystemExit(f"Невідомий аркуш: {', '.join(unknown)}. Є: {', '.join(sheets)}")
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as temporary:
         folder = Path(temporary)
@@ -399,7 +402,7 @@ def main() -> int:
         if {"relief", "architecture"} & set(wanted):
             export(folder, "world")
         for key in wanted:
-            file, make = SHEETS[key]
+            file, make = sheets[key]
             picture = make(folder)
             # 256 кольорів утричі легші, а на око різниці немає.
             picture.quantize(256, dither=Image.Dither.FLOYDSTEINBERG).save(OUTPUT / file, optimize=True)

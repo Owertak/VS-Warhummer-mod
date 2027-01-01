@@ -1,4 +1,5 @@
 using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using Vintagestory.ServerMods;
@@ -78,7 +79,7 @@ public sealed class SoundscapeSystem
         {
             if (player.Entity is null || player.ConnectionState != EnumClientState.Playing) continue;
             Listener listener = Of(player);
-            SoundscapePacket packet = Describe(realm.Settlements, player, listener);
+            SoundscapePacket packet = Describe(realm.Settlements, player.Entity.Pos, listener.Battle, listener.BossPhase);
             string print = Print(packet);
             if (print == listener.Sent) continue;
             listener.Sent = print;
@@ -86,12 +87,15 @@ public sealed class SoundscapeSystem
         }
     }
 
-    private SoundscapePacket Describe(SettlementEngine engine, IServerPlayer player, Listener listener)
+    /// <summary>Що чути в цій точці. null у світі без карти Старого Світу.</summary>
+    public SoundscapePacket? DescribeAt(EntityPos pos) => map.World?.Home is { } realm ? Describe(realm.Settlements, pos, false, 0) : null;
+
+    private SoundscapePacket Describe(SettlementEngine engine, EntityPos pos, bool battle, int bossPhase)
     {
-        (double x, double z) = map.ToMapCoordinates(player.Entity.Pos);
+        (double x, double z) = map.ToMapCoordinates(pos);
         SettlementSite? here = engine.SiteAt(x, z, 40);
         (double u, double v) = map.Projection.ToMap(x, z);
-        double corruption = map.GetCorruptionRateAt(player.Entity.Pos);
+        double corruption = map.GetCorruptionRateAt(pos);
         return new SoundscapePacket
         {
             Culture = here is { Kind: not SiteKind.Special } ? here.StyleId : engine.Wilderness.LandscapeAt(x, z).StyleId,
@@ -100,8 +104,8 @@ public sealed class SoundscapeSystem
             Dark = here?.Kind == SiteKind.Special && corruption > 0.1,
             Corruption = Math.Round(corruption, 1),
             Swamp = Math.Round(engine.Terrain.Rasters.Swamp(u, v), 1),
-            Siege = listener.Battle || UnderSiege(x, z),
-            BossPhase = listener.BossPhase,
+            Siege = battle || UnderSiege(x, z),
+            BossPhase = bossPhase,
             Sources = [.. SourcesNear(engine, x, z)]
         };
     }

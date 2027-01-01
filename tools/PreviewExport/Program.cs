@@ -35,7 +35,7 @@ switch (args[3])
         }
 
         break;
-    // map <місто> <наближення> <ширина> <висота>: шар підписів і знаки карти на K після місяця симуляції.
+    // map <місто або місто+місто> <наближення> <ширина> <висота>: шар підписів і знаки карти на K після місяця симуляції.
     case "map":
         MapSheet.Render(Read, List, args[4], double.Parse(args[5], System.Globalization.CultureInfo.InvariantCulture), int.Parse(args[6]), int.Parse(args[7]), output);
         break;

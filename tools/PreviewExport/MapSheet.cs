@@ -29,9 +29,11 @@ internal static class MapSheet
         engine.Trigger(WorldEventType.Vermintide, "nuln");
         engine.Trigger(WorldEventType.ChaosInvasion, "praag");
 
-        SimulationPlace home = engine.Map.Find(city)!;
+        // «altdorf+middenheim»: карта стає посередині між двома містами.
+        SimulationPlace[] ends = [.. city.Split('+').Select(id => engine.Map.Find(id)!)];
+        SimulationPlace home = ends[0], far = ends[^1];
         var view = new StrategicMapView(realm.Terrain.Projection.Size, realm.Atlas.Origin[0], realm.Atlas.Origin[1], width, height);
-        view.LookAt(home.X, home.Z, zoom);
+        view.LookAt((home.X + far.X) / 2, (home.Z + far.Z) / 2, zoom);
         var known = new PlayerMapKnowledge { Discovered = ["mordheim", "black_fire_pass", "blood_keep"] };
         IMapMarkerProvider[] providers =
         [
@@ -65,8 +67,19 @@ internal static class MapSheet
         {
             center = new[] { view.CenterX, view.CenterY }, zoom, player = new[] { playerX, playerY },
             distance = Math.Round(away), walking = TravelTime.Minutes(away, TravelTime.Walking), riding = TravelTime.Minutes(away, TravelTime.Riding), barge = TravelTime.Minutes(away, TravelTime.Barge),
+            span = Math.Round(Math.Sqrt(Math.Pow(home.X - far.X, 2) + Math.Pow(home.Z - far.Z, 2))),
+            spots = (ends.Length < 2 ? [] : realm.Settlements.Wilderness.Corridor.Concat(realm.Settlements.Wilderness.Inland)).Select(s => (Spot: s, At: view.WorldToScreen(s.X, s.Z)))
+                .Where(s => s.At.X > 0 && s.At.X < width && s.At.Y > 0 && s.At.Y < height)
+                .Select(s => new { id = s.Spot.Id, name = Name(s.Spot.Name), kind = s.Spot.Kind.ToString(), x = s.At.X, y = s.At.Y, off = Off(s.Spot.X, s.Spot.Z) }),
             icons = icons.Select(i => new { icon = i.Icon, x = i.ScreenX, y = i.ScreenY, size = i.Size, pulses = i.Pulses }),
             chronicle = scene.Chronicle.Select(c => new { day = Math.Floor(c.Hours / 24) + 1, text = string.Format(Text(c.Key), [.. c.Arguments.Select(Name)]) })
         }));
+
+        // Відстань від прямої між містами: за нею аркуш обирає, що лежить у коридорі.
+        double Off(double x, double z)
+        {
+            double dx = far.X - home.X, dz = far.Z - home.Z, t = Math.Clamp(((x - home.X) * dx + (z - home.Z) * dz) / Math.Max(1, dx * dx + dz * dz), 0, 1);
+            return Math.Round(Math.Sqrt(Math.Pow(home.X + dx * t - x, 2) + Math.Pow(home.Z + dz * t - z, 2)));
+        }
     }
 }
