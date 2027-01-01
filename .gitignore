@@ -9,7 +9,8 @@ __pycache__/
 TestResults/
 
 # Кеш, пам'ять і локальні налаштування ШІ-агентів
-.claude/
+.claude/*
+!.claude/agents/
 .gemini/
 .antigravity/
 .cache/

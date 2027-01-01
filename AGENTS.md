@@ -72,6 +72,26 @@ python tools/colab_smoke_test.py                   # Linux або Colab: спр�
 
 Коментар пояснює **чому**, а не що робить рядок.
 
+## Quality Lock & Token Economy
+
+Три рівні, щоб не палити ліміти на рутину.
+
+- **Haiku-субагенти** (`.claude/agents/`): `explorer` робить увесь пошук по коду, `asset-auditor` робить аудит JSON і локалізації та проганяє `validate_assets.py`. Великі карти (`atlas.json`, `roads_splines.json`) і всі `cities/*.json` у головний контекст не читати.
+- **Sonnet** пише C#, Python і JSON, запускає `dotnet test --nologo --verbosity minimal` та робить рутину.
+- **Opus (радник)** лише в трьох точках: (1) план складної архітектури перед правками, (2) помилка чи тест, що не виправився з першої-другої спроби, (3) фінальний аудит перед комітом. Без `/advisor` це субагент із `model: opus`.
+
+**Еталони Спринту 1:**
+
+| Що | Файл |
+| --- | --- |
+| сервіс | `src/WarhammerOldWorld/Core/Simulation/Systems/StrategicSystem.cs` |
+| `GuiDialog` | `src/WarhammerOldWorld/Core/Simulation/Client/GuiDialogStrategicMap.cs` |
+| тест | `tests/WarhammerOldWorld.Tests/LaurelornTests.cs` |
+
+**Zero-Stub Gate:** жодного `TODO` чи `NotImplementedException`, жодного міста, скопійованого з іншого, жодного ослабленого тесту. Кількість тестів лише росте (C# 840+, Python 73+).
+
+**Auto-Deploy:** кожну фінальну збірку завершувати `pwsh tools/build_mods.ps1 -Deploy`.
+
 ## Залізні правила
 
 - Ніколи не послаблюйте, не вимикайте й не підганяйте тест під помилку. Якщо тест правий, правте код.
