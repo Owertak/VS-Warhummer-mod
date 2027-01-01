@@ -35,6 +35,10 @@ switch (args[3])
         }
 
         break;
+    // map <місто> <наближення> <ширина> <висота>: шар підписів і знаки карти на K після місяця симуляції.
+    case "map":
+        MapSheet.Render(Read, List, args[4], double.Parse(args[5], System.Globalization.CultureInfo.InvariantCulture), int.Parse(args[6]), int.Parse(args[7]), output);
+        break;
     case "city":
         Dictionary<string, int[]> colors = JsonSerializer.Deserialize<Dictionary<string, int[]>>(File.ReadAllText(args[1]))!;
         foreach (string id in args.Skip(4))

@@ -54,6 +54,9 @@ public sealed class OldWorldMapSystem
     public MapProjection Projection => World?.Home.Terrain.Projection
                                        ?? new MapProjection(OldWorldAtlas.BuiltIn.AroundSpawn(), OldWorldAtlas.BuiltIn.UnitsAtScaleOne * Registry.WorldRadius / OldWorldProvinceRegistry.BaseRadius);
 
+    /// <summary>Додаткова Порча в точці карти: її приносять живі події. Задає стратегічна симуляція.</summary>
+    public System.Func<double, double, double>? EventCorruption { get; set; }
+
     public bool IsReady => center is not null;
 
     private MapCenter Center => center ?? throw new InvalidOperationException("The Old World map is not ready before the RunGame phase.");
@@ -87,7 +90,7 @@ public sealed class OldWorldMapSystem
         ProvinceDefinition province = GetProvinceAt(pos);
         if (World is null || province.Id == ProvinceId.UnderEmpire) return province.BaseCorruptionRate;
         (double x, double z) = ToMapCoordinates(pos);
-        return World.RealmAt(x, z)?.Climate.At(x, z).CorruptionRate ?? 0;
+        return (World.RealmAt(x, z)?.Climate.At(x, z).CorruptionRate ?? 0) + (float)(EventCorruption?.Invoke(x, z) ?? 0);
     }
 
     public LandmarkBearing FindNearestLandmark(EntityPos pos)

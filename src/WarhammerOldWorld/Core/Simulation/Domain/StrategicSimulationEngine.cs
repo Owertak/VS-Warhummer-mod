@@ -16,6 +16,9 @@ public sealed class StrategicSimulationEngine
     /// <summary>Довший стрибок часу (сон, команда /time) рахуємо частинами, щоб загони не пролетіли один повз одного.</summary>
     private const double StepHours = 1, MaxCatchUpHours = 24 * 14;
 
+    /// <summary>Про однакові прибуття Хроніка пише не частіше.</summary>
+    private const double RepeatHours = 24;
+
     private const double EventEveryHours = 30, MeetingDistance = 260, WildsNear = 1800, WildsFar = 5200;
 
     /// <summary>Скільки каравани можуть доганяти свою чисельність за один крок.</summary>
@@ -50,6 +53,13 @@ public sealed class StrategicSimulationEngine
     public WorldEventDefinition DefinitionOf(WorldEvent worldEvent) => definitions[worldEvent.Type];
 
     public TravellerProfile ProfileOf(Traveller traveller) => profiles[traveller.Kind];
+
+    /// <summary>Тип події з команди: регістр, дефіси й підкреслення не важать.</summary>
+    public static WorldEventType? FindType(string word)
+    {
+        string plain = word.Replace("_", "").Replace("-", "");
+        return Events.FirstOrDefault(e => string.Equals(e.Type.ToString(), plain, StringComparison.OrdinalIgnoreCase))?.Type;
+    }
 
     /// <summary>Рухає світ до цієї години календаря.</summary>
     public void AdvanceTo(double hours)
@@ -129,6 +139,10 @@ public sealed class StrategicSimulationEngine
         return entry;
     }
 
+    /// <summary>Новини для дошки: свіже важить стільки ж, скільки близьке. Сто блоків шляху старять звістку на годину.</summary>
+    public IReadOnlyList<ChronicleEntry> NewsNear(double x, double z, int count)
+        => [.. State.Chronicle.OrderBy(c => State.LastHours - c.Hours + Distance(c.X, c.Z, x, z) / 100).ThenByDescending(c => c.Sequence).Take(count)];
+
     /// <summary>Запам'ятовує свіже поле битви. Його покаже карта, а згодом там може стати пам'ятник.</summary>
     public Battlefield AddBattlefield(double x, double z, int strength)
     {
@@ -185,8 +199,8 @@ public sealed class StrategicSimulationEngine
             TravellerKind.Raiders => "wholdworld:chronicle-raid-reached",
             _ => null
         };
-        // Звичайні каравани приходять щогодини, у Хроніці вони лише заважали б.
-        if (key is not null) Write(key, profiles[traveller.Kind].Icon, goal.X, goal.Z, goal.NameKey, origin.NameKey);
+        // Звичайні каравани приходять щогодини, а десяток однакових наїздів за добу витіснив би з Хроніки важливе.
+        if (key is not null && !State.Chronicle.Any(c => c.Key == key && State.LastHours - c.Hours < RepeatHours)) Write(key, profiles[traveller.Kind].Icon, goal.X, goal.Z, goal.NameKey, origin.NameKey);
     }
 
     private void Meetings(Random random)

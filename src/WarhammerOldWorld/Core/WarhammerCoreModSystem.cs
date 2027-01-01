@@ -11,6 +11,10 @@ using WarhammerOldWorld.Core.Items;
 using WarhammerOldWorld.Core.Network;
 using WarhammerOldWorld.Core.OldWorldMap.Systems;
 using WarhammerOldWorld.Core.Settlements.Systems;
+using WarhammerOldWorld.Core.Simulation.Blocks;
+using WarhammerOldWorld.Core.Simulation.Client;
+using WarhammerOldWorld.Core.Simulation.Network;
+using WarhammerOldWorld.Core.Simulation.Systems;
 using WarhammerOldWorld.Core.Systems;
 
 namespace WarhammerOldWorld.Core;
@@ -33,6 +37,12 @@ public sealed class WarhammerCoreModSystem : ModSystem
     /// <summary>Репутація. Лише на сервері.</summary>
     public ReputationSystem? Reputation { get; private set; }
 
+    /// <summary>Стратегічний шар: каравани, події, Хроніка. Лише на сервері.</summary>
+    public StrategicSystem? Strategy { get; private set; }
+
+    /// <summary>Карта на K. Лише на клієнті.</summary>
+    public StrategicMapClient? StrategicMap { get; private set; }
+
     /// <summary>Налаштування сервера. Лише на сервері.</summary>
     public WarhammerCoreConfig Config { get; private set; } = new();
 
@@ -52,6 +62,13 @@ public sealed class WarhammerCoreModSystem : ModSystem
         api.RegisterBlockClass(nameof(BlockPortcullis), typeof(BlockPortcullis));
         api.RegisterBlockEntityClass(nameof(BEPortcullis), typeof(BEPortcullis));
         api.RegisterBlockEntityClass(nameof(BEAnimatedDecor), typeof(BEAnimatedDecor));
+        api.RegisterBlockClass(nameof(BlockPamphletBoard), typeof(BlockPamphletBoard));
+        api.Network.RegisterChannel(StrategicChannel.Name)
+            .RegisterMessageType<MapRequestPacket>()
+            .RegisterMessageType<WaypointPacket>()
+            .RegisterMessageType<MapAtlasPacket>()
+            .RegisterMessageType<MapStatePacket>()
+            .RegisterMessageType<PamphletPacket>();
         api.Network.RegisterChannel(WarhammerChannel.Name)
             .RegisterMessageType<CorruptionTierPacket>()
             .RegisterMessageType<ReputationPacket>();
@@ -67,14 +84,21 @@ public sealed class WarhammerCoreModSystem : ModSystem
         _ = new ServerSync(api, Corruption, Reputation);
 
         OldWorldWorldgen.Start(api, Map);
+        Strategy = new StrategicSystem(api, Map);
         SelfTests.AddRange(new AtlasSelfTest(api, Map).Checks);
+        SelfTests.AddRange(new StrategicSelfTest(api, Map, Strategy).Checks);
 
         var selfTest = new SelfTest(api, Mod.Logger, Map, Factions, Config, SelfTests);
         new AtlasCommands(api, Map, new SettlementSpawner(api, Map)).Register();
+        new StrategicCommands(Map, Strategy).Register(api);
         new WarhammerCommands(Map, Corruption, Reputation, Factions, selfTest).Register(api);
     }
 
-    public override void StartClientSide(ICoreClientAPI api) => Client = new ClientSync(api, Factions);
+    public override void StartClientSide(ICoreClientAPI api)
+    {
+        Client = new ClientSync(api, Factions);
+        StrategicMap = new StrategicMapClient(api);
+    }
 
     private WarhammerCoreConfig LoadConfig(ICoreServerAPI api)
     {

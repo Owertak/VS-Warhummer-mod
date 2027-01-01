@@ -7,6 +7,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
+  <!-- Карту на K малює той самий художник, що й у грі, тому потрібна бібліотека Cairo з папки гри. -->
+  <ItemGroup>
+    <Reference Include="cairo-sharp" HintPath="$(VINTAGE_STORY)/Lib/cairo-sharp.dll" />
+    <Compile Include="..\..\src\WarhammerOldWorld\Core\Simulation\Client\MapPainter.cs" LinkBase="Client" />
+  </ItemGroup>
   <ItemGroup>
     <Compile Include="..\..\src\WarhammerOldWorld\**\Domain\**\*.cs" LinkBase="Domain" />
     <EmbeddedResource Include="..\..\src\WarhammerOldWorld\assets\wholdworld\worldgen\oldworld\atlas.json" LogicalName="oldworld/atlas.json" />

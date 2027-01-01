@@ -1,5 +1,6 @@
 {
  "code": "pamphlet_board",
+ "class": "BlockPamphletBoard",
  "variantgroups": [
   {
    "code": "side",

@@ -9,6 +9,8 @@
 
   <ItemGroup>
     <Reference Include="protobuf-net" HintPath="$(VintageStoryPath)/Lib/protobuf-net.dll" Private="false" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(VintageStoryPath)/Lib/Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="cairo-sharp" HintPath="$(VintageStoryPath)/Lib/cairo-sharp.dll" Private="false" />
     <Reference Include="VSSurvivalMod" HintPath="$(VintageStoryPath)/Mods/VSSurvivalMod.dll" Private="false" />
     <Reference Include="VSEssentials" HintPath="$(VintageStoryPath)/Mods/VSEssentials.dll" Private="false" />
   </ItemGroup>

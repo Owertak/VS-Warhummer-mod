@@ -1,3 +1,5 @@
+using WarhammerOldWorld.Core.Wilderness.Domain;
+
 namespace WarhammerOldWorld.Core.Simulation.Domain;
 
 public enum MarkerKind
@@ -81,6 +83,21 @@ public sealed class SpecialSiteMarkers(IReadOnlyList<(string Id, string NameKey,
             double angle = hash % 360 * Math.PI / 180, distance = RumourError * (0.4 + (hash >> 10) % 60 / 100.0);
             yield return new MapMarker("s-" + id, MarkerKind.Rumour, Math.Round(x + Math.Sin(angle) * distance), Math.Round(z + Math.Cos(angle) * distance), "unknown", "wholdworld:marker-rumour", "", RumourError);
         }
+    }
+}
+
+/// <summary>Нори, кургани й печери, на які гравець уже натрапив сам.</summary>
+public sealed class WildPlaceMarkers(WildernessAndCorridorPopulator wilderness, Func<string, PlayerMapKnowledge> knowledge) : IMapMarkerProvider
+{
+    /// <summary>Пошук місця за кодом рахує його заново, а карту питають щосекунди.</summary>
+    private readonly Dictionary<string, MapMarker?> known = [];
+
+    public IEnumerable<MapMarker> Markers(string viewer) => knowledge(viewer).Discovered.ToArray().Select(MarkerOf).OfType<MapMarker>();
+
+    private MapMarker? MarkerOf(string id)
+    {
+        if (known.TryGetValue(id, out MapMarker? marker)) return marker;
+        return known[id] = wilderness.Find(id) is { } spot ? new MapMarker("v-" + spot.Id, MarkerKind.WildPlace, spot.X, spot.Z, StrategicAtlas.IconOf(spot), spot.Name) : null;
     }
 }
 
