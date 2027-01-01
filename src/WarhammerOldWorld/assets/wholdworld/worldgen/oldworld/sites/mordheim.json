@@ -1,0 +1,1084 @@
+{
+ "id": "mordheim",
+ "layoutType": "CometCrater",
+ "radius": 160,
+ "skirt": 70,
+ "ground": [
+  {
+   "shape": "Ring",
+   "mode": "Raise",
+   "height": 7,
+   "at": [
+    10,
+    -12
+   ],
+   "radius": 46,
+   "width": 10,
+   "slope": 10,
+   "rough": 6
+  },
+  {
+   "shape": "Disc",
+   "mode": "Lower",
+   "height": -15,
+   "at": [
+    10,
+    -12
+   ],
+   "radius": 30,
+   "slope": 14,
+   "rough": 4
+  },
+  {
+   "shape": "Line",
+   "mode": "Lower",
+   "height": -4,
+   "points": [
+    [
+     -184,
+     40
+    ],
+    [
+     -90,
+     62
+    ],
+    [
+     0,
+     84
+    ],
+    [
+     90,
+     70
+    ],
+    [
+     184,
+     52
+    ]
+   ],
+   "width": 13,
+   "slope": 5
+  }
+ ],
+ "walls": [
+  {
+   "points": [
+    [
+     144,
+     0
+    ],
+    [
+     118,
+     57
+    ],
+    [
+     90,
+     113
+    ],
+    [
+     30,
+     130
+    ],
+    [
+     -31,
+     136
+    ],
+    [
+     -87,
+     109
+    ],
+    [
+     -121,
+     58
+    ],
+    [
+     -144,
+     0
+    ],
+    [
+     -118,
+     -57
+    ],
+    [
+     -90,
+     -113
+    ],
+    [
+     -30,
+     -130
+    ],
+    [
+     31,
+     -136
+    ],
+    [
+     87,
+     -109
+    ],
+    [
+     121,
+     -58
+    ]
+   ],
+   "height": 13,
+   "thick": 3,
+   "every": 40,
+   "towerRadius": 4,
+   "towerRise": 6,
+   "ruin": 0.5
+  }
+ ],
+ "gates": [
+  {
+   "at": [
+    -40,
+    132
+   ],
+   "side": "South",
+   "nameKey": "wholdworld:gate-south",
+   "road": [
+    -44,
+    182
+   ],
+   "width": 4,
+   "style": "gatehouse"
+  },
+  {
+   "at": [
+    136,
+    10
+   ],
+   "side": "East",
+   "nameKey": "wholdworld:gate-east",
+   "road": [
+    184,
+    14
+   ],
+   "width": 4,
+   "style": "gatehouse"
+  },
+  {
+   "at": [
+    -136,
+    -8
+   ],
+   "side": "West",
+   "nameKey": "wholdworld:gate-west",
+   "road": [
+    -184,
+    -10
+   ],
+   "width": 4,
+   "style": "gatehouse"
+  }
+ ],
+ "streets": [
+  {
+   "points": [
+    [
+     -44,
+     182
+    ],
+    [
+     -40,
+     132
+    ],
+    [
+     -36,
+     80
+    ],
+    [
+     -44,
+     40
+    ],
+    [
+     -50,
+     -10
+    ],
+    [
+     -30,
+     -70
+    ],
+    [
+     10,
+     -112
+    ]
+   ],
+   "width": 6,
+   "block": "paving"
+  },
+  {
+   "points": [
+    [
+     184,
+     14
+    ],
+    [
+     136,
+     10
+    ],
+    [
+     84,
+     22
+    ],
+    [
+     60,
+     30
+    ],
+    [
+     20,
+     54
+    ],
+    [
+     -44,
+     40
+    ]
+   ],
+   "width": 5,
+   "block": "paving"
+  },
+  {
+   "points": [
+    [
+     -184,
+     -10
+    ],
+    [
+     -136,
+     -8
+    ],
+    [
+     -96,
+     -20
+    ],
+    [
+     -50,
+     -10
+    ]
+   ],
+   "width": 5,
+   "block": "paving"
+  },
+  {
+   "points": [
+    [
+     84,
+     22
+    ],
+    [
+     78,
+     -30
+    ],
+    [
+     60,
+     -76
+    ],
+    [
+     10,
+     -112
+    ]
+   ],
+   "width": 4,
+   "block": "lane"
+  }
+ ],
+ "districts": [
+  {
+   "id": "merchants",
+   "points": [
+    [
+     -120,
+     -60
+    ],
+    [
+     -60,
+     -30
+    ],
+    [
+     -44,
+     24
+    ],
+    [
+     -120,
+     20
+    ]
+   ],
+   "pattern": "Organic",
+   "spacing": 22,
+   "house": "ruined_house",
+   "density": 0.85,
+   "minFloors": 1,
+   "maxFloors": 3
+  },
+  {
+   "id": "temple_quarter",
+   "points": [
+    [
+     -44,
+     -40
+    ],
+    [
+     -10,
+     -118
+    ],
+    [
+     -90,
+     -96
+    ],
+    [
+     -108,
+     -60
+    ]
+   ],
+   "pattern": "Organic",
+   "spacing": 20,
+   "house": "ruined_house",
+   "density": 0.8,
+   "minFloors": 1,
+   "maxFloors": 3
+  },
+  {
+   "id": "river_quarter",
+   "points": [
+    [
+     -120,
+     34
+    ],
+    [
+     -50,
+     46
+    ],
+    [
+     -44,
+     108
+    ],
+    [
+     -90,
+     104
+    ]
+   ],
+   "pattern": "Grid",
+   "spacing": 24,
+   "house": "ruined_house",
+   "density": 0.8,
+   "minFloors": 1,
+   "maxFloors": 3
+  },
+  {
+   "id": "craftsmen",
+   "points": [
+    [
+     -20,
+     64
+    ],
+    [
+     78,
+     40
+    ],
+    [
+     94,
+     92
+    ],
+    [
+     20,
+     124
+    ],
+    [
+     -28,
+     112
+    ]
+   ],
+   "pattern": "Organic",
+   "spacing": 22,
+   "house": "ruined_house",
+   "density": 0.8,
+   "minFloors": 1,
+   "maxFloors": 3
+  },
+  {
+   "id": "rich_quarter",
+   "points": [
+    [
+     70,
+     -90
+    ],
+    [
+     120,
+     -50
+    ],
+    [
+     128,
+     0
+    ],
+    [
+     88,
+     10
+    ],
+    [
+     84,
+     -40
+    ]
+   ],
+   "pattern": "Organic",
+   "spacing": 26,
+   "house": "ruined_house",
+   "density": 0.75,
+   "minFloors": 1,
+   "maxFloors": 3
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "comet_pit",
+   "at": [
+    10,
+    -12
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "warp_crater",
+     "dir": 0
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      0,
+      -2,
+      0
+     ],
+     "r": 7,
+     "h": 11,
+     "block": "obsidian",
+     "trim": "warpstone",
+     "hollow": false
+    },
+    {
+     "kind": "Scatter",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 26,
+     "h": 30,
+     "block": "warpstone"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      2,
+      6,
+      2
+     ],
+     "block": "warp_vein",
+     "n": 9,
+     "around": 17
+    },
+    {
+     "kind": "Anchor",
+     "id": "WarpstoneMeteoriteAnchor",
+     "at": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "kind": "Anchor",
+     "id": "BossArenaAnchor",
+     "at": [
+      0,
+      1,
+      14
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-comet-pit",
+   "keep": 34
+  },
+  {
+   "id": "sigmar_rock",
+   "at": [
+    -66,
+    -72
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      -9,
+      0,
+      -18
+     ],
+     "size": [
+      19,
+      18,
+      34
+     ],
+     "block": "wall",
+     "foot": true,
+     "hollow": true,
+     "floors": 1,
+     "windows": "stained_glass",
+     "trim": "trim",
+     "door": "x"
+    },
+    {
+     "kind": "Gable",
+     "at": [
+      -9,
+      19,
+      -18
+     ],
+     "size": [
+      19,
+      34
+     ],
+     "pitch": 2,
+     "block": "roof"
+    },
+    {
+     "kind": "Tower",
+     "at": [
+      -9,
+      0,
+      18
+     ],
+     "r": 5,
+     "h": 38,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 6,
+     "windows": "loophole",
+     "crenel": true
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -14,
+      24,
+      13
+     ],
+     "size": [
+      11,
+      16,
+      11
+     ],
+     "block": "air",
+     "foot": false
+    },
+    {
+     "kind": "Tower",
+     "at": [
+      9,
+      0,
+      18
+     ],
+     "r": 5,
+     "h": 26,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 5,
+     "windows": "loophole",
+     "crenel": true
+    },
+    {
+     "kind": "Arch",
+     "at": [
+      0,
+      1,
+      15
+     ],
+     "width": 6,
+     "h": 10,
+     "thick": 3,
+     "trim": "trim",
+     "pitch": 1
+    },
+    {
+     "kind": "Prefab",
+     "at": [
+      20,
+      0,
+      8
+     ],
+     "id": "graves",
+     "dir": 0
+    },
+    {
+     "kind": "Anchor",
+     "id": "SistersOfSigmarAnchor",
+     "at": [
+      0,
+      1,
+      4
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-sigmar-rock",
+   "keep": 26
+  },
+  {
+   "id": "steinhardt_palace",
+   "at": [
+    104,
+    -36
+   ],
+   "parts": [
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 7,
+     "h": 34,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 6,
+     "windows": "loophole",
+     "crenel": true
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      18,
+      -8
+     ],
+     "size": [
+      9,
+      18,
+      17
+     ],
+     "block": "air",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -16,
+      0,
+      -8
+     ],
+     "size": [
+      14,
+      12,
+      16
+     ],
+     "block": "wall",
+     "foot": false,
+     "hollow": true,
+     "floors": 2,
+     "windows": "window",
+     "trim": "trim"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -16,
+      8,
+      -8
+     ],
+     "size": [
+      8,
+      6,
+      9
+     ],
+     "block": "air",
+     "foot": false
+    },
+    {
+     "kind": "Scatter",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 16,
+     "h": 14,
+     "block": "bones"
+    },
+    {
+     "kind": "Anchor",
+     "id": "LootAnchor",
+     "at": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-steinhardt-palace",
+   "keep": 18
+  },
+  {
+   "id": "grand_library",
+   "at": [
+    -84,
+    70
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      -10,
+      0,
+      -8
+     ],
+     "size": [
+      21,
+      14,
+      17
+     ],
+     "block": "wall",
+     "foot": true,
+     "hollow": true,
+     "floors": 2,
+     "windows": "window",
+     "trim": "trim",
+     "door": "x"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      9,
+      -8
+     ],
+     "size": [
+      14,
+      8,
+      12
+     ],
+     "block": "air",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -8,
+      1,
+      -6
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "table",
+     "foot": false,
+     "n": 6,
+     "step": [
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -9,
+      1,
+      -7
+     ],
+     "size": [
+      1,
+      4,
+      1
+     ],
+     "block": "planks",
+     "n": 7,
+     "step": [
+      0,
+      0,
+      2
+     ],
+     "foot": false
+    },
+    {
+     "kind": "Anchor",
+     "id": "GrimoireAnchor",
+     "at": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-grand-library",
+   "keep": 15
+  },
+  {
+   "id": "stone_bridge",
+   "at": [
+    60,
+    80
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      0,
+      -14
+     ],
+     "size": [
+      7,
+      3,
+      28
+     ],
+     "block": "bridge",
+     "foot": false
+    },
+    {
+     "kind": "Arch",
+     "at": [
+      0,
+      -3,
+      -14
+     ],
+     "width": 9,
+     "h": 5,
+     "thick": 28,
+     "trim": null,
+     "pitch": 1
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      3,
+      -14
+     ],
+     "size": [
+      1,
+      1,
+      10
+     ],
+     "block": "merlon",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      3,
+      3,
+      2
+     ],
+     "size": [
+      1,
+      1,
+      12
+     ],
+     "block": "merlon",
+     "foot": false
+    },
+    {
+     "kind": "Prefab",
+     "at": [
+      5,
+      1,
+      12
+     ],
+     "id": "gibbet_pole",
+     "dir": 0
+    }
+   ],
+   "nameKey": "wholdworld:place-stone-bridge",
+   "keep": 10
+  },
+  {
+   "id": "skaven_hatch",
+   "at": [
+    40,
+    90
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "skaven_hatch",
+     "dir": 0
+    }
+   ],
+   "keep": 8
+  },
+  {
+   "id": "old_gallows",
+   "at": [
+    -46,
+    10
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "gallows",
+     "dir": 0
+    }
+   ],
+   "keep": 6
+  },
+  {
+   "id": "ruined_tower",
+   "at": [
+    -118,
+    -34
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "ruined_tower",
+     "dir": 0
+    }
+   ],
+   "keep": 10
+  },
+  {
+   "id": "ruined_tower2",
+   "at": [
+    40,
+    -118
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "ruined_tower",
+     "dir": 0
+    }
+   ],
+   "keep": 10
+  },
+  {
+   "id": "mercenary_camp",
+   "at": [
+    -8,
+    150
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "mercenary_camp",
+     "dir": 0
+    }
+   ],
+   "keep": 14
+  },
+  {
+   "id": "plague_pit",
+   "at": [
+    112,
+    62
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "plague_pit",
+     "dir": 0
+    }
+   ],
+   "keep": 10
+  },
+  {
+   "id": "burnt1",
+   "at": [
+    -14,
+    72
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "burnt_house",
+     "dir": 0
+    }
+   ],
+   "keep": 5
+  },
+  {
+   "id": "dead1",
+   "at": [
+    60,
+    -44
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "dead_grove",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "id": "dead2",
+   "at": [
+    -20,
+    -60
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "dead_grove",
+     "dir": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "id": "drychas_grove",
+ "layoutType": "WrathGrove",
+ "radius": 70,
+ "skirt": 45,
+ "ground": [
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 5,
+   "at": [
+    0,
+    -6
+   ],
+   "radius": 20,
+   "slope": 12,
+   "rough": 3
+  },
+  {
+   "shape": "Disc",
+   "mode": "Lower",
+   "height": -4,
+   "at": [
+    30,
+    24
+   ],
+   "radius": 10,
+   "slope": 6,
+   "rough": 3
+  }
+ ],
+ "streets": [
+  {
+   "points": [
+    [
+     0,
+     94
+    ],
+    [
+     -8,
+     50
+    ],
+    [
+     6,
+     26
+    ],
+    [
+     0,
+     10
+    ]
+   ],
+   "width": 3,
+   "block": "lane",
+   "houses": false
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "mother_of_wrath",
+   "at": [
+    0,
+    -8
+   ],
+   "parts": [
+    {
+     "kind": "Tree",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 5,
+     "h": 34,
+     "block": "bark",
+     "trim": "leaves",
+     "scale": 14
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      1,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "spirit_lamp",
+     "n": 10,
+     "around": 12,
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      1,
+      3,
+      1
+     ],
+     "block": "orc_stake",
+     "n": 18,
+     "around": 16
+    },
+    {
+     "kind": "Scatter",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 14,
+     "h": 16,
+     "block": "bones"
+    },
+    {
+     "kind": "Anchor",
+     "id": "BossArenaAnchor",
+     "at": [
+      0,
+      1,
+      12
+     ]
+    },
+    {
+     "kind": "Anchor",
+     "id": "DrychaAnchor",
+     "at": [
+      0,
+      1,
+      8
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-mother-of-wrath",
+   "keep": 18
+  },
+  {
+   "id": "spirit0",
+   "at": [
+    45,
+    9
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "ghost_oak",
+     "dir": 0
+    }
+   ],
+   "keep": 10
+  },
+  {
+   "id": "spirit1",
+   "at": [
+    -34,
+    31
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "ghost_oak",
+     "dir": 0
+    }
+   ],
+   "keep": 10
+  },
+  {
+   "id": "spirit2",
+   "at": [
+    -45,
+    -7
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "ghost_oak",
+     "dir": 0
+    }
+   ],
+   "keep": 10
+  },
+  {
+   "id": "spirit3",
+   "at": [
+    -23,
+    -40
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "ghost_oak",
+     "dir": 0
+    }
+   ],
+   "keep": 10
+  },
+  {
+   "id": "spirit4",
+   "at": [
+    22,
+    -41
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "ghost_oak",
+     "dir": 0
+    }
+   ],
+   "keep": 10
+  },
+  {
+   "id": "burnt_camp",
+   "at": [
+    -26,
+    44
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "burnt_house",
+     "dir": 0
+    }
+   ],
+   "keep": 6
+  },
+  {
+   "id": "logger_graves",
+   "at": [
+    30,
+    46
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "graves",
+     "dir": 0
+    },
+    {
+     "kind": "Prefab",
+     "at": [
+      14,
+      0,
+      0
+     ],
+     "id": "gallows_tree",
+     "dir": 0
+    }
+   ],
+   "nameKey": "wholdworld:place-logger-graves",
+   "keep": 10
+  },
+  {
+   "id": "dead1",
+   "at": [
+    -44,
+    24
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "dead_grove",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "id": "standing_stones",
+   "at": [
+    30,
+    -52
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "standing_stones",
+     "dir": 0
+    }
+   ],
+   "keep": 9
+  }
+ ]
+}

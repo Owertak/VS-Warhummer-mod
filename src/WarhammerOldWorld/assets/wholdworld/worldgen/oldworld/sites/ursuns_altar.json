@@ -1,0 +1,246 @@
+{
+ "id": "ursuns_altar",
+ "layoutType": "BearCirque",
+ "radius": 62,
+ "skirt": 45,
+ "ground": [
+  {
+   "shape": "Beyond",
+   "mode": "Raise",
+   "height": 20,
+   "points": [
+    [
+     -62,
+     -26
+    ],
+    [
+     62,
+     -26
+    ]
+   ],
+   "slope": 14,
+   "rough": 5
+  },
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 4,
+   "at": [
+    0,
+    -14
+   ],
+   "radius": 17,
+   "slope": 5,
+   "rough": 2
+  }
+ ],
+ "streets": [
+  {
+   "points": [
+    [
+     0,
+     86
+    ],
+    [
+     0,
+     40
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "width": 4,
+   "block": "paving",
+   "houses": false
+  }
+ ],
+ "squares": [
+  {
+   "at": [
+    0,
+    18
+   ],
+   "radius": 10
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "ursun_colossus",
+   "at": [
+    0,
+    -16
+   ],
+   "parts": [
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 15,
+     "h": 0,
+     "block": "base",
+     "trim": "base"
+    },
+    {
+     "kind": "Figure",
+     "at": [
+      0,
+      1,
+      0
+     ],
+     "id": "bear",
+     "scale": 2,
+     "block": "wall",
+     "trim": "ice",
+     "dir": 0
+    },
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      18
+     ],
+     "id": "altar_ursun",
+     "dir": 0
+    },
+    {
+     "kind": "Anchor",
+     "id": "UrsunShrineAnchor",
+     "at": [
+      0,
+      1,
+      18
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-ursun-colossus",
+   "keep": 18
+  },
+  {
+   "id": "totem0",
+   "at": [
+    -30,
+    8
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "frost_cairn",
+     "dir": 0
+    }
+   ],
+   "keep": 8
+  },
+  {
+   "id": "totem1",
+   "at": [
+    30,
+    8
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "frost_cairn",
+     "dir": 0
+    }
+   ],
+   "keep": 8
+  },
+  {
+   "id": "totem2",
+   "at": [
+    -26,
+    38
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "frost_cairn",
+     "dir": 0
+    }
+   ],
+   "keep": 8
+  },
+  {
+   "id": "totem3",
+   "at": [
+    26,
+    38
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "frost_cairn",
+     "dir": 0
+    }
+   ],
+   "keep": 8
+  },
+  {
+   "id": "longhall",
+   "at": [
+    -44,
+    26
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "longhall",
+     "dir": 0
+    }
+   ],
+   "keep": 14,
+   "dir": 3
+  },
+  {
+   "id": "onion_chapel",
+   "at": [
+    44,
+    26
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "onion_chapel",
+     "dir": 0
+    }
+   ],
+   "keep": 10,
+   "dir": 1
+  }
+ ]
+}

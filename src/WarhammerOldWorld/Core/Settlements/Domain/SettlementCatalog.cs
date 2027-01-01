@@ -1,4 +1,5 @@
 using WarhammerOldWorld.Core.Domain.Data;
+using WarhammerOldWorld.Core.Wilderness.Domain;
 
 namespace WarhammerOldWorld.Core.Settlements.Domain;
 
@@ -25,6 +26,10 @@ public sealed class SettlementCatalog
         houses = Table<HouseType>("houses.json").ToDictionary(h => h.Id);
         Cities = Plans(continentFolder + "cities");
         Villages = Plans(SharedFolder + "villages");
+        SpecialPlans = Plans(continentFolder + SpecialWorldSites.PlansFolder);
+        Landscapes = GameData.ParseObject<RegionLandscapes>(read(continentFolder + RegionLandscapes.FileName));
+        Pois = GameData.ParseObject<WildernessPois>(read(continentFolder + WildernessPois.FileName));
+        SpecialSites = GameData.ParseObject<SpecialWorldSites>(read(continentFolder + SpecialWorldSites.FileName)).Sites;
 
         IReadOnlyList<T> Table<T>(string file) => GameData.Parse<T>(new MemoryStream(read(SharedFolder + file)));
 
@@ -36,6 +41,16 @@ public sealed class SettlementCatalog
 
     /// <summary>Типи сіл за кодом архетипу з атласу.</summary>
     public IReadOnlyDictionary<string, SettlementPlan> Villages { get; }
+
+    /// <summary>Креслення особливих місць за кодом файла.</summary>
+    public IReadOnlyDictionary<string, SettlementPlan> SpecialPlans { get; }
+
+    public IReadOnlyList<SpecialWorldSite> SpecialSites { get; }
+
+    /// <summary>З чого складаються села кожного краю.</summary>
+    public RegionLandscapes Landscapes { get; }
+
+    public WildernessPois Pois { get; }
 
     public IEnumerable<SettlementStyle> Styles => styles.Values.Where(s => s.Id != CommonStyle);
 

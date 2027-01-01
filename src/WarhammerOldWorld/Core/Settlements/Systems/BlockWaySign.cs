@@ -6,13 +6,15 @@ using Vintagestory.API.Server;
 using WarhammerOldWorld.Core.Domain.Map;
 using WarhammerOldWorld.Core.Settlements.Domain;
 using WarhammerOldWorld.Core.Systems;
+using WarhammerOldWorld.Core.Wilderness.Systems;
 
 namespace WarhammerOldWorld.Core.Settlements.Systems;
 
 /// <summary>Дорожній камінь і вказівник: правий клік показує найближчі поселення мовою того, хто читає.</summary>
 public sealed class BlockWaySign : Block
 {
-    private const int Lines = 3;
+    private const int Cities = 2, Stops = 2;
+    private const double StopDistance = 6000;
 
     /// <summary>Ближче цієї відстані вказівник стоїть уже в самому поселенні.</summary>
     private const double Here = 60;
@@ -38,11 +40,16 @@ public sealed class BlockWaySign : Block
     {
         if (map.World is not { } world) return Lang.GetL(language, "wholdworld:way-sign-blank");
         (double x, double z) = map.ToMapCoordinates(pos.X, pos.Z);
-        IEnumerable<string> lines = world.Sites
-            .Select(s => (Site: s, Distance: Math.Sqrt((s.X - x) * (s.X - x) + (s.Z - z) * (s.Z - z))))
-            .OrderBy(s => s.Distance).Where(s => s.Distance > Here).Take(Lines)
-            .Select(s => Lang.GetL(language, "wholdworld:way-sign-line", Lang.GetL(language, s.Site.NameKey), Math.Round(s.Distance),
-                Lang.GetL(language, LangKeys.Of(Compass.FromOffset(s.Site.X - x, s.Site.Z - z)))));
+        // Найближчі міста й найближчі зупинки окремо: інакше біля трактів міста зникли б із напису.
+        IEnumerable<(string Name, int X, int Z)> cities = world.Sites.Where(s => s.Kind is SiteKind.City or SiteKind.Village).Select(s => (s.NameKey, s.X, s.Z));
+        IEnumerable<(string Name, int X, int Z)> stops = world.Home.Settlements.Wilderness.KnownNear(x, z, StopDistance).Select(s => (s.Name, s.X, s.Z));
+        IEnumerable<string> lines = Closest(stops, Stops).Concat(Closest(cities, Cities)).OrderBy(s => s.Distance)
+            .Select(s => Lang.GetL(language, "wholdworld:way-sign-line", PlaceNames.Of(s.Name, language), Math.Round(s.Distance),
+                Lang.GetL(language, LangKeys.Of(Compass.FromOffset(s.X - x, s.Z - z)))));
         return string.Join('\n', lines);
+
+        IEnumerable<(string Name, int X, int Z, double Distance)> Closest(IEnumerable<(string Name, int X, int Z)> places, int count) => places
+            .Select(s => (s.Name, s.X, s.Z, Distance: Math.Sqrt((s.X - x) * (s.X - x) + (s.Z - z) * (s.Z - z))))
+            .Where(s => s.Distance > Here).OrderBy(s => s.Distance).Take(count);
     }
 }

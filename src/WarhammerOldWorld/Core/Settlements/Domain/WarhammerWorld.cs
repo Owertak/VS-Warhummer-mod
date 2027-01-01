@@ -94,7 +94,7 @@ public sealed class WarhammerWorld
     /// <summary>Чи стоїть у точці поселення або його передмістя.</summary>
     /// <param name="margin">Скільки блоків додати до радіуса забудови.</param>
     public SettlementSite? SettlementAt(double x, double z, double margin = 0)
-        => Sites.FirstOrDefault(s => (s.X - x) * (s.X - x) + (s.Z - z) * (s.Z - z) <= (s.Plan.Radius + margin) * (s.Plan.Radius + margin));
+        => RealmAt(x, z)?.Settlements.SiteAt(x, z, margin);
 
     /// <summary>Чи проходить крізь точку тракт або його насип.</summary>
     public bool IsRoad(double x, double z) => RealmAt(x, z)?.Settlements.Roads.DeckNear(x, z) is { Weight: > 0 };

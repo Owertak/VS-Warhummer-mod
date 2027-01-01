@@ -1,0 +1,437 @@
+{
+ "id": "ladys_lake",
+ "layoutType": "GrailLake",
+ "radius": 78,
+ "skirt": 55,
+ "ground": [
+  {
+   "shape": "Disc",
+   "mode": "Lower",
+   "height": -9,
+   "at": [
+    0,
+    -4
+   ],
+   "radius": 50,
+   "slope": 9,
+   "rough": 4
+  },
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 1,
+   "at": [
+    0,
+    -4
+   ],
+   "radius": 13,
+   "slope": 4,
+   "rough": 2
+  },
+  {
+   "shape": "Line",
+   "mode": "Raise",
+   "height": 1,
+   "points": [
+    [
+     0,
+     8
+    ],
+    [
+     0,
+     50
+    ]
+   ],
+   "width": 5,
+   "slope": 2
+  }
+ ],
+ "streets": [
+  {
+   "points": [
+    [
+     0,
+     102
+    ],
+    [
+     0,
+     62
+    ],
+    [
+     0,
+     48
+    ]
+   ],
+   "width": 4,
+   "block": "paving",
+   "houses": false
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "grail_isle",
+   "at": [
+    0,
+    -6
+   ],
+   "parts": [
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 11,
+     "h": 1,
+     "block": "marble",
+     "trim": "gold"
+    },
+    {
+     "kind": "Figure",
+     "at": [
+      0,
+      2,
+      -3
+     ],
+     "id": "lady",
+     "scale": 1,
+     "block": "marble",
+     "trim": "gold",
+     "dir": 0
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      1,
+      0
+     ],
+     "size": [
+      1,
+      8,
+      1
+     ],
+     "block": "column",
+     "n": 8,
+     "around": 10
+    },
+    {
+     "kind": "Ring",
+     "at": [
+      0,
+      10,
+      0
+     ],
+     "r": 10,
+     "width": 2,
+     "h": 1,
+     "block": "marble",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      2,
+      4
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "flame",
+     "foot": false
+    },
+    {
+     "kind": "Anchor",
+     "id": "GrailAltarAnchor",
+     "at": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "kind": "Anchor",
+     "id": "RitualAltarAnchor",
+     "at": [
+      0,
+      2,
+      5
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-grail-isle",
+   "keep": 12
+  },
+  {
+   "id": "lake_water",
+   "at": [
+    0,
+    -4
+   ],
+   "parts": [
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      -7,
+      0
+     ],
+     "r": 49,
+     "h": 4,
+     "block": "water",
+     "trim": "water",
+     "foot": false
+    }
+   ],
+   "y": 0
+  },
+  {
+   "id": "grail_chapel",
+   "at": [
+    38,
+    56
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "chapel",
+     "dir": 0
+    }
+   ],
+   "nameKey": "wholdworld:place-grail-chapel",
+   "keep": 14,
+   "dir": 3
+  },
+  {
+   "id": "tent_white",
+   "at": [
+    -30,
+    62
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "tent_white",
+     "dir": 0
+    }
+   ],
+   "keep": 5,
+   "dir": 2
+  },
+  {
+   "id": "tent_blue",
+   "at": [
+    -44,
+    54
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "tent_blue",
+     "dir": 0
+    }
+   ],
+   "keep": 5,
+   "dir": 2
+  },
+  {
+   "id": "oak0",
+   "at": [
+    -64,
+    -21
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "oak",
+     "dir": 0
+    }
+   ],
+   "keep": 5
+  },
+  {
+   "id": "oak1",
+   "at": [
+    -48,
+    -49
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "oak",
+     "dir": 0
+    }
+   ],
+   "keep": 5
+  },
+  {
+   "id": "oak2",
+   "at": [
+    -20,
+    -67
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "oak",
+     "dir": 0
+    }
+   ],
+   "keep": 5
+  },
+  {
+   "id": "oak3",
+   "at": [
+    12,
+    -69
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "oak",
+     "dir": 0
+    }
+   ],
+   "keep": 5
+  },
+  {
+   "id": "oak4",
+   "at": [
+    42,
+    -55
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "oak",
+     "dir": 0
+    }
+   ],
+   "keep": 5
+  },
+  {
+   "id": "oak5",
+   "at": [
+    61,
+    -29
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "oak",
+     "dir": 0
+    }
+   ],
+   "keep": 5
+  },
+  {
+   "id": "oak6",
+   "at": [
+    66,
+    3
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "oak",
+     "dir": 0
+    }
+   ],
+   "keep": 5
+  },
+  {
+   "id": "oak7",
+   "at": [
+    -64,
+    12
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "oak",
+     "dir": 0
+    }
+   ],
+   "keep": 5
+  },
+  {
+   "id": "standing_stones",
+   "at": [
+    -58,
+    24
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "standing_stones",
+     "dir": 0
+    }
+   ],
+   "keep": 9
+  }
+ ]
+}

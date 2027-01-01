@@ -28,9 +28,11 @@ public sealed class MapProjection
     }
 
     /// <summary>Центр міста на цілому блоці.</summary>
-    public (int X, int Z) CenterOf(AtlasCity city)
+    public (int X, int Z) CenterOf(AtlasCity city) => CenterOf(city.At);
+
+    public (int X, int Z) CenterOf(double[] at)
     {
-        (double x, double z) = ToBlocks(city.At[0], city.At[1]);
+        (double x, double z) = ToBlocks(at[0], at[1]);
         return ((int)Math.Round(x), (int)Math.Round(z));
     }
 

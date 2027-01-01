@@ -1,12 +1,33 @@
 using WarhammerOldWorld.Core.Domain.Map;
 using WarhammerOldWorld.Core.OldWorldMap.Domain;
+using WarhammerOldWorld.Core.Wilderness.Domain;
 
 namespace WarhammerOldWorld.Core.Settlements.Domain;
+
+/// <summary>Звідки взялося поселення й наскільки воно важливе для карти.</summary>
+public enum SiteKind
+{
+    City,
+
+    /// <summary>Село з атласу біля свого міста.</summary>
+    Village,
+
+    /// <summary>Особливе місце з special_world_sites.json.</summary>
+    Special,
+
+    /// <summary>Село, замок або форт, складений граматикою.</summary>
+    Wayside,
+
+    /// <summary>Заїзд, вежа варти чи капличка при тракті.</summary>
+    Post,
+    Wild
+}
 
 /// <summary>Поселення на своєму місці: план, рівень, матеріали й підготовлений ґрунт.</summary>
 /// <param name="MaterialCity">Місто, чиї текстури носить поселення. Для села це місто-господар.</param>
 public sealed record SettlementSite(
-    string Id, string NameKey, int X, int Z, int Tier, bool IsCity, string StyleId, string MaterialCity, SettlementPlan Plan, SettlementGround Ground)
+    string Id, string NameKey, int X, int Z, int Tier, bool IsCity, string StyleId, string MaterialCity, SettlementPlan Plan, SettlementGround Ground,
+    SiteKind Kind = SiteKind.City)
 {
     /// <summary>Кінець тракту біля брами, найближчої до сусіда.</summary>
     public double[] RoadPointTowards(SettlementSite other)
@@ -28,7 +49,9 @@ public sealed class SettlementEngine
     public const string ShipyardAnchor = "ShipyardAnchor";
 
     private const double PortHeight = 4, MinHeight = 3, MaxBase = 62;
+    private const int KeptWayside = 48;
     private readonly Dictionary<string, SettlementSite> byId;
+    private readonly RecentCache<string, SettlementSite> wayside = new(KeptWayside);
 
     public SettlementEngine(OldWorldTerrainEngine natural, SettlementCatalog catalog, RoadSplines? roads = null)
     {
@@ -49,21 +72,32 @@ public sealed class SettlementEngine
             (int x, int z) = natural.Projection.CenterOf(village, parent);
             (int px, int pz) = natural.Projection.CenterOf(parent);
             plan = plan.Rotate(TurnTowards(plan, px - x, pz - z));
-            sites.Add(new SettlementSite(village.Id, village.NameKey, x, z, village.Tier, false, village.StyleId, village.Parent, plan, GroundOf(natural, village.Id, x, z, plan, false)));
+            sites.Add(new SettlementSite(village.Id, village.NameKey, x, z, village.Tier, false, village.StyleId, village.Parent, plan, GroundOf(natural, village.Id, x, z, plan, false), SiteKind.Village));
+        }
+
+        foreach (SpecialWorldSite special in catalog.SpecialSites)
+        {
+            SettlementPlan plan = catalog.SpecialPlans[special.Plan].Rotate(special.Turn);
+            (int x, int z) = natural.Projection.CenterOf(special.At);
+            sites.Add(new SettlementSite(special.Id, special.NameKey, x, z, 3, false, special.StyleId, special.MaterialCity, plan, GroundOf(natural, special.Id, x, z, plan, false), SiteKind.Special));
         }
 
         Sites = sites;
         byId = sites.ToDictionary(s => s.Id);
         OldWorldTerrainEngine settled = natural.WithSettlements([.. sites.Select(s => s.Ground)]);
         Roads = RoadNetwork.Create(settled, sites, roads);
-        Terrain = settled.WithRoads(Roads);
+        Wilderness = new WildernessAndCorridorPopulator(settled, sites, Roads, catalog.Landscapes, catalog.Pois);
+        Terrain = settled.WithRoads(Roads).WithWayside(Wilderness);
         Tunnels = new WarpTunnels(Terrain, this);
         Cities = new MegaCityDistrictEngine((site, tier) => PlanOn(site, tier, (x, z) => Terrain.HeightAt(site.X + x, site.Z + z)));
     }
 
     public SettlementCatalog Catalog { get; }
 
+    /// <summary>Міста, села біля них і особливі місця. Усе, що засіяно поміж ними, знає <see cref="Wilderness"/>.</summary>
     public IReadOnlyList<SettlementSite> Sites { get; }
+
+    public WildernessAndCorridorPopulator Wilderness { get; }
 
     public RoadNetwork Roads { get; }
 
@@ -75,14 +109,23 @@ public sealed class SettlementEngine
     /// <summary>Рельєф із майданчиками поселень і трактами.</summary>
     public OldWorldTerrainEngine Terrain { get; }
 
-    public SettlementSite? Find(string id) => byId.GetValueOrDefault(id);
+    public SettlementSite? Find(string id) => byId.GetValueOrDefault(id) ?? (Wilderness.Find(id) is { } spot ? SiteOf(spot) : null);
+
+    /// <summary>Місце з глушини як звичайне поселення. Плани кількох останніх лежать у пам'яті.</summary>
+    public SettlementSite SiteOf(WaysideSpot spot) => wayside.Get(spot.Id, () => new SettlementSite(
+        spot.Id, spot.Name, spot.X, spot.Z, 3, false, spot.Region.StyleId, spot.MaterialCity, Wilderness.PlanOf(spot), spot.Ground, spot.Kind));
 
     /// <summary>Поселення, чия забудова може зачепити квадрат.</summary>
     public IEnumerable<SettlementSite> SitesNear(int x0, int z0, int size) => Sites.Where(s =>
     {
         int reach = s.Plan.Radius + 24;
         return s.X + reach >= x0 && s.X - reach < x0 + size && s.Z + reach >= z0 && s.Z - reach < z0 + size;
-    });
+    }).Concat(Wilderness.Near(x0, z0, size).Select(SiteOf));
+
+    /// <summary>Поселення в точці разом із заїздами й дикими місцями.</summary>
+    public SettlementSite? SiteAt(double x, double z, double margin = 0)
+        => Sites.FirstOrDefault(s => (s.X - x) * (s.X - x) + (s.Z - z) * (s.Z - z) <= (s.Plan.Radius + margin) * (s.Plan.Radius + margin))
+           ?? (Wilderness.SpotAt(x, z) is { } spot && (spot.X - x) * (spot.X - x) + (spot.Z - z) * (spot.Z - z) <= (spot.Radius + margin) * (spot.Radius + margin) ? SiteOf(spot) : null);
 
     /// <summary>Розкладка поселення. Кілька потоків можуть питати одночасно, рахує лише перший.</summary>
     public MegaCityPlan Plan(SettlementSite site, int? tier = null) => Cities.Plan(site, Math.Clamp(tier ?? site.Tier, 1, 3));

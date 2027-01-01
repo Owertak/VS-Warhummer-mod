@@ -2,7 +2,7 @@
   "id": "brass_keep",
   "layoutType": "ChaosBastion",
   "radius": 124,
-  "baseHeight": 24,
+  "baseHeight": 64,
   "ground": [{"shape": "Ring", "mode": "Lower", "height": -14, "at": [0, -14], "radius": 62, "width": 16, "slope": 4, "rough": 5}],
   "walls": [
     {

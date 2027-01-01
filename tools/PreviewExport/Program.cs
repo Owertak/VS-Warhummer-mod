@@ -65,6 +65,18 @@ switch (args[3])
         }
 
         break;
+    // Шукає рівне, високе, болотяне чи мілке місце поблизу точки: рядки [id, u, v, радіус, вид] у JSON.
+    case "probe":
+        foreach (JsonElement[] row in JsonSerializer.Deserialize<JsonElement[][]>(File.ReadAllText(args[4]))!)
+        {
+            SiteProbe.Find(engine, row[0].GetString()!, row[1].GetDouble(), row[2].GetDouble(), row[3].GetInt32(), row[4].GetString()!, row[5].GetString()!);
+        }
+
+        break;
+    // Скільки місць засіяно: уздовж трактів, у глушині й на пробному квадраті диких земель.
+    case "wilds":
+        SiteProbe.Count(engine);
+        break;
     case "stats":
         foreach (SettlementSite site in engine.Sites.Where(s => args.Length < 5 || args.Contains(s.Id)))
         {

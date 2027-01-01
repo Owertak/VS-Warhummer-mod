@@ -1,0 +1,522 @@
+{
+ "id": "mount_gunbad",
+ "layoutType": "MountainMine",
+ "radius": 84,
+ "skirt": 60,
+ "ground": [
+  {
+   "shape": "Beyond",
+   "mode": "Raise",
+   "height": 34,
+   "points": [
+    [
+     -84,
+     -34
+    ],
+    [
+     84,
+     -34
+    ]
+   ],
+   "slope": 12,
+   "rough": 5
+  },
+  {
+   "shape": "Disc",
+   "mode": "Lower",
+   "height": -9,
+   "at": [
+    34,
+    26
+   ],
+   "radius": 15,
+   "slope": 8,
+   "rough": 3
+  }
+ ],
+ "walls": [
+  {
+   "points": [
+    [
+     -60,
+     -20
+    ],
+    [
+     -66,
+     30
+    ],
+    [
+     -30,
+     62
+    ]
+   ],
+   "height": 10,
+   "thick": 3,
+   "every": 40,
+   "towerRadius": 4,
+   "square": true,
+   "ruin": 0.35,
+   "open": true
+  },
+  {
+   "points": [
+    [
+     30,
+     62
+    ],
+    [
+     66,
+     30
+    ],
+    [
+     60,
+     -20
+    ]
+   ],
+   "height": 10,
+   "thick": 3,
+   "every": 40,
+   "towerRadius": 4,
+   "square": true,
+   "ruin": 0.35,
+   "open": true
+  }
+ ],
+ "streets": [
+  {
+   "points": [
+    [
+     0,
+     108
+    ],
+    [
+     0,
+     60
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     -22
+    ]
+   ],
+   "width": 6,
+   "block": "paving",
+   "houses": false
+  },
+  {
+   "points": [
+    [
+     0,
+     20
+    ],
+    [
+     34,
+     8
+    ],
+    [
+     48,
+     26
+    ]
+   ],
+   "width": 3,
+   "block": "lane",
+   "houses": false
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "gunbad_gate",
+   "at": [
+    0,
+    -30
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "dwarf_gatehall",
+     "dir": 0
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -8,
+      0,
+      -30
+     ],
+     "size": [
+      17,
+      12,
+      26
+     ],
+     "block": "wall",
+     "foot": false,
+     "hollow": true,
+     "floors": 1
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      1,
+      -8
+     ],
+     "size": [
+      7,
+      8,
+      8
+     ],
+     "block": "air",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -6,
+      1,
+      -28
+     ],
+     "size": [
+      1,
+      7,
+      1
+     ],
+     "block": "pillar",
+     "foot": false,
+     "n": 5,
+     "step": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "kind": "Box",
+     "at": [
+      6,
+      1,
+      -28
+     ],
+     "size": [
+      1,
+      7,
+      1
+     ],
+     "block": "pillar",
+     "foot": false,
+     "n": 5,
+     "step": [
+      0,
+      0,
+      5
+     ]
+    },
+    {
+     "kind": "Shaft",
+     "at": [
+      0,
+      0,
+      -22
+     ],
+     "h": 60,
+     "r": 6,
+     "block": "base"
+    },
+    {
+     "kind": "Anchor",
+     "id": "GromrilVeinAnchor",
+     "at": [
+      -5,
+      2,
+      -26
+     ]
+    },
+    {
+     "kind": "Anchor",
+     "id": "BossArenaAnchor",
+     "at": [
+      0,
+      1,
+      -16
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-gunbad-gate",
+   "keep": 14
+  },
+  {
+   "id": "brightstone_mine",
+   "at": [
+    34,
+    26
+   ],
+   "parts": [
+    {
+     "kind": "Cone",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 2,
+     "h": 11,
+     "block": "glacier",
+     "trim": "ice",
+     "hollow": false
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      6,
+      0,
+      -3
+     ],
+     "r": 2,
+     "h": 7,
+     "block": "glacier",
+     "trim": "ice",
+     "hollow": false
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      -6,
+      0,
+      4
+     ],
+     "r": 2,
+     "h": 8,
+     "block": "glacier",
+     "trim": "ice",
+     "hollow": false
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      3,
+      0,
+      7
+     ],
+     "r": 2,
+     "h": 5,
+     "block": "glacier",
+     "trim": "ice",
+     "hollow": false
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      -4,
+      0,
+      -7
+     ],
+     "r": 2,
+     "h": 6,
+     "block": "glacier",
+     "trim": "ice",
+     "hollow": false
+    },
+    {
+     "kind": "Scatter",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 11,
+     "h": 14,
+     "block": "ice"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -9,
+      1,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "rail_track",
+     "foot": false,
+     "n": 6,
+     "step": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "Prefab",
+     "at": [
+      -14,
+      0,
+      -4
+     ],
+     "id": "iron_crane",
+     "dir": 0
+    },
+    {
+     "kind": "Anchor",
+     "id": "BrightstoneAnchor",
+     "at": [
+      0,
+      3,
+      0
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-brightstone-mine",
+   "keep": 17
+  },
+  {
+   "id": "dwarf_mine",
+   "at": [
+    -36,
+    14
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "dwarf_mine",
+     "dir": 0
+    }
+   ],
+   "keep": 18
+  },
+  {
+   "id": "boss_hut",
+   "at": [
+    -28,
+    46
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "boss_hut",
+     "dir": 0
+    }
+   ],
+   "keep": 12
+  },
+  {
+   "id": "squig_pen",
+   "at": [
+    24,
+    56
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "squig_pen",
+     "dir": 0
+    }
+   ],
+   "keep": 11
+  },
+  {
+   "id": "goblin1",
+   "at": [
+    50,
+    -4
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "tent_red",
+     "dir": 0
+    }
+   ],
+   "keep": 5
+  },
+  {
+   "id": "skull1",
+   "at": [
+    -12,
+    64
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "skull_pole",
+     "dir": 0
+    }
+   ],
+   "keep": 3
+  },
+  {
+   "id": "skull2",
+   "at": [
+    12,
+    64
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "skull_pole",
+     "dir": 0
+    }
+   ],
+   "keep": 3
+  },
+  {
+   "id": "scrap_heap",
+   "at": [
+    4,
+    40
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "scrap_heap",
+     "dir": 0
+    }
+   ],
+   "keep": 9
+  }
+ ]
+}

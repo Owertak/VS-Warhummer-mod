@@ -159,7 +159,7 @@ def check_key(path: Path, key: str, domains, report: Report) -> None:
 
 
 def check_data_keys(documents, domains, report: Report) -> int:
-    """Ключі локалізації в таблицях data/: поля, чия назва закінчується на Key або Keys."""
+    """Ключі локалізації в таблицях data/ і worldgen/: поля, чия назва закінчується на Key або Keys."""
     count = 0
 
     def visit(path, node, field=""):
@@ -175,7 +175,7 @@ def check_data_keys(documents, domains, report: Report) -> int:
             check_key(path, node, domains, report)
 
     for path, document in documents.items():
-        if "data" in path.parts:
+        if "data" in path.parts or "worldgen" in path.parts:
             visit(path, document)
     return count
 

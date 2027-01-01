@@ -1,0 +1,1520 @@
+{
+ "id": "galleon_reefs",
+ "layoutType": "ShipGraveyard",
+ "radius": 100,
+ "skirt": 60,
+ "baseHeight": -9,
+ "ground": [
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 11,
+   "at": [
+    0,
+    0
+   ],
+   "radius": 11,
+   "slope": 9,
+   "rough": 6
+  },
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 10,
+   "at": [
+    -44,
+    -30
+   ],
+   "radius": 8,
+   "slope": 9,
+   "rough": 6
+  },
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 10,
+   "at": [
+    40,
+    -44
+   ],
+   "radius": 8,
+   "slope": 9,
+   "rough": 6
+  },
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 10,
+   "at": [
+    52,
+    34
+   ],
+   "radius": 9,
+   "slope": 9,
+   "rough": 6
+  },
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 10,
+   "at": [
+    -50,
+    42
+   ],
+   "radius": 9,
+   "slope": 9,
+   "rough": 6
+  },
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 11,
+   "at": [
+    4,
+    70
+   ],
+   "radius": 6,
+   "slope": 9,
+   "rough": 6
+  },
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 10,
+   "at": [
+    0,
+    -78
+   ],
+   "radius": 6,
+   "slope": 9,
+   "rough": 6
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "wreckers_light",
+   "at": [
+    0,
+    0
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "lighthouse",
+     "dir": 0
+    },
+    {
+     "kind": "Prefab",
+     "at": [
+      6,
+      0,
+      8
+     ],
+     "id": "smuggler_camp",
+     "dir": 0
+    },
+    {
+     "kind": "Anchor",
+     "id": "SeaRuinAnchor",
+     "at": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-wreckers-light",
+   "keep": 14
+  },
+  {
+   "id": "galleon_0",
+   "at": [
+    -46,
+    -28
+   ],
+   "parts": [
+    {
+     "kind": "Line",
+     "at": [
+      0,
+      1,
+      -13
+     ],
+     "to": [
+      0,
+      0,
+      26
+     ],
+     "block": "planks",
+     "width": 7,
+     "arc": -2
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      2,
+      -12
+     ],
+     "size": [
+      1,
+      3,
+      24
+     ],
+     "block": "planks",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      3,
+      2,
+      -9
+     ],
+     "size": [
+      1,
+      3,
+      21
+     ],
+     "block": "planks",
+     "foot": false
+    },
+    {
+     "kind": "Ribs",
+     "at": [
+      0,
+      5,
+      -10
+     ],
+     "r": 4,
+     "h": -5,
+     "width": 1,
+     "block": "timber",
+     "n": 7,
+     "step": [
+      0,
+      0,
+      3
+     ],
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      2,
+      8
+     ],
+     "size": [
+      7,
+      7,
+      6
+     ],
+     "block": "planks",
+     "foot": false,
+     "hollow": true,
+     "windows": "window",
+     "floors": 1
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      2,
+      -3
+     ],
+     "size": [
+      1,
+      17,
+      1
+     ],
+     "block": "timber",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      -5,
+      13,
+      -3
+     ],
+     "to": [
+      10,
+      2,
+      0
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      8,
+      -3
+     ],
+     "size": [
+      3,
+      5,
+      1
+     ],
+     "block": "cloth_white",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      0,
+      4,
+      -14
+     ],
+     "to": [
+      0,
+      4,
+      -6
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -2,
+      3,
+      -2
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "crate",
+     "foot": false,
+     "n": 3,
+     "step": [
+      2,
+      0,
+      3
+     ]
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      9,
+      13
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "lamp",
+     "foot": false
+    },
+    {
+     "kind": "Scatter",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 5,
+     "h": 5,
+     "block": "barrel"
+    },
+    {
+     "kind": "Anchor",
+     "id": "LootAnchor",
+     "at": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-galleon-0",
+   "keep": 13,
+   "dir": 1,
+   "y": 8
+  },
+  {
+   "id": "galleon_1",
+   "at": [
+    42,
+    -46
+   ],
+   "parts": [
+    {
+     "kind": "Line",
+     "at": [
+      0,
+      1,
+      -13
+     ],
+     "to": [
+      0,
+      0,
+      26
+     ],
+     "block": "planks",
+     "width": 7,
+     "arc": -2
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      2,
+      -12
+     ],
+     "size": [
+      1,
+      3,
+      24
+     ],
+     "block": "planks",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      3,
+      2,
+      -9
+     ],
+     "size": [
+      1,
+      3,
+      21
+     ],
+     "block": "planks",
+     "foot": false
+    },
+    {
+     "kind": "Ribs",
+     "at": [
+      0,
+      5,
+      -10
+     ],
+     "r": 4,
+     "h": -5,
+     "width": 1,
+     "block": "timber",
+     "n": 7,
+     "step": [
+      0,
+      0,
+      3
+     ],
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      2,
+      8
+     ],
+     "size": [
+      7,
+      7,
+      6
+     ],
+     "block": "planks",
+     "foot": false,
+     "hollow": true,
+     "windows": "window",
+     "floors": 1
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      2,
+      -3
+     ],
+     "size": [
+      1,
+      17,
+      1
+     ],
+     "block": "timber",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      -5,
+      13,
+      -3
+     ],
+     "to": [
+      10,
+      2,
+      0
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      8,
+      -3
+     ],
+     "size": [
+      3,
+      5,
+      1
+     ],
+     "block": "cloth_white",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      0,
+      4,
+      -14
+     ],
+     "to": [
+      0,
+      4,
+      -6
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -2,
+      3,
+      -2
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "crate",
+     "foot": false,
+     "n": 3,
+     "step": [
+      2,
+      0,
+      3
+     ]
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      9,
+      13
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "lamp",
+     "foot": false
+    },
+    {
+     "kind": "Scatter",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 5,
+     "h": 5,
+     "block": "barrel"
+    },
+    {
+     "kind": "Anchor",
+     "id": "LootAnchor",
+     "at": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-galleon-1",
+   "keep": 13,
+   "dir": 2,
+   "y": 8
+  },
+  {
+   "id": "galleon_2",
+   "at": [
+    54,
+    36
+   ],
+   "parts": [
+    {
+     "kind": "Line",
+     "at": [
+      0,
+      1,
+      -13
+     ],
+     "to": [
+      0,
+      0,
+      26
+     ],
+     "block": "planks",
+     "width": 7,
+     "arc": -2
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      2,
+      -12
+     ],
+     "size": [
+      1,
+      3,
+      24
+     ],
+     "block": "planks",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      3,
+      2,
+      -9
+     ],
+     "size": [
+      1,
+      3,
+      21
+     ],
+     "block": "planks",
+     "foot": false
+    },
+    {
+     "kind": "Ribs",
+     "at": [
+      0,
+      5,
+      -10
+     ],
+     "r": 4,
+     "h": -5,
+     "width": 1,
+     "block": "timber",
+     "n": 7,
+     "step": [
+      0,
+      0,
+      3
+     ],
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      2,
+      8
+     ],
+     "size": [
+      7,
+      7,
+      6
+     ],
+     "block": "planks",
+     "foot": false,
+     "hollow": true,
+     "windows": "window",
+     "floors": 1
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      2,
+      -3
+     ],
+     "size": [
+      1,
+      17,
+      1
+     ],
+     "block": "timber",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      -5,
+      13,
+      -3
+     ],
+     "to": [
+      10,
+      2,
+      0
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      8,
+      -3
+     ],
+     "size": [
+      3,
+      5,
+      1
+     ],
+     "block": "cloth_white",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      0,
+      4,
+      -14
+     ],
+     "to": [
+      0,
+      4,
+      -6
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -2,
+      3,
+      -2
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "crate",
+     "foot": false,
+     "n": 3,
+     "step": [
+      2,
+      0,
+      3
+     ]
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      9,
+      13
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "lamp",
+     "foot": false
+    },
+    {
+     "kind": "Scatter",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 5,
+     "h": 5,
+     "block": "barrel"
+    },
+    {
+     "kind": "Anchor",
+     "id": "LootAnchor",
+     "at": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "keep": 13,
+   "dir": 3,
+   "y": 8
+  },
+  {
+   "id": "galleon_3",
+   "at": [
+    -52,
+    44
+   ],
+   "parts": [
+    {
+     "kind": "Line",
+     "at": [
+      0,
+      1,
+      -13
+     ],
+     "to": [
+      0,
+      0,
+      26
+     ],
+     "block": "planks",
+     "width": 7,
+     "arc": -2
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      2,
+      -12
+     ],
+     "size": [
+      1,
+      3,
+      24
+     ],
+     "block": "planks",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      3,
+      2,
+      -9
+     ],
+     "size": [
+      1,
+      3,
+      21
+     ],
+     "block": "planks",
+     "foot": false
+    },
+    {
+     "kind": "Ribs",
+     "at": [
+      0,
+      5,
+      -10
+     ],
+     "r": 4,
+     "h": -5,
+     "width": 1,
+     "block": "timber",
+     "n": 7,
+     "step": [
+      0,
+      0,
+      3
+     ],
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      2,
+      8
+     ],
+     "size": [
+      7,
+      7,
+      6
+     ],
+     "block": "planks",
+     "foot": false,
+     "hollow": true,
+     "windows": "window",
+     "floors": 1
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      2,
+      -3
+     ],
+     "size": [
+      1,
+      17,
+      1
+     ],
+     "block": "timber",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      -5,
+      13,
+      -3
+     ],
+     "to": [
+      10,
+      2,
+      0
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      8,
+      -3
+     ],
+     "size": [
+      3,
+      5,
+      1
+     ],
+     "block": "cloth_white",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      0,
+      4,
+      -14
+     ],
+     "to": [
+      0,
+      4,
+      -6
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -2,
+      3,
+      -2
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "crate",
+     "foot": false,
+     "n": 3,
+     "step": [
+      2,
+      0,
+      3
+     ]
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      9,
+      13
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "lamp",
+     "foot": false
+    },
+    {
+     "kind": "Scatter",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 5,
+     "h": 5,
+     "block": "barrel"
+    },
+    {
+     "kind": "Anchor",
+     "id": "LootAnchor",
+     "at": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-galleon-3",
+   "keep": 13,
+   "y": 8
+  },
+  {
+   "id": "galleon_4",
+   "at": [
+    2,
+    72
+   ],
+   "parts": [
+    {
+     "kind": "Line",
+     "at": [
+      0,
+      1,
+      -13
+     ],
+     "to": [
+      0,
+      0,
+      26
+     ],
+     "block": "planks",
+     "width": 7,
+     "arc": -2
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      2,
+      -12
+     ],
+     "size": [
+      1,
+      3,
+      24
+     ],
+     "block": "planks",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      3,
+      2,
+      -9
+     ],
+     "size": [
+      1,
+      3,
+      21
+     ],
+     "block": "planks",
+     "foot": false
+    },
+    {
+     "kind": "Ribs",
+     "at": [
+      0,
+      5,
+      -10
+     ],
+     "r": 4,
+     "h": -5,
+     "width": 1,
+     "block": "timber",
+     "n": 7,
+     "step": [
+      0,
+      0,
+      3
+     ],
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      2,
+      8
+     ],
+     "size": [
+      7,
+      7,
+      6
+     ],
+     "block": "planks",
+     "foot": false,
+     "hollow": true,
+     "windows": "window",
+     "floors": 1
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      2,
+      -3
+     ],
+     "size": [
+      1,
+      17,
+      1
+     ],
+     "block": "timber",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      -5,
+      13,
+      -3
+     ],
+     "to": [
+      10,
+      2,
+      0
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      8,
+      -3
+     ],
+     "size": [
+      3,
+      5,
+      1
+     ],
+     "block": "cloth_white",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      0,
+      4,
+      -14
+     ],
+     "to": [
+      0,
+      4,
+      -6
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -2,
+      3,
+      -2
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "crate",
+     "foot": false,
+     "n": 3,
+     "step": [
+      2,
+      0,
+      3
+     ]
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      9,
+      13
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "lamp",
+     "foot": false
+    },
+    {
+     "kind": "Scatter",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 5,
+     "h": 5,
+     "block": "barrel"
+    },
+    {
+     "kind": "Anchor",
+     "id": "LootAnchor",
+     "at": [
+      0,
+      3,
+      2
+     ]
+    }
+   ],
+   "keep": 13,
+   "dir": 1,
+   "y": 8
+  },
+  {
+   "id": "wrecked_ship",
+   "at": [
+    2,
+    -78
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "wrecked_ship",
+     "dir": 0
+    }
+   ],
+   "keep": 12
+  },
+  {
+   "id": "mast_0",
+   "at": [
+    -20,
+    -50
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      1,
+      9,
+      1
+     ],
+     "block": "timber",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      -3,
+      9,
+      0
+     ],
+     "to": [
+      6,
+      1,
+      1
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -2,
+      6,
+      0
+     ],
+     "size": [
+      2,
+      3,
+      1
+     ],
+     "block": "cloth_white",
+     "foot": false
+    }
+   ]
+  },
+  {
+   "id": "mast_1",
+   "at": [
+    22,
+    16
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      1,
+      12,
+      1
+     ],
+     "block": "timber",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      -3,
+      9,
+      0
+     ],
+     "to": [
+      6,
+      1,
+      1
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -2,
+      6,
+      0
+     ],
+     "size": [
+      2,
+      3,
+      1
+     ],
+     "block": "cloth_white",
+     "foot": false
+    }
+   ]
+  },
+  {
+   "id": "mast_2",
+   "at": [
+    -24,
+    18
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      1,
+      15,
+      1
+     ],
+     "block": "timber",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      -3,
+      9,
+      0
+     ],
+     "to": [
+      6,
+      1,
+      1
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -2,
+      6,
+      0
+     ],
+     "size": [
+      2,
+      3,
+      1
+     ],
+     "block": "cloth_white",
+     "foot": false
+    }
+   ]
+  },
+  {
+   "id": "mast_3",
+   "at": [
+    76,
+    -6
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      1,
+      9,
+      1
+     ],
+     "block": "timber",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      -3,
+      9,
+      0
+     ],
+     "to": [
+      6,
+      1,
+      1
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -2,
+      6,
+      0
+     ],
+     "size": [
+      2,
+      3,
+      1
+     ],
+     "block": "cloth_white",
+     "foot": false
+    }
+   ]
+  },
+  {
+   "id": "mast_4",
+   "at": [
+    -80,
+    6
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      1,
+      12,
+      1
+     ],
+     "block": "timber",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      -3,
+      9,
+      0
+     ],
+     "to": [
+      6,
+      1,
+      1
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -2,
+      6,
+      0
+     ],
+     "size": [
+      2,
+      3,
+      1
+     ],
+     "block": "cloth_white",
+     "foot": false
+    }
+   ]
+  },
+  {
+   "id": "mast_5",
+   "at": [
+    26,
+    -20
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      1,
+      15,
+      1
+     ],
+     "block": "timber",
+     "foot": false
+    },
+    {
+     "kind": "Line",
+     "at": [
+      -3,
+      9,
+      0
+     ],
+     "to": [
+      6,
+      1,
+      1
+     ],
+     "block": "timber"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -2,
+      6,
+      0
+     ],
+     "size": [
+      2,
+      3,
+      1
+     ],
+     "block": "cloth_white",
+     "foot": false
+    }
+   ]
+  }
+ ]
+}

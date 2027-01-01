@@ -1,0 +1,1033 @@
+{
+ "id": "drachenfels",
+ "layoutType": "SevenTowers",
+ "radius": 92,
+ "skirt": 70,
+ "baseHeight": 78,
+ "ground": [
+  {
+   "shape": "Disc",
+   "mode": "Lower",
+   "height": -26,
+   "at": [
+    -74,
+    -46
+   ],
+   "radius": 34,
+   "slope": 16,
+   "rough": 5
+  },
+  {
+   "shape": "Disc",
+   "mode": "Lower",
+   "height": -26,
+   "at": [
+    78,
+    -40
+   ],
+   "radius": 30,
+   "slope": 16,
+   "rough": 5
+  },
+  {
+   "shape": "Disc",
+   "mode": "Lower",
+   "height": -18,
+   "at": [
+    -60,
+    70
+   ],
+   "radius": 26,
+   "slope": 14,
+   "rough": 5
+  },
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 5,
+   "at": [
+    0,
+    -16
+   ],
+   "radius": 40,
+   "slope": 7,
+   "rough": 3
+  }
+ ],
+ "walls": [
+  {
+   "points": [
+    [
+     57,
+     -8
+    ],
+    [
+     41,
+     26
+    ],
+    [
+     11,
+     52
+    ],
+    [
+     -25,
+     36
+    ],
+    [
+     -58,
+     13
+    ],
+    [
+     -49,
+     -26
+    ],
+    [
+     -29,
+     -58
+    ],
+    [
+     10,
+     -64
+    ],
+    [
+     41,
+     -42
+    ]
+   ],
+   "height": 16,
+   "thick": 3,
+   "every": 200,
+   "towerRadius": 0
+  }
+ ],
+ "gates": [
+  {
+   "at": [
+    4,
+    50
+   ],
+   "side": "South",
+   "nameKey": "wholdworld:gate-south",
+   "road": [
+    14,
+    112
+   ],
+   "width": 4,
+   "style": "gate_gothic"
+  }
+ ],
+ "streets": [
+  {
+   "points": [
+    [
+     14,
+     112
+    ],
+    [
+     22,
+     84
+    ],
+    [
+     4,
+     64
+    ],
+    [
+     4,
+     50
+    ],
+    [
+     0,
+     26
+    ],
+    [
+     0,
+     8
+    ]
+   ],
+   "width": 5,
+   "block": "paving",
+   "houses": false
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "great_hall_drachenfels",
+   "at": [
+    0,
+    -16
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      -10,
+      0,
+      -16
+     ],
+     "size": [
+      21,
+      16,
+      30
+     ],
+     "block": "wall",
+     "foot": true,
+     "hollow": true,
+     "floors": 2,
+     "windows": "gothic",
+     "trim": "trim",
+     "door": "x"
+    },
+    {
+     "kind": "Gable",
+     "at": [
+      -10,
+      17,
+      -16
+     ],
+     "size": [
+      21,
+      30
+     ],
+     "pitch": 2,
+     "block": "roof"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -8,
+      1,
+      -12
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "table",
+     "foot": false,
+     "n": 8,
+     "step": [
+      0,
+      0,
+      3
+     ]
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      1,
+      -12
+     ],
+     "size": [
+      1,
+      1,
+      20
+     ],
+     "block": "table",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      1,
+      -14
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "gargoyle",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -6,
+      1,
+      -14
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "witchfire",
+     "foot": false,
+     "n": 2,
+     "step": [
+      12,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "Arch",
+     "at": [
+      0,
+      1,
+      12
+     ],
+     "width": 5,
+     "h": 8,
+     "thick": 3,
+     "trim": "trim",
+     "pitch": 1
+    },
+    {
+     "kind": "Anchor",
+     "id": "BossArenaAnchor",
+     "at": [
+      0,
+      1,
+      -10
+     ]
+    },
+    {
+     "kind": "Anchor",
+     "id": "DrachenfelsThroneAnchor",
+     "at": [
+      0,
+      2,
+      -14
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-great-hall-drachenfels",
+   "keep": 20
+  },
+  {
+   "id": "tower_0",
+   "at": [
+    50,
+    7
+   ],
+   "parts": [
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 5,
+     "h": 26,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 6,
+     "windows": "gothic",
+     "crenel": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -7,
+      26,
+      -7
+     ],
+     "size": [
+      15,
+      1,
+      15
+     ],
+     "block": "trim",
+     "foot": false
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      0,
+      27,
+      0
+     ],
+     "r": 7,
+     "h": 15,
+     "block": "roof",
+     "trim": "spike",
+     "hollow": true
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      23,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "gargoyle",
+     "n": 4,
+     "around": 7,
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      13,
+      6
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "witchfire",
+     "foot": false
+    }
+   ],
+   "nameKey": "wholdworld:place-tower-0",
+   "keep": 9
+  },
+  {
+   "id": "tower_1",
+   "at": [
+    20,
+    38
+   ],
+   "parts": [
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 6,
+     "h": 22,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 6,
+     "windows": "gothic",
+     "crenel": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -7,
+      22,
+      -7
+     ],
+     "size": [
+      15,
+      1,
+      15
+     ],
+     "block": "trim",
+     "foot": false
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      0,
+      23,
+      0
+     ],
+     "r": 7,
+     "h": 15,
+     "block": "roof",
+     "trim": "spike",
+     "hollow": true
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      19,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "gargoyle",
+     "n": 4,
+     "around": 7,
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      11,
+      7
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "witchfire",
+     "foot": false
+    }
+   ],
+   "keep": 9
+  },
+  {
+   "id": "tower_2",
+   "at": [
+    -26,
+    37
+   ],
+   "parts": [
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 5,
+     "h": 24,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 6,
+     "windows": "gothic",
+     "crenel": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -7,
+      24,
+      -7
+     ],
+     "size": [
+      15,
+      1,
+      15
+     ],
+     "block": "trim",
+     "foot": false
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      0,
+      25,
+      0
+     ],
+     "r": 7,
+     "h": 15,
+     "block": "roof",
+     "trim": "spike",
+     "hollow": true
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      21,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "gargoyle",
+     "n": 4,
+     "around": 7,
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      12,
+      6
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "witchfire",
+     "foot": false
+    }
+   ],
+   "keep": 9
+  },
+  {
+   "id": "tower_3",
+   "at": [
+    -53,
+    0
+   ],
+   "parts": [
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 6,
+     "h": 30,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 6,
+     "windows": "gothic",
+     "crenel": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -7,
+      30,
+      -7
+     ],
+     "size": [
+      15,
+      1,
+      15
+     ],
+     "block": "trim",
+     "foot": false
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      0,
+      31,
+      0
+     ],
+     "r": 7,
+     "h": 15,
+     "block": "roof",
+     "trim": "spike",
+     "hollow": true
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      27,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "gargoyle",
+     "n": 4,
+     "around": 7,
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      15,
+      7
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "witchfire",
+     "foot": false
+    }
+   ],
+   "nameKey": "wholdworld:place-tower-3",
+   "keep": 9
+  },
+  {
+   "id": "tower_4",
+   "at": [
+    -38,
+    -48
+   ],
+   "parts": [
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 5,
+     "h": 25,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 6,
+     "windows": "gothic",
+     "crenel": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -7,
+      25,
+      -7
+     ],
+     "size": [
+      15,
+      1,
+      15
+     ],
+     "block": "trim",
+     "foot": false
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      0,
+      26,
+      0
+     ],
+     "r": 7,
+     "h": 15,
+     "block": "roof",
+     "trim": "spike",
+     "hollow": true
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      22,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "gargoyle",
+     "n": 4,
+     "around": 7,
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      12,
+      6
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "witchfire",
+     "foot": false
+    }
+   ],
+   "keep": 9
+  },
+  {
+   "id": "tower_5",
+   "at": [
+    2,
+    -64
+   ],
+   "parts": [
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 6,
+     "h": 34,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 6,
+     "windows": "gothic",
+     "crenel": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -7,
+      34,
+      -7
+     ],
+     "size": [
+      15,
+      1,
+      15
+     ],
+     "block": "trim",
+     "foot": false
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      0,
+      35,
+      0
+     ],
+     "r": 7,
+     "h": 15,
+     "block": "roof",
+     "trim": "spike",
+     "hollow": true
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      31,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "gargoyle",
+     "n": 4,
+     "around": 7,
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      17,
+      7
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "witchfire",
+     "foot": false
+    }
+   ],
+   "nameKey": "wholdworld:place-tower-5",
+   "keep": 9
+  },
+  {
+   "id": "tower_6",
+   "at": [
+    42,
+    -42
+   ],
+   "parts": [
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 5,
+     "h": 27,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 6,
+     "windows": "gothic",
+     "crenel": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -7,
+      27,
+      -7
+     ],
+     "size": [
+      15,
+      1,
+      15
+     ],
+     "block": "trim",
+     "foot": false
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      0,
+      28,
+      0
+     ],
+     "r": 7,
+     "h": 15,
+     "block": "roof",
+     "trim": "spike",
+     "hollow": true
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      24,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "gargoyle",
+     "n": 4,
+     "around": 7,
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      13,
+      6
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "witchfire",
+     "foot": false
+    }
+   ],
+   "keep": 9
+  },
+  {
+   "id": "graves",
+   "at": [
+    -26,
+    24
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "graves",
+     "dir": 0
+    }
+   ],
+   "keep": 9
+  },
+  {
+   "id": "gibbet_pole",
+   "at": [
+    12,
+    34
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "gibbet_pole",
+     "dir": 0
+    }
+   ],
+   "keep": 3
+  },
+  {
+   "id": "dead_tree",
+   "at": [
+    24,
+    18
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "dead_tree",
+     "dir": 0
+    }
+   ],
+   "keep": 4
+  },
+  {
+   "id": "drachenfels_bridge",
+   "at": [
+    14,
+    84
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      0,
+      -10
+     ],
+     "size": [
+      7,
+      1,
+      20
+     ],
+     "block": "bridge",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -3,
+      1,
+      -10
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "witchfire",
+     "foot": false,
+     "n": 3,
+     "step": [
+      0,
+      0,
+      9
+     ]
+    },
+    {
+     "kind": "Box",
+     "at": [
+      3,
+      1,
+      -10
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "witchfire",
+     "foot": false,
+     "n": 3,
+     "step": [
+      0,
+      0,
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}

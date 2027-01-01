@@ -1,0 +1,439 @@
+{
+ "id": "hel_fenn",
+ "layoutType": "DrownedBattlefield",
+ "radius": 104,
+ "skirt": 60,
+ "ground": [
+  {
+   "shape": "Disc",
+   "mode": "Lower",
+   "height": -4,
+   "at": [
+    -40,
+    -30
+   ],
+   "radius": 20,
+   "slope": 8,
+   "rough": 6
+  },
+  {
+   "shape": "Disc",
+   "mode": "Lower",
+   "height": -4,
+   "at": [
+    46,
+    28
+   ],
+   "radius": 24,
+   "slope": 8,
+   "rough": 6
+  },
+  {
+   "shape": "Disc",
+   "mode": "Lower",
+   "height": -4,
+   "at": [
+    6,
+    -64
+   ],
+   "radius": 16,
+   "slope": 8,
+   "rough": 5
+  },
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 5,
+   "at": [
+    44,
+    -44
+   ],
+   "radius": 13,
+   "slope": 8,
+   "rough": 3
+  },
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 5,
+   "at": [
+    -52,
+    44
+   ],
+   "radius": 12,
+   "slope": 8,
+   "rough": 3
+  }
+ ],
+ "streets": [
+  {
+   "points": [
+    [
+     0,
+     128
+    ],
+    [
+     4,
+     70
+    ],
+    [
+     -6,
+     20
+    ],
+    [
+     0,
+     -20
+    ]
+   ],
+   "width": 3,
+   "block": "planks",
+   "houses": false
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "mannfred_stone",
+   "at": [
+    0,
+    -26
+   ],
+   "parts": [
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 8,
+     "h": 0,
+     "block": "lane",
+     "trim": "lane"
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -2,
+      0,
+      -2
+     ],
+     "size": [
+      5,
+      2,
+      5
+     ],
+     "block": "obsidian",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -1,
+      2,
+      -1
+     ],
+     "size": [
+      3,
+      9,
+      3
+     ],
+     "block": "obsidian",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      11,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "skulls",
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      1,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "witchfire",
+     "n": 6,
+     "around": 7,
+     "foot": false
+    },
+    {
+     "kind": "Scatter",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 13,
+     "h": 20,
+     "block": "bones"
+    },
+    {
+     "kind": "Anchor",
+     "id": "BossArenaAnchor",
+     "at": [
+      0,
+      1,
+      6
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-mannfred-stone",
+   "keep": 14
+  },
+  {
+   "id": "averland_barrow",
+   "at": [
+    44,
+    -44
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "barrow",
+     "dir": 0
+    }
+   ],
+   "nameKey": "wholdworld:place-averland-barrow",
+   "keep": 14
+  },
+  {
+   "id": "sylvania_barrow",
+   "at": [
+    -52,
+    44
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "barrow",
+     "dir": 0
+    }
+   ],
+   "nameKey": "wholdworld:place-sylvania-barrow",
+   "keep": 14
+  },
+  {
+   "id": "battle1",
+   "at": [
+    -24,
+    8
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "battlefield",
+     "dir": 0
+    }
+   ],
+   "keep": 18
+  },
+  {
+   "id": "battle2",
+   "at": [
+    30,
+    -8
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "battlefield",
+     "dir": 0
+    }
+   ],
+   "keep": 18
+  },
+  {
+   "id": "battle3",
+   "at": [
+    14,
+    58
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "battlefield",
+     "dir": 0
+    }
+   ],
+   "keep": 18
+  },
+  {
+   "id": "plague_pit",
+   "at": [
+    -70,
+    -4
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "plague_pit",
+     "dir": 0
+    }
+   ],
+   "keep": 9
+  },
+  {
+   "id": "graves1",
+   "at": [
+    70,
+    -12
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "graves",
+     "dir": 0
+    }
+   ],
+   "keep": 9
+  },
+  {
+   "id": "graves2",
+   "at": [
+    -30,
+    76
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "graves",
+     "dir": 0
+    }
+   ],
+   "keep": 9
+  },
+  {
+   "id": "dead1",
+   "at": [
+    -16,
+    -60
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "dead_grove",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "id": "dead2",
+   "at": [
+    66,
+    54
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "dead_grove",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "id": "dead3",
+   "at": [
+    -74,
+    -44
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "dead_grove",
+     "dir": 0
+    }
+   ]
+  },
+  {
+   "id": "fimir_tower",
+   "at": [
+    28,
+    -82
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "fimir_tower",
+     "dir": 0
+    }
+   ],
+   "keep": 11
+  }
+ ]
+}

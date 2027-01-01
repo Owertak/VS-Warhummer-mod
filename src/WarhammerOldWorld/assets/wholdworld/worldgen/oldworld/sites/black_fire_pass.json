@@ -1,0 +1,383 @@
+{
+ "id": "black_fire_pass",
+ "layoutType": "ColossusPass",
+ "radius": 70,
+ "skirt": 50,
+ "baseHeight": 15,
+ "ground": [
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 6,
+   "at": [
+    -34,
+    -22
+   ],
+   "radius": 15,
+   "slope": 5,
+   "rough": 1
+  },
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 6,
+   "at": [
+    34,
+    -22
+   ],
+   "radius": 15,
+   "slope": 5,
+   "rough": 1
+  }
+ ],
+ "walls": [
+  {
+   "points": [
+    [
+     -54,
+     20
+    ],
+    [
+     -60,
+     -20
+    ],
+    [
+     -40,
+     -50
+    ],
+    [
+     40,
+     -50
+    ],
+    [
+     60,
+     -20
+    ],
+    [
+     54,
+     20
+    ]
+   ],
+   "height": 13,
+   "thick": 3,
+   "every": 36,
+   "towerRadius": 4,
+   "towerRise": 6,
+   "square": true,
+   "open": true
+  }
+ ],
+ "gates": [],
+ "streets": [
+  {
+   "points": [
+    [
+     0,
+     92
+    ],
+    [
+     0,
+     40
+    ],
+    [
+     0,
+     -14
+    ]
+   ],
+   "width": 7,
+   "block": "paving",
+   "houses": false
+  }
+ ],
+ "squares": [
+  {
+   "at": [
+    0,
+    16
+   ],
+   "radius": 20
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "colossus_sigmar",
+   "at": [
+    -34,
+    -22
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      -22,
+      0,
+      -11
+     ],
+     "size": [
+      45,
+      5,
+      22
+     ],
+     "block": "base",
+     "foot": false
+    },
+    {
+     "kind": "Figure",
+     "at": [
+      0,
+      5,
+      0
+     ],
+     "id": "warrior",
+     "scale": 3,
+     "block": "wall",
+     "trim": "trim",
+     "dir": 0
+    }
+   ],
+   "nameKey": "wholdworld:place-colossus-sigmar",
+   "keep": 22
+  },
+  {
+   "id": "colossus_kurgan",
+   "at": [
+    34,
+    -22
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      -17,
+      0,
+      -11
+     ],
+     "size": [
+      35,
+      5,
+      22
+     ],
+     "block": "base",
+     "foot": false
+    },
+    {
+     "kind": "Figure",
+     "at": [
+      0,
+      5,
+      0
+     ],
+     "id": "ancestor",
+     "scale": 3,
+     "block": "wall",
+     "trim": "trim",
+     "dir": 0
+    }
+   ],
+   "nameKey": "wholdworld:place-colossus-kurgan",
+   "keep": 22
+  },
+  {
+   "id": "black_fire_toll",
+   "at": [
+    0,
+    -40
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "dwarf_gatehall",
+     "dir": 0
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -14,
+      0,
+      -7
+     ],
+     "size": [
+      3,
+      24,
+      9
+     ],
+     "block": "wall",
+     "foot": true,
+     "crenel": true
+    },
+    {
+     "kind": "Box",
+     "at": [
+      12,
+      0,
+      -7
+     ],
+     "size": [
+      3,
+      24,
+      9
+     ],
+     "block": "wall",
+     "foot": true,
+     "crenel": true
+    },
+    {
+     "kind": "Anchor",
+     "id": "TollAnchor",
+     "at": [
+      0,
+      1,
+      8
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-black-fire-toll",
+   "keep": 14
+  },
+  {
+   "id": "coach_station",
+   "at": [
+    -38,
+    30
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "coach_station",
+     "dir": 0
+    }
+   ],
+   "keep": 12,
+   "dir": 3
+  },
+  {
+   "id": "barracks",
+   "at": [
+    40,
+    32
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "barracks",
+     "dir": 0
+    }
+   ],
+   "keep": 18,
+   "dir": 1
+  },
+  {
+   "id": "contract_post",
+   "at": [
+    10,
+    30
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "contract_post",
+     "dir": 0
+    }
+   ],
+   "keep": 2
+  },
+  {
+   "id": "market",
+   "at": [
+    -16,
+    40
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "market",
+     "dir": 0
+    }
+   ],
+   "keep": 8
+  },
+  {
+   "id": "sulphur_vein",
+   "at": [
+    0,
+    2
+   ],
+   "parts": [
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "ember",
+     "n": 12,
+     "around": 14,
+     "foot": false
+    },
+    {
+     "kind": "Box",
+     "at": [
+      -6,
+      1,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "brazier",
+     "foot": false,
+     "n": 2,
+     "step": [
+      12,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "Anchor",
+     "id": "SulphurVeinAnchor",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-sulphur-vein",
+   "keep": 8
+  }
+ ]
+}

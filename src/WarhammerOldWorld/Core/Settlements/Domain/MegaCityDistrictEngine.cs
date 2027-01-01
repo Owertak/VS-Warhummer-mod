@@ -6,10 +6,10 @@ namespace WarhammerOldWorld.Core.Settlements.Domain;
 /// </summary>
 public sealed class MegaCityDistrictEngine(Func<SettlementSite, int, MegaCityPlan> design)
 {
-    /// <summary>Поруч із гравцем рідко буває більше чотирьох поселень.</summary>
-    public const int KeptPlans = 6;
+    /// <summary>Міста рідко стоять поруч, зате диких місць на один екран припадає з десяток.</summary>
+    public const int KeptPlans = 24;
 
-    public const int KeptQuarters = 64;
+    public const int KeptQuarters = 96;
 
     private readonly RecentCache<(string, int), MegaCityPlan> plans = new(KeptPlans);
     private readonly RecentCache<(string, int, int, int), BlockCanvas> quarters = new(KeptQuarters);

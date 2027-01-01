@@ -1,0 +1,531 @@
+{
+ "id": "dark_citadel",
+ "layoutType": "ShadowSpire",
+ "radius": 112,
+ "skirt": 65,
+ "ground": [
+  {
+   "shape": "Disc",
+   "mode": "Raise",
+   "height": 26,
+   "at": [
+    0,
+    -20
+   ],
+   "radius": 30,
+   "slope": 18,
+   "rough": 6
+  },
+  {
+   "shape": "Ring",
+   "mode": "Lower",
+   "height": -16,
+   "at": [
+    0,
+    -20
+   ],
+   "radius": 66,
+   "width": 16,
+   "slope": 6,
+   "rough": 6
+  }
+ ],
+ "walls": [
+  {
+   "points": [
+    [
+     49,
+     -20
+    ],
+    [
+     27,
+     13
+    ],
+    [
+     -11,
+     28
+    ],
+    [
+     -40,
+     -1
+    ],
+    [
+     -42,
+     -40
+    ],
+    [
+     -10,
+     -65
+    ],
+    [
+     27,
+     -54
+    ]
+   ],
+   "height": 14,
+   "thick": 4,
+   "every": 40,
+   "towerRadius": 5,
+   "towerRise": 12,
+   "roof": "Spikes"
+  }
+ ],
+ "gates": [
+  {
+   "at": [
+    0,
+    24
+   ],
+   "side": "South",
+   "nameKey": "wholdworld:gate-south",
+   "road": [
+    0,
+    136
+   ],
+   "width": 4,
+   "style": "gatehouse"
+  }
+ ],
+ "streets": [
+  {
+   "points": [
+    [
+     0,
+     136
+    ],
+    [
+     0,
+     70
+    ],
+    [
+     0,
+     24
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "width": 6,
+   "block": "paving",
+   "houses": false
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "shadow_spire",
+   "at": [
+    0,
+    -22
+   ],
+   "parts": [
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 12,
+     "h": 30,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 5,
+     "windows": "chaos_rune",
+     "crenel": true
+    },
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 8,
+     "h": 52,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 8,
+     "windows": "ember",
+     "crenel": true
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      0,
+      54,
+      0
+     ],
+     "r": 9,
+     "h": 18,
+     "block": "obsidian",
+     "trim": "spike",
+     "hollow": true
+    },
+    {
+     "kind": "Tower",
+     "at": [
+      -15,
+      0,
+      0
+     ],
+     "r": 3,
+     "h": 38,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 6,
+     "windows": "ember",
+     "crenel": true
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      -15,
+      39,
+      0
+     ],
+     "r": 4,
+     "h": 14,
+     "block": "obsidian",
+     "trim": "spike",
+     "hollow": true
+    },
+    {
+     "kind": "Line",
+     "at": [
+      -15,
+      30,
+      0
+     ],
+     "to": [
+      7,
+      8,
+      0
+     ],
+     "block": "obsidian",
+     "width": 2
+    },
+    {
+     "kind": "Tower",
+     "at": [
+      15,
+      0,
+      0
+     ],
+     "r": 3,
+     "h": 38,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 6,
+     "windows": "ember",
+     "crenel": true
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      15,
+      39,
+      0
+     ],
+     "r": 4,
+     "h": 14,
+     "block": "obsidian",
+     "trim": "spike",
+     "hollow": true
+    },
+    {
+     "kind": "Line",
+     "at": [
+      15,
+      30,
+      0
+     ],
+     "to": [
+      -8,
+      8,
+      0
+     ],
+     "block": "obsidian",
+     "width": 2
+    },
+    {
+     "kind": "Tower",
+     "at": [
+      0,
+      0,
+      -15
+     ],
+     "r": 3,
+     "h": 38,
+     "block": "wall",
+     "trim": "trim",
+     "hollow": true,
+     "floors": 6,
+     "windows": "ember",
+     "crenel": true
+    },
+    {
+     "kind": "Cone",
+     "at": [
+      0,
+      39,
+      -15
+     ],
+     "r": 4,
+     "h": 14,
+     "block": "obsidian",
+     "trim": "spike",
+     "hollow": true
+    },
+    {
+     "kind": "Line",
+     "at": [
+      0,
+      30,
+      -15
+     ],
+     "to": [
+      0,
+      8,
+      7
+     ],
+     "block": "obsidian",
+     "width": 2
+    },
+    {
+     "kind": "Arch",
+     "at": [
+      0,
+      1,
+      8
+     ],
+     "width": 6,
+     "h": 10,
+     "thick": 6,
+     "trim": "trim",
+     "pitch": 1
+    },
+    {
+     "kind": "Box",
+     "at": [
+      0,
+      1,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "block": "fjord_brazier",
+     "n": 8,
+     "around": 16,
+     "foot": false
+    },
+    {
+     "kind": "Anchor",
+     "id": "BossArenaAnchor",
+     "at": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "kind": "Anchor",
+     "id": "BelakorThroneAnchor",
+     "at": [
+      0,
+      1,
+      -6
+     ]
+    }
+   ],
+   "nameKey": "wholdworld:place-shadow-spire",
+   "keep": 22
+  },
+  {
+   "id": "wings_of_shadow",
+   "at": [
+    0,
+    16
+   ],
+   "parts": [
+    {
+     "kind": "Figure",
+     "at": [
+      -16,
+      0,
+      0
+     ],
+     "id": "winged",
+     "scale": 1,
+     "block": "obsidian",
+     "trim": "spike",
+     "dir": 0
+    },
+    {
+     "kind": "Figure",
+     "at": [
+      16,
+      0,
+      0
+     ],
+     "id": "winged",
+     "scale": 1,
+     "block": "obsidian",
+     "trim": "spike",
+     "dir": 0
+    }
+   ],
+   "nameKey": "wholdworld:place-wings-of-shadow",
+   "keep": 8
+  },
+  {
+   "id": "altar0",
+   "at": [
+    -64,
+    56
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "altar_blood",
+     "dir": 0
+    }
+   ],
+   "keep": 10
+  },
+  {
+   "id": "altar1",
+   "at": [
+    64,
+    56
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "altar_blood",
+     "dir": 0
+    }
+   ],
+   "keep": 10
+  },
+  {
+   "id": "camp1",
+   "at": [
+    -34,
+    74
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "longhall",
+     "dir": 0
+    }
+   ],
+   "keep": 14,
+   "dir": 3
+  },
+  {
+   "id": "camp2",
+   "at": [
+    36,
+    80
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "longhall",
+     "dir": 0
+    }
+   ],
+   "keep": 14,
+   "dir": 1
+  },
+  {
+   "id": "totem_ring",
+   "at": [
+    84,
+    10
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "totem_ring",
+     "dir": 0
+    }
+   ],
+   "keep": 9
+  },
+  {
+   "id": "whale_ribs",
+   "at": [
+    -84,
+    6
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "whale_ribs",
+     "dir": 0
+    }
+   ],
+   "keep": 13
+  },
+  {
+   "id": "herdstone",
+   "at": [
+    -20,
+    98
+   ],
+   "parts": [
+    {
+     "kind": "Prefab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "id": "herdstone",
+     "dir": 0
+    }
+   ],
+   "keep": 11
+  }
+ ]
+}
