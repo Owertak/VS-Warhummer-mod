@@ -6,13 +6,9 @@ namespace WarhammerOldWorld.Tests;
 /// <summary>Креслення кожного міста. Будувати їх довго, тому всі перевірки одного міста йдуть за один раз.</summary>
 public abstract class CityBlueprintTests
 {
-    /// <summary>Лігва ворогів: таверни там немає, тож і дошки контрактів теж.</summary>
-    private static readonly string[] EnemyLairs =
-        ["altar_of_crimson_harvest", "black_crag", "brass_keep", "hell_pit", "inevitable_city", "skavenblight", "tower_of_khrakk"];
-
-    /// <summary>Лісові ельфи не торгують імперською зброєю, а Карак-Вісім-Піків лежить у руїнах.</summary>
-    private static readonly string[] NoImperialTrade =
-        ["karak_eight_peaks", "kings_glade", "oak_of_ages", "vauls_anvil_athel", "waterfall_palace"];
+    /// <summary>Точки, на які спираються контракти, Хроніка й механіки наступних спринтів. Вони потрібні кожному місту.</summary>
+    private static readonly string[] Required =
+        ["ContractBoard", "PamphletBoard", "FoundryMultiblockAnchor", "RitualAltarAnchor", "WarehouseAnchor", "StagecoachStationAnchor", "SewerRatCatcherPostAnchor", "UnderwayEntranceAnchor"];
 
     private static SettlementEngine Engine => OldWorld.World.Home.Settlements;
 
@@ -25,13 +21,12 @@ public abstract class CityBlueprintTests
         SettlementSite site = Engine.Find(id)!;
         SettlementBlueprint blueprint = Engine.Blueprint(site);
         Assert.True(blueprint.Canvas.Count > 3000, $"{id} has only {blueprint.Canvas.Count} blocks");
-        Assert.Equal(!EnemyLairs.Contains(id), blueprint.Anchors.Any(a => a.Type == "ContractBoard"));
+        Assert.Empty(Required.Except(blueprint.Anchors.Select(a => a.Type)));
         string[] codes = [.. blueprint.Canvas.Cells().Select(c => c.Block).Distinct().Select(n => blueprint.Canvas.Palette[n])];
-        if (!NoImperialTrade.Contains(id) && !EnemyLairs.Contains(id))
-        {
-            Assert.Contains(codes, c => c.StartsWith("wholdworld:arms_stall-"));
-            Assert.Contains(codes, c => c.StartsWith("wholdworld:armourers_bench-"));
-        }
+        Assert.Contains(codes, c => c.StartsWith("wholdworld:arms_stall-"));
+        Assert.Contains(codes, c => c.StartsWith("wholdworld:armourers_bench-"));
+        Assert.Contains(codes, c => c.StartsWith("wholdworld:garrison_gun-") || c.Contains("cannon-"));
+        Assert.All(blueprint.Anchors.Where(a => a.Type == "UnderwayEntranceAnchor"), a => Assert.InRange(a.Y + 110, 15, 55));
 
         if (city.PortSide is null) return;
 
@@ -47,7 +42,7 @@ public sealed class CityBlueprintFirstPart : CityBlueprintTests
 
     [Theory]
     [MemberData(nameof(Cities))]
-    public void City_has_a_tavern_an_arms_stall_a_bench_and_its_port_floats(string id) => Check(id);
+    public void City_has_every_working_place_and_its_port_floats(string id) => Check(id);
 }
 
 public sealed class CityBlueprintSecondPart : CityBlueprintTests
@@ -56,7 +51,7 @@ public sealed class CityBlueprintSecondPart : CityBlueprintTests
 
     [Theory]
     [MemberData(nameof(Cities))]
-    public void City_has_a_tavern_an_arms_stall_a_bench_and_its_port_floats(string id) => Check(id);
+    public void City_has_every_working_place_and_its_port_floats(string id) => Check(id);
 }
 
 public sealed class CityBlueprintThirdPart : CityBlueprintTests
@@ -65,5 +60,5 @@ public sealed class CityBlueprintThirdPart : CityBlueprintTests
 
     [Theory]
     [MemberData(nameof(Cities))]
-    public void City_has_a_tavern_an_arms_stall_a_bench_and_its_port_floats(string id) => Check(id);
+    public void City_has_every_working_place_and_its_port_floats(string id) => Check(id);
 }

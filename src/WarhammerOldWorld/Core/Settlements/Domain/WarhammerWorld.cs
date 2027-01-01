@@ -17,7 +17,7 @@ public sealed record ContinentRealm(
 /// </summary>
 public sealed class WarhammerWorld
 {
-    /// <summary>Тека з усіма картами відносно worldgen/.</summary>
+    /// <summary>Тека з реєстром континентів відносно worldgen/. Теки самих карт записано в реєстрі.</summary>
     public const string ContinentsFolder = "continents/";
 
     private readonly ContinentComposer composer;
@@ -51,11 +51,11 @@ public sealed class WarhammerWorld
         double mapSize = 0;
         foreach (ContinentManifest manifest in registry.Continents.Where(c => c.IsEnabled))
         {
-            string folder = ContinentsFolder + manifest.Folder + "/";
-            OldWorldAtlas atlas = OldWorldAtlas.Parse(read(folder + manifest.Atlas));
+            string folder = manifest.Folder + "/";
+            OldWorldAtlas atlas = OldWorldAtlas.Parse(read(folder + manifest.Atlas), read(folder + OldWorldAtlas.RiversFile));
             MapProjection projection = MapProjection.For(atlas, size);
-            var natural = new OldWorldTerrainEngine(atlas, OldWorldRasters.Load(name => read(folder + name)), projection, new OldWorldHydrologyEngine(atlas, projection));
-            var settlements = new SettlementEngine(natural, new SettlementCatalog(read, list, folder));
+            var natural = new OldWorldTerrainEngine(atlas, OldWorldRasters.Load(name => read(folder + name)), projection, new VectorHydrologySpline(atlas, projection));
+            var settlements = new SettlementEngine(natural, new SettlementCatalog(read, list, folder), GameData.ParseObject<RoadSplines>(read(folder + RoadSplines.FileName)));
             if (realms.Count == 0) mapSize = projection.Size;
             var layer = new ContinentLayer(manifest, manifest.WorldBounds.Scaled(mapSize / registry.ReferenceSize), settlements.Terrain);
             realms.Add(new ContinentRealm(layer, atlas, settlements, new ChunkBlueprintStamper(settlements),

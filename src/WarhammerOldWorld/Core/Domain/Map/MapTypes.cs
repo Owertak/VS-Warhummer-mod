@@ -16,6 +16,7 @@ public enum ProvinceId
     Bretonnia,
     AthelLoren,
     SouthernRealms,
+    Albion,
 
     /// <summary>Підземний шар під усіма іншими провінціями.</summary>
     UnderEmpire
@@ -40,7 +41,6 @@ public enum LandmarkId
     BarakVarr,
     BlackCrag,
     KarakEightPeaks,
-    BrassKeep,
     InevitableCity,
     Skavenblight,
     HellPit,
@@ -55,7 +55,12 @@ public enum LandmarkId
     Miragliano,
     Magritta,
     Sartosa,
-    KarakIzor
+    KarakIzor,
+    Mousillon,
+    Eldertholl,
+    SilverPinnacle,
+    LaMaisontaal,
+    OghamStones
 }
 
 /// <summary>Зони дослідження: місця з власним іменем і небезпекою, вищою за небезпеку провінції.</summary>

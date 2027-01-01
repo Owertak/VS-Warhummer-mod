@@ -51,7 +51,7 @@ public sealed class SettlementEngineTests
         var backward = chunks.Reverse().ToDictionary(c => c, c => Stamp(fresh, c));
         Assert.All(chunks, c => Assert.Equal(forward[c], backward[c]));
 
-        static WarhammerWorld WarhammerOldWorldFresh() => WarhammerWorld.Load(OldWorld.Read, OldWorld.List, MapSize.Campaign);
+        static WarhammerWorld WarhammerOldWorldFresh() => WarhammerWorld.Load(OldWorld.Read, OldWorld.List, MapSize.GrandOldWorld);
     }
 
     [Fact]

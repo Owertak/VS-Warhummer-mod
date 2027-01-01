@@ -14,12 +14,18 @@ namespace WarhammerOldWorld.Core.Systems;
 /// </summary>
 public sealed class OldWorldMapSystem
 {
-    /// <summary>Налаштування світу: compact, campaign, grand або off.</summary>
+    /// <summary>Налаштування світу: compact, grandoldworld або off.</summary>
     public const string SizeAttribute = "wholdworldMapSize";
 
     private const string CenterKey = "wholdworld:map_center";
     private const string SizeKey = "wholdworld:map_size";
     private const string NoMap = "off";
+
+    /// <summary>Так мала карта звалась у збереженнях версій 0.2.</summary>
+    private const string OldCompactName = "campaign";
+
+    /// <summary>Брама, під якою починають нові гравці.</summary>
+    private const string SpawnCity = "altdorf";
     private const string WorldgenPath = "worldgen/";
     private const int ChunkSize = 32;
 
@@ -42,11 +48,11 @@ public sealed class OldWorldMapSystem
     public WarhammerWorld? World { get; private set; }
 
     /// <summary>Довідкова карта для команд: справжня або, якщо світ її не має, карта кампанії.</summary>
-    public WarhammerWorld Reference => World ?? (reference ??= LoadAtlas(api, MapSize.Campaign));
+    public WarhammerWorld Reference => World ?? (reference ??= LoadAtlas(api, MapSize.Compact));
 
     /// <summary>Де міста лежать у цьому світі. Без карти їхні місця задає масштаб із налаштувань сервера.</summary>
     public MapProjection Projection => World?.Home.Terrain.Projection
-                                       ?? new MapProjection(OldWorldAtlas.BuiltIn, OldWorldAtlas.BuiltIn.UnitsAtScaleOne * Registry.WorldRadius / OldWorldProvinceRegistry.BaseRadius);
+                                       ?? new MapProjection(OldWorldAtlas.BuiltIn.AroundSpawn(), OldWorldAtlas.BuiltIn.UnitsAtScaleOne * Registry.WorldRadius / OldWorldProvinceRegistry.BaseRadius);
 
     public bool IsReady => center is not null;
 
@@ -114,6 +120,7 @@ public sealed class OldWorldMapSystem
             save.StoreData(SizeKey, choice);
         }
 
+        if (choice == OldCompactName) choice = nameof(MapSize.Compact);
         if (!Enum.TryParse(choice, ignoreCase: true, out MapSize size) || !Enum.IsDefined(size)) return;
 
         World = LoadAtlas(api, size);
@@ -124,10 +131,22 @@ public sealed class OldWorldMapSystem
             // Міста вирізаються чанками карти, тому центр мусить лежати на межі чанків.
             center = new MapCenter { X = MiddleOf(api.WorldManager.MapSizeX), Z = MiddleOf(api.WorldManager.MapSizeZ) };
             save.StoreData(CenterKey, center);
+            if (save.IsNew) MoveSpawn(save);
         }
 
         api.Logger.Notification("[wholdworld] old world map size={0} blocks={1:0} settlements={2} roads={3}",
             size, World.MapBlocks, World.Sites.Count(), World.Realms.Sum(r => r.Settlements.Roads.Roads.Count));
+    }
+
+    // Посеред карти може бути глухий ліс, а гра обіцяє початок біля Альтдорфа.
+    private void MoveSpawn(ISaveGame save)
+    {
+        if (World!.Sites.FirstOrDefault(s => s.Id == SpawnCity) is not { } city) return;
+        int[] end = (city.Plan.Gates ?? []).Where(g => g.Side == CompassDirection.East).Select(g => g.Road ?? g.At).FirstOrDefault() ?? [city.Plan.Radius, 0];
+        (double x, double z) = (city.X + end[0] + 14, city.Z + end[1] + 6);
+        (double worldX, double worldZ) = ToWorldCoordinates(x, z);
+        int y = api.World.SeaLevel + (int)Math.Round(World.HeightAt(x, z)) + 1;
+        save.DefaultSpawn = new PlayerSpawnPos((int)worldX, y, (int)worldZ);
     }
 
     // Центр запам'ятовується у збереженні: якщо адміністратор перенесе спавн, провінції залишаться на місці.

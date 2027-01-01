@@ -8,9 +8,11 @@ namespace WarhammerOldWorld.Core.OldWorldMap.Domain;
 /// <summary>Розмір карти. Число в блоках лежить в atlas.json.</summary>
 public enum MapSize
 {
+    /// <summary>24 000 блоків, лише для швидких перевірок. Так само звалась Campaign до версії 0.3.</summary>
     Compact,
-    Campaign,
-    Grand
+
+    /// <summary>280 000 блоків: справжній Старий Світ, 21-25 тисяч блоків між столицями.</summary>
+    GrandOldWorld
 }
 
 /// <summary>Характер рельєфу регіону.</summary>
@@ -50,9 +52,11 @@ public sealed record AtlasProvince(
 /// <param name="At">Частки карти: із заходу на схід і з півночі на південь.</param>
 /// <param name="PortSide">З якого боку міста вода, якщо це порт.</param>
 /// <param name="Landmark">Орієнтир для /wh_where, якщо місто ним є.</param>
+/// <param name="PortOffset">Скільки блоків від центру міста до осі річки чи фарватеру.</param>
+/// <param name="SatelliteOf">Місто-господар, якщо це частина більшої столиці, як галявини Атель-Лорену.</param>
 public sealed record AtlasCity(
     string Id, string NameKey, string Province, double[] At, int Tier, string StyleId, string LayoutType, bool Flagship,
-    CompassDirection? PortSide, LandmarkId? Landmark);
+    CompassDirection? PortSide, LandmarkId? Landmark, double PortOffset = 0, string? SatelliteOf = null);
 
 /// <param name="Bearing">Напрям від міста-господаря у градусах за годинниковою стрілкою від півночі.</param>
 /// <param name="Distance">Відстань від міста в блоках. Від розміру карти не залежить.</param>
@@ -88,6 +92,9 @@ public sealed record AtlasRoad(string From, string To);
 
 /// <param name="Points">Коди міст, які з'єднує тунель.</param>
 public sealed record AtlasTunnel(string Id, IReadOnlyList<string> Points, int Y);
+
+/// <summary>Орієнтир поза містом: камінь, руїна чи печера.</summary>
+public sealed record AtlasPlace(LandmarkId Landmark, ProvinceId Province, double[] At);
 
 public sealed record AtlasZone(ExplorationZoneId Id, ProvinceId Province, double[] At, double Radius, int DangerTier);
 

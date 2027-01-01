@@ -1,0 +1,62 @@
+{
+  "id": "la_maisontaal",
+  "layoutType": "FortifiedAbbey",
+  "radius": 240,
+  "ground": [
+    {"shape": "Disc", "mode": "Raise", "height": 10, "at": [0, -14], "radius": 52, "slope": 22, "rough": 4}
+  ],
+  "walls": [
+    {"covered": true, "height": 17, "thick": 4, "every": 40, "towerRadius": 5, "towerRise": 6, "points": [[224, 0], [216, 19], [208, 37], [199, 53], [191, 70], [183, 86], [176, 102], [168, 118], [159, 134], [149, 149], [137, 163], [123, 176], [108, 187], [92, 197], [75, 205], [56, 211], [38, 214], [19, 213], [0, 213], [-18, 213], [-35, 201], [-52, 194], [-68, 188], [-85, 183], [-103, 178], [-122, 174], [-140, 167], [-158, 158], [-173, 145], [-184, 129], [-191, 110], [-194, 91], [-195, 71], [-195, 52], [-195, 34], [-198, 17], [-205, 0], [-205, -18], [-209, -37], [-209, -56], [-207, -75], [-200, -93], [-190, -110], [-178, -125], [-165, -138], [-150, -150], [-135, -161], [-120, -171], [-104, -179], [-87, -187], [-70, -193], [-53, -198], [-36, -202], [-18, -207], [0, -211], [19, -214], [38, -216], [58, -215], [76, -210], [94, -201], [109, -188], [121, -173], [132, -157], [141, -141], [151, -127], [162, -114], [175, -101], [189, -88], [203, -74], [214, -57], [221, -39], [224, -20]]},
+    {"points": [[-48, -62], [0, -74], [48, -62], [58, -10], [46, 36], [0, 48], [-46, 36], [-58, -10]], "height": 12, "thick": 4, "every": 26, "towerRadius": 4, "towerRise": 8, "covered": true}
+  ],
+  "gates": [
+    {"at": [0, 213], "side": "South", "nameKey": "wholdworld:gate-south", "style": "gatehouse", "road": [0, 239]},
+    {"at": [224, -12], "side": "East", "nameKey": "wholdworld:gate-east", "style": "gatehouse", "road": [250, -12]},
+    {"at": [-205, -12], "side": "West", "nameKey": "wholdworld:gate-west", "style": "gatehouse", "road": [-231, -12]},
+    {"at": [0, 48], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 74], "inner": true},
+    {"at": [57, -12], "side": "East", "nameKey": "wholdworld:gate-east", "road": [83, -12], "inner": true},
+    {"at": [-57, -12], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-83, -12], "inner": true}
+  ],
+  "streets": [
+    {"points": [[0, 74], [0, 48], [0, 20]], "width": 6},
+    {"points": [[83, -12], [57, -12], [30, -10], [24, 8], [0, 18]], "width": 4},
+    {"points": [[-83, -12], [-57, -12], [-30, -10], [-24, 8], [0, 18]], "width": 4},
+    {"points": [[0.0, 74.0], [0.0, 213.0], [0.0, 239.0]], "width": 6},
+    {"points": [[83.0, -12.0], [224.0, -12.0], [250.0, -12.0]], "width": 6},
+    {"points": [[-83.0, -12.0], [-205.0, -12.0], [-231.0, -12.0]], "width": 6},
+    {"points": [[142.9, 0.0], [139.9, 12.2], [135.6, 23.9], [130.7, 35.0], [125.7, 45.8], [120.8, 56.3], [115.9, 66.9], [110.5, 77.4], [104.4, 87.6], [97.2, 97.2], [89.1, 106.1], [79.9, 114.2], [70.0, 121.3], [59.4, 127.5], [48.3, 132.6], [36.6, 136.4], [24.5, 138.8], [12.2, 139.4], [0.0, 138.3], [-11.9, 135.7], [-23.3, 132.1], [-34.3, 128.0], [-45.2, 124.1], [-56.2, 120.5], [-67.5, 117.0], [-79.2, 113.2], [-90.9, 108.3], [-101.7, 101.7], [-111.1, 93.2], [-118.4, 82.9], [-123.3, 71.2], [-126.2, 58.8], [-127.6, 46.4], [-128.4, 34.4], [-129.4, 22.8], [-130.9, 11.5], [-132.9, 0.0], [-134.9, -11.8], [-136.1, -24.0], [-135.7, -36.4], [-133.5, -48.6], [-129.2, -60.2], [-124.1, -71.6], [-117.4, -82.2], [-109.9, -92.2], [-102.7, -102.7], [-93.6, -111.5], [-83.0, -118.6], [-71.3, -123.5], [-60.0, -128.7], [-47.9, -131.6], [-36.2, -135.1], [-24.4, -138.1], [-12.3, -140.7], [-0.0, -142.9], [12.6, -144.4], [25.5, -144.8], [38.5, -143.6], [51.0, -140.1], [63.3, -135.7], [73.8, -127.8], [83.8, -119.6], [91.8, -109.4], [98.1, -98.1], [103.1, -86.5], [109.5, -76.6], [116.6, -67.3], [123.8, -57.7], [131.6, -47.9], [138.0, -37.0], [142.2, -25.1], [143.8, -12.6], [142.9, 0.0]], "width": 5, "houses": true}
+  ],
+  "squares": [
+    {"at": [0, 20], "radius": 12}
+  ],
+  "districts": [
+    {"id": "lay_brothers", "points": [[-52, -56], [-26, -64], [-26, 20], [-44, 30], [-54, -8]], "pattern": "Grid", "spacing": 18, "density": 0.7, "maxFloors": 2},
+    {"id": "pilgrims", "points": [[26, -64], [46, -58], [54, -8], [42, 32], [26, 22]], "pattern": "Grid", "spacing": 18, "density": 0.7, "maxFloors": 2},
+    {"id": "village", "points": [[-90, 62], [-10, 58], [-12, 112], [-60, 112]], "pattern": "Organic", "spacing": 23, "density": 0.6, "maxFloors": 2},
+    {"id": "outer_1", "points": [[105.0, 178.0], [68.0, 198.0], [27.0, 206.0], [-15.0, 199.0], [-52.0, 184.0], [-90.0, 172.0], [-131.0, 162.0], [-44.0, 54.0], [-32.0, 61.0], [-19.0, 67.0], [-5.0, 69.0], [9.0, 69.0], [22.0, 66.0], [35.0, 60.0]], "pattern": "Organic", "spacing": 22, "angle": 72, "house": "thatched_house", "minFloors": 1, "maxFloors": 2, "density": 0.82, "ceiling": 16},
+    {"id": "outer_2", "points": [[-140.0, 158.0], [-173.0, 130.0], [-186.0, 88.0], [-186.0, 45.0], [-191.0, 7.0], [-200.0, -33.0], [-197.0, -76.0], [-65.0, -25.0], [-68.0, -11.0], [-69.0, 3.0], [-67.0, 16.0], [-63.0, 30.0], [-55.0, 42.0], [-46.0, 52.0]], "pattern": "Organic", "spacing": 22, "angle": 69, "house": "farmhouse", "minFloors": 1, "maxFloors": 2, "density": 0.82, "ceiling": 16},
+    {"id": "outer_3", "points": [[-194.0, -84.0], [-171.0, -120.0], [-139.0, -147.0], [-105.0, -169.0], [-68.0, -184.0], [-29.0, -195.0], [11.0, -204.0], [4.0, -80.0], [-12.0, -79.0], [-28.0, -75.0], [-45.0, -73.0], [-57.0, -60.0], [-61.0, -43.0], [-64.0, -28.0]], "pattern": "Radial", "spacing": 18, "angle": 44, "house": "thatched_house", "minFloors": 1, "maxFloors": 2, "density": 0.67, "ceiling": 16},
+    {"id": "outer_4", "points": [[20.0, -205.0], [63.0, -205.0], [101.0, -184.0], [126.0, -149.0], [148.0, -116.0], [177.0, -88.0], [205.0, -55.0], [67.0, -18.0], [64.0, -32.0], [61.0, -48.0], [56.0, -66.0], [40.0, -73.0], [23.0, -76.0], [8.0, -80.0]], "pattern": "Radial", "spacing": 20, "angle": 24, "house": "thatched_house", "minFloors": 1, "maxFloors": 2, "density": 0.82, "ceiling": 16},
+    {"id": "outer_5", "points": [[209.0, -47.0], [213.0, -3.0], [198.0, 37.0], [179.0, 73.0], [163.0, 109.0], [142.0, 144.0], [112.0, 173.0], [38.0, 58.0], [49.0, 49.0], [58.0, 39.0], [64.0, 26.0], [68.0, 13.0], [69.0, -1.0], [68.0, -15.0]], "pattern": "Radial", "spacing": 20, "angle": 45, "house": "farmhouse", "minFloors": 1, "maxFloors": 2, "density": 0.82, "ceiling": 16}
+  ],
+  "landmarks": [
+    {"id": "maisontaal_abbey", "at": [0, -26], "nameKey": "wholdworld:place-maisontaal-abbey", "keep": 27, "parts": [{"kind": "Box", "at": [-9, 0, -22], "size": [19, 20, 42], "block": "wall", "hollow": true, "floors": 1, "windows": "stained_glass", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [-9, 21, -22], "size": [19, 42], "pitch": 2, "block": "roof", "trim": "finial"}, {"kind": "Box", "at": [-12, 0, -20], "size": [2, 18, 2], "block": "trim", "n": 7, "step": [0, 0, 7]}, {"kind": "Box", "at": [11, 0, -20], "size": [2, 18, 2], "block": "trim", "n": 7, "step": [0, 0, 7]}, {"kind": "Tower", "at": [-9, 0, 20], "r": 4, "h": 36, "block": "wall", "trim": "trim", "hollow": true, "floors": 6, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [-9, 38, 20], "r": 5, "h": 16, "block": "roof", "trim": "lily_finial"}, {"kind": "Tower", "at": [9, 0, 20], "r": 4, "h": 36, "block": "wall", "trim": "trim", "hollow": true, "floors": 6, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [9, 38, 20], "r": 5, "h": 16, "block": "roof", "trim": "lily_finial"}, {"kind": "Tower", "at": [0, 0, -24], "r": 7, "h": 16, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [0, 18, -24], "r": 8, "h": 11, "block": "roof", "trim": "finial"}, {"kind": "Box", "at": [0, 12, 20], "size": [1, 1, 1], "block": "bell", "foot": false}, {"kind": "Figure", "at": [0, 1, -16], "id": "lady", "scale": 1, "block": "marble", "trim": "gold", "foot": false}]},
+    {"id": "arkhan_reliquary", "at": [36, -40], "nameKey": "wholdworld:place-arkhan-reliquary", "keep": 10, "parts": [{"kind": "Box", "at": [-4, 0, -4], "size": [9, 7, 9], "block": "obsidian", "hollow": true, "floors": 1, "windows": "gothic", "trim": "trim", "door": "x"}, {"kind": "Pyramid", "at": [-5, 8, -5], "size": [11, 11], "h": 10, "block": "obsidian", "trim": "gold"}]},
+    {"id": "abbey_scriptorium", "at": [-36, -40], "nameKey": "wholdworld:place-abbey-scriptorium", "keep": 10, "parts": [{"kind": "Box", "at": [-6, 0, -5], "size": [13, 10, 11], "block": "wall", "hollow": true, "floors": 2, "windows": "gothic", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [-6, 11, -5], "size": [13, 11], "pitch": 2, "block": "roof", "trim": "finial"}]},
+    {"id": "abbey_vines", "at": [60, 80], "keep": 11, "parts": [{"kind": "Prefab", "id": "vineyard"}]},
+    {"id": "abbey_graves", "at": [-76, 30], "keep": 10, "parts": [{"kind": "Prefab", "id": "graves"}]},
+    {"id": "foundry_yard", "at": [76, -187], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "foundry_t2", "foot": false}]},
+    {"id": "coach_station", "at": [-137, 115], "dir": 3, "keep": 15, "parts": [{"kind": "Prefab", "id": "coach_station", "foot": false}]},
+    {"id": "warehouse_yard", "at": [124, -55], "dir": 1, "keep": 14, "parts": [{"kind": "Prefab", "id": "warehouse_yard", "foot": false}]},
+    {"id": "civic_square", "at": [112, 70], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "civic_square", "foot": false}]},
+    {"id": "ritual_altar", "at": [-129, 9], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "altar_lady", "foot": false}]},
+    {"id": "underway_gate", "at": [12, -111], "dir": 0, "keep": 8, "parts": [{"kind": "Prefab", "id": "underway_gate", "foot": false}]},
+    {"id": "ratcatcher_post", "at": [90, -48], "dir": 1, "keep": 8, "parts": [{"kind": "Prefab", "id": "ratcatcher_post", "foot": false}]},
+    {"id": "bastion_1", "at": [91, 41], "dir": 1, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "bastion_2", "at": [35, -87], "dir": 0, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "quarter_1", "at": [56, -172], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "chapel", "foot": false}]},
+    {"id": "quarter_2", "at": [-139, -134], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "orchard", "foot": false}]},
+    {"id": "quarter_3", "at": [173, 12], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "fountain", "foot": false}]}
+  ],
+  "textures": {"wall": ["ashlar", "#cfc6b2", "#948a72"], "roof": ["slate", "#7a2f2c", "#521d1c"], "paving": ["bevel", "#a79f8a", "#7c7461"], "house": ["plaster", "#ddd3b6", "#8f7a50"], "base": ["rubble", "#a89f88", "#7a725e"], "timber": "#5a4128", "window": ["#6e5a34", "#a8c4de"], "banner": ["#7a2f6a", "#f0e0a0"], "motif": "chalice", "gold": 0.25}
+}

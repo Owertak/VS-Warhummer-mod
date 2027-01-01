@@ -3,22 +3,38 @@ using WarhammerOldWorld.Core.OldWorldMap.Domain;
 using WarhammerOldWorld.Core.Settlements.Domain;
 
 // Використання: PreviewExport <тека worldgen> <colors.json> <вихід> <команда> [коди...]
-// Команди: city <id...>  ізометрія у <вихід>/<id>.rgb;  world  рельєф і дороги;  stats  числа по всіх поселеннях.
+// Розмір карти береться зі змінної WH_MAP (Compact або GrandOldWorld, типово друга).
+// Команди: roads  прокладає тракти заново й пише oldworld/roads_splines.json;  city <id...>  ізометрія у <вихід>/<id>.rgb;  world  рельєф і дороги;  stats  числа по всіх поселеннях.
 string root = args[0], output = args[2];
 Directory.CreateDirectory(output);
 byte[] Read(string path) => File.ReadAllBytes(Path.Combine(root, path));
 IEnumerable<string> List(string folder) => Directory.GetFiles(Path.Combine(root, folder), "*.json").Order().Select(f => Path.GetRelativePath(root, f).Replace('\\', '/'));
 
-const string continent = "continents/old_world_and_norsca/";
+const string continent = "oldworld/";
 OldWorldAtlas atlas = OldWorldAtlas.BuiltIn;
-MapProjection projection = MapProjection.For(atlas, MapSize.Campaign);
-var natural = new OldWorldTerrainEngine(atlas, OldWorldRasters.Load(name => Read(continent + name)), projection, new OldWorldHydrologyEngine(atlas, projection));
+MapProjection projection = MapProjection.For(atlas, Enum.Parse<MapSize>(Environment.GetEnvironmentVariable("WH_MAP") ?? nameof(MapSize.GrandOldWorld), true));
+var natural = new OldWorldTerrainEngine(atlas, OldWorldRasters.Load(name => Read(continent + name)), projection, new VectorHydrologySpline(atlas, projection));
 var clock = System.Diagnostics.Stopwatch.StartNew();
-var engine = new SettlementEngine(natural, new SettlementCatalog(Read, List, continent));
+var engine = new SettlementEngine(natural, new SettlementCatalog(Read, List, continent),
+    args[3] == "roads" ? null : JsonSerializer.Deserialize<RoadSplines>(Read(continent + RoadSplines.FileName), new JsonSerializerOptions(JsonSerializerDefaults.Web)));
 Console.WriteLine($"engine {clock.ElapsedMilliseconds} ms, roads {engine.Roads.Roads.Count}, cut off: {string.Join(' ', engine.Roads.CutOff)}");
 
 switch (args[3])
 {
+    case "roads":
+        // Кожна дорога в окремому рядку: так видно в git, що саме змінилося.
+        RoadSplines splines = engine.Roads.ToSplines(projection.Size);
+        var compact = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+        File.WriteAllText(Path.Combine(root, continent, RoadSplines.FileName),
+            $"{{\n  \"version\": {splines.Version},\n  \"size\": {splines.Size},\n  \"roads\": [\n    {string.Join(",\n    ", splines.Roads.Select(r => JsonSerializer.Serialize(r, compact)))}\n  ]\n}}\n");
+        foreach (VectorRoadSpline road in engine.Roads.Roads.Where(r => r.IsHighway))
+        {
+            PathProfile path = road.Path;
+            double steepest = Enumerable.Range(1, path.Deck.Length - 1).Max(i => Math.Abs(path.Deck[i] - path.Deck[i - 1]));
+            Console.WriteLine($"{road.From}-{road.To} {road.Length:0} bridges={path.Bridge.Count(b => b)} slope={steepest:0.00} cut={path.Earthwork:0}");
+        }
+
+        break;
     case "city":
         Dictionary<string, int[]> colors = JsonSerializer.Deserialize<Dictionary<string, int[]>>(File.ReadAllText(args[1]))!;
         foreach (string id in args.Skip(4))
@@ -34,10 +50,37 @@ switch (args[3])
     case "codes":
         foreach (string code in engine.Sites.SelectMany(s => engine.Blueprint(s, 3).Canvas.Palette).Distinct().Order(StringComparer.Ordinal)) Console.WriteLine(code);
         break;
+    // Вигляд згори для огляду планування: <вихід>/<id>.top, по три байти на блок.
+    case "top":
+        Dictionary<string, int[]> shades = JsonSerializer.Deserialize<Dictionary<string, int[]>>(File.ReadAllText(args[1]))!;
+        Parallel.ForEach(args.Skip(4), id => IsoRenderer.Top(engine, engine.Find(id)!, shades, Path.Combine(output, id + ".top")));
+        break;
+    case "levels":
+        // Наскільки майданчик міста вищий чи нижчий за землю довкола: різниця понад 15 блоків означає яму або стіл.
+        foreach (SettlementSite site in engine.Sites)
+        {
+            double reach = site.Ground.Radius + site.Ground.Skirt + 20;
+            double around = Enumerable.Range(0, 32).Average(i => Math.Max(0, engine.Terrain.Natural(site.X + reach * Math.Cos(i * Math.PI / 16), site.Z + reach * Math.Sin(i * Math.PI / 16))));
+            Console.WriteLine($"{site.Id} base={site.Ground.BaseHeight:0} around={around:0} diff={site.Ground.BaseHeight - around:0}");
+        }
+
+        break;
     case "stats":
         foreach (SettlementSite site in engine.Sites.Where(s => args.Length < 5 || args.Contains(s.Id)))
         {
             clock.Restart();
+            MegaCityPlan layout = engine.Plan(site);
+            long planned = clock.ElapsedMilliseconds;
+            clock.Restart();
+            double slowest = 0;
+            foreach ((int qx, int qz) in layout.Quarters)
+            {
+                var one = System.Diagnostics.Stopwatch.StartNew();
+                layout.PaintQuarter(qx, qz);
+                slowest = Math.Max(slowest, one.Elapsed.TotalMilliseconds);
+            }
+
+            Console.Write($"plan={planned}ms stamps={layout.StampCount} quarters={layout.Quarters.Count} in {clock.ElapsedMilliseconds}ms slowest={slowest:0.0}ms ");
             SettlementBlueprint blueprint = engine.Blueprint(site);
             Console.WriteLine($"{site.Id} base={site.Ground.BaseHeight} blocks={blueprint.Canvas.Count} y={blueprint.Canvas.MinY}..{blueprint.Canvas.MaxY} palette={blueprint.Canvas.Palette.Count} ms={clock.ElapsedMilliseconds} {string.Join(' ', blueprint.Anchors.Select(a => a.Type).GroupBy(t => t).Select(g => $"{g.Key}x{g.Count()}"))}");
         }
@@ -65,6 +108,31 @@ switch (args[3])
 /// <summary>Ізометрія 2:1. Кожен видимий блок це ромб зверху й дві бокові грані.</summary>
 internal static class IsoRenderer
 {
+    public static void Top(SettlementEngine engine, SettlementSite site, IReadOnlyDictionary<string, int[]> colors, string path)
+    {
+        SettlementBlueprint city = engine.Blueprint(site);
+        int reach = city.Radius, side = 2 * reach + 1;
+        var image = new byte[side * side * 3];
+        int[][] palette = [.. city.Canvas.Palette.Select(code => Color(code, colors))];
+        var tops = new int[side * side];
+        for (int i = 0; i < tops.Length; i++)
+        {
+            (int x, int z) = (i % side - reach, i / side - reach);
+            int y = city.Canvas.MaxY, ground = (int)Math.Round(engine.Terrain.HeightAt(site.X + x, site.Z + z));
+            while (y > ground && city.Canvas[x, y, z] <= BlockCanvas.Air) y--;
+            ushort block = city.Canvas[x, y, z];
+            tops[i] = y;
+            int[] c = block > 1 ? palette[block] : y < 1 ? [58, 96, 124] : [112, 126, 72];
+            double light = 0.62 + Math.Clamp(y, -10, 120) / 190.0 + (i % side > 0 ? Math.Clamp(y - tops[i - 1], -4, 4) * 0.05 : 0);
+            for (int k = 0; k < 3; k++) image[i * 3 + k] = (byte)Math.Clamp(c[k] * light, 0, 255);
+        }
+
+        using var file = new BinaryWriter(File.Create(path));
+        file.Write(side);
+        file.Write(side);
+        file.Write(image);
+    }
+
     public static void Render(SettlementEngine engine, SettlementSite site, IReadOnlyDictionary<string, int[]> colors, string path, int turn = 0, int lid = int.MaxValue)
     {
         const int half = 2;

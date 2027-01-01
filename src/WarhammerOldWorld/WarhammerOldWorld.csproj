@@ -17,7 +17,8 @@
     <None Include="worldconfig.json" CopyToOutputDirectory="PreserveNewest" />
     <!-- Таблиці з data/ читають і C#, і генератори в tools/. -->
     <EmbeddedResource Include="data\*.json" LogicalName="%(Filename)%(Extension)" />
-    <EmbeddedResource Include="assets\wholdworld\worldgen\continents\old_world_and_norsca\atlas.json" LogicalName="continents/old_world_and_norsca/atlas.json" />
+    <EmbeddedResource Include="assets\wholdworld\worldgen\oldworld\atlas.json" LogicalName="oldworld/atlas.json" />
+    <EmbeddedResource Include="assets\wholdworld\worldgen\oldworld\rivers_splines.json" LogicalName="oldworld/rivers_splines.json" />
   </ItemGroup>
 
 </Project>

@@ -20,7 +20,7 @@ public sealed class OldWorldProvinceRegistry
     private readonly Func<double, double, ProvinceId?>? preciseProvince;
     private readonly double scale;
 
-    /// <param name="atlas">Атлас карти, типово вбудований.</param>
+    /// <param name="atlas">Атлас карти, типово вбудований з Альтдорфом у центрі.</param>
     /// <param name="preciseProvince">Точна межа з растру карти. Без неї землю ділять найближчі точки провінцій.</param>
     public OldWorldProvinceRegistry(double worldScale, OldWorldAtlas? atlas = null, Func<double, double, ProvinceId?>? preciseProvince = null)
     {
@@ -31,11 +31,12 @@ public sealed class OldWorldProvinceRegistry
 
         scale = worldScale;
         this.preciseProvince = preciseProvince;
-        atlas ??= OldWorldAtlas.BuiltIn;
+        atlas ??= OldWorldAtlas.BuiltIn.AroundSpawn();
         var projection = new MapProjection(atlas, atlas.UnitsAtScaleOne * scale);
         landmarks = atlas.Cities.Where(c => c.Landmark is not null)
             .Select(c => (City: c, At: projection.ToBlocks(c.At[0], c.At[1])))
             .Select(c => new LandmarkAnchor(c.City.Landmark!.Value, atlas.RegionOf(c.City).Province, c.At.X, c.At.Z))
+            .Concat(atlas.Places.Select(p => (p, At: projection.ToBlocks(p.At[0], p.At[1]))).Select(p => new LandmarkAnchor(p.p.Landmark, p.p.Province, p.At.X, p.At.Z)))
             .ToDictionary(l => l.Id);
         provinces = atlas.Regions.ToDictionary(r => r.Province, r => new ProvinceDefinition(
             r.Province, r.OwnerFactionId, r.CorruptionType, r.CorruptionRate, r.DangerTier,

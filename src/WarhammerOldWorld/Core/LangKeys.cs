@@ -56,6 +56,7 @@ public static class LangKeys
         ProvinceId.Bretonnia => "wholdworld:province-bretonnia",
         ProvinceId.AthelLoren => "wholdworld:province-athel-loren",
         ProvinceId.SouthernRealms => "wholdworld:province-southern-realms",
+        ProvinceId.Albion => "wholdworld:province-albion",
         ProvinceId.UnderEmpire => "wholdworld:province-under-empire",
         _ => throw new ArgumentOutOfRangeException(nameof(id), id, null)
     };
@@ -93,7 +94,11 @@ public static class LangKeys
         LandmarkId.Magritta => "wholdworld:landmark-magritta",
         LandmarkId.Sartosa => "wholdworld:landmark-sartosa",
         LandmarkId.KarakIzor => "wholdworld:landmark-karak-izor",
-        LandmarkId.BrassKeep => "wholdworld:landmark-brass-keep",
+        LandmarkId.Mousillon => "wholdworld:landmark-mousillon",
+        LandmarkId.OghamStones => "wholdworld:landmark-ogham-stones",
+        LandmarkId.Eldertholl => "wholdworld:landmark-eldertholl",
+        LandmarkId.SilverPinnacle => "wholdworld:landmark-silver-pinnacle",
+        LandmarkId.LaMaisontaal => "wholdworld:landmark-la-maisontaal",
         _ => throw new ArgumentOutOfRangeException(nameof(id), id, null)
     };
 

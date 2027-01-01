@@ -1,0 +1,90 @@
+{
+ "code": "mine_rail",
+ "variantgroups": [
+  {
+   "code": "axis",
+   "states": [
+    "ns",
+    "we"
+   ]
+  }
+ ],
+ "blockmaterial": "Metal",
+ "resistance": 5,
+ "sounds": {
+  "place": "game:block/anvil",
+  "break": "game:block/anvil",
+  "hit": "game:block/anvil",
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-ns"
+  ],
+  "decorative": [
+   "*-ns"
+  ],
+  "wholdworld": [
+   "*-ns"
+  ]
+ },
+ "shapeByType": {
+  "*-ns": {
+   "base": "block/settlement/mine_rail",
+   "rotateY": 0
+  },
+  "*-we": {
+   "base": "block/settlement/mine_rail",
+   "rotateY": 90
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-ns": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-we": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 90
+   }
+  ]
+ },
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.531,
+   "z": 0.5
+  },
+  "scale": 0.94
+ }
+}

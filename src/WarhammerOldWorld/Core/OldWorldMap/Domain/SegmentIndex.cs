@@ -29,6 +29,9 @@ public sealed class SegmentIndex<T>(double reach)
         }
     }
 
+    /// <summary>Чи є поблизу точки хоч один відрізок.</summary>
+    public bool HasNear(double x, double z) => cells.ContainsKey(CellOf(x, z));
+
     /// <param name="offset">Поправка до відстані, наприклад мінус половина ширини річки.</param>
     public SegmentHit<T>? Nearest(double x, double z, Func<T, double>? offset = null)
     {

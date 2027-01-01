@@ -32,7 +32,7 @@ public sealed class SettlementPlanTests
     }
 
     [Fact]
-    public void There_are_sixteen_flagships() => Assert.Equal(16, OldWorld.Atlas.Cities.Count(c => c.Flagship));
+    public void There_are_twenty_three_flagships() => Assert.Equal(23, OldWorld.Atlas.Cities.Count(c => c.Flagship));
 
     [Theory]
     [MemberData(nameof(Flagships))]

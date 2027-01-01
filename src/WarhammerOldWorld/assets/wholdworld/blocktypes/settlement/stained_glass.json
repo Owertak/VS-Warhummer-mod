@@ -1,0 +1,94 @@
+{
+ "code": "stained_glass",
+ "variantgroups": [
+  {
+   "code": "axis",
+   "states": [
+    "ns",
+    "we"
+   ]
+  }
+ ],
+ "blockmaterial": "Glass",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/glass",
+  "break": "game:block/glass",
+  "hit": "game:block/glass"
+ },
+ "lightHsv": [
+  8,
+  3,
+  7
+ ],
+ "creativeinventory": {
+  "general": [
+   "*-ns"
+  ],
+  "decorative": [
+   "*-ns"
+  ],
+  "wholdworld": [
+   "*-ns"
+  ]
+ },
+ "shapeByType": {
+  "*-ns": {
+   "base": "block/settlement/stained_glass",
+   "rotateY": 0
+  },
+  "*-we": {
+   "base": "block/settlement/stained_glass",
+   "rotateY": 90
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-ns": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.425,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.575
+   }
+  ],
+  "*-we": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.425,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.575,
+    "rotateY": 90
+   }
+  ]
+ },
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.5,
+   "z": 0.5
+  },
+  "scale": 1.0
+ }
+}

@@ -8,28 +8,43 @@ namespace WarhammerOldWorld.Core.OldWorldMap.Domain;
 /// Атлас Старого Світу з <c>worldgen/oldworld/atlas.json</c>: землі, міста, села, води, гори й дороги.
 /// Координати в ньому задано частками карти, тому один файл годиться для всіх розмірів.
 /// </summary>
-/// <param name="Origin">Частки карти, де лежить точка (0, 0), тобто спавн світу.</param>
+/// <param name="Origin">Частки карти, де лежить точка (0, 0).</param>
 /// <param name="UnitsAtScaleOne">Сторона карти в блоках при масштабі 1.0.</param>
 public sealed record OldWorldAtlas(
     int Version, double[] Origin, double UnitsAtScaleOne, IReadOnlyDictionary<MapSize, int> Sizes,
     IReadOnlyList<AtlasRegion> Regions, IReadOnlyList<AtlasProvince> Provinces, IReadOnlyList<AtlasCity> Cities,
-    IReadOnlyList<AtlasVillage> Villages, IReadOnlyList<AtlasRiver> Rivers, IReadOnlyList<AtlasRange> Mountains,
+    IReadOnlyList<AtlasVillage> Villages, IReadOnlyList<AtlasRange> Mountains,
     IReadOnlyList<AtlasPass> Passes, IReadOnlyList<AtlasWetland> Wetlands, IReadOnlyList<AtlasLake> Lakes, IReadOnlyList<AtlasSea> Seas,
-    IReadOnlyList<AtlasRoad> Roads, IReadOnlyList<AtlasTunnel> Tunnels, IReadOnlyList<AtlasZone> Zones)
+    IReadOnlyList<AtlasRoad> Roads, IReadOnlyList<AtlasTunnel> Tunnels, IReadOnlyList<AtlasPlace> Places, IReadOnlyList<AtlasZone> Zones)
 {
-    private const string BuiltInResource = "continents/old_world_and_norsca/atlas.json";
+    /// <summary>Річки лежать окремо: їхні осі це тисячі точок, а решту атласу правлять руками.</summary>
+    public const string RiversFile = "rivers_splines.json";
+
+    private const string BuiltInFolder = "oldworld/";
 
     private static readonly Lazy<OldWorldAtlas> LazyBuiltIn = new(LoadBuiltIn);
 
     /// <summary>Атлас, вбудований у збірку: той самий файл, що й в assets.</summary>
     public static OldWorldAtlas BuiltIn => LazyBuiltIn.Value;
 
-    public static OldWorldAtlas Parse(ReadOnlySpan<byte> json)
+    public IReadOnlyList<AtlasRiver> Rivers { get; init; } = [];
+
+    /// <param name="rivers">Вміст rivers_splines.json.</param>
+    public static OldWorldAtlas Parse(ReadOnlySpan<byte> json, ReadOnlySpan<byte> rivers)
     {
-        OldWorldAtlas atlas = GameData.ParseObject<OldWorldAtlas>(json);
+        OldWorldAtlas atlas = GameData.ParseObject<OldWorldAtlas>(json) with { Rivers = GameData.ParseObject<RiverSplines>(rivers).Rivers };
         string[] errors = [.. atlas.FindErrors()];
         return errors.Length == 0 ? atlas : throw new JsonException("The atlas is broken: " + string.Join("; ", errors));
     }
+
+    /// <summary>
+    /// Той самий атлас, але точка (0, 0) припадає на Альтдорф. Так рахують у світах без карти Старого Світу:
+    /// гравець там починає в центрі, і поруч має бути Рейкланд, а не гори.
+    /// </summary>
+    public OldWorldAtlas AroundSpawn() => this with { Origin = FindCity(SpawnCity)!.At };
+
+    /// <summary>Місто, біля якого починають гру.</summary>
+    public const string SpawnCity = "altdorf";
 
     public AtlasRegion Region(string id) => Regions.First(r => r.Id == id);
 
@@ -38,6 +53,9 @@ public sealed record OldWorldAtlas(
     public AtlasRegion RegionOf(AtlasProvince province) => Region(province.Region);
 
     public AtlasRegion RegionOf(AtlasCity city) => RegionOf(Province(city.Province));
+
+    /// <summary>Столиці й фортеці, між якими рахується відстань. Галявини Атель-Лорену це одна столиця.</summary>
+    public IEnumerable<AtlasCity> Capitals => Cities.Where(c => c.SatelliteOf is null);
 
     public AtlasCity? FindCity(string id) => Cities.FirstOrDefault(c => c.Id == id);
 
@@ -79,10 +97,18 @@ public sealed record OldWorldAtlas(
 
     private static OldWorldAtlas LoadBuiltIn()
     {
-        using Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(BuiltInResource)
-                              ?? throw new InvalidOperationException($"Embedded {BuiltInResource} is missing.");
-        using var memory = new MemoryStream();
-        stream.CopyTo(memory);
-        return Parse(memory.ToArray());
+        return Parse(Read("atlas.json"), Read(RiversFile));
+
+        static byte[] Read(string file)
+        {
+            using Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(BuiltInFolder + file)
+                                  ?? throw new InvalidOperationException($"Embedded {BuiltInFolder}{file} is missing.");
+            using var memory = new MemoryStream();
+            stream.CopyTo(memory);
+            return memory.ToArray();
+        }
     }
 }
+
+/// <summary>Вміст rivers_splines.json.</summary>
+public sealed record RiverSplines(int Version, IReadOnlyList<AtlasRiver> Rivers);

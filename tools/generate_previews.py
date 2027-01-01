@@ -27,7 +27,7 @@ from shape_render import Scene
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "src" / "WarhammerOldWorld" / "assets" / "wholdworld"
 WORLDGEN = ASSETS / "worldgen"
-CONTINENT = WORLDGEN / "continents" / "old_world_and_norsca"
+CONTINENT = WORLDGEN / "oldworld"
 EXPORTER = ROOT / "tools" / "PreviewExport"
 OUTPUT = ROOT / "docs" / "previews"
 

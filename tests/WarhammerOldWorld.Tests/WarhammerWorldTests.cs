@@ -10,8 +10,7 @@ public sealed class WarhammerWorldTests
 {
     [Theory]
     [InlineData(MapSize.Compact)]
-    [InlineData(MapSize.Campaign)]
-    [InlineData(MapSize.Grand)]
+    [InlineData(MapSize.GrandOldWorld)]
     public void Every_village_is_joined_to_its_city_by_road(MapSize size)
     {
         RoadNetwork roads = OldWorld.At(size).Home.Settlements.Roads;
@@ -20,7 +19,7 @@ public sealed class WarhammerWorldTests
     }
 
     [Fact]
-    public void Every_city_but_island_Sartosa_is_on_one_road_network()
+    public void Every_city_but_those_across_the_sea_is_on_one_road_network()
     {
         RoadNetwork roads = OldWorld.World.Home.Settlements.Roads;
         HashSet<string> reached = ["altdorf"];
@@ -29,7 +28,7 @@ public sealed class WarhammerWorldTests
         }
 
         string[] lost = [.. OldWorld.Atlas.Cities.Select(c => c.Id).Except(reached).Order()];
-        Assert.Equal(["sartosa"], lost);
+        Assert.Equal(["inevitable_city", "sartosa"], lost);
     }
 
     [Fact]
@@ -46,7 +45,7 @@ public sealed class WarhammerWorldTests
     {
         ContinentRealm home = OldWorld.World.Home;
         int crossings = 0;
-        foreach (Road road in home.Settlements.Roads.Roads.Where(r => r.Width > 4))
+        foreach (VectorRoadSpline road in home.Settlements.Roads.Roads.Where(r => r.Width > 4))
         {
             double[] over = [.. Enumerable.Range(0, road.Path.Points.Count)
                 .Where(i => home.Terrain.Hydrology.NearestBank(road.Path.Points[i].X, road.Path.Points[i].Z) is { Distance: < 0, Course.River.Navigable: true })

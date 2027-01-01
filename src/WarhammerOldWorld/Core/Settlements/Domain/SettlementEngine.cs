@@ -12,7 +12,7 @@ public sealed record SettlementSite(
     public double[] RoadPointTowards(SettlementSite other)
     {
         double dx = other.X - X, dz = other.Z - Z;
-        IEnumerable<double[]> ends = (Plan.Gates ?? []).Select(g => g.Road ?? g.At).Select(p => new double[] { p[0], p[1] });
+        IEnumerable<double[]> ends = (Plan.Gates ?? []).Where(g => !g.Inner).Select(g => g.Road ?? g.At).Select(p => new double[] { p[0], p[1] });
         double[] end = ends.DefaultIfEmpty([Math.Sign(dx) * Plan.Radius * 0.7, Math.Sign(dz) * Plan.Radius * 0.7])
             .MinBy(p => (p[0] - dx) * (p[0] - dx) + (p[1] - dz) * (p[1] - dz))!;
         return [X + end[0], Z + end[1]];
@@ -25,16 +25,12 @@ public sealed record SettlementSite(
 /// </summary>
 public sealed class SettlementEngine
 {
-    /// <summary>Скільки готових міст тримати в пам'яті.</summary>
-    private const int CacheSize = 8;
-
     public const string ShipyardAnchor = "ShipyardAnchor";
 
     private const double PortHeight = 4, MinHeight = 3, MaxBase = 62;
     private readonly Dictionary<string, SettlementSite> byId;
-    private readonly LinkedList<(string Key, Lazy<SettlementBlueprint> Blueprint)> cache = [];
 
-    public SettlementEngine(OldWorldTerrainEngine natural, SettlementCatalog catalog)
+    public SettlementEngine(OldWorldTerrainEngine natural, SettlementCatalog catalog, RoadSplines? roads = null)
     {
         Catalog = catalog;
         OldWorldAtlas atlas = natural.Atlas;
@@ -59,9 +55,10 @@ public sealed class SettlementEngine
         Sites = sites;
         byId = sites.ToDictionary(s => s.Id);
         OldWorldTerrainEngine settled = natural.WithSettlements([.. sites.Select(s => s.Ground)]);
-        Roads = RoadNetwork.Create(settled, sites);
+        Roads = RoadNetwork.Create(settled, sites, roads);
         Terrain = settled.WithRoads(Roads);
         Tunnels = new WarpTunnels(Terrain, this);
+        Cities = new MegaCityDistrictEngine((site, tier) => PlanOn(site, tier, (x, z) => Terrain.HeightAt(site.X + x, site.Z + z)));
     }
 
     public SettlementCatalog Catalog { get; }
@@ -71,6 +68,9 @@ public sealed class SettlementEngine
     public RoadNetwork Roads { get; }
 
     public WarpTunnels Tunnels { get; }
+
+    /// <summary>Потокове будування міст частинами.</summary>
+    public MegaCityDistrictEngine Cities { get; }
 
     /// <summary>Рельєф із майданчиками поселень і трактами.</summary>
     public OldWorldTerrainEngine Terrain { get; }
@@ -84,33 +84,19 @@ public sealed class SettlementEngine
         return s.X + reach >= x0 && s.X - reach < x0 + size && s.Z + reach >= z0 && s.Z - reach < z0 + size;
     });
 
-    /// <summary>Блоки поселення. Кілька потоків можуть питати одночасно, рахує лише перший.</summary>
-    public SettlementBlueprint Blueprint(SettlementSite site, int? tier = null)
-    {
-        int level = Math.Clamp(tier ?? site.Tier, 1, 3);
-        string key = $"{site.Id}@{level}";
-        Lazy<SettlementBlueprint> blueprint;
-        lock (cache)
-        {
-            LinkedListNode<(string Key, Lazy<SettlementBlueprint> Blueprint)>? node = cache.First;
-            while (node is not null && node.Value.Key != key) node = node.Next;
-            if (node is null) node = new((key, new Lazy<SettlementBlueprint>(() => Build(site, level))));
-            else cache.Remove(node);
-            cache.AddFirst(node);
-            if (cache.Count > CacheSize) cache.RemoveLast();
-            blueprint = node.Value.Blueprint;
-        }
+    /// <summary>Розкладка поселення. Кілька потоків можуть питати одночасно, рахує лише перший.</summary>
+    public MegaCityPlan Plan(SettlementSite site, int? tier = null) => Cities.Plan(site, Math.Clamp(tier ?? site.Tier, 1, 3));
 
-        return blueprint.Value;
-    }
+    /// <summary>Усі блоки поселення одразу. Генерація світу бере їх частинами через <see cref="Cities"/>.</summary>
+    public SettlementBlueprint Blueprint(SettlementSite site, int? tier = null) => Whole(site, Plan(site, tier));
 
     /// <summary>Місця для верфі в поселенні. Їх використає корабельний етап.</summary>
-    public SettlementAnchor[] ShipyardsOf(SettlementSite site) => [.. Blueprint(site).Anchors.Where(a => a.Type == ShipyardAnchor)];
+    public SettlementAnchor[] ShipyardsOf(SettlementSite site) => [.. Plan(site).Anchors.Where(a => a.Type == ShipyardAnchor)];
 
     /// <summary>Чи стоїть точка на воді. Гавань Барак-Варра лежить під скелею, тому дивимось і на блоки креслення.</summary>
     public bool IsAfloat(SettlementSite site, SettlementAnchor anchor)
         => Terrain.HeightAt(site.X + anchor.X, site.Z + anchor.Z) < 0
-           || Enumerable.Range(-2, 3).Any(y => Blueprint(site).Canvas.CodeAt(anchor.X, y, anchor.Z).Contains("water-", StringComparison.Ordinal));
+           || Enumerable.Range(-2, 3).Any(y => Cities.QuarterAt(site, anchor.X, anchor.Z).CodeAt(anchor.X, y, anchor.Z).Contains("water-", StringComparison.Ordinal));
 
     public MaterialSet MaterialsOf(SettlementSite site) => new(Catalog.Style(site.StyleId), site.MaterialCity);
 
@@ -127,11 +113,13 @@ public sealed class SettlementEngine
         return Noise.Lerp(native, site.Ground.Shape(realX, realZ, river), weight);
     };
 
-    /// <summary>Креслення на довільному ґрунті, повз кеш: для команди адміністратора.</summary>
-    public SettlementBlueprint BuildOn(SettlementSite site, int tier, Func<int, int, double> ground)
-        => SettlementBuilder.Build(site.Id, site.X, site.Z, site.Plan, Catalog, MaterialsOf(site), ground, site.Ground.BaseHeight, Math.Clamp(tier, 1, 3));
+    /// <summary>Креслення на довільному ґрунті, повз пам'ять рушія: для команди адміністратора.</summary>
+    public SettlementBlueprint BuildOn(SettlementSite site, int tier, Func<int, int, double> ground) => Whole(site, PlanOn(site, Math.Clamp(tier, 1, 3), ground));
 
-    private SettlementBlueprint Build(SettlementSite site, int tier) => BuildOn(site, tier, (x, z) => Terrain.HeightAt(site.X + x, site.Z + z));
+    private MegaCityPlan PlanOn(SettlementSite site, int tier, Func<int, int, double> ground)
+        => SettlementBuilder.Plan(site.Id, site.Plan, Catalog, MaterialsOf(site), ground, site.Ground.BaseHeight, tier);
+
+    private static SettlementBlueprint Whole(SettlementSite site, MegaCityPlan plan) => new(site.Id, site.X, site.Z, plan.Reach, plan.PaintAll(), plan.Anchors);
 
     private static SettlementGround GroundOf(OldWorldTerrainEngine natural, string id, int x, int z, SettlementPlan plan, bool port)
     {

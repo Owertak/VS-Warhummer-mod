@@ -14,6 +14,7 @@
 import json
 import math
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -21,40 +22,16 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
-FOLDER = ROOT / "src" / "WarhammerOldWorld" / "assets" / "wholdworld" / "worldgen" / "continents" / "old_world_and_norsca"
-SIZE = 2048
+FOLDER = ROOT / "src" / "WarhammerOldWorld" / "assets" / "wholdworld" / "worldgen" / "oldworld"
+SIZE = 4096
 HEIGHT_ZERO, HEIGHT_STEP = 12800, 128
-CAMPAIGN = 24000
+# Карта малюється для пресета GrandOldWorld: один піксель це 68 блоків.
+GRAND = 280000
+POOL = ThreadPoolExecutor()
+COAST_FILE = ROOT / "tools" / "oldworld_coast.json"
 
-# Берегові контури знято з мапи Old World у Total War: Warhammer 3. Одиниці: клітинки ескізу 1200x1590,
-# place() переводить їх у частки карти. Поза контурами море.
-SKETCH = (1200, 1590)
-LANDS = [
-    # Норска, Кіслев, Імперія, Бретонія, Естальський півострів, Тілея, Безплідні землі, Крайсвітні гори
-    [(925, 252), (870, 222), (800, 180), (735, 140), (690, 108), (640, 98), (615, 128), (560, 120), (480, 138), (420, 158),
-     (350, 178), (262, 188), (215, 205), (190, 250), (165, 300), (150, 350), (128, 415), (150, 455), (175, 485), (230, 470), (290, 462),
-     (330, 440), (395, 430), (440, 415), (500, 400), (555, 368), (562, 325), (600, 318), (655, 325), (645, 352), (668, 390), (700, 425),
-     (712, 440), (640, 428), (585, 436), (530, 422), (480, 438), (400, 468), (340, 490), (308, 522), (300, 560), (286, 600), (296, 640),
-     (290, 690), (304, 728), (288, 712), (268, 680), (270, 640), (262, 606), (225, 606), (205, 640), (180, 640), (168, 605), (130, 598),
-     (148, 650), (140, 700), (142, 738), (78, 750), (92, 800), (108, 862), (140, 868), (138, 890), (160, 930), (185, 980), (200, 1020), (232, 1060),
-     (248, 1110), (268, 1172), (215, 1158), (170, 1156), (148, 1200), (140, 1270), (132, 1318), (175, 1332), (240, 1352), (300, 1352),
-     (330, 1300), (335, 1262), (372, 1258), (400, 1290), (425, 1330), (415, 1380), (420, 1415), (462, 1420), (478, 1395), (505, 1388),
-     (545, 1330), (575, 1262), (588, 1240), (582, 1290), (565, 1318), (600, 1318), (622, 1260), (630, 1200), (662, 1158),
-     (700, 1130), (748, 1102), (788, 1098), (790, 1112), (745, 1140), (700, 1172), (672, 1225), (640, 1290), (600, 1335), (565, 1425),
-     (610, 1432), (560, 1480), (515, 1520), (525, 1580), (540, 1680), (1300, 1680), (1300, 470), (1180, 440), (1130, 415),
-     (1085, 385), (1045, 335), (1000, 288), (962, 262)],
-    # Пустки Хаосу з льодовим мостом на сході
-    [(-60, 240), (60, 222), (140, 190), (240, 140), (330, 88), (420, 52), (560, 40), (700, 46), (830, 80), (850, 130), (890, 90),
-     (912, 150), (985, 160), (962, 205), (940, 235), (925, 262), (958, 272), (985, 236), (1108, 236), (1062, 300), (1100, 360), (1140, 420),
-     (1300, 480), (1300, -60), (-60, -60)],
-]
-ISLANDS = [  # центр і радіуси: Альбіон, Сартоза та дрібні острови
-    (72, 495, 40, 62), (72, 552, 18, 10), (330, 1438, 25, 18), (352, 1428, 14, 10), (306, 1446, 14, 9), (322, 1424, 10, 8), (20, 770, 9, 12), (50, 880, 8, 26), (60, 1010, 6, 14), (114, 600, 9, 7),
-    (190, 236, 9, 6), (250, 540, 6, 5), (268, 1362, 8, 5), (300, 1368, 6, 5), (560, 1290, 5, 12), (395, 1520, 20, 12), (222, 1565, 14, 18)]
-
-
-def place(x: float, y: float) -> tuple[float, float]:
-    return .03 + .9 * x / SKETCH[0], .96 * y / SKETCH[1]
+# Берегові контури з мапи Old World у Total War: Warhammer 3, розсунуті разом із містами на 21-25 тисяч блоків.
+# Лежать у tools/oldworld_coast.json частками карти: lands це полігони суходолу, islands центр і радіуси.
 
 
 # relief: пагорби (амплітуда, рівень низовини)
@@ -63,7 +40,9 @@ RELIEF = {"Hills": (15, 7), "ForestHills": (22, 10), "Basin": (9, 5), "Alpine": 
 
 
 def load_atlas() -> dict:
-    return json.loads((FOLDER / "atlas.json").read_text(encoding="utf-8"))
+    atlas = json.loads((FOLDER / "atlas.json").read_text(encoding="utf-8"))
+    atlas["rivers"] = json.loads((FOLDER / "rivers_splines.json").read_text(encoding="utf-8"))["rivers"]
+    return atlas
 
 
 def smooth(edge0: float, edge1: float, value):
@@ -72,19 +51,26 @@ def smooth(edge0: float, edge1: float, value):
 
 
 def perlin(u, v, frequency: float, seed: int):
-    """Градієнтний шум у діапазоні приблизно -1..1."""
+    """Градієнтний шум у діапазоні приблизно -1..1. Рахується смугами на всіх ядрах."""
     angles = np.random.default_rng(seed).uniform(0, 2 * math.pi, (257, 257))
-    x, y = u * frequency + 40, v * frequency + 40
-    x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
-    fx, fy = x - x0, y - y0
+    gx, gy = np.cos(angles).astype(np.float32), np.sin(angles).astype(np.float32)
+    result = np.empty(u.shape, np.float32)
 
-    def corner(dx, dy):
-        angle = angles[(y0 + dy) % 257, (x0 + dx) % 257]
-        return np.cos(angle) * (fx - dx) + np.sin(angle) * (fy - dy)
-    sx, sy = (t * t * t * (t * (t * 6 - 15) + 10) for t in (fx, fy))
-    top = corner(0, 0) * (1 - sx) + corner(1, 0) * sx
-    bottom = corner(0, 1) * (1 - sx) + corner(1, 1) * sx
-    return (top * (1 - sy) + bottom * sy) * 1.55
+    def band(rows):
+        x, y = u[rows] * frequency + 40, v[rows] * frequency + 40
+        x0, y0 = np.floor(x).astype(np.int32), np.floor(y).astype(np.int32)
+        fx, fy = (x - x0).astype(np.float32), (y - y0).astype(np.float32)
+
+        def corner(dx, dy):
+            at = ((y0 + dy) % 257, (x0 + dx) % 257)
+            return gx[at] * (fx - dx) + gy[at] * (fy - dy)
+        sx, sy = (t * t * t * (t * (t * 6 - 15) + 10) for t in (fx, fy))
+        top = corner(0, 0) * (1 - sx) + corner(1, 0) * sx
+        bottom = corner(0, 1) * (1 - sx) + corner(1, 1) * sx
+        result[rows] = (top * (1 - sy) + bottom * sy) * 1.55
+
+    list(POOL.map(band, [slice(i, i + 128) for i in range(0, u.shape[0], 128)]))
+    return result
 
 
 def fbm(u, v, frequency: float, seed: int, octaves: int = 5, gain: float = .5):
@@ -108,7 +94,7 @@ def ridged(u, v, frequency: float, seed: int, octaves: int = 5):
     return total / norm
 
 
-def catmull_rom(points, steps: int = 14):
+def catmull_rom(points, steps: int = 6):
     """Та сама крива, що в HydrologyEngine.Smooth."""
     p = [points[0], *points, points[-1]]
     result = []
@@ -137,7 +123,7 @@ def river_line(river: dict, cities: dict) -> list:
         if isinstance(point, str):
             city = cities[point[1:]]
             dx, dy = sides[city["portSide"]]
-            offset = (130 if city["flagship"] else 95) / CAMPAIGN
+            offset = city["portOffset"] / GRAND
             points.append((city["at"][0] + dx * offset, city["at"][1] + dy * offset))
         else:
             points.append(tuple(point))
@@ -148,11 +134,11 @@ def land_distance(u, v) -> np.ndarray:
     """Відстань до берега зі знаком: додатна на суходолі."""
     mask = Image.new("L", (SIZE * 2, SIZE * 2), 0)
     draw = ImageDraw.Draw(mask)
-    for contour in LANDS:
-        draw.polygon([tuple(c * SIZE * 2 for c in place(x, y)) for x, y in contour], fill=255)
-    for x, y, rx, ry in ISLANDS:
-        (x0, y0), (x1, y1) = place(x - rx, y - ry), place(x + rx, y + ry)
-        draw.ellipse([x0 * SIZE * 2, y0 * SIZE * 2, x1 * SIZE * 2, y1 * SIZE * 2], fill=255)
+    coast = json.loads(COAST_FILE.read_text(encoding="utf-8"))
+    for contour in coast["lands"]:
+        draw.polygon([(x * SIZE * 2, y * SIZE * 2) for x, y in contour], fill=255)
+    for x, y, rx, ry in coast["islands"]:
+        draw.ellipse([(x - rx) * SIZE * 2, (y - ry) * SIZE * 2, (x + rx) * SIZE * 2, (y + ry) * SIZE * 2], fill=255)
     land = np.asarray(mask.resize((SIZE, SIZE), Image.BILINEAR)) > 127
     signed = (ndimage.distance_transform_edt(land) - ndimage.distance_transform_edt(~land)) / SIZE
     # Порізаний берег: зсуваємо координати шумом, а не саму лінію, тому бухти виходять різного розміру.
@@ -167,7 +153,7 @@ def province_map(atlas: dict, u, v) -> np.ndarray:
             seeds.append(seed)
             owner.append(index)
     wu, wv = u + fbm(u, v, 22, 71, 4) * .009, v + fbm(u, v, 22, 91, 4) * .009
-    best, index = np.full(u.shape, 9.), np.zeros(u.shape, int)
+    best, index = np.full(u.shape, 9., np.float32), np.zeros(u.shape, np.int16)
     for (x, y), who in zip(seeds, owner):
         # Сама точка провінції шумом не зсувається, інакше столиця могла б опинитись у сусідів.
         d = np.minimum((wu - x) ** 2 + (wv - y) ** 2, ((u - x) ** 2 + (v - y) ** 2) * 1.4 + 0)
@@ -177,7 +163,7 @@ def province_map(atlas: dict, u, v) -> np.ndarray:
 
 
 def build(atlas: dict) -> dict[str, np.ndarray]:
-    axis = (np.arange(SIZE) + .5) / SIZE
+    axis = ((np.arange(SIZE) + .5) / SIZE).astype(np.float32)
     u, v = np.meshgrid(axis, axis)
     cities = {c["id"]: c for c in atlas["cities"]}
     regions = {r["id"]: r for r in atlas["regions"]}
@@ -234,9 +220,22 @@ def build(atlas: dict) -> dict[str, np.ndarray]:
     rugged = np.maximum(rugged, bad * .35)
 
     # Сільванія: улоговина з темним лісистим вінцем.
-    basin = np.hypot((u - .648) / .062, (v - .506) / .056)
+    centre = np.mean([x["at"] for x in atlas["cities"] if x["province"].startswith("sylvania")], axis=0)
+    basin = np.hypot((u - centre[0]) / .078, (v - centre[1]) / .088)
     height = np.where(basin < 1.35, height + 15 * smooth(.72, .98, basin) * smooth(1.35, 1.05, basin) * (1 + hills)
                       - 3 * smooth(.8, .3, basin) * inland, height)
+
+    # Атель-Лорен: зелена улоговина, захищена гірським вінцем.
+    oak = cities["oak_of_ages"]["at"]
+    bowl = np.hypot((u - oak[0] + .006) / .047, (v - oak[1] + .010) / .047) + fbm(u, v, 30, 401, 3) * .12
+    height = np.where(bowl < 1.3, height * smooth(.55, 1.05, bowl) + (6 + hills * 5) * smooth(1.05, .55, bowl)
+                      + 16 * smooth(.75, 1.0, bowl) * smooth(1.3, 1.08, bowl), height)
+    rugged *= smooth(.6, 1.0, bowl)
+
+    # Альбіон: туманне нагір'я з обривистим узбережжям.
+    albion = ndimage.gaussian_filter((province == by_id["albion"]).astype(np.float32), 5)
+    height += albion * smooth(.0004, .003, coast) * (12 + 22 * spine)
+    rugged = np.maximum(rugged, albion * .4)
 
     # Болота майже плоскі.
     swamp = np.zeros_like(u)
@@ -248,8 +247,8 @@ def build(atlas: dict) -> dict[str, np.ndarray]:
     # Перевали: дно на заданій висоті, далі стрімкі стіни.
     for path in atlas["passes"]:
         d = distance_to_lines([catmull_rom(path["line"])]) + np.abs(fbm(u, v, 60, 301, 3)) * .0012
-        wall = smooth(.0022, .0085, d)
-        floor = path["floor"] + 3 * hills
+        wall = smooth(.0012, .0075, d)
+        floor = path["floor"] + 30 + 3 * hills  # ущелину до дна ріже VectorPassCarver у блоках
         height = np.where(height > floor, floor + (height - floor) * wall, height)
         rugged *= .35 + .65 * smooth(0, .003, d)
 
@@ -288,7 +287,8 @@ def byte(values) -> np.ndarray:
 
 
 def save(maps: dict[str, np.ndarray]) -> None:
-    elevation = np.round(maps["height"] * HEIGHT_STEP + HEIGHT_ZERO).astype(np.uint16)
+    # Крок 1/16 блока: на око й на ходу рівно, а файл утричі менший.
+    elevation = (np.round(maps["height"] * 16) * (HEIGHT_STEP // 16) + HEIGHT_ZERO).astype(np.uint16)
     Image.fromarray(elevation).save(FOLDER / "elevation.png", optimize=True)
     body = np.where(maps["coast"] < 0, 255, np.where(maps["lake"] > 0, 128, 0)).astype(np.uint8)
     Image.fromarray(np.dstack([byte(maps["river"]), byte(maps["swamp"]), body])).save(FOLDER / "hydrology.png", optimize=True)

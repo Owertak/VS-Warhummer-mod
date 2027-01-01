@@ -354,5 +354,29 @@
       ],
       "requiredRank": "Mercenary"
     }
+  },
+  {
+    "stateId": "albion_truthsayers",
+    "nameKey": "wholdworld:state-albion-truthsayers",
+    "parentFactionId": "empire",
+    "primaryHex": "#5B7A8C",
+    "secondaryHex": "#D9D6C7",
+    "metalAccentHex": "#9C7B4B",
+    "woodToneHex": "#6A5A48",
+    "weaponMotif": "OghamSpiral",
+    "architecture": {
+      "walls": "DryStone",
+      "roof": "HeatherThatch",
+      "decor": "OghamStones"
+    },
+    "shipyard": {
+      "dock": "PebbleCove",
+      "crane": "HideWinch",
+      "lighting": "PeatFires",
+      "supportedVesselIds": [
+        "empire_reik_river_barge"
+      ],
+      "requiredRank": "SwornBlade"
+    }
   }
 ]

@@ -9,7 +9,8 @@ public sealed class WarpTunnels
 {
     private const int Chunk = 32, SeaLevel = 110, NestRadius = 8;
     private const double Radius = 2.4;
-    private readonly Dictionary<(int, int), List<(double X, double Y, double Z, int Step)>> samples = [];
+    private const double StepLength = 1.2, MaxSway = 42;
+    private readonly List<Leg> legs = [];
     private readonly List<(int X, int Y, int Z)> nests = [];
     private readonly OldWorldTerrainEngine terrain;
 
@@ -22,7 +23,7 @@ public sealed class WarpTunnels
             int y = tunnel.Y - SeaLevel + 1;
             (int X, int Z)[] stops = [.. tunnel.Points.Select(settlements.Find).OfType<SettlementSite>().Select(HatchOf)];
             foreach ((int x, int z) in stops) if (!nests.Any(n => n.X == x && n.Z == z)) nests.Add((x, y, z));
-            for (int i = 1; i < stops.Length; i++) Dig(stops[i - 1], stops[i], y, Noise.Seed(tunnel.Id) + i);
+            for (int i = 1; i < stops.Length; i++) legs.Add(new Leg(stops[i - 1], stops[i], y, Noise.Seed(tunnel.Id) + i));
         }
     }
 
@@ -38,7 +39,7 @@ public sealed class WarpTunnels
     /// <summary>Порожнини, підпори й ліхтарі одного чанка. Ролі зі стилю скавенів.</summary>
     public void Paint(int chunkX, int chunkZ, Action<int, int, int, string> put)
     {
-        if (samples.TryGetValue((chunkX, chunkZ), out List<(double X, double Y, double Z, int Step)>? near))
+        if (Near(chunkX, chunkZ) is { Count: > 0 } near)
         {
             HashSet<(int, int, int)> open = [];
             foreach ((double px, double py, double pz, int step) in near)
@@ -95,24 +96,30 @@ public sealed class WarpTunnels
         }
     }
 
-    private void Dig((int X, int Z) from, (int X, int Z) to, int y, int seed)
+    // Ходи тягнуться десятки тисяч блоків, тому рахуємо лише кроки біля потрібного чанка.
+    private List<(double X, double Y, double Z, int Step)> Near(int chunkX, int chunkZ)
     {
-        double dx = to.X - from.X, dz = to.Z - from.Z, length = Math.Sqrt(dx * dx + dz * dz);
-        if (length < 1) return;
-        int steps = (int)Math.Ceiling(length / 1.2);
-        for (int i = 0; i <= steps; i++)
+        List<(double X, double Y, double Z, int Step)> near = [];
+        double cx = (chunkX + 0.5) * Chunk, cz = (chunkZ + 0.5) * Chunk;
+        const double margin = Chunk / 2.0 + 3;
+        foreach (Leg leg in legs)
         {
-            double t = (double)i / steps, ease = Math.Min(1, Math.Min(i, steps - i) / 60.0);
-            double sway = (Noise.Perlin(i / 90.0, 0.5, seed) * 34 + Noise.Perlin(i / 22.0, 3.5, seed) * 5) * ease;
-            double x = from.X + dx * t - dz / length * sway, z = from.Z + dz * t + dx / length * sway, h = y + Noise.Perlin(i / 60.0, 7.5, seed) * 4 * ease;
-            for (int cx = (int)Math.Floor((x - 3) / Chunk); cx <= (int)Math.Floor((x + 3) / Chunk); cx++)
+            double dx = leg.To.X - leg.From.X, dz = leg.To.Z - leg.From.Z, length = Math.Sqrt(dx * dx + dz * dz);
+            if (length < 1) continue;
+            double along = ((cx - leg.From.X) * dx + (cz - leg.From.Z) * dz) / length, aside = Math.Abs((cx - leg.From.X) * dz - (cz - leg.From.Z) * dx) / length;
+            if (aside > MaxSway + margin * 1.5) continue;
+            int steps = (int)Math.Ceiling(length / StepLength), reach = (int)((MaxSway + margin * 1.5) / StepLength), middle = (int)(along / length * steps);
+            for (int i = Math.Max(0, middle - reach); i <= Math.Min(steps, middle + reach); i++)
             {
-                for (int cz = (int)Math.Floor((z - 3) / Chunk); cz <= (int)Math.Floor((z + 3) / Chunk); cz++)
-                {
-                    if (!samples.TryGetValue((cx, cz), out List<(double, double, double, int)>? list)) samples[(cx, cz)] = list = [];
-                    list.Add((x, h, z, i));
-                }
+                double t = (double)i / steps, ease = Math.Min(1, Math.Min(i, steps - i) / 60.0);
+                double sway = (Noise.Perlin(i / 90.0, 0.5, leg.Seed) * 34 + Noise.Perlin(i / 22.0, 3.5, leg.Seed) * 5) * ease;
+                double x = leg.From.X + dx * t - dz / length * sway, z = leg.From.Z + dz * t + dx / length * sway;
+                if (Math.Abs(x - cx) <= margin && Math.Abs(z - cz) <= margin) near.Add((x, leg.Y + Noise.Perlin(i / 60.0, 7.5, leg.Seed) * 4 * ease, z, i));
             }
         }
+
+        return near;
     }
+
+    private readonly record struct Leg((int X, int Z) From, (int X, int Z) To, int Y, int Seed);
 }

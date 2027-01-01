@@ -1,0 +1,78 @@
+{
+  "id": "longship_graveyard",
+  "layoutType": "WreckBeach",
+  "radius": 270,
+  "baseHeight": 5,
+  "ground": [
+    {"shape": "Beyond", "mode": "Lower", "height": -7, "points": [[200, 40], [-200, 66]], "slope": 26, "rough": 9, "sea": true},
+    {"shape": "Beyond", "mode": "Raise", "height": 40, "points": [[-200, -110], [200, -118]], "slope": 16, "rough": 11},
+    {"shape": "Disc", "mode": "Raise", "height": 5, "at": [0, -14], "radius": 24, "slope": 5}
+  ],
+  "walls": [
+    {"block": "orc_stake", "palisade": true, "height": 18, "thick": 5, "every": 38, "towerRadius": 6, "towerRise": 8, "points": [[224, -104], [231, -84], [237, -64], [242, -42], [242, -21], [240, 0], [236, 21], [230, 41], [224, 60], [216, 79], [209, 98], [202, 117], [194, 136], [186, 156], [175, 175], [162, 193], [146, 209], [128, 222], [108, 231], [86, 236], [64, 237], [42, 236], [20, 234], [0, 231], [-20, 228], [-40, 226], [-60, 223], [-80, 220], [-101, 216], [-121, 209], [-140, 200], [-159, 189], [-175, 175], [-190, 159], [-203, 142], [-214, 124], [-224, 104], [-231, 84], [-237, 64], [-241, 42], [-241, 21], [-240, 0], [-236, -21], [-230, -41], [-224, -60], [-216, -79], [-209, -98]], "open": true},
+    {"points": [[0, -102], [31, -94], [57, -76], [70, -46], [69, -14], [57, 16], [33, 39], [0, 46], [-33, 38], [-56, 15], [-72, -13], [-71, -46], [-56, -75], [-31, -94]], "height": 6, "thick": 2, "every": 26, "towerRadius": 3, "palisade": true, "block": "orc_stake"}
+  ],
+  "gates": [
+    {"at": [242, -30], "side": "East", "nameKey": "wholdworld:gate-east", "style": "gatehouse", "road": [268, -30]},
+    {"at": [74, -30], "side": "East", "nameKey": "wholdworld:gate-east", "road": [120, -30], "inner": true}
+  ],
+  "streets": [
+    {"points": [[120, -30], [74, -30], [48, -26], [24, -18]], "width": 5},
+    {"points": [[120.0, -30.0], [242.0, -30.0], [268.0, -30.0]], "width": 7},
+    {"points": [[-156.3, 41.9], [-158.8, 28.0], [-159.7, 14.0], [-159.0, 0.0], [-156.9, -13.7], [-153.7, -27.1], [-150.0, -40.2], [-146.7, -53.4], [-143.1, -66.7], [-139.1, -80.3], [-133.2, -93.2]], "width": 5, "houses": true},
+    {"points": [[137.5, -96.3], [143.9, -83.1], [149.0, -69.5], [152.8, -55.6], [156.3, -41.9], [158.8, -28.0], [159.7, -14.0], [159.0, 0.0]], "width": 5, "houses": true}
+  ],
+  "squares": [
+    {"at": [0, -14], "radius": 20}
+  ],
+  "districts": [
+    {"id": "wreckers", "points": [[0, -97], [29, -89], [53, -72], [64, -45], [64, -15], [53, 12], [30, 33], [0, 40], [-30, 33], [-52, 11], [-66, -15], [-65, -45], [-52, -71], [-29, -89]], "pattern": "Organic", "spacing": 27, "minFloors": 1, "maxFloors": 1, "density": 0.8},
+    {"id": "outer_1", "points": [[-226.0, -23.0], [-222.0, -38.0], [-217.0, -52.0], [-211.0, -67.0], [-80.0, -25.0], [-82.0, -20.0], [-82.0, -14.0], [-83.0, -8.0]], "pattern": "Organic", "spacing": 22, "angle": 1, "house": "longhouse", "minFloors": 1, "maxFloors": 2, "density": 0.7, "ceiling": 16},
+    {"id": "outer_2", "points": [[-208.0, -75.0], [-203.0, -89.0], [-197.0, -103.0], [-192.0, -118.0], [-79.0, -49.0], [-80.0, -42.0], [-80.0, -35.0], [-82.0, -30.0]], "pattern": "Organic", "spacing": 20, "angle": 0, "house": "longhouse", "minFloors": 1, "maxFloors": 2, "density": 0.7, "ceiling": 16},
+    {"id": "outer_3", "points": [[-192.0, -118.0], [-186.0, -132.0], [-180.0, -147.0], [-172.0, -162.0], [-70.0, -66.0], [-74.0, -61.0], [-76.0, -54.0], [-79.0, -49.0]], "pattern": "Organic", "spacing": 22, "angle": 24, "house": "longhouse", "minFloors": 1, "maxFloors": 2, "density": 0.55, "ceiling": 16},
+    {"id": "outer_4", "points": [[223.0, -81.0], [227.0, -65.0], [231.0, -50.0], [232.0, -34.0], [82.0, -12.0], [81.0, -17.0], [80.0, -23.0], [79.0, -29.0]], "pattern": "Radial", "spacing": 18, "angle": 1, "house": "longhouse", "minFloors": 1, "maxFloors": 2, "density": 0.7, "ceiling": 16},
+    {"id": "outer_5", "points": [[233.0, -24.0], [232.0, -8.0], [230.0, 8.0], [226.0, 23.0], [83.0, 8.0], [83.0, 3.0], [83.0, -3.0], [83.0, -8.0]], "pattern": "Organic", "spacing": 24, "angle": 58, "house": "longhouse", "minFloors": 1, "maxFloors": 2, "density": 0.7, "ceiling": 16},
+    {"id": "outer_6", "points": [[203.0, -125.0], [211.0, -111.0], [217.0, -96.0], [80.0, -35.0], [80.0, -42.0], [79.0, -49.0]], "pattern": "Organic", "spacing": 24, "angle": 1, "house": "longhouse", "minFloors": 1, "maxFloors": 2, "density": 0.55, "ceiling": 16},
+    {"id": "outer_7", "points": [[217.0, -96.0], [223.0, -81.0], [79.0, -29.0], [80.0, -35.0]], "pattern": "Radial", "spacing": 22, "angle": 29, "house": "longhouse", "minFloors": 1, "maxFloors": 2, "density": 0.7, "ceiling": 16},
+    {"id": "outer_8", "points": [[226.0, 23.0], [222.0, 38.0], [217.0, 52.0], [81.0, 20.0], [82.0, 14.0], [83.0, 8.0]], "pattern": "Organic", "spacing": 20, "angle": 6, "house": "longhouse", "minFloors": 1, "maxFloors": 2, "density": 0.7, "ceiling": 16},
+    {"id": "outer_9", "points": [[217.0, 52.0], [211.0, 67.0], [79.0, 25.0], [81.0, 20.0]], "pattern": "Organic", "spacing": 24, "angle": 6, "house": "longhouse", "minFloors": 1, "maxFloors": 2, "density": 0.55, "ceiling": 16},
+    {"id": "outer_10", "points": [[-233.0, 24.0], [-232.0, 8.0], [-230.0, -8.0], [-83.0, -3.0], [-83.0, 3.0], [-83.0, 8.0]], "pattern": "Radial", "spacing": 18, "angle": 81, "house": "longhouse", "minFloors": 1, "maxFloors": 2, "density": 0.7, "ceiling": 16},
+    {"id": "outer_11", "points": [[-230.0, -8.0], [-226.0, -23.0], [-83.0, -8.0], [-83.0, -3.0]], "pattern": "Radial", "spacing": 22, "angle": 47, "house": "longhouse", "minFloors": 1, "maxFloors": 2, "density": 0.7, "ceiling": 16}
+  ],
+  "landmarks": [
+    {"id": "leviathan_ribs", "at": [0, -14], "nameKey": "wholdworld:place-leviathan-ribs", "keep": 27, "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 19, "h": 2, "block": "planks", "trim": "planks"}, {"kind": "Ribs", "at": [0, 3, -13], "r": 17, "h": 24, "width": 2, "thick": 2, "block": "bone", "trim": "rib"}, {"kind": "Ribs", "at": [0, 3, 0], "r": 20, "h": 29, "width": 2, "thick": 2, "block": "bone", "trim": "rib"}, {"kind": "Ribs", "at": [0, 3, 13], "r": 17, "h": 24, "width": 2, "thick": 2, "block": "bone", "trim": "rib"}, {"kind": "Line", "at": [0, 28, -13], "to": [0, 5, 13], "block": "bone", "width": 3}, {"kind": "Line", "at": [0, 33, 0], "to": [0, -5, 13], "block": "bone", "width": 3}, {"kind": "Stairs", "at": [-2, 0, 23], "h": 3, "width": 5, "block": "planks"}, {"kind": "Box", "at": [0, 3, 0], "size": [1, 1, 1], "block": "flame", "foot": false}, {"kind": "Box", "at": [0, 3, 0], "size": [1, 1, 1], "block": "fjord_brazier", "foot": false, "n": 5, "around": 3}, {"kind": "Box", "at": [0, 0, 0], "size": [1, 1, 1], "block": "orc_stake", "foot": false, "n": 26, "around": 24}, {"kind": "Figure", "at": [0, 3, -20], "id": "skull", "scale": 2, "block": "bone", "trim": "bone", "foot": false}]},
+    {"id": "frozen_wrecks", "at": [-70, 50], "nameKey": "wholdworld:place-frozen-wrecks", "dir": 1, "y": -4, "parts": [{"kind": "Box", "at": [-7, -3, -9], "size": [15, 3, 19], "block": "glacier", "foot": false}, {"kind": "Prefab", "at": [0, 0, 0], "id": "longship"}]},
+    {"id": "wreck_1", "at": [-24, 66], "y": -4, "parts": [{"kind": "Box", "at": [-7, -3, -9], "size": [15, 3, 19], "block": "glacier", "foot": false}, {"kind": "Prefab", "at": [0, 0, 0], "id": "wrecked_ship"}], "keep": 9},
+    {"id": "wreck_2", "at": [46, 58], "dir": 1, "y": -4, "parts": [{"kind": "Box", "at": [-7, -3, -9], "size": [15, 3, 19], "block": "glacier", "foot": false}, {"kind": "Prefab", "at": [0, 0, 0], "id": "wrecked_ship"}], "keep": 9},
+    {"id": "wreck_3", "at": [92, 44], "y": -4, "parts": [{"kind": "Box", "at": [-7, -3, -9], "size": [15, 3, 19], "block": "glacier", "foot": false}, {"kind": "Prefab", "at": [0, 0, 0], "id": "longship"}], "keep": 9},
+    {"id": "wreck_4", "at": [-116, 56], "y": -4, "parts": [{"kind": "Box", "at": [-7, -3, -9], "size": [15, 3, 19], "block": "glacier", "foot": false}, {"kind": "Prefab", "at": [0, 0, 0], "id": "wrecked_ship"}], "keep": 9},
+    {"id": "wreck_5", "at": [14, 92], "dir": 1, "y": -4, "parts": [{"kind": "Box", "at": [-7, -3, -9], "size": [15, 3, 19], "block": "glacier", "foot": false}, {"kind": "Prefab", "at": [0, 0, 0], "id": "wrecked_ship"}], "keep": 9},
+    {"id": "wreck_6", "at": [124, 78], "dir": 1, "y": -4, "parts": [{"kind": "Box", "at": [-7, -3, -9], "size": [15, 3, 19], "block": "glacier", "foot": false}, {"kind": "Prefab", "at": [0, 0, 0], "id": "longship"}], "keep": 9},
+    {"id": "wreck_7", "at": [-60, 98], "y": -4, "parts": [{"kind": "Box", "at": [-7, -3, -9], "size": [15, 3, 19], "block": "glacier", "foot": false}, {"kind": "Prefab", "at": [0, 0, 0], "id": "wrecked_ship"}], "keep": 9},
+    {"id": "sea_ribs_-104", "at": [-104, 14], "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "whale_ribs"}], "keep": 9},
+    {"id": "sea_ribs_108", "at": [108, 6], "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "whale_ribs"}], "keep": 9},
+    {"id": "sea_ribs_-128", "at": [-128, 90], "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "whale_ribs"}], "keep": 9},
+    {"id": "skull_shrine", "at": [-44, -62], "nameKey": "wholdworld:place-skull-shrine", "keep": 12, "parts": [{"kind": "Figure", "at": [0, 1, 0], "id": "skull", "scale": 2, "block": "bone", "trim": "bone"}, {"kind": "Prefab", "at": [0, 0, 14], "id": "totem_ring"}]},
+    {"id": "tavern_13", "at": [40, -60], "keep": 10, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "hunters_14", "at": [44, -22], "keep": 13, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "hunters"}]},
+    {"id": "foundry_yard", "at": [-138, -73], "dir": 3, "keep": 16, "parts": [{"kind": "Prefab", "id": "foundry_t3", "foot": false}]},
+    {"id": "coach_station", "at": [-116, -25], "dir": 3, "keep": 15, "parts": [{"kind": "Prefab", "id": "coach_station", "foot": false}]},
+    {"id": "warehouse_yard", "at": [190, -54], "dir": 1, "keep": 14, "parts": [{"kind": "Prefab", "id": "warehouse_yard", "foot": false}]},
+    {"id": "civic_square", "at": [-76, -85], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "civic_square", "foot": false}]},
+    {"id": "ritual_altar", "at": [78, -86], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "altar_dark", "foot": false}]},
+    {"id": "underway_gate", "at": [94, -42], "dir": 1, "keep": 8, "parts": [{"kind": "Prefab", "id": "underway_gate", "foot": false}]},
+    {"id": "ratcatcher_post", "at": [-157, 0], "dir": 3, "keep": 8, "parts": [{"kind": "Prefab", "id": "ratcatcher_post", "foot": false}]},
+    {"id": "civic_square_2", "at": [-218, 15], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "civic_square", "foot": false}]},
+    {"id": "bastion_1", "at": [-188, -26], "dir": 3, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "bastion_2", "at": [191, 13], "dir": 1, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "bastion_3", "at": [-194, 27], "dir": 3, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "quarter_1", "at": [-196, -71], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "totem_ring", "foot": false}]},
+    {"id": "quarter_2", "at": [216, -46], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "hunters", "foot": false}]},
+    {"id": "quarter_3", "at": [158, -11], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "whale_ribs", "foot": false}]},
+    {"id": "quarter_4", "at": [204, -91], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "campfire", "foot": false}]},
+    {"id": "quarter_5", "at": [-214, -15], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "standing_stones", "foot": false}]},
+    {"id": "quarter_6", "at": [-92, -49], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "totem_ring", "foot": false}]},
+    {"id": "quarter_7", "at": [148, -66], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "hunters", "foot": false}]}
+  ],
+  "textures": {"wall": ["basalt", "#5a6268", "#3b4247"], "roof": ["hide", "#7a6248", "#57442f"], "paving": ["gravel", "#a8a596", "#7e7b6d"], "house": ["bone", "#cfc4a6", "#8d8265"], "base": ["basalt", "#4c545a", "#30363b"], "timber": "#d2c8ac", "window": ["#2b2b2e", "#ffa04a"], "banner": ["#5e1a1a", "#d8cfb4"], "motif": "skull", "snow": 0.6}
+}

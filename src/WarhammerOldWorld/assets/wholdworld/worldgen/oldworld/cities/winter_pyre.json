@@ -1,0 +1,60 @@
+{
+  "id": "winter_pyre",
+  "layoutType": "FjordCamp",
+  "radius": 190,
+  "baseHeight": 5,
+  "ground": [
+    {"shape": "Beyond", "mode": "Raise", "height": 44, "points": [[-190, -56], [190, -48]], "slope": 12, "rough": 10},
+    {"shape": "Line", "mode": "Lower", "height": -8, "points": [[-250.0, 104.0], [250.0, 104.0]], "width": 60, "slope": 6, "rough": 3, "sea": true}
+  ],
+  "walls": [
+    {"block": "frost_log", "palisade": true, "height": 10, "thick": 4, "every": 40, "towerRadius": 5, "towerRise": 6, "points": [[169, -30], [161, -15], [161, 0], [161, 14], [156, 28], [156, 42], [156, 57], [155, 72], [150, 87], [142, 100], [132, 111], [120, 120], [107, 128], [95, 136], [82, 143], [69, 149], [56, 154], [42, 158], [28, 161], [14, 165], [0, 169], [-15, 171], [-30, 172], [-45, 169], [-59, 161], [-71, 151], [-81, 140], [-91, 130], [-102, 122], [-114, 114], [-127, 107], [-140, 98], [-150, 87], [-157, 73], [-162, 59], [-164, 44], [-165, 29], [-165, 14], [-165, 0], [-165, -14], [-161, -28], [-158, -42]], "open": true},
+    {"points": [[-84, 50], [-88, -10], [-52, -34], [46, -30], [86, -4], [82, 50]], "height": 6, "thick": 2, "every": 30, "towerRadius": 3, "palisade": true, "open": true, "block": "frost_log"}
+  ],
+  "gates": [
+    {"at": [-165, 4], "side": "West", "nameKey": "wholdworld:gate-west", "style": "gatehouse", "road": [-191, 4]},
+    {"at": [161, 4], "side": "East", "nameKey": "wholdworld:gate-east", "style": "gatehouse", "road": [187, 4]},
+    {"at": [-88, 4], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-120, 4], "inner": true},
+    {"at": [86, 4], "side": "East", "nameKey": "wholdworld:gate-east", "road": [118, 4], "inner": true}
+  ],
+  "streets": [
+    {"points": [[-120, 4], [-88, 4], [-46, 6], [0, 10]], "width": 5},
+    {"points": [[118, 4], [86, 4], [46, 6], [0, 10]], "width": 5},
+    {"points": [[-120.0, 4.0], [-165.0, 4.0], [-191.0, 4.0]], "width": 6},
+    {"points": [[118.0, 4.0], [161.0, 4.0], [187.0, 4.0]], "width": 6},
+    {"points": [[125.0, 0.0], [123.0, 10.8], [121.5, 21.4], [122.0, 32.7], [122.2, 44.5], [121.3, 56.5]], "width": 5, "houses": true},
+    {"points": [[-124.0, 57.8], [-125.0, 45.5], [-127.3, 34.1], [-127.1, 22.4], [-127.8, 11.2], [-127.8, 0.0], [-127.0, -11.1], [-125.3, -22.1], [-119.8, -32.1], [-112.6, -41.0]], "width": 5, "houses": true},
+    {"points": [[114.9, -41.8], [121.0, -32.4], [125.0, -22.0], [127.0, -11.1], [125.0, 0.0]], "width": 5, "houses": true}
+  ],
+  "squares": [
+    {"at": [0, 10], "radius": 13}
+  ],
+  "districts": [
+    {"id": "camp", "points": [[-76, 48], [-80, -6], [-46, -28], [42, -24], [78, 0], [74, 48]], "pattern": "Organic", "spacing": 27, "minFloors": 1, "maxFloors": 1, "density": 0.85},
+    {"id": "outer_1", "points": [[-83.0, 125.0], [-108.0, 108.0], [-136.0, 89.0], [-152.0, 60.0], [-156.0, 27.0], [-155.0, -4.0], [-150.0, -35.0], [-91.0, -21.0], [-96.0, -3.0], [-95.0, 17.0], [-95.0, 38.0], [-88.0, 57.0], [-60.0, 59.0], [-40.0, 60.0]], "pattern": "Radial", "spacing": 20, "angle": 82, "house": "longhouse", "minFloors": 1, "maxFloors": 2, "density": 0.7, "ceiling": 16},
+    {"id": "outer_2", "points": [[155.0, -58.0], [160.0, -25.0], [151.0, 7.0], [147.0, 38.0], [146.0, 71.0], [130.0, 100.0], [103.0, 120.0], [51.0, 59.0], [76.0, 59.0], [92.0, 45.0], [93.0, 24.0], [93.0, 5.0], [89.0, -14.0], [70.0, -26.0]], "pattern": "Organic", "spacing": 20, "angle": 3, "house": "longhouse", "minFloors": 1, "maxFloors": 2, "density": 0.7, "ceiling": 16}
+  ],
+  "harbours": [
+    {"from": [-66, 76], "to": [66, 76], "water": "South", "cranes": 1, "piers": 4, "pierLength": 14, "anchors": 1, "block": "timber", "warehouse": "longhouse"}
+  ],
+  "landmarks": [
+    {"id": "winter_pyre_fire", "at": [0, 10], "nameKey": "wholdworld:place-winter-pyre-fire", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 6, "h": 2, "block": "base"}, {"kind": "Cone", "at": [0, 3, 0], "r": 5, "h": 8, "block": "timber"}, {"kind": "Box", "at": [0, 4, 0], "size": [1, 1, 1], "block": "flame", "foot": false, "n": 8, "around": 5}, {"kind": "Box", "at": [0, 11, 0], "size": [1, 1, 1], "block": "flame", "foot": false}, {"kind": "Box", "at": [0, 0, 0], "size": [1, 1, 1], "block": "rib", "foot": false, "n": 6, "around": 10}]},
+    {"id": "mammoth_gate", "at": [-38, -12], "nameKey": "wholdworld:place-mammoth-gate", "keep": 13, "parts": [{"kind": "House", "at": [-5, 0, -9], "size": [11, 19], "floors": 1, "id": "longhouse"}, {"kind": "Ribs", "at": [0, 0, -8], "r": 8, "h": 11, "width": 1, "block": "bone", "n": 5, "step": [0, 0, 4]}]},
+    {"id": "hunters_2", "at": [46, -10], "keep": 13, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "hunters"}]},
+    {"id": "tavern_3", "at": [36, 34], "keep": 10, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "pyre_ship", "at": [24, 96], "dir": 1, "y": -5, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "longship"}], "keep": 9},
+    {"id": "foundry_yard", "at": [-108, 31], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "foundry_t2", "foot": false}]},
+    {"id": "coach_station", "at": [105, 38], "dir": 1, "keep": 15, "parts": [{"kind": "Prefab", "id": "coach_station", "foot": false}]},
+    {"id": "warehouse_yard", "at": [144, -20], "dir": 1, "keep": 14, "parts": [{"kind": "Prefab", "id": "warehouse_yard", "foot": false}]},
+    {"id": "civic_square", "at": [-81, -29], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "civic_square", "foot": false}]},
+    {"id": "ritual_altar", "at": [-142, 30], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "altar_dark", "foot": false}]},
+    {"id": "underway_gate", "at": [136, 19], "dir": 1, "keep": 8, "parts": [{"kind": "Prefab", "id": "underway_gate", "foot": false}]},
+    {"id": "ratcatcher_post", "at": [-38, 153], "dir": 2, "keep": 8, "parts": [{"kind": "Prefab", "id": "ratcatcher_post", "foot": false}]},
+    {"id": "bastion_1", "at": [-95, 51], "dir": 3, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "bastion_2", "at": [120, 17], "dir": 1, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "quarter_1", "at": [95, -27], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "totem_ring", "foot": false}]},
+    {"id": "quarter_2", "at": [-121, -26], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "hunters", "foot": false}]},
+    {"id": "quarter_3", "at": [136, 50], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "whale_ribs", "foot": false}]}
+  ],
+  "textures": {"wall": ["log", "#5c4e42", "#3c3128"], "roof": ["hide", "#86694c", "#5d4732"], "paving": ["gravel", "#8a8d90", "#63666a"], "house": ["log", "#6b5745", "#463629"], "base": ["basalt", "#50555b", "#34383d"], "timber": "#3e3026", "window": ["#2c2a2a", "#ffa246"], "banner": ["#7a3a1a", "#e9e0c8"], "motif": "flame", "snow": 0.8}
+}

@@ -10,10 +10,10 @@ public class OldWorldTerrainTests
     [Fact]
     public void Same_point_always_has_the_same_height()
     {
-        OldWorldTerrainEngine again = OldWorld.CreateTerrain(MapSize.Campaign);
+        OldWorldTerrainEngine again = OldWorld.CreateTerrain(MapSize.GrandOldWorld);
         for (int i = 0; i < 400; i++)
         {
-            double x = (Noise.Unit(i, 1, 5) - 0.4) * 20000, z = (Noise.Unit(i, 2, 5) - 0.45) * 20000;
+            double x = (Noise.Unit(i, 1, 5) - 0.5) * 250000, z = (Noise.Unit(i, 2, 5) - 0.66) * 250000;
             Assert.Equal(Terrain.HeightAt(x, z), again.HeightAt(x, z));
         }
     }
@@ -37,7 +37,7 @@ public class OldWorldTerrainTests
     public void Mountain_pass_is_a_low_way_between_high_walls(string passId)
     {
         AtlasPass pass = Atlas.Passes.First(p => p.Id == passId);
-        (double, double)[] line = [.. OldWorldHydrologyEngine.Smooth([.. pass.Line.Select(p => Terrain.Projection.ToBlocks(p[0], p[1]))])];
+        (double, double)[] line = [.. VectorHydrologySpline.Smooth([.. pass.Line.Select(p => Terrain.Projection.ToBlocks(p[0], p[1]))])];
         double highestStep = line.Max(p => Terrain.HeightAt(p.Item1, p.Item2));
         double peak = line.Max(p => Around(p.Item1, p.Item2, 420).Max());
         Assert.True(highestStep < pass.Floor + 22, $"floor reaches {highestStep:0}");
@@ -53,7 +53,7 @@ public class OldWorldTerrainTests
     [InlineData("barak_varr")]
     public void River_at_the_port_is_deep_enough_for_ships(string cityId)
     {
-        (double x, double z) = OldWorldHydrologyEngine.PortOf(Atlas.FindCity(cityId)!, Terrain.Projection);
+        (double x, double z) = VectorHydrologySpline.PortOf(Atlas.FindCity(cityId)!, Terrain.Projection);
         Assert.True(Terrain.HeightAt(x, z) <= -5, $"depth {-Terrain.HeightAt(x, z):0.0}");
     }
 
@@ -68,7 +68,7 @@ public class OldWorldTerrainTests
 
         int Nearest(string city)
         {
-            (double x, double z) = OldWorldHydrologyEngine.PortOf(Atlas.FindCity(city)!, Terrain.Projection);
+            (double x, double z) = VectorHydrologySpline.PortOf(Atlas.FindCity(city)!, Terrain.Projection);
             int best = Enumerable.Range(0, reik.Line.Count).MinBy(i => Math.Pow(reik.Line[i].X - x, 2) + Math.Pow(reik.Line[i].Z - z, 2));
             Assert.True(Math.Sqrt(Math.Pow(reik.Line[best].X - x, 2) + Math.Pow(reik.Line[best].Z - z, 2)) < 5);
             return best;
@@ -77,14 +77,13 @@ public class OldWorldTerrainTests
 
     [Theory]
     [InlineData(MapSize.Compact)]
-    [InlineData(MapSize.Campaign)]
-    [InlineData(MapSize.Grand)]
+    [InlineData(MapSize.GrandOldWorld)]
     public void Every_navigable_river_is_navigable_from_end_to_end(MapSize size)
     {
         OldWorldTerrainEngine terrain = OldWorld.CreateTerrain(size);
         Assert.All(terrain.Hydrology.Courses.Where(c => c.River.Navigable), course =>
         {
-            Assert.InRange(course.River.Width, 18, 32);
+            Assert.InRange(course.River.Width, 32, 64);
             // Вісь зміщено закрутами щонайбільше на кілька блоків, тому дивимось на найглибше місце поруч.
             Assert.All(course.Line, p => Assert.True(Around(p.X, p.Z, 14, terrain).Min() <= -5, $"{course.River.Id} is shallow at {p}"));
         });
@@ -132,7 +131,7 @@ public class OldWorldTerrainTests
     [Fact]
     public void River_bank_is_a_slope_and_not_a_wall_of_water()
     {
-        (double x, double z) = OldWorldHydrologyEngine.PortOf(Atlas.FindCity("wurtbad")!, Terrain.Projection);
+        (double x, double z) = VectorHydrologySpline.PortOf(Atlas.FindCity("wurtbad")!, Terrain.Projection);
         bool reachedLand = false;
         for (int d = 0; d < 60; d++)
         {
@@ -155,7 +154,7 @@ public class OldWorldTerrainTests
     [Fact]
     public void Norscan_fjord_has_cliffs_on_both_sides()
     {
-        (double X, double Z) middle = Terrain.Hydrology.Courses.First(c => c.River.Id == "norscan_fjord_2").Line[12];
+        (double X, double Z) middle = Terrain.Hydrology.Courses.First(c => c.River.Id == "norscan_fjord_2").Line is var fjord ? fjord[fjord.Count / 2] : default;
         Assert.True(Terrain.HeightAt(middle.X, middle.Z) < -5);
         Assert.True(Terrain.HeightAt(middle.X - 90, middle.Z) > 25 && Terrain.HeightAt(middle.X + 90, middle.Z) > 25);
     }

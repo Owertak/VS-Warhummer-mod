@@ -16,7 +16,7 @@ import validate_assets  # noqa: E402
 import validate_world  # noqa: E402
 
 ASSETS = ROOT / "src" / "WarhammerOldWorld" / "assets" / "wholdworld"
-CONTINENT = ASSETS / "worldgen" / "continents" / "old_world_and_norsca"
+CONTINENT = ASSETS / "worldgen" / "oldworld"
 ATLAS = CONTINENT / "atlas.json"
 SHARED = ASSETS / "worldgen" / "settlements"
 CHECKS = dict(validate_world.CHECKS)

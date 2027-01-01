@@ -19,11 +19,7 @@ public sealed class ChunkBlueprintStamper(SettlementEngine settlements)
 
         foreach (SettlementSite site in settlements.SitesNear(chunkX * Size, chunkZ * Size, Size))
         {
-            BlockCanvas canvas = settlements.Blueprint(site).Canvas;
-            foreach ((int x, int y, int z, ushort block) in canvas.CellsIn(chunkX * Size - site.X, chunkZ * Size - site.Z, Size))
-            {
-                put(site.X + x, y, site.Z + z, canvas.Palette[block]);
-            }
+            settlements.Cities.Stamp(site, chunkX * Size - site.X, chunkZ * Size - site.Z, Size, (x, y, z, code) => put(site.X + x, y, site.Z + z, code));
         }
     }
 

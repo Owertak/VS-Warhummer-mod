@@ -1,14 +1,16 @@
 {
-  "referenceSize": 24000,
-  "shelfWidth": 900,
+  "referenceSize": 280000,
+  "shelfWidth": 2400,
   "oceanDepth": 38,
   "continents": [
-    {"continentId": "old_world_and_norsca", "nameKey": "wholdworld:continent-old-world-and-norsca", "worldBounds": {"minX": -9991, "minZ": -11158, "maxX": 14009, "maxZ": 12842}, "isEnabled": true, "folder": "old_world_and_norsca"},
-    {"continentId": "ulthuan", "nameKey": "wholdworld:continent-ulthuan", "worldBounds": {"minX": -34000, "minZ": -9000, "maxX": -16000, "maxZ": 11000}, "isEnabled": false},
-    {"continentId": "naggaroth", "nameKey": "wholdworld:continent-naggaroth", "worldBounds": {"minX": -62000, "minZ": -32000, "maxX": -38000, "maxZ": -10000}, "isEnabled": false},
-    {"continentId": "lustria", "nameKey": "wholdworld:continent-lustria", "worldBounds": {"minX": -64000, "minZ": 2000, "maxX": -38000, "maxZ": 40000}, "isEnabled": false},
-    {"continentId": "southlands", "nameKey": "wholdworld:continent-southlands", "worldBounds": {"minX": -12000, "minZ": 18000, "maxX": 14000, "maxZ": 52000}, "isEnabled": false},
-    {"continentId": "dark_lands", "nameKey": "wholdworld:continent-dark-lands", "worldBounds": {"minX": 18000, "minZ": -11000, "maxX": 40000, "maxZ": 16000}, "isEnabled": false},
-    {"continentId": "cathay", "nameKey": "wholdworld:continent-cathay", "worldBounds": {"minX": 48000, "minZ": -14000, "maxX": 80000, "maxZ": 24000}, "isEnabled": false}
+    {"continentId": "old_world_and_norsca", "nameKey": "wholdworld:continent-old-world-and-norsca", "worldBounds": {"minX": -140000, "minZ": -185000, "maxX": 140000, "maxZ": 95000}, "isEnabled": true, "folder": "oldworld"},
+    {"continentId": "ulthuan", "nameKey": "wholdworld:continent-ulthuan", "worldBounds": {"minX": -420000, "minZ": -160000, "maxX": -200000, "maxZ": 60000}, "isEnabled": false},
+    {"continentId": "naggaroth", "nameKey": "wholdworld:continent-naggaroth", "worldBounds": {"minX": -780000, "minZ": -420000, "maxX": -470000, "maxZ": -130000}, "isEnabled": false},
+    {"continentId": "lustria", "nameKey": "wholdworld:continent-lustria", "worldBounds": {"minX": -780000, "minZ": -20000, "maxX": -450000, "maxZ": 420000}, "isEnabled": false},
+    {"continentId": "southlands", "nameKey": "wholdworld:continent-southlands", "worldBounds": {"minX": -130000, "minZ": 150000, "maxX": 170000, "maxZ": 520000}, "isEnabled": false},
+    {"continentId": "dark_lands", "nameKey": "wholdworld:continent-dark-lands", "worldBounds": {"minX": 180000, "minZ": -160000, "maxX": 420000, "maxZ": 130000}, "isEnabled": false},
+    {"continentId": "mountains_of_mourn", "nameKey": "wholdworld:continent-mountains-of-mourn", "worldBounds": {"minX": 430000, "minZ": -210000, "maxX": 600000, "maxZ": 130000}, "isEnabled": false},
+    {"continentId": "cathay", "nameKey": "wholdworld:continent-cathay", "worldBounds": {"minX": 610000, "minZ": -200000, "maxX": 790000, "maxZ": 250000}, "isEnabled": false},
+    {"continentId": "chaos_wastes_north", "nameKey": "wholdworld:continent-chaos-wastes-north", "worldBounds": {"minX": -300000, "minZ": -590000, "maxX": 500000, "maxZ": -215000}, "isEnabled": false}
   ]
 }

@@ -1,0 +1,46 @@
+{
+  "id": "kraka_drak",
+  "layoutType": "IceGateHold",
+  "radius": 192,
+  "baseHeight": 36,
+  "skirt": 60,
+  "ground": [
+    {"shape": "Ring", "mode": "Raise", "height": 58, "at": [0, 26], "radius": 112, "width": 42, "slope": 14, "rough": 12},
+    {"shape": "Rect", "mode": "Lower", "height": 0, "at": [0, 130], "half": [15, 70], "slope": 6, "rough": 4}
+  ],
+  "gates": [
+    {"at": [0, 174], "side": "South", "nameKey": "wholdworld:gate-south", "style": "gatehouse", "road": [0, 200]},
+    {"at": [0, 84], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 138], "inner": true}
+  ],
+  "streets": [
+    {"points": [[0, 138], [0, 84], [0, 40], [0, -20]], "width": 7},
+    {"points": [[0.0, 138.0], [0.0, 174.0], [0.0, 200.0]], "width": 6}
+  ],
+  "districts": [
+    {"id": "ice_deep", "points": [[0, -44], [29, -37], [52, -19], [64, 7], [64, 37], [52, 63], [29, 81], [0, 88], [-29, 81], [-52, 63], [-64, 37], [-64, 7], [-52, -19], [-29, -37]], "pattern": "Rings", "spacing": 20, "minFloors": 1, "maxFloors": 2, "density": 0.8},
+    {"id": "outer_1", "points": [[54.0, 155.0], [27.0, 163.0], [0.0, 165.0], [-28.0, 162.0], [-54.0, 154.0], [-79.0, 143.0], [-101.0, 127.0], [-40.0, 50.0], [-31.0, 56.0], [-21.0, 60.0], [-11.0, 63.0], [0.0, 91.0], [11.0, 63.0], [21.0, 60.0]], "pattern": "Radial", "spacing": 20, "angle": 62, "house": "dwarf_house", "minFloors": 1, "maxFloors": 2, "density": 0.85, "ceiling": 16}
+  ],
+  "landmarks": [
+    {"id": "steel_gates", "at": [0, 82], "nameKey": "wholdworld:place-steel-gates", "parts": [{"kind": "Box", "at": [-22, 0, -4], "size": [13, 27, 9], "block": "glacier", "trim": "iron"}, {"kind": "Box", "at": [10, 0, -4], "size": [13, 27, 9], "block": "glacier", "trim": "iron"}, {"kind": "Box", "at": [-9, 14, -3], "size": [19, 12, 7], "block": "iron", "trim": "brass", "foot": false}, {"kind": "Box", "at": [-9, 0, -2], "size": [3, 14, 4], "block": "iron", "trim": "brass"}, {"kind": "Box", "at": [7, 0, -2], "size": [3, 14, 4], "block": "iron", "trim": "brass"}, {"kind": "Box", "at": [-8, 21, 4], "size": [1, 1, 1], "block": "ancestor", "dir": 2, "foot": false, "n": 5, "step": [4, 0, 0]}, {"kind": "Box", "at": [-15, 28, 0], "size": [1, 1, 1], "block": "flame", "foot": false}, {"kind": "Box", "at": [16, 28, 0], "size": [1, 1, 1], "block": "flame", "foot": false}]},
+    {"id": "drak_hold", "at": [0, -44], "nameKey": "wholdworld:place-drak-hold", "keep": 20, "y": 0, "parts": [{"kind": "Box", "at": [-23, 0, -8], "size": [45, 14, 11], "block": "wall", "trim": "trim", "foot": false, "crenel": false}, {"kind": "Box", "at": [-22, 1, 3], "size": [1, 12, 1], "block": "trim", "n": 11, "step": [4, 0, 0], "foot": false}, {"kind": "Box", "at": [-17, 14, -8], "size": [33, 14, 9], "block": "trim", "trim": "trim", "foot": false, "crenel": false}, {"kind": "Box", "at": [-16, 15, 1], "size": [1, 12, 1], "block": "trim", "n": 8, "step": [4, 0, 0], "foot": false}, {"kind": "Box", "at": [-11, 24, -8], "size": [21, 14, 7], "block": "wall", "trim": "trim", "foot": false, "crenel": true}, {"kind": "Box", "at": [-10, 25, -1], "size": [1, 12, 1], "block": "trim", "n": 5, "step": [4, 0, 0], "foot": false}, {"kind": "Arch", "at": [0, 1, -8], "width": 9, "h": 13, "thick": 13, "trim": "brass", "pitch": 1}, {"kind": "Box", "at": [-4, 0, -10], "size": [9, 1, 20], "block": "paving", "foot": false}, {"kind": "Box", "at": [-21, 14, 4], "size": [1, 1, 1], "block": "ancestor", "dir": 2, "foot": false, "n": 11, "step": [4, 0, 0]}, {"kind": "Box", "at": [-7, 6, 5], "size": [1, 1, 1], "block": "rune_lamp", "foot": false}, {"kind": "Box", "at": [7, 6, 5], "size": [1, 1, 1], "block": "rune_lamp", "foot": false}, {"kind": "Box", "at": [-4, 11, 2], "size": [9, 2, 1], "block": "portcullis", "foot": false}, {"kind": "Box", "at": [-10, 0, -42], "size": [21, 17, 34], "block": "wall", "foot": false}, {"kind": "Box", "at": [-8, 1, -42], "size": [17, 14, 36], "block": "air", "foot": false}, {"kind": "Box", "at": [-8, 0, -42], "size": [17, 1, 34], "block": "paving", "foot": false}, {"kind": "Box", "at": [-6, 1, -12], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 4, "step": [0, 0, -8]}, {"kind": "Box", "at": [-6, 2, -12], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 4, "step": [0, 0, -8]}, {"kind": "Box", "at": [-6, 3, -12], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 4, "step": [0, 0, -8]}, {"kind": "Box", "at": [6, 1, -12], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 4, "step": [0, 0, -8]}, {"kind": "Box", "at": [6, 2, -12], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 4, "step": [0, 0, -8]}, {"kind": "Box", "at": [6, 3, -12], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 4, "step": [0, 0, -8]}, {"kind": "Box", "at": [-6, 4, -12], "size": [1, 1, 1], "block": "rune_lamp", "foot": false, "n": 4, "step": [0, 0, -8]}, {"kind": "Box", "at": [6, 4, -12], "size": [1, 1, 1], "block": "rune_lamp", "foot": false, "n": 4, "step": [0, 0, -8]}, {"kind": "Figure", "at": [0, 1, -38], "id": "ancestor", "scale": 1, "block": "trim", "trim": "gold", "foot": false}, {"kind": "Cone", "at": [-28, 0, 2], "r": 4, "h": 24, "block": "glacier"}, {"kind": "Cone", "at": [28, 0, 0], "r": 5, "h": 29, "block": "glacier"}]},
+    {"id": "drake_skull", "at": [0, 30], "nameKey": "wholdworld:place-drake-skull", "keep": 8, "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 5, "h": 2, "block": "trim"}, {"kind": "Figure", "at": [0, 3, 0], "id": "dragon_head", "scale": 1, "block": "bone", "trim": "bone", "foot": false}, {"kind": "Box", "at": [0, 3, 0], "size": [1, 1, 1], "block": "rune_lamp", "foot": false, "n": 4, "around": 4}]},
+    {"id": "market_3", "at": [30, 40], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "tavern_4", "at": [-32, 40], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "forge_5", "at": [-40, 0], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "forge"}]},
+    {"id": "barracks_6", "at": [38, 4], "keep": 15, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "barracks"}]},
+    {"id": "foundry_yard", "at": [-65, 29], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "foundry_t2", "foot": false}]},
+    {"id": "coach_station", "at": [14, -136], "dir": 0, "keep": 15, "parts": [{"kind": "Prefab", "id": "coach_station", "foot": false}]},
+    {"id": "warehouse_yard", "at": [-33, -132], "dir": 0, "keep": 14, "parts": [{"kind": "Prefab", "id": "warehouse_yard", "foot": false}]},
+    {"id": "civic_square", "at": [32, 65], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "civic_square", "foot": false}]},
+    {"id": "ritual_altar", "at": [-109, -92], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "altar_ancestor", "foot": false}]},
+    {"id": "underway_gate", "at": [102, -114], "dir": 0, "keep": 8, "parts": [{"kind": "Prefab", "id": "underway_gate", "foot": false}]},
+    {"id": "ratcatcher_post", "at": [-61, -124], "dir": 0, "keep": 8, "parts": [{"kind": "Prefab", "id": "ratcatcher_post", "foot": false}]},
+    {"id": "bastion_1", "at": [60, 38], "dir": 1, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "bastion_2", "at": [84, -107], "dir": 0, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "quarter_1", "at": [-27, 67], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "forge", "foot": false}]},
+    {"id": "quarter_2", "at": [60, -124], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "dwarf_mine", "foot": false}]},
+    {"id": "quarter_3", "at": [-86, -110], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "market", "foot": false}]}
+  ],
+  "textures": {"wall": ["bevel", "#98a2aa", "#66707a"], "roof": ["plate", "#5a6470", "#3e4650"], "paving": ["slab", "#9ba3a8", "#727a80"], "house": ["bevel", "#9aa0a2", "#6c7276"], "base": ["bevel", "#7e8890", "#565e66"], "timber": "#4c4640", "window": ["#8fa6b4", "#ffd89a"], "banner": ["#2f6f8f", "#e8eef2"], "motif": "dragon", "snow": 0.9},
+  "squares": []
+}

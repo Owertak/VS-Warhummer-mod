@@ -1,5 +1,15 @@
 namespace WarhammerOldWorld.Core.Settlements.Domain;
 
+/// <summary>Прямокутник на мапі, обидві межі включно.</summary>
+public readonly record struct Bounds(int MinX, int MinZ, int MaxX, int MaxZ)
+{
+    public Bounds Grow(int by) => new(MinX - by, MinZ - by, MaxX + by, MaxZ + by);
+
+    public bool Contains(int x, int z) => x >= MinX && x <= MaxX && z >= MinZ && z <= MaxZ;
+
+    public Bounds With(int x, int z) => new(Math.Min(MinX, x), Math.Min(MinZ, z), Math.Max(MaxX, x), Math.Max(MaxZ, z));
+}
+
 /// <summary>
 /// Розріджений куб блоків поселення. Координати x, z від центру поселення, y над рівнем моря
 /// (нуль це земля врівень із водою). Кожна клітинка пам'ятає номер коду в палітрі.
@@ -14,8 +24,19 @@ public sealed class BlockCanvas
     private readonly Dictionary<(int, int, int), ushort[]> cubes = [];
     private readonly List<string> palette = ["", "air"];
     private readonly Dictionary<string, ushort> numbers = new() { [""] = Untouched, ["air"] = Air };
+    private readonly Bounds? clip;
+    private bool measuring;
     private (int, int, int) lastKey = (int.MinValue, 0, 0);
     private ushort[]? lastCube;
+
+    /// <param name="clip">Поза цим прямокутником блоки мовчки пропускаються.</param>
+    public BlockCanvas(Bounds? clip = null) => this.clip = clip;
+
+    /// <summary>Полотно-лінійка: блоків не зберігає, лише пам'ятає, куди їх хотіли поставити.</summary>
+    public static BlockCanvas Ruler() => new() { measuring = true };
+
+    /// <summary>Межі поставленого або null, якщо полотно порожнє.</summary>
+    public Bounds? Extent { get; private set; }
 
     /// <summary>Коди блоків. Номер у списку це значення клітинки.</summary>
     public IReadOnlyList<string> Palette => palette;
@@ -31,6 +52,13 @@ public sealed class BlockCanvas
         get => cubes.TryGetValue((x >> Shift, y >> Shift, z >> Shift), out ushort[]? cube) ? cube[Index(x, y, z)] : Untouched;
         set
         {
+            if (clip is { } area && !area.Contains(x, z)) return;
+            if (measuring)
+            {
+                Extent = Extent?.With(x, z) ?? new Bounds(x, z, x, z);
+                return;
+            }
+
             ushort[] cube = CubeFor((x >> Shift, y >> Shift, z >> Shift));
             ref ushort cell = ref cube[Index(x, y, z)];
             if (cell == Untouched) Count++;

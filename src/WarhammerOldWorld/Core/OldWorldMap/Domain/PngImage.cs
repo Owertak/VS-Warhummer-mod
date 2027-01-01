@@ -11,10 +11,12 @@ namespace WarhammerOldWorld.Core.OldWorldMap.Domain;
 public sealed class PngImage
 {
     private static readonly byte[] Signature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
-    private readonly ushort[] samples;
+    // Карта 4096x4096 з чотирма каналами: байти замість ushort заощаджують 64 МБ.
+    private readonly ushort[]? wide;
+    private readonly byte[]? narrow;
 
-    private PngImage(int width, int height, int channels, ushort[] samples)
-        => (Width, Height, Channels, this.samples) = (width, height, channels, samples);
+    private PngImage(int width, int height, int channels, ushort[]? wide, byte[]? narrow)
+        => (Width, Height, Channels, this.wide, this.narrow) = (width, height, channels, wide, narrow);
 
     public int Width { get; }
 
@@ -24,7 +26,13 @@ public sealed class PngImage
 
     /// <summary>Значення каналу. Координати за краєм притискаються до краю.</summary>
     public ushort this[int x, int y, int channel = 0]
-        => samples[(Math.Clamp(y, 0, Height - 1) * Width + Math.Clamp(x, 0, Width - 1)) * Channels + channel];
+    {
+        get
+        {
+            int at = (Math.Clamp(y, 0, Height - 1) * Width + Math.Clamp(x, 0, Width - 1)) * Channels + channel;
+            return narrow is not null ? narrow[at] : wide![at];
+        }
+    }
 
     public static PngImage Decode(ReadOnlySpan<byte> png)
     {
@@ -50,14 +58,15 @@ public sealed class PngImage
 
         packed.Position = 0;
         using var data = new ZLibStream(packed, CompressionMode.Decompress);
-        return new PngImage(width, height, channels, Unfilter(data, width, height, channels, bytes));
+        return Unfilter(data, width, height, channels, bytes);
     }
 
-    private static ushort[] Unfilter(Stream data, int width, int height, int channels, int bytes)
+    private static PngImage Unfilter(Stream data, int width, int height, int channels, int bytes)
     {
         int step = channels * bytes, stride = width * step;
         byte[] previous = new byte[stride], row = new byte[stride];
-        var result = new ushort[width * height * channels];
+        ushort[]? wide = bytes == 2 ? new ushort[width * height * channels] : null;
+        byte[]? narrow = bytes == 1 ? new byte[width * height * channels] : null;
         for (int y = 0; y < height; y++)
         {
             int filter = data.ReadByte();
@@ -68,15 +77,14 @@ public sealed class PngImage
                 row[i] += (byte)(filter switch { 0 => 0, 1 => left, 2 => up, 3 => (left + up) / 2, 4 => Paeth(left, up, corner), _ => throw new InvalidDataException($"PNG filter {filter} is unknown.") });
             }
 
-            for (int i = 0, o = y * width * channels; i < width * channels; i++)
-            {
-                result[o + i] = bytes == 1 ? row[i] : BinaryPrimitives.ReadUInt16BigEndian(row.AsSpan(i * 2));
-            }
+            int start = y * width * channels;
+            if (narrow is not null) row.CopyTo(narrow, start);
+            else for (int i = 0; i < width * channels; i++) wide![start + i] = BinaryPrimitives.ReadUInt16BigEndian(row.AsSpan(i * 2));
 
             (previous, row) = (row, previous);
         }
 
-        return result;
+        return new PngImage(width, height, channels, wide, narrow);
     }
 
     private static int Paeth(int left, int up, int corner)

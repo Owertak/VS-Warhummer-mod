@@ -29,7 +29,9 @@
         "spawnRadius": "50",
         "creatureHostility": "aggressive",
         "loreContent": "false",
-        "wholdworldMapSize": "campaign"
+        "worldWidth": "1600000",
+        "worldLength": "1200000",
+        "wholdworldMapSize": "grandoldworld"
       }
     }
   ],
@@ -38,8 +40,8 @@
       "category": "worldgen",
       "code": "wholdworldMapSize",
       "dataType": "dropdown",
-      "values": ["off", "compact", "campaign", "grand"],
-      "names": ["off", "compact", "campaign", "grand"],
+      "values": ["off", "compact", "grandoldworld"],
+      "names": ["off", "compact", "grandoldworld"],
       "default": "off",
       "onlyDuringWorldCreate": true
     }

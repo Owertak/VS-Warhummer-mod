@@ -1,0 +1,70 @@
+{
+  "id": "vauls_anvil_athel",
+  "layoutType": "ForestForgeShrine",
+  "radius": 192,
+  "baseHeight": 34,
+  "skirt": 60,
+  "ground": [
+    {"shape": "Disc", "mode": "Raise", "height": 26, "at": [0, -40], "radius": 24, "slope": 32, "rough": 9},
+    {"shape": "Beyond", "mode": "Raise", "height": 48, "points": [[-190, -84], [190, -84]], "slope": 22, "rough": 12}
+  ],
+  "gates": [
+    {"at": [0, 170], "side": "South", "nameKey": "wholdworld:gate-south", "style": "gatehouse", "road": [0, 196]},
+    {"at": [-177, 10], "side": "West", "nameKey": "wholdworld:gate-west", "style": "gatehouse", "road": [-203, 10]},
+    {"at": [0, 82], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 120], "inner": true},
+    {"at": [-84, 10], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-116, 10], "inner": true}
+  ],
+  "streets": [
+    {"points": [[0, 120], [0, 82], [0, 50], [0, 26]], "width": 5},
+    {"points": [[-116, 10], [-84, 10], [-56, 6], [0, 50]], "width": 4},
+    {"points": [[0.0, 120.0], [0.0, 170.0], [0.0, 196.0]], "width": 6},
+    {"points": [[-116.0, 10.0], [-177.0, 10.0], [-203.0, 10.0]], "width": 6},
+    {"points": [[116.6, 0.0], [115.8, 10.1], [113.6, 20.0], [110.1, 29.5], [105.8, 38.5], [101.3, 47.2], [97.0, 56.0], [92.8, 65.0], [88.3, 74.1], [82.9, 82.9], [76.1, 90.6], [67.8, 96.8], [58.4, 101.2], [48.6, 104.2], [38.7, 106.4], [29.1, 108.5], [19.5, 110.6], [9.9, 112.7], [0.0, 114.1], [-10.0, 114.5], [-20.1, 113.8], [-30.0, 112.0], [-39.7, 109.2], [-49.2, 105.6], [-62.8, 108.8], [-71.9, 102.6], [-79.9, 95.3], [-87.0, 87.0], [-93.2, 78.2], [-98.9, 69.3], [-104.8, 60.5], [-110.8, 51.7], [-116.8, 42.5], [-122.0, 32.7], [-125.4, 22.1], [-117.7, 10.3], [-116.8, 0.0], [-114.5, -10.0], [-111.5, -19.7], [-108.5, -29.1], [-105.6, -38.4], [-102.5, -47.8], [-98.8, -57.1], [-94.2, -66.0]], "width": 5, "houses": true},
+    {"points": [[92.6, -64.9], [98.8, -57.1], [104.2, -48.6], [108.6, -39.5], [112.0, -30.0], [114.4, -20.2], [116.0, -10.2], [116.6, 0.0]], "width": 5, "houses": true}
+  ],
+  "landmarks": [
+    {"id": "vauls_altar", "at": [0, -40], "nameKey": "wholdworld:place-vauls-altar", "keep": 18, "y": 26, "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 15, "h": 1, "block": "base", "trim": "paving"}, {"kind": "Tower", "at": [0, 2, 0], "r": 5, "h": 1, "block": "trim", "foot": false}, {"kind": "Box", "at": [0, 4, 0], "size": [1, 1, 1], "block": "vaul", "foot": false}, {"kind": "Box", "at": [0, 3, 0], "size": [1, 1, 1], "block": "ember", "foot": false, "n": 8, "around": 6}, {"kind": "Figure", "at": [0, 1, 0], "id": "waystone", "scale": 2, "block": "base", "trim": "ember", "n": 8, "around": 13}, {"kind": "Box", "at": [0, 2, 0], "size": [1, 1, 1], "block": "flame", "foot": false, "n": 4, "around": 9}, {"kind": "Ribs", "at": [0, 2, -9], "r": 9, "h": 15, "width": 2, "thick": 2, "block": "base", "trim": "spirit_lamp", "foot": false}]},
+    {"id": "burning_runes", "at": [0, 24], "nameKey": "wholdworld:place-burning-runes", "y": 0, "parts": [{"kind": "Viaduct", "at": [0, 0, 0], "to": [0, 26, -48], "width": 7, "every": 11, "block": "base", "trim": "paving"}, {"kind": "Box", "at": [-3, 25, -44], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [3, 25, -44], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [-3, 21, -36], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [3, 21, -36], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [-3, 16, -28], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [3, 16, -28], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [-3, 12, -20], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [3, 12, -20], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [-3, 8, -12], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [3, 8, -12], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [-3, 3, -4], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [3, 3, -4], "size": [1, 1, 1], "block": "ember", "foot": false}]},
+    {"id": "smiths_grove", "at": [-46, 30], "nameKey": "wholdworld:place-smiths-grove", "keep": 20, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "elf_tree_house"}, {"kind": "Prefab", "at": [14, 0, 8], "id": "forge"}]},
+    {"id": "tree_3", "at": [-48, -93], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 16, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_4", "at": [48, 50], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 19, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_5", "at": [21, 58], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 15, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_6", "at": [66, -84], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 15, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_7", "at": [40, 33], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 20, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_8", "at": [-71, 47], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 20, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_9", "at": [-40, 91], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 19, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_10", "at": [39, -66], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 22, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_11", "at": [-76, -24], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 18, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_12", "at": [37, 73], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 19, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_13", "at": [-61, -29], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 19, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_14", "at": [-27, 98], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 18, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_15", "at": [54, 3], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 22, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_16", "at": [81, -6], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 16, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "tree_17", "at": [25, 43], "keep": 3, "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 15, "block": "bark", "trim": "leaves", "scale": 7}]},
+    {"id": "elf_tree_house_18", "at": [44, 34], "keep": 9, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "elf_tree_house"}]},
+    {"id": "waystones_19", "at": [58, -10], "keep": 10, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "waystones"}]},
+    {"id": "board", "at": [8, 50], "parts": [{"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "board", "dir": 2, "foot": false}, {"kind": "Anchor", "at": [0, 1, 0], "id": "ContractBoard"}], "keep": 9},
+    {"id": "foundry_yard", "at": [-96, 107], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "foundry_t2", "foot": false}]},
+    {"id": "coach_station", "at": [122, 55], "dir": 1, "keep": 15, "parts": [{"kind": "Prefab", "id": "coach_station", "foot": false}]},
+    {"id": "warehouse_yard", "at": [-96, 70], "dir": 3, "keep": 14, "parts": [{"kind": "Prefab", "id": "warehouse_yard", "foot": false}]},
+    {"id": "civic_square", "at": [-62, 107], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "civic_square", "foot": false}]},
+    {"id": "ritual_altar", "at": [90, 66], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "altar_isha", "foot": false}]},
+    {"id": "underway_gate", "at": [157, 11], "dir": 1, "keep": 8, "parts": [{"kind": "Prefab", "id": "underway_gate", "foot": false}]},
+    {"id": "ratcatcher_post", "at": [140, -10], "dir": 1, "keep": 8, "parts": [{"kind": "Prefab", "id": "ratcatcher_post", "foot": false}]},
+    {"id": "bastion_1", "at": [50, 102], "dir": 2, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "bastion_2", "at": [83, 24], "dir": 1, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "quarter_1", "at": [-132, -28], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "waystones", "foot": false}]},
+    {"id": "quarter_2", "at": [113, 16], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "small_tree", "foot": false}]},
+    {"id": "quarter_3", "at": [64, -34], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "elf_tree_house", "foot": false}]}
+  ],
+  "textures": {"wall": ["basalt", "#6b6a66", "#454440"], "roof": ["leaf", "#6a7f3a", "#4a5a28"], "paving": ["slab", "#7d7b72", "#59574f"], "house": ["carved", "#bfa36a", "#8a7040"], "base": ["basalt", "#5a5954", "#3b3a36"], "timber": "#6e6248", "window": ["#8c7a48", "#ffb060"], "banner": ["#a4502a", "#e8dcb0"], "motif": "hammer_leaf", "moss": 0.4},
+  "squares": [],
+  "districts": [
+    {"id": "outer_1", "points": [[126.0, 101.0], [115.0, 122.0], [97.0, 138.0], [74.0, 146.0], [51.0, 150.0], [29.0, 154.0], [7.0, 159.0], [3.0, 64.0], [12.0, 63.0], [21.0, 60.0], [29.0, 57.0], [37.0, 52.0], [44.0, 46.0], [50.0, 40.0]], "pattern": "Organic", "spacing": 20, "angle": 44, "house": "elf_house", "minFloors": 1, "maxFloors": 2, "density": 0.4, "ceiling": 16},
+    {"id": "outer_2", "points": [[0.0, 160.0], [-23.0, 161.0], [-46.0, 157.0], [-68.0, 150.0], [-89.0, 139.0], [-106.0, 123.0], [-119.0, 104.0], [-62.0, 54.0], [-54.0, 62.0], [-44.0, 69.0], [-26.0, 58.0], [-18.0, 61.0], [-9.0, 63.0], [0.0, 64.0]], "pattern": "Organic", "spacing": 22, "angle": 85, "house": "elf_house", "minFloors": 1, "maxFloors": 2, "density": 0.4, "ceiling": 16},
+    {"id": "outer_3", "points": [[-122.0, 98.0], [-134.0, 79.0], [-149.0, 61.0], [-162.0, 41.0], [-168.0, 17.0], [-164.0, -6.0], [-156.0, -29.0], [-63.0, -12.0], [-64.0, -2.0], [-81.0, 8.0], [-79.0, 20.0], [-76.0, 31.0], [-71.0, 42.0], [-64.0, 51.0]], "pattern": "Organic", "spacing": 22, "angle": 18, "house": "elf_house", "minFloors": 1, "maxFloors": 2, "density": 0.25, "ceiling": 16},
+    {"id": "outer_4", "points": [[-153.0, -35.0], [-147.0, -56.0], [-140.0, -78.0], [-129.0, -99.0], [-115.0, -117.0], [-98.0, -133.0], [-78.0, -146.0], [-31.0, -57.0], [-38.0, -51.0], [-45.0, -46.0], [-51.0, -39.0], [-56.0, -31.0], [-60.0, -23.0], [-62.0, -14.0]], "pattern": "Radial", "spacing": 18, "angle": 51, "house": "elf_house", "minFloors": 1, "maxFloors": 2, "density": 0.4, "ceiling": 16},
+    {"id": "outer_5", "points": [[73.0, -152.0], [91.0, -135.0], [105.0, -117.0], [120.0, -100.0], [136.0, -84.0], [149.0, -65.0], [158.0, -43.0], [62.0, -17.0], [59.0, -25.0], [54.0, -34.0], [49.0, -41.0], [43.0, -47.0], [36.0, -53.0], [28.0, -59.0]], "pattern": "Radial", "spacing": 22, "angle": 0, "house": "elf_house", "minFloors": 1, "maxFloors": 2, "density": 0.4, "ceiling": 16},
+    {"id": "outer_6", "points": [[160.0, -37.0], [164.0, -14.0], [165.0, 10.0], [159.0, 33.0], [148.0, 53.0], [137.0, 73.0], [129.0, 94.0], [52.0, 38.0], [56.0, 30.0], [60.0, 22.0], [63.0, 13.0], [64.0, 4.0], [64.0, -5.0], [62.0, -14.0]], "pattern": "Organic", "spacing": 18, "angle": 80, "house": "elf_house", "minFloors": 1, "maxFloors": 2, "density": 0.25, "ceiling": 16}
+  ]
+}

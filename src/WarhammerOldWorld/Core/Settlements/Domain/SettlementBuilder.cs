@@ -6,6 +6,70 @@ namespace WarhammerOldWorld.Core.Settlements.Domain;
 /// <summary>Готове поселення: блоки навколо центру й точки для інших систем.</summary>
 public sealed record SettlementBlueprint(string Id, int X, int Z, int Radius, BlockCanvas Canvas, IReadOnlyList<SettlementAnchor> Anchors);
 
+/// <summary>
+/// Розкладка поселення без жодного блока: що, де й у якому порядку будувати. Мегамісто на пів тисячі блоків
+/// займає тут кілька мегабайтів, а блоки з'являються частинами, коли до них підійшов гравець.
+/// </summary>
+public sealed class MegaCityPlan
+{
+    private readonly IReadOnlyList<(Bounds Area, Action<PartPainter> Paint)> stamps;
+    private readonly Dictionary<(int, int), List<int>> byQuarter = [];
+    private readonly Func<BlockCanvas, PartPainter> painter;
+
+    internal MegaCityPlan(string id, int reach, IReadOnlyList<(Bounds, Action<PartPainter>)> stamps, IReadOnlyList<SettlementAnchor> anchors, Func<BlockCanvas, PartPainter> painter)
+    {
+        (Id, Reach, this.stamps, Anchors, this.painter) = (id, reach, stamps, anchors, painter);
+        for (int i = 0; i < stamps.Count; i++)
+        {
+            Bounds area = stamps[i].Item1.Grow(Margin);
+            for (int qx = area.MinX >> QuarterShift; qx <= area.MaxX >> QuarterShift; qx++)
+            {
+                for (int qz = area.MinZ >> QuarterShift; qz <= area.MaxZ >> QuarterShift; qz++)
+                {
+                    if (!byQuarter.TryGetValue((qx, qz), out List<int>? list)) byQuarter[(qx, qz)] = list = [];
+                    list.Add(i);
+                }
+            }
+        }
+    }
+
+    public const int QuarterShift = 6, QuarterSize = 1 << QuarterShift;
+
+    /// <summary>Сусідня смуга, яку теж малюємо: деталі дивляться, чи не зайняте місце поруч.</summary>
+    private const int Margin = 16;
+
+    public string Id { get; }
+
+    /// <summary>Забудова ніколи не виходить за цей квадрат.</summary>
+    public int Reach { get; }
+
+    public IReadOnlyList<SettlementAnchor> Anchors { get; }
+
+    public int StampCount => stamps.Count;
+
+    /// <summary>Квартали, в яких щось стоїть.</summary>
+    public IReadOnlyCollection<(int X, int Z)> Quarters => byQuarter.Keys;
+
+    /// <summary>Блоки одного кварталу 64×64. Поза його межами, у смузі Margin, полотно неповне.</summary>
+    public BlockCanvas PaintQuarter(int qx, int qz)
+    {
+        var canvas = new BlockCanvas(new Bounds((qx << QuarterShift) - Margin, (qz << QuarterShift) - Margin, (qx << QuarterShift) + QuarterSize - 1 + Margin, (qz << QuarterShift) + QuarterSize - 1 + Margin));
+        if (!byQuarter.TryGetValue((qx, qz), out List<int>? list)) return canvas;
+        PartPainter brush = painter(canvas);
+        foreach (int i in list) stamps[i].Paint(brush);
+        return canvas;
+    }
+
+    /// <summary>Усе місто одразу: для команди адміністратора, прев'ю й тестів.</summary>
+    public BlockCanvas PaintAll()
+    {
+        var canvas = new BlockCanvas(new Bounds(-Reach, -Reach, Reach, Reach));
+        PartPainter brush = painter(canvas);
+        foreach ((_, Action<PartPainter> paint) in stamps) paint(brush);
+        return canvas;
+    }
+}
+
 /// <summary>Складає поселення за планом. Той самий план, рельєф і рівень завжди дають ті самі блоки.</summary>
 public sealed class SettlementBuilder
 {
@@ -22,39 +86,41 @@ public sealed class SettlementBuilder
     private const int MaxHouseSlope = 5;
 
     private const double StreetSlope = 0.5;
-    private const double BridgeClearance = 8;
+    private const double BridgeClearance = 10;
+    private const int StreetPiece = 48, StreetSeam = 12;
     private readonly SettlementPlan plan;
     private readonly SettlementCatalog catalog;
+    private readonly MaterialSet materials;
     private readonly int tier, seed, reach, side;
     private readonly int[] heights;
     private readonly Use[] uses;
-    private readonly BlockCanvas canvas = new();
-    private readonly PartPainter painter;
+    private readonly List<(Bounds, Action<PartPainter>)> stamps = [];
+    private readonly List<SettlementAnchor> anchors = [];
     private readonly double baseHeight;
 
     private SettlementBuilder(SettlementPlan plan, SettlementCatalog catalog, MaterialSet materials, Func<int, int, double> ground, double baseHeight, int tier, int seed)
     {
-        (this.plan, this.catalog, this.baseHeight, this.tier, this.seed) = (plan, catalog, baseHeight, tier, seed);
+        (this.plan, this.catalog, this.materials, this.baseHeight, this.tier, this.seed) = (plan, catalog, materials, baseHeight, tier, seed);
         reach = plan.Radius + 24;
         side = 2 * reach + 1;
         heights = new int[side * side];
         uses = new Use[side * side];
-        for (int z = -reach; z <= reach; z++)
+        // Рельєф це найдорожче в розкладці великого міста, тож рядки рахують усі ядра.
+        Parallel.For(-reach, reach + 1, z =>
         {
             for (int x = -reach; x <= reach; x++) heights[Index(x, z)] = (int)Math.Round(ground(x, z));
-        }
-
-        painter = new PartPainter(canvas, materials, catalog, GroundAt, seed, tier);
+        });
     }
 
     /// <param name="ground">Висота готового ґрунту над морем у координатах від центру.</param>
-    public static SettlementBlueprint Build(string id, int x, int z, SettlementPlan plan, SettlementCatalog catalog, MaterialSet materials,
-        Func<int, int, double> ground, double baseHeight, int tier)
+    public static MegaCityPlan Plan(string id, SettlementPlan plan, SettlementCatalog catalog, MaterialSet materials, Func<int, int, double> ground, double baseHeight, int tier)
     {
         var builder = new SettlementBuilder(plan, catalog, materials, ground, baseHeight, tier, Noise.Seed(id));
         builder.Run();
-        return new SettlementBlueprint(id, x, z, builder.reach, builder.canvas, builder.painter.Anchors);
+        return new MegaCityPlan(id, builder.reach, builder.stamps, builder.anchors, builder.Brush);
     }
+
+    private PartPainter Brush(BlockCanvas canvas) => new(canvas, materials, catalog, GroundAt, seed, tier);
 
     private void Run()
     {
@@ -66,6 +132,31 @@ public sealed class SettlementBuilder
         foreach (DistrictPlan district in plan.Districts ?? []) if (district.Tier <= tier) District(district);
         foreach (GatePlan gate in plan.Gates ?? []) Gate(gate);
         foreach (Landmark landmark in plan.Landmarks) if (landmark.Tier <= tier) Raise(landmark);
+    }
+
+    private void Stamp(Bounds area, Action<PartPainter> paint) => stamps.Add((area, paint));
+
+    /// <summary>Записує деталі складної форми: межі дізнаємося, намалювавши їх раз без збереження блоків.</summary>
+    private void StampParts(IReadOnlyList<Part> parts, Frame frame, string? nameKey = null)
+    {
+        BlockCanvas ruler = BlockCanvas.Ruler();
+        PartPainter brush = Brush(ruler);
+        brush.Paint(parts, frame);
+        anchors.AddRange(brush.Anchors.Select(a => a with { NameKey = nameKey }));
+        if (ruler.Extent is { } extent) Stamp(extent, p => p.Paint(parts, frame));
+    }
+
+    /// <summary>Збирає клітинки за кварталами, щоб кожен квартал перебирав лише свої.</summary>
+    private void StampCells(IEnumerable<(int X, int Z)> cells, Action<PartPainter, int, int> paint)
+    {
+        foreach (IGrouping<(int, int), (int X, int Z)> group in cells.GroupBy(c => (c.X >> MegaCityPlan.QuarterShift, c.Z >> MegaCityPlan.QuarterShift)))
+        {
+            (int X, int Z)[] own = [.. group];
+            Stamp(new Bounds(own.Min(c => c.X), own.Min(c => c.Z), own.Max(c => c.X), own.Max(c => c.Z)), p =>
+            {
+                foreach ((int x, int z) in own) paint(p, x, z);
+            });
+        }
     }
 
     private int Index(int x, int z) => (z + reach) * side + x + reach;
@@ -81,7 +172,7 @@ public sealed class SettlementBuilder
         if (Inside(x, z)) uses[Index(x, z)] = use;
     }
 
-    private string Code(string role, int turn = 0) => painter.Materials.Resolve(role, turn);
+    private string Code(string role, int turn = 0) => materials.Resolve(role, turn);
 
     // Пам'ятки займають місце до вулиць і будинків, хоч малюються останніми.
     private void Reserve()
@@ -107,15 +198,14 @@ public sealed class SettlementBuilder
     {
         (int x, int z) = (landmark.At[0], landmark.At[1]);
         int y = landmark.Y is { } level ? (int)Math.Round(baseHeight) + level : GroundAt(x, z);
-        int before = painter.Anchors.Count;
-        painter.Paint(landmark.Parts, new Frame(x, y, z, landmark.Dir));
-        for (int i = before; i < painter.Anchors.Count; i++) painter.Anchors[i] = painter.Anchors[i] with { NameKey = landmark.NameKey };
+        StampParts(landmark.Parts, new Frame(x, y, z, landmark.Dir), landmark.NameKey);
     }
 
     private void Pave(SquarePlan square)
     {
         double limit = square.Points is null ? square.Radius : square.Points.Max(p => Math.Max(Math.Abs(p[0] - square.At[0]), Math.Abs(p[1] - square.At[1])));
         string paving = Code(square.Block);
+        List<(int, int)> cells = [];
         for (int x = (int)(square.At[0] - limit); x <= square.At[0] + limit; x++)
         {
             for (int z = (int)(square.At[1] - limit); z <= square.At[1] + limit; z++)
@@ -123,20 +213,33 @@ public sealed class SettlementBuilder
                 bool inside = square.Points is not null ? Geometry.Contains(square.Points, x, z)
                     : (x - square.At[0]) * (x - square.At[0]) + (z - square.At[1]) * (z - square.At[1]) <= square.Radius * square.Radius;
                 if (!inside || !Inside(x, z) || GroundAt(x, z) < 1) continue;
-                canvas.Set(x, GroundAt(x, z), z, paving);
+                cells.Add((x, z));
                 Mark(x, z, Use.Reserved);
             }
         }
+
+        StampCells(cells, (p, x, z) => p.Canvas.Set(x, GroundAt(x, z), z, paving));
     }
 
     private void Lay(StreetPlan street)
     {
         var profile = new PathProfile(street.Points, (x, z) => GroundAt((int)Math.Round(x), (int)Math.Round(z)), street.Bridge ? BridgeClearance : 3, StreetSlope);
         if (!street.Bridge && profile.Bridge.All(b => b)) return;
-        PathPainter.Paint(profile, street.Width, GroundAt, (x, y, z, role) =>
+        foreach (((int x, int z), _) in PathPainter.Cells(profile, street.Width / 2.0)) Mark(x, z, street.Houses ? Use.Street : Use.Reserved);
+        double half = street.Width / 2.0 + 1;
+        // Відрізками: квартал малює лише ту частину вулиці, що в ньому лежить.
+        for (int from = 0; from < profile.Points.Count; from += StreetPiece)
         {
-            if (Inside(x, z)) canvas.Set(x, y, z, Code(role));
-        }, street.Block, (x, z) => Mark(x, z, street.Houses ? Use.Street : Use.Reserved));
+            int start = from, end = Math.Min(from + StreetPiece, profile.Points.Count);
+            IEnumerable<(double X, double Z)> piece = Enumerable.Range(start, end - start).Select(i => profile.Points[i]);
+            var area = new Bounds((int)(piece.Min(p => p.X) - half), (int)(piece.Min(p => p.Z) - half), (int)(piece.Max(p => p.X) + half), (int)(piece.Max(p => p.Z) + half));
+            // Сусідні точки теж у списку, щоб клітинка на стику знала найближчу.
+            int[] samples = [.. Enumerable.Range(Math.Max(0, start - StreetSeam), Math.Min(end + StreetSeam, profile.Points.Count) - Math.Max(0, start - StreetSeam))];
+            Stamp(area, p => PathPainter.Paint(profile, street.Width, GroundAt, (x, y, z, role) =>
+            {
+                if (area.Contains(x, z)) p.Canvas.Set(x, y, z, Code(role));
+            }, street.Block, samples: samples));
+        }
     }
 
     private void Wall(WallPlan wall)
@@ -172,28 +275,55 @@ public sealed class SettlementBuilder
             {
                 for (int z = (int)Math.Floor(sz - half - 1); z <= sz + half + 1; z++)
                 {
-                    double far = Math.Sqrt((x - sx) * (x - sx) + (z - sz) * (z - sz));
-                    if (far > half + 0.2 || !Inside(x, z)) continue;
-                    int floor = GroundAt(x, z);
-                    if (floor < -1 || canvas.IsSolid(x, tops[i], z)) continue;
-                    int top = tops[i];
-                    if (wall.Ruin > 0) top -= (int)(height * 1.2 * Math.Max(0, Noise.Perlin(x / 13.0, z / 13.0, seed) + wall.Ruin));
-                    if (wall.Palisade) top += (x + z) % 2 == 0 ? 1 : 0;
-                    for (int y = floor; y <= top; y++) canvas.Set(x, y, z, y == top && !wall.Palisade ? trim : body);
-                    Mark(x, z, Use.Wall);
+                    if (Math.Sqrt((x - sx) * (x - sx) + (z - sz) * (z - sz)) <= half + 0.2 && GroundAt(x, z) >= -1) Mark(x, z, Use.Wall);
                 }
             }
         }
 
-        if (!wall.Palisade) Crest(wall, samples, tops, half, merlon, body);
+        StampSamples(samples, half + 2, (p, from, to) => Body(p.Canvas, from, to));
+        if (!wall.Palisade) StampSamples(samples, wall.Thick + 2, (p, from, to) => Crest(p.Canvas, wall, samples, tops, half, merlon, body, from, to));
         Towers(wall, line, samples, tops, height);
+
+        void Body(BlockCanvas canvas, int from, int to)
+        {
+            for (int i = from; i < to; i++)
+            {
+                (double sx, double sz) = samples[i];
+                for (int x = (int)Math.Floor(sx - half - 1); x <= sx + half + 1; x++)
+                {
+                    for (int z = (int)Math.Floor(sz - half - 1); z <= sz + half + 1; z++)
+                    {
+                        double far = Math.Sqrt((x - sx) * (x - sx) + (z - sz) * (z - sz));
+                        if (far > half + 0.2 || !Inside(x, z)) continue;
+                        int floor = GroundAt(x, z);
+                        if (floor < -1 || canvas.IsSolid(x, tops[i], z)) continue;
+                        int top = tops[i];
+                        if (wall.Ruin > 0) top -= (int)(height * 1.2 * Math.Max(0, Noise.Perlin(x / 13.0, z / 13.0, seed) + wall.Ruin));
+                        if (wall.Palisade) top += (x + z) % 2 == 0 ? 1 : 0;
+                        for (int y = floor; y <= top; y++) canvas.Set(x, y, z, y == top && !wall.Palisade ? trim : body);
+                    }
+                }
+            }
+        }
+    }
+
+    private void StampSamples(List<(double X, double Z)> samples, double half, Action<PartPainter, int, int> paint)
+    {
+        const int piece = 64;
+        for (int from = 0; from < samples.Count; from += piece)
+        {
+            int start = from, end = Math.Min(from + piece, samples.Count);
+            List<(double X, double Z)> own = samples.GetRange(start, end - start);
+            Stamp(new Bounds((int)Math.Floor(own.Min(p => p.X) - half), (int)Math.Floor(own.Min(p => p.Z) - half), (int)Math.Ceiling(own.Max(p => p.X) + half), (int)Math.Ceiling(own.Max(p => p.Z) + half)),
+                p => paint(p, start, end));
+        }
     }
 
     // Зубці на зовнішньому краю та дах над бойовим ходом.
-    private void Crest(WallPlan wall, List<(double X, double Z)> samples, int[] tops, double half, string merlon, string body)
+    private void Crest(BlockCanvas canvas, WallPlan wall, List<(double X, double Z)> samples, int[] tops, double half, string merlon, string body, int from, int to)
     {
         double cx = samples.Average(s => s.X), cz = samples.Average(s => s.Z);
-        for (int i = 1; i < samples.Count; i++)
+        for (int i = Math.Max(1, from); i < to; i++)
         {
             double dx = samples[i].X - samples[i - 1].X, dz = samples[i].Z - samples[i - 1].Z, length = Math.Max(0.01, Math.Sqrt(dx * dx + dz * dz));
             double nx = -dz / length, nz = dx / length;
@@ -255,7 +385,7 @@ public sealed class SettlementBuilder
 
         if (!ruined && wall.Roof is TowerRoof.Onion) parts.Add(new Part(PartKind.Onion, [0, h + 1, 0], R: r, H: r * 2 + 3, Block: "dome", Trim: "finial"));
         if (wall.Roof is TowerRoof.Spikes) parts.Add(new Part(PartKind.Box, [0, h + 1, 0], [1, 5, 1], Block: "spike", N: 6, Around: r, Foot: false));
-        painter.Paint(parts, new Frame(x, floor, z, 0));
+        StampParts(parts, new Frame(x, floor, z, 0));
         for (int dx = -r - 1; dx <= r + 1; dx++) for (int dz = -r - 1; dz <= r + 1; dz++) if (dx * dx + dz * dz <= (r + 1) * (r + 1)) Mark(x + dx, z + dz, Use.Wall);
     }
 
@@ -263,52 +393,60 @@ public sealed class SettlementBuilder
     {
         double inner = wall.Thick / 2.0 + 3, outer = inner + wall.Moat;
         double[][] ring = [.. line];
+        List<(int, int)> cells = [];
         for (int x = -reach; x <= reach; x++)
         {
             for (int z = -reach; z <= reach; z++)
             {
                 double distance = Geometry.DistanceToLine(ring, x, z);
                 if (distance < inner || distance > outer || !wall.Open && Geometry.Contains(ring, x, z) || UseAt(x, z) == Use.Street) continue;
-                int floor = GroundAt(x, z), level = Math.Max(1, floor) - 5;
-                if (floor < 1) continue;
-                for (int y = floor; y > level; y--) canvas.Set(x, y, z, y <= floor - 2 ? Code("moat") : "air");
+                if (GroundAt(x, z) < 1) continue;
+                cells.Add((x, z));
                 Mark(x, z, Use.Reserved);
             }
         }
+
+        StampCells(cells, (p, x, z) =>
+        {
+            int floor = GroundAt(x, z);
+            for (int y = floor; y > floor - 5; y--) p.Canvas.Set(x, y, z, y <= floor - 2 ? Code("moat") : "air");
+        });
     }
 
     private void Gate(GatePlan gate)
     {
         // Збірка брами дивиться на південь, решту сторін дає поворот.
         int turn = gate.Side switch { CompassDirection.West => 1, CompassDirection.North => 2, CompassDirection.East => 3, _ => 0 };
-        string id = painter.Materials.Style.Prefabs?.GetValueOrDefault(gate.Style) ?? gate.Style;
-        painter.Paint(catalog.Prefab(id).Parts, new Frame(gate.At[0], Math.Max(1, GroundAt(gate.At[0], gate.At[1])), gate.At[1], turn));
-        (int dx, int dz) = OldWorldHydrologyEngine.Direction(gate.Side);
+        string id = materials.Style.Prefabs?.GetValueOrDefault(gate.Style) ?? gate.Style;
+        StampParts(catalog.Prefab(id).Parts, new Frame(gate.At[0], Math.Max(1, GroundAt(gate.At[0], gate.At[1])), gate.At[1], turn));
+        (int dx, int dz) = VectorHydrologySpline.Direction(gate.Side);
         (int sx, int sz) = (gate.At[0] + dx * 9 - dz * (gate.Width / 2 + 2), gate.At[1] + dz * 9 + dx * (gate.Width / 2 + 2));
         int sy = Math.Max(1, GroundAt(sx, sz)) + 1;
-        canvas.Set(sx, sy, sz, Code("signpost"));
-        painter.Anchors.Add(new SettlementAnchor("Signpost", sx, sy, sz, gate.NameKey));
+        Stamp(new Bounds(sx, sz, sx, sz), p => p.Canvas.Set(sx, sy, sz, Code("signpost")));
+        anchors.Add(new SettlementAnchor("Signpost", sx, sy, sz, gate.NameKey));
     }
 
     private void Harbour(HarbourPlan harbour)
     {
-        (int wx, int wz) = OldWorldHydrologyEngine.Direction(harbour.Water);
+        (int wx, int wz) = VectorHydrologySpline.Direction(harbour.Water);
         (int lx, int lz) = (Math.Sign(harbour.To[0] - harbour.From[0]), Math.Sign(harbour.To[1] - harbour.From[1]));
         int length = Math.Max(Math.Abs(harbour.To[0] - harbour.From[0]), Math.Abs(harbour.To[1] - harbour.From[1])), top = harbour.Height;
         string quay = Code(harbour.Block), planks = Code(harbour.Pier), post = Code("pier_post");
 
+        HashSet<(int, int)> piers = [];
+        List<(int X, int Z)> quays = [], bollards = [];
+        List<(int X, int Z, int W, int D)> decks = [];
         for (int i = 0; i <= length; i++)
         {
             for (int d = 0; d < harbour.Depth; d++)
             {
                 (int x, int z) = (harbour.From[0] + lx * i - wx * d, harbour.From[1] + lz * i - wz * d);
-                int floor = GroundAt(x, z);
-                if (!Inside(x, z) || floor > top + 1) continue;
-                for (int y = Math.Min(floor, top); y <= top; y++) canvas.Set(x, y, z, quay);
+                if (!Inside(x, z) || GroundAt(x, z) > top + 1) continue;
+                quays.Add((x, z));
                 Mark(x, z, Use.Street);
             }
 
-            if (i % 7 == 3) canvas.Set(harbour.From[0] + lx * i, top + 1, harbour.From[1] + lz * i, Code("bollard"));
+            if (i % 7 == 3) bollards.Add((harbour.From[0] + lx * i, harbour.From[1] + lz * i));
         }
 
         for (int pier = 0; pier < harbour.Piers; pier++)
@@ -320,33 +458,61 @@ public sealed class SettlementBuilder
                 {
                     (int x, int z) = (harbour.From[0] + lx * (along + w) + wx * d, harbour.From[1] + lz * (along + w) + wz * d);
                     if (!Inside(x, z) || GroundAt(x, z) > top) continue;
-                    canvas.Set(x, top, z, planks);
-                    if (w == 0 || d % 4 != 0) continue;
-                    for (int y = top - 1; y > GroundAt(x, z); y--) canvas.Set(x, y, z, post);
-                    if (d % 8 == 0) canvas.Set(x, top + 1, z, post);
+                    decks.Add((x, z, w, d));
+                    piers.Add((x, z));
                 }
             }
         }
 
-        // Верфі потрібна глибока вода: шукаємо її назовні від причалу між пірсами.
+        StampCells(quays, (p, x, z) =>
+        {
+            for (int y = Math.Min(GroundAt(x, z), top); y <= top; y++) p.Canvas.Set(x, y, z, quay);
+        });
+        StampCells(bollards, (p, x, z) => p.Canvas.Set(x, top + 1, z, Code("bollard")));
+        foreach (IGrouping<(int, int), (int X, int Z, int W, int D)> group in decks.GroupBy(c => (c.X >> MegaCityPlan.QuarterShift, c.Z >> MegaCityPlan.QuarterShift)))
+        {
+            (int X, int Z, int W, int D)[] own = [.. group];
+            Stamp(new Bounds(own.Min(c => c.X), own.Min(c => c.Z), own.Max(c => c.X), own.Max(c => c.Z)), p =>
+            {
+                foreach ((int x, int z, int w, int d) in own)
+                {
+                    p.Canvas.Set(x, top, z, planks);
+                    if (w == 0 || d % 4 != 0) continue;
+                    for (int y = top - 1; y > GroundAt(x, z); y--) p.Canvas.Set(x, y, z, post);
+                    if (d % 8 == 0) p.Canvas.Set(x, top + 1, z, post);
+                }
+            });
+        }
+
         for (int anchor = 0; anchor < harbour.Anchors; anchor++)
         {
             int along = harbour.Piers > 0 ? length * (anchor + 1) / (harbour.Anchors + 1) : length / 2;
-            for (int d = 4; d <= 40; d++)
+            if (Berth(along) is not { } berth) continue;
+            (int x, int z) = berth;
+            Stamp(new Bounds(x, z, x, z), p => p.Canvas.Set(x, 1, z, Code("shipyard_anchor")));
+            anchors.Add(new SettlementAnchor(SettlementEngine.ShipyardAnchor, x, 0, z));
+        }
+
+        // Верфі потрібна глибока вода: шукаємо її назовні від причалу між пірсами, а якщо там міст, то трохи збоку.
+        (int X, int Z)? Berth(int along)
+        {
+            for (int aside = 0; aside <= length / 2; aside = aside > 0 ? -aside : -aside + 4)
             {
-                (int x, int z) = (harbour.From[0] + lx * along + wx * d, harbour.From[1] + lz * along + wz * d);
-                if (!Inside(x, z) || GroundAt(x, z) > -3 || canvas[x, 0, z] != BlockCanvas.Untouched) continue;
-                canvas.Set(x, 1, z, Code("shipyard_anchor"));
-                painter.Anchors.Add(new SettlementAnchor(SettlementEngine.ShipyardAnchor, x, 0, z));
-                break;
+                for (int d = 4; d <= 40; d++)
+                {
+                    (int x, int z) = (harbour.From[0] + lx * (along + aside) + wx * d, harbour.From[1] + lz * (along + aside) + wz * d);
+                    if (Inside(x, z) && GroundAt(x, z) <= -3 && !piers.Contains((x, z)) && UseAt(x, z) is not (Use.Wall or Use.Street)) return (x, z);
+                }
             }
+
+            return null;
         }
 
         int turn = harbour.Water switch { CompassDirection.West => 1, CompassDirection.North => 2, CompassDirection.East => 3, _ => 0 };
         for (int crane = 0; crane < harbour.Cranes; crane++)
         {
             int along = length * (2 * crane + 1) / (2 * harbour.Cranes) + 5;
-            painter.Paint(catalog.Prefab(harbour.Crane).Parts, new Frame(harbour.From[0] + lx * along - wx * 3, top + 1, harbour.From[1] + lz * along - wz * 3, turn));
+            StampParts(catalog.Prefab(harbour.Crane).Parts, new Frame(harbour.From[0] + lx * along - wx * 3, top + 1, harbour.From[1] + lz * along - wz * 3, turn));
         }
 
         if (harbour.Warehouse is null) return;
@@ -365,22 +531,27 @@ public sealed class SettlementBuilder
         int z0 = (int)district.Points.Min(p => p[1]), z1 = (int)district.Points.Max(p => p[1]);
         double cx = district.Points.Average(p => p[0]), cz = district.Points.Average(p => p[1]);
         string lane = Code(district.Lane);
+        List<(int, int)> lanes = [];
         for (int z = z0; z <= z1; z++)
         {
             for (int x = x0; x <= x1; x++)
             {
-                if (UseAt(x, z) != Use.Free || GroundAt(x, z) < 1 || !Geometry.Contains(district.Points, x, z) || !IsLane(district, x, z, cx, cz)) continue;
-                canvas.Set(x, GroundAt(x, z), z, lane);
+                if (UseAt(x, z) != Use.Free || GroundAt(x, z) < 1 || TooHigh(x, z) || !Geometry.Contains(district.Points, x, z) || !IsLane(district, x, z, cx, cz)) continue;
+                lanes.Add((x, z));
                 Mark(x, z, Use.Street);
             }
         }
 
-        HouseType type = catalog.House(district.House ?? plan.House ?? painter.Materials.Style.House);
+        StampCells(lanes, (p, x, z) => p.Canvas.Set(x, GroundAt(x, z), z, lane));
+
+        bool TooHigh(int x, int z) => district.Ceiling is { } ceiling && GroundAt(x, z) > baseHeight + ceiling;
+
+        HouseType type = catalog.House(district.House ?? plan.House ?? materials.Style.House);
         for (int z = z0; z <= z1; z++)
         {
             for (int x = x0; x <= x1; x++)
             {
-                if (UseAt(x, z) != Use.Free || !Geometry.Contains(district.Points, x, z)) continue;
+                if (UseAt(x, z) != Use.Free || TooHigh(x, z) || !Geometry.Contains(district.Points, x, z)) continue;
                 for (int turn = 0; turn < 4; turn++)
                 {
                     // Фасад дивиться на вулицю: 0 південь, 1 захід, 2 північ, 3 схід.
@@ -448,18 +619,28 @@ public sealed class SettlementBuilder
             }
         }
 
-        HouseBuilder.Build(painter, type, frame with { Y = high }, width, depth, floors, (int)(Noise.Hash(x, z, seed) & 0x7fffffff));
+        int salt = (int)(Noise.Hash(x, z, seed) & 0x7fffffff);
+        (int ax, _, int az) = frame.Map(0, 0, 0);
+        (int cx, _, int cz) = frame.Map(width - 1, 0, depth - 1);
+        Stamp(new Bounds(Math.Min(ax, cx), Math.Min(az, cz), Math.Max(ax, cx), Math.Max(az, cz)).Grow(Eaves), p => House(p, type, frame, turn, width, depth, floors, high, salt));
+        return true;
+    }
+
+    /// <summary>На стільки дах, баштові еркери й ґанок виходять за стіни.</summary>
+    private const int Eaves = MaxHouseSlope + 3;
+
+    private void House(PartPainter painter, HouseType type, Frame frame, int turn, int width, int depth, int floors, int high, int salt)
+    {
+        HouseBuilder.Build(painter, type, frame with { Y = high }, width, depth, floors, salt);
 
         // Ґанок: сходинки від порога до вулиці.
         for (int step = 0, y = high; step < MaxHouseSlope + 1; step++, y--)
         {
             (int wx, _, int wz) = frame.Map(width / 2, 0, depth + step);
             if (GroundAt(wx, wz) >= y) break;
-            if (canvas.IsSolid(wx, y, wz)) break;
-            canvas.Set(wx, y, wz, Code("step", turn));
+            if (painter.Canvas.IsSolid(wx, y, wz)) break;
+            painter.Canvas.Set(wx, y, wz, Code("step", turn));
             painter.Support(wx, y, wz, type.Base);
         }
-
-        return true;
     }
 }

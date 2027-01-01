@@ -15,7 +15,7 @@ TEXTURE_SIZE = (32, 32)
 TEXTURE_FOLDERS = ("block", "material", "state")
 SIDES = ("north", "east", "south", "west")
 TUNNEL_DEPTH = (15, 55)
-VILLAGE_DISTANCE = (200, 700)
+VILLAGE_DISTANCE = (200, 800)
 FLAGSHIP_LANDMARKS = 2
 CHECKS = []
 
@@ -38,6 +38,8 @@ class Continent:
         self.atlas_path = folder / "atlas.json"
         self.atlas = documents.get(self.atlas_path) or {}
         self.manifest = documents.get(folder / "manifest.json") or {}
+        self.rivers_path = folder / "rivers_splines.json"
+        self.rivers = (documents.get(self.rivers_path) or {}).get("rivers", [])
         self.plans = {p: d for p, d in documents.items() if p.parent == folder / "cities"}
         self.by_id = {d.get("id"): d for d in self.plans.values()}
         self.cities = {c["id"]: c for c in self.atlas.get("cities", [])}
@@ -51,7 +53,7 @@ class World:
         self.worldgen, self.codes, self.lang = worldgen, codes, lang
         self.registry_path = worldgen / "continents" / "continents_registry.json"
         self.registry = documents.get(self.registry_path) or {}
-        self.continents = [Continent(self.registry_path.parent / c["folder"], documents)
+        self.continents = [Continent(worldgen / c["folder"], documents)
                            for c in self.registry.get("continents", []) if c.get("isEnabled") and c.get("folder")]
         shared = worldgen / "settlements"
         self.shared = shared
@@ -218,13 +220,13 @@ def roads_lead_somewhere(world):
 @check("річка впадає у відому річку й заходить лише в порти")
 def rivers_are_valid(world):
     for c in world.continents:
-        rivers = {r["id"] for r in c.atlas.get("rivers", [])}
-        for r in c.atlas.get("rivers", []):
+        rivers = {r["id"] for r in c.rivers}
+        for r in c.rivers:
             if r.get("into") and r["into"] not in rivers:
-                yield c.atlas_path, f"річка '{r['id']}' впадає в невідому '{r['into']}'"
+                yield c.rivers_path, f"річка '{r['id']}' впадає в невідому '{r['into']}'"
             for point in (p[1:] for p in r["points"] if isinstance(p, str)):
                 if not c.cities.get(point, {}).get("portSide"):
-                    yield c.atlas_path, f"річка '{r['id']}' заходить у '{point}', а це не порт"
+                    yield c.rivers_path, f"річка '{r['id']}' заходить у '{point}', а це не порт"
 
 
 @check("ходи скавенів лежать у Підземній Імперії")

@@ -1,0 +1,88 @@
+{
+  "id": "magritta",
+  "layoutType": "SunlitHarbour",
+  "radius": 241,
+  "baseHeight": 5,
+  "ground": [
+    {"shape": "Disc", "mode": "Raise", "height": 44, "at": [-58, -92], "radius": 19, "slope": 8, "rough": 8},
+    {"shape": "Disc", "mode": "Raise", "height": 14, "at": [52, -20], "radius": 48, "slope": 22, "rough": 6},
+    {"shape": "Disc", "mode": "Raise", "height": 28, "at": [66, -30], "radius": 22, "slope": 14, "rough": 5},
+    {"shape": "Disc", "mode": "Lower", "height": -7, "at": [-84, 0], "radius": 44, "slope": 8, "rough": 4, "sea": true},
+    {"shape": "Disc", "mode": "Raise", "height": 24, "at": [-70, 104], "radius": 14, "slope": 12, "rough": 7}
+  ],
+  "walls": [
+    {"square": true, "roof": "Flat", "height": 25, "thick": 5, "every": 38, "towerRadius": 6, "towerRise": 8, "points": [[216, 0], [216, 19], [208, 37], [202, 54], [195, 71], [186, 87], [177, 102], [169, 118], [161, 135], [152, 152], [142, 169], [128, 183], [112, 194], [93, 199], [73, 201], [53, 199], [35, 197], [17, 197], [0, 201], [-18, 206], [-37, 212], [-58, 215], [-77, 213], [-95, 204], [-110, 191], [-122, 175], [-133, 158], [-143, 143], [-154, 129], [-167, 117], [-180, 104], [-193, 90], [-204, 74], [-212, 57], [-216, 38], [-217, 19], [-216, 0], [-213, -19], [-208, -37], [-202, -54], [-195, -71], [-186, -87], [-177, -102], [-169, -118], [-161, -135], [-152, -152], [-142, -169], [-128, -183], [-112, -194], [-93, -199], [-73, -201], [-53, -199], [-35, -197], [-17, -197], [0, -201], [18, -210], [37, -210], [58, -215], [77, -213], [95, -204], [110, -191], [122, -175], [133, -158], [143, -143], [154, -129], [167, -117], [180, -104], [193, -90], [204, -74], [212, -57], [216, -38], [217, -19]]},
+    {"points": [[-44, -78], [30, -96], [92, -76], [114, -10], [92, 60], [30, 92], [-42, 78]], "height": 11, "thick": 4, "every": 34, "towerRadius": 5, "square": true, "open": true, "roof": "Flat"}
+  ],
+  "gates": [
+    {"at": [216, 6], "side": "East", "nameKey": "wholdworld:gate-east", "style": "gatehouse", "road": [242, 6]},
+    {"at": [26, -210], "side": "North", "nameKey": "wholdworld:gate-north", "style": "gatehouse", "road": [26, -236]},
+    {"at": [26, 197], "side": "South", "nameKey": "wholdworld:gate-south", "style": "gatehouse", "road": [26, 223]},
+    {"at": [111, 6], "side": "East", "nameKey": "wholdworld:gate-east", "road": [133, 6], "inner": true},
+    {"at": [26, -95], "side": "North", "nameKey": "wholdworld:gate-north", "road": [26, -121], "inner": true},
+    {"at": [26, 91], "side": "South", "nameKey": "wholdworld:gate-south", "road": [26, 121], "inner": true}
+  ],
+  "streets": [
+    {"points": [[133, 6], [111, 6], [76, 20], [30, 26], [-6, 6]], "width": 5},
+    {"points": [[26, -121], [26, -95], [18, -50], [10, -20], [-6, 6]], "width": 5},
+    {"points": [[26, 121], [26, 91], [18, 56], [-6, 6]], "width": 5},
+    {"points": [[133.0, 6.0], [216.0, 6.0], [242.0, 6.0]], "width": 7},
+    {"points": [[26.0, -121.0], [26.0, -210.0], [26.0, -236.0]], "width": 7},
+    {"points": [[26.0, 121.0], [26.0, 197.0], [26.0, 223.0]], "width": 7},
+    {"points": [[166.1, 0.0], [162.9, 14.2], [158.4, 27.9], [154.2, 41.3], [149.0, 54.2], [142.9, 66.6], [137.7, 79.5], [130.8, 91.6], [122.6, 102.9], [112.8, 112.8], [103.3, 123.1], [93.1, 133.0], [80.4, 139.3], [67.2, 144.2], [53.3, 146.4], [39.3, 146.8], [25.6, 145.3], [12.6, 144.5], [0.0, 144.9], [-12.9, 147.6], [-26.2, 148.5], [-40.3, 150.5], [-53.9, 148.2], [-67.1, 143.9], [-78.1, 135.3], [-84.9, 121.3], [-90.1, 107.3], [-95.4, 95.4]], "width": 5, "houses": true},
+    {"points": [[-101.6, -145.2], [-88.6, -153.5], [-74.1, -159.0], [-58.9, -161.7], [-38.2, -142.5], [-25.1, -142.4], [-12.6, -144.5], [-0.0, -146.4], [13.2, -150.6], [27.5, -155.9], [42.3, -157.8], [56.5, -155.2], [69.6, -149.3], [81.9, -141.8], [103.0, -147.1], [113.2, -134.9], [123.0, -123.0], [123.7, -103.8], [133.3, -93.4], [141.7, -81.8], [149.3, -69.6], [155.2, -56.5], [162.0, -43.4], [165.2, -29.1], [166.5, -14.6], [166.1, 0.0]], "width": 5, "houses": true}
+  ],
+  "squares": [
+    {"at": [-6, 6], "radius": 14}
+  ],
+  "districts": [
+    {"id": "town", "points": [[-38, -72], [30, -90], [86, -70], [108, -10], [86, 56], [30, 86], [-36, 72], [-30, 20], [-26, -20]], "pattern": "Organic", "spacing": 19, "minFloors": 1, "maxFloors": 3, "density": 0.95},
+    {"id": "outer_1", "points": [[179.0, 81.0], [172.0, 93.0], [166.0, 105.0], [160.0, 117.0], [154.0, 129.0], [148.0, 142.0], [140.0, 155.0], [73.0, 81.0], [81.0, 78.0], [88.0, 74.0], [95.0, 70.0], [100.0, 63.0], [104.0, 56.0], [105.0, 48.0]], "pattern": "Grid", "spacing": 20, "angle": 40, "house": "southern_house", "minFloors": 1, "maxFloors": 3, "density": 0.88, "ceiling": 16},
+    {"id": "outer_2", "points": [[135.0, 162.0], [126.0, 174.0], [114.0, 182.0], [101.0, 189.0], [86.0, 192.0], [71.0, 192.0], [57.0, 191.0], [29.0, 99.0], [36.0, 97.0], [42.0, 94.0], [49.0, 91.0], [55.0, 87.0], [62.0, 86.0], [68.0, 81.0]], "pattern": "Organic", "spacing": 24, "angle": 16, "house": "palazzo", "minFloors": 1, "maxFloors": 3, "density": 0.88, "ceiling": 16},
+    {"id": "outer_3", "points": [[48.0, 190.0], [34.0, 188.0], [21.0, 188.0], [8.0, 190.0], [-5.0, 193.0], [-19.0, 198.0], [-33.0, 203.0], [-15.0, 93.0], [-9.0, 94.0], [-2.0, 94.0], [4.0, 97.0], [11.0, 96.0], [18.0, 98.0], [25.0, 100.0]], "pattern": "Grid", "spacing": 18, "angle": 43, "house": "southern_house", "minFloors": 1, "maxFloors": 3, "density": 0.73, "ceiling": 16},
+    {"id": "outer_4", "points": [[-42.0, 205.0], [-57.0, 206.0], [-72.0, 205.0], [-86.0, 200.0], [-98.0, 191.0], [-108.0, 180.0], [-117.0, 167.0], [-50.0, 72.0], [-50.0, 83.0], [-44.0, 86.0], [-37.0, 86.0], [-31.0, 89.0], [-25.0, 91.0], [-18.0, 89.0]], "pattern": "Grid", "spacing": 24, "angle": 26, "house": "southern_house", "minFloors": 1, "maxFloors": 3, "density": 0.88, "ceiling": 16},
+    {"id": "outer_5", "points": [[-122.0, 160.0], [-129.0, 147.0], [-137.0, 136.0], [-145.0, 126.0], [-154.0, 117.0], [-164.0, 107.0], [-174.0, 98.0], [-61.0, 34.0], [-59.0, 38.0], [-56.0, 42.0], [-53.0, 46.0], [-52.0, 52.0], [-52.0, 59.0], [-52.0, 68.0]], "pattern": "Grid", "spacing": 20, "angle": 60, "house": "palazzo", "minFloors": 1, "maxFloors": 3, "density": 0.88, "ceiling": 16},
+    {"id": "outer_6", "points": [[-179.0, -81.0], [-172.0, -93.0], [-166.0, -105.0], [-160.0, -117.0], [-154.0, -129.0], [-148.0, -142.0], [-140.0, -155.0], [-91.0, -101.0], [-98.0, -94.0], [-54.0, -45.0], [-57.0, -41.0], [-59.0, -37.0], [-62.0, -33.0], [-64.0, -29.0]], "pattern": "Grid", "spacing": 18, "angle": 68, "house": "southern_house", "minFloors": 1, "maxFloors": 3, "density": 0.73, "ceiling": 16},
+    {"id": "outer_7", "points": [[-135.0, -162.0], [-126.0, -174.0], [-114.0, -182.0], [-101.0, -189.0], [-86.0, -192.0], [-71.0, -192.0], [-57.0, -191.0], [-39.0, -130.0], [-47.0, -127.0], [-56.0, -124.0], [-64.0, -120.0], [-72.0, -115.0], [-80.0, -110.0], [-87.0, -104.0]], "pattern": "Grid", "spacing": 18, "angle": 23, "house": "southern_house", "minFloors": 1, "maxFloors": 3, "density": 0.88, "ceiling": 16},
+    {"id": "outer_8", "points": [[-48.0, -190.0], [-34.0, -188.0], [-21.0, -188.0], [-8.0, -190.0], [5.0, -193.0], [19.0, -198.0], [33.0, -203.0], [17.0, -102.0], [9.0, -100.0], [2.0, -97.0], [-4.0, -97.0], [-11.0, -96.0], [-17.0, -93.0], [-23.0, -91.0]], "pattern": "Organic", "spacing": 18, "angle": 25, "house": "palazzo", "minFloors": 1, "maxFloors": 3, "density": 0.88, "ceiling": 16},
+    {"id": "outer_9", "points": [[42.0, -205.0], [57.0, -206.0], [72.0, -205.0], [86.0, -200.0], [98.0, -191.0], [108.0, -180.0], [117.0, -167.0], [86.0, -124.0], [58.0, -96.0], [51.0, -100.0], [43.0, -100.0], [36.0, -103.0], [29.0, -105.0], [21.0, -104.0]], "pattern": "Organic", "spacing": 20, "angle": 6, "house": "southern_house", "minFloors": 1, "maxFloors": 3, "density": 0.73, "ceiling": 16},
+    {"id": "outer_10", "points": [[122.0, -160.0], [129.0, -147.0], [137.0, -136.0], [145.0, -126.0], [154.0, -117.0], [164.0, -107.0], [174.0, -98.0], [108.0, -61.0], [104.0, -68.0], [101.0, -77.0], [96.0, -83.0], [107.0, -107.0], [100.0, -114.0], [92.0, -120.0]], "pattern": "Grid", "spacing": 18, "angle": 18, "house": "southern_house", "minFloors": 1, "maxFloors": 3, "density": 0.88, "ceiling": 16},
+    {"id": "outer_11", "points": [[180.0, -92.0], [190.0, -81.0], [197.0, -69.0], [203.0, -55.0], [206.0, -42.0], [208.0, -27.0], [208.0, -13.0], [121.0, -8.0], [120.0, -16.0], [119.0, -24.0], [117.0, -32.0], [111.0, -39.0], [111.0, -47.0], [108.0, -55.0]], "pattern": "Organic", "spacing": 18, "angle": 43, "house": "palazzo", "minFloors": 1, "maxFloors": 3, "density": 0.88, "ceiling": 16},
+    {"id": "outer_12", "points": [[208.0, -4.0], [206.0, 10.0], [203.0, 23.0], [199.0, 37.0], [194.0, 50.0], [189.0, 62.0], [183.0, 74.0], [107.0, 43.0], [109.0, 36.0], [111.0, 28.0], [113.0, 21.0], [117.0, 13.0], [118.0, 5.0], [121.0, -3.0]], "pattern": "Organic", "spacing": 24, "angle": 41, "house": "southern_house", "minFloors": 1, "maxFloors": 3, "density": 0.73, "ceiling": 16}
+  ],
+  "harbours": [
+    {"from": [-38, -46], "to": [-38, 50], "water": "West", "cranes": 4, "piers": 5, "pierLength": 18, "anchors": 3, "depth": 9}
+  ],
+  "landmarks": [
+    {"id": "castillo_de_magritta", "at": [-58, -92], "nameKey": "wholdworld:place-castillo-de-magritta", "keep": 20, "y": 44, "parts": [{"kind": "Box", "at": [-13, 0, -11], "size": [27, 13, 23], "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "loophole", "crenel": true}, {"kind": "Tower", "at": [-13, 0, -11], "r": 4, "h": 19, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "window", "crenel": true}, {"kind": "Tower", "at": [-13, 0, 11], "r": 4, "h": 19, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "window", "crenel": true}, {"kind": "Tower", "at": [13, 0, -11], "r": 4, "h": 19, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "window", "crenel": true}, {"kind": "Tower", "at": [13, 0, 11], "r": 4, "h": 19, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "window", "crenel": true}, {"kind": "Box", "at": [-4, 0, -4], "size": [9, 27, 9], "block": "wall", "hollow": true, "floors": 4, "windows": "window", "every": 4, "trim": "trim"}, {"kind": "Box", "at": [-5, 27, -5], "size": [11, 1, 11], "block": "trim", "crenel": true, "foot": false}, {"kind": "Box", "at": [-10, 15, 11], "size": [1, 1, 1], "block": "cannon", "dir": 2, "foot": false, "n": 6, "step": [4, 0, 0]}, {"kind": "Box", "at": [0, 22, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}]},
+    {"id": "alcazar", "at": [66, -30], "nameKey": "wholdworld:place-alcazar", "keep": 19, "parts": [{"kind": "Box", "at": [-10, 0, -7], "size": [21, 13, 15], "block": "wall", "hollow": true, "floors": 2, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [10, 14, -7], "size": [15, 21], "pitch": 1, "block": "roof", "dir": 1}, {"kind": "Box", "at": [-15, 0, -11], "size": [7, 25, 7], "block": "wall", "hollow": true, "floors": 4, "windows": "window", "every": 4, "trim": "trim"}, {"kind": "Box", "at": [-16, 25, -12], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false}, {"kind": "Box", "at": [9, 0, -11], "size": [7, 21, 7], "block": "wall", "hollow": true, "floors": 3, "windows": "window", "every": 4, "trim": "trim"}, {"kind": "Box", "at": [8, 21, -12], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false}, {"kind": "Box", "at": [-15, 0, 4], "size": [7, 17, 7], "block": "wall", "hollow": true, "floors": 2, "windows": "window", "every": 4, "trim": "trim"}, {"kind": "Box", "at": [-16, 17, 3], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false}, {"kind": "Box", "at": [9, 0, 4], "size": [7, 19, 7], "block": "wall", "hollow": true, "floors": 3, "windows": "window", "every": 4, "trim": "trim"}, {"kind": "Box", "at": [8, 19, 3], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false}, {"kind": "Box", "at": [-8, 9, 8], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false, "n": 5, "step": [4, 0, 0]}, {"kind": "Prefab", "at": [0, 0, 14], "id": "fountain"}]},
+    {"id": "temple_of_myrmidia", "at": [16, 44], "nameKey": "wholdworld:place-temple-of-myrmidia", "keep": 16, "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 13, "h": 1, "block": "cream", "trim": "paving"}, {"kind": "Tower", "at": [0, 2, 0], "r": 9, "h": 13, "block": "cream", "trim": "gold", "hollow": true, "windows": "window", "foot": false}, {"kind": "Dome", "at": [0, 16, 0], "r": 9, "h": 9, "block": "gold", "hollow": true}, {"kind": "Figure", "at": [0, 26, 0], "id": "eagle", "scale": 1, "block": "gold", "trim": "gold", "foot": false}, {"kind": "Box", "at": [0, 2, 0], "size": [1, 1, 1], "block": "column", "foot": false, "n": 14, "around": 12}, {"kind": "Box", "at": [0, 3, 0], "size": [1, 1, 1], "block": "column", "foot": false, "n": 14, "around": 12}, {"kind": "Box", "at": [0, 4, 0], "size": [1, 1, 1], "block": "column", "foot": false, "n": 14, "around": 12}, {"kind": "Box", "at": [0, 5, 0], "size": [1, 1, 1], "block": "column", "foot": false, "n": 14, "around": 12}, {"kind": "Ring", "at": [0, 6, 0], "r": 13, "h": 1, "width": 2, "block": "cream", "foot": false}, {"kind": "Box", "at": [-1, 2, 8], "size": [3, 4, 3], "block": "air", "foot": false}, {"kind": "Tower", "at": [0, 10, 10], "r": 2, "h": 0, "block": "gold", "trim": "gold", "foot": false}, {"kind": "Box", "at": [0, 2, 0], "size": [1, 1, 1], "block": "flame", "foot": false}]},
+    {"id": "sun_aqueduct", "at": [100, -120], "nameKey": "wholdworld:place-sun-aqueduct", "y": 0, "parts": [{"kind": "Viaduct", "at": [0, 30, 0], "to": [-34, 0, 84], "width": 3, "every": 10, "block": "wall", "trim": "water"}]},
+    {"id": "cape_beacon", "at": [-70, 104], "y": 24, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "lighthouse"}], "keep": 9},
+    {"id": "market_5", "at": [-6, 6], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "tavern_6", "at": [46, 58], "keep": 10, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "barracks_7", "at": [70, 34], "keep": 15, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "barracks"}]},
+    {"id": "villa_8", "at": [10, -60], "keep": 13, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "villa"}]},
+    {"id": "campanile_9", "at": [52, -66], "keep": 5, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "campanile"}]},
+    {"id": "foundry_yard", "at": [110, 80], "dir": 1, "keep": 16, "parts": [{"kind": "Prefab", "id": "foundry_t3", "foot": false}]},
+    {"id": "coach_station", "at": [-64, -159], "dir": 0, "keep": 15, "parts": [{"kind": "Prefab", "id": "coach_station", "foot": false}]},
+    {"id": "warehouse_yard", "at": [94, -91], "dir": 1, "keep": 14, "parts": [{"kind": "Prefab", "id": "warehouse_yard", "foot": false}]},
+    {"id": "civic_square", "at": [128, -57], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "civic_square", "foot": false}]},
+    {"id": "ritual_altar", "at": [-15, -142], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "altar_myrmidia", "foot": false}]},
+    {"id": "underway_gate", "at": [110, 49], "dir": 1, "keep": 8, "parts": [{"kind": "Prefab", "id": "underway_gate", "foot": false}]},
+    {"id": "ratcatcher_post", "at": [161, -86], "dir": 1, "keep": 8, "parts": [{"kind": "Prefab", "id": "ratcatcher_post", "foot": false}]},
+    {"id": "civic_square_2", "at": [127, -18], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "civic_square", "foot": false}]},
+    {"id": "bastion_1", "at": [182, -52], "dir": 1, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "bastion_2", "at": [-40, 99], "dir": 2, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "bastion_3", "at": [159, -46], "dir": 1, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "quarter_1", "at": [48, 119], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "fountain", "foot": false}]},
+    {"id": "quarter_2", "at": [151, 43], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "villa", "foot": false}]},
+    {"id": "quarter_3", "at": [-18, 173], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "market", "foot": false}]},
+    {"id": "quarter_4", "at": [-13, 119], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "vineyard", "foot": false}]},
+    {"id": "quarter_5", "at": [-70, 173], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "campanile", "foot": false}]},
+    {"id": "quarter_6", "at": [139, 116], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "chapel", "foot": false}]},
+    {"id": "quarter_7", "at": [4, -122], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "fountain", "foot": false}]},
+    {"id": "quarter_8", "at": [68, 169], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "villa", "foot": false}]}
+  ],
+  "textures": {"wall": ["sandstone", "#dcbb82", "#a88650"], "roof": ["tile", "#d08a52", "#a0622f"], "paving": ["slab", "#d8c39a", "#ab9670"], "house": ["plaster", "#f6ecd2", "#c8923e"], "base": ["sandstone", "#c9a870", "#957848"], "timber": "#8a5a30", "window": ["#c9a45a", "#9ac8d8"], "banner": ["#8f1a1c", "#e0ab3a"], "motif": "lion"}
+}

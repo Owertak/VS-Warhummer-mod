@@ -4,7 +4,6 @@
   "worldattribute-wholdworldMapSize": "Old World map",
   "worldattribute-wholdworldMapSize-desc": "Land, rivers, cities and roads after the Warhammer Fantasy map. The size cannot be changed once the world exists.",
   "worldconfig-wholdworldMapSize-off": "No map, normal game terrain",
-  "worldconfig-wholdworldMapSize-compact": "Compact, 12,000 blocks",
-  "worldconfig-wholdworldMapSize-campaign": "Campaign, 24,000 blocks",
-  "worldconfig-wholdworldMapSize-grand": "Grand, 40,000 blocks"
+  "worldconfig-wholdworldMapSize-compact": "Compact, 24,000 blocks (testing only)",
+  "worldconfig-wholdworldMapSize-grandoldworld": "Grand Old World, 280,000 blocks"
 }

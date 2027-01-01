@@ -1,0 +1,54 @@
+{
+  "id": "karak_hirn",
+  "layoutType": "CliffCarvedHold",
+  "radius": 190,
+  "baseHeight": 62,
+  "skirt": 60,
+  "ground": [
+    {"shape": "Beyond", "mode": "Raise", "height": 58, "points": [[-190, -36], [30, -20]], "slope": 9, "rough": 10},
+    {"shape": "Disc", "mode": "Raise", "height": 66, "at": [74, -60], "radius": 26, "slope": 18, "rough": 10}
+  ],
+  "walls": [
+    {"roof": "Flat", "height": 16, "thick": 4, "every": 40, "towerRadius": 5, "towerRise": 6, "points": [[166, 0], [164, 14], [162, 29], [159, 43], [156, 57], [152, 71], [147, 85], [140, 98], [133, 111], [123, 123], [113, 134], [101, 144], [87, 151], [73, 157], [59, 162], [44, 165], [30, 167], [15, 169], [0, 169], [-15, 169], [-29, 169], [-44, 163], [-57, 158], [-70, 151], [-83, 144], [-95, 135], [-106, 126], [-116, 116], [-127, 106], [-137, 96], [-147, 85], [-155, 72], [-163, 59], [-169, 45], [-175, 30], [-175, 15], [-175, 0], [-173, -15]], "open": true},
+    {"points": [[-94, -20], [-84, 48], [-20, 80], [52, 74], [96, 24]], "height": 11, "thick": 5, "every": 30, "towerRadius": 4, "open": true, "roof": "Flat"}
+  ],
+  "gates": [
+    {"at": [-14, 169], "side": "South", "nameKey": "wholdworld:gate-south", "style": "gatehouse", "road": [-14, 195]},
+    {"at": [-175, 14], "side": "West", "nameKey": "wholdworld:gate-west", "style": "gatehouse", "road": [-201, 14]},
+    {"at": [-14, 80], "side": "South", "nameKey": "wholdworld:gate-south", "road": [-14, 116], "inner": true},
+    {"at": [-90, 14], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-124, 14], "inner": true}
+  ],
+  "streets": [
+    {"points": [[-14, 116], [-14, 80], [-8, 40], [-10, 0]], "width": 6},
+    {"points": [[-124, 14], [-90, 14], [-50, 20], [-8, 40]], "width": 5},
+    {"points": [[-14.0, 116.0], [-14.0, 169.0], [-14.0, 195.0]], "width": 6},
+    {"points": [[-124.0, 14.0], [-175.0, 14.0], [-201.0, 14.0]], "width": 6},
+    {"points": [[120.3, 0.0], [119.5, 10.5], [117.9, 20.8], [127.8, 34.3], [124.8, 45.4], [119.7, 55.8], [114.0, 65.8], [107.4, 75.2], [101.2, 84.9], [93.9, 93.9], [86.6, 103.2], [77.2, 110.3], [66.4, 115.0], [55.2, 118.5], [44.0, 120.8], [32.7, 122.2], [21.9, 124.1], [11.0, 125.3], [0.0, 125.6], [-10.9, 125.0], [-22.0, 125.0], [-32.8, 122.4], [-43.2, 118.7], [-52.6, 112.7], [-62.7, 108.6], [-71.7, 102.4], [-81.2, 96.7], [-90.4, 90.4], [-99.4, 83.4], [-108.2, 75.8], [-116.6, 67.3], [-122.9, 57.3], [-127.0, 46.2], [-129.7, 34.8], [-132.6, 23.4], [-134.1, 11.7], [-134.3, 0.0], [-134.7, -11.8], [-134.0, -23.6]], "width": 5, "houses": true}
+  ],
+  "districts": [
+    {"id": "terrace", "points": [[-88, 4], [-78, 42], [-20, 72], [48, 66], [86, 26], [30, 14]], "pattern": "Organic", "spacing": 22, "minFloors": 1, "maxFloors": 2},
+    {"id": "outer_1", "points": [[140.0, 77.0], [125.0, 107.0], [102.0, 131.0], [73.0, 148.0], [41.0, 157.0], [8.0, 160.0], [-24.0, 158.0], [-13.0, 89.0], [5.0, 87.0], [22.0, 84.0], [41.0, 83.0], [61.0, 78.0], [73.0, 62.0], [87.0, 48.0]], "pattern": "Radial", "spacing": 18, "angle": 2, "house": "dwarf_house", "minFloors": 1, "maxFloors": 2, "density": 0.85, "ceiling": 16},
+    {"id": "outer_2", "points": [[-30.0, 157.0], [-61.0, 146.0], [-88.0, 129.0], [-112.0, 109.0], [-134.0, 86.0], [-153.0, 59.0], [-164.0, 27.0], [-98.0, 16.0], [-95.0, 37.0], [-88.0, 57.0], [-69.0, 67.0], [-51.0, 74.0], [-35.0, 83.0], [-17.0, 88.0]], "pattern": "Grid", "spacing": 24, "angle": 75, "house": "dwarf_house", "minFloors": 1, "maxFloors": 2, "density": 0.85, "ceiling": 16}
+  ],
+  "landmarks": [
+    {"id": "hirn_hold", "at": [-14, -6], "nameKey": "wholdworld:place-hirn-hold", "keep": 18, "y": 0, "parts": [{"kind": "Box", "at": [-21, 0, -8], "size": [41, 12, 11], "block": "wall", "trim": "trim", "foot": false, "crenel": false}, {"kind": "Box", "at": [-20, 1, 3], "size": [1, 10, 1], "block": "trim", "n": 10, "step": [4, 0, 0], "foot": false}, {"kind": "Box", "at": [-15, 12, -8], "size": [29, 12, 9], "block": "trim", "trim": "trim", "foot": false, "crenel": false}, {"kind": "Box", "at": [-14, 13, 1], "size": [1, 10, 1], "block": "trim", "n": 7, "step": [4, 0, 0], "foot": false}, {"kind": "Box", "at": [-9, 20, -8], "size": [17, 12, 7], "block": "wall", "trim": "trim", "foot": false, "crenel": true}, {"kind": "Box", "at": [-8, 21, -1], "size": [1, 10, 1], "block": "trim", "n": 4, "step": [4, 0, 0], "foot": false}, {"kind": "Arch", "at": [0, 1, -8], "width": 9, "h": 13, "thick": 13, "trim": "brass", "pitch": 1}, {"kind": "Box", "at": [-4, 0, -10], "size": [9, 1, 20], "block": "paving", "foot": false}, {"kind": "Box", "at": [-19, 12, 4], "size": [1, 1, 1], "block": "ancestor", "dir": 2, "foot": false, "n": 10, "step": [4, 0, 0]}, {"kind": "Box", "at": [-7, 6, 5], "size": [1, 1, 1], "block": "rune_lamp", "foot": false}, {"kind": "Box", "at": [7, 6, 5], "size": [1, 1, 1], "block": "rune_lamp", "foot": false}, {"kind": "Box", "at": [-4, 11, 2], "size": [9, 2, 1], "block": "portcullis", "foot": false}, {"kind": "Box", "at": [-10, 0, -54], "size": [21, 17, 46], "block": "wall", "foot": false}, {"kind": "Box", "at": [-8, 1, -54], "size": [17, 14, 48], "block": "air", "foot": false}, {"kind": "Box", "at": [-8, 0, -54], "size": [17, 1, 46], "block": "paving", "foot": false}, {"kind": "Box", "at": [-6, 1, -12], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 5, "step": [0, 0, -8]}, {"kind": "Box", "at": [-6, 2, -12], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 5, "step": [0, 0, -8]}, {"kind": "Box", "at": [-6, 3, -12], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 5, "step": [0, 0, -8]}, {"kind": "Box", "at": [6, 1, -12], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 5, "step": [0, 0, -8]}, {"kind": "Box", "at": [6, 2, -12], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 5, "step": [0, 0, -8]}, {"kind": "Box", "at": [6, 3, -12], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 5, "step": [0, 0, -8]}, {"kind": "Box", "at": [-6, 4, -12], "size": [1, 1, 1], "block": "rune_lamp", "foot": false, "n": 5, "step": [0, 0, -8]}, {"kind": "Box", "at": [6, 4, -12], "size": [1, 1, 1], "block": "rune_lamp", "foot": false, "n": 5, "step": [0, 0, -8]}, {"kind": "Figure", "at": [0, 1, -50], "id": "ancestor", "scale": 1, "block": "trim", "trim": "gold", "foot": false}]},
+    {"id": "great_horn", "at": [58, -6], "nameKey": "wholdworld:place-great-horn", "keep": 14, "y": 0, "parts": [{"kind": "Line", "at": [0, 12, 10], "to": [0, 0, 0], "width": 5, "thick": 5, "block": "brass"}, {"kind": "Line", "at": [0, 13, 8], "to": [0, 0, 0], "width": 5, "thick": 5, "block": "brass"}, {"kind": "Line", "at": [0, 14, 6], "to": [0, 0, 0], "width": 5, "thick": 5, "block": "brass"}, {"kind": "Line", "at": [0, 15, 4], "to": [0, 0, 0], "width": 5, "thick": 5, "block": "brass"}, {"kind": "Line", "at": [0, 16, 2], "to": [0, 0, 0], "width": 5, "thick": 5, "block": "brass"}, {"kind": "Line", "at": [0, 17, 0], "to": [0, 0, 0], "width": 5, "thick": 5, "block": "brass"}, {"kind": "Line", "at": [0, 18, -2], "to": [0, 0, 0], "width": 5, "thick": 5, "block": "brass"}, {"kind": "Ring", "at": [0, 0, 0], "r": 1, "h": 1, "width": 1, "block": "trim"}, {"kind": "Box", "at": [-5, 0, 2], "size": [11, 9, 9], "block": "trim", "trim": "brass"}, {"kind": "Tower", "at": [0, 10, 12], "r": 4, "h": 0, "block": "brass", "trim": "brass", "foot": false}, {"kind": "Box", "at": [-20, 7, -34], "size": [4, 4, 38], "block": "air", "foot": false}, {"kind": "Box", "at": [-2, 3, -34], "size": [4, 4, 38], "block": "air", "foot": false}, {"kind": "Box", "at": [12, 12, -34], "size": [4, 4, 38], "block": "air", "foot": false}, {"kind": "Box", "at": [-19, 10, -34], "size": [2, 2, 1], "block": "rune_lamp", "foot": false}, {"kind": "Box", "at": [-1, 6, -34], "size": [2, 2, 1], "block": "rune_lamp", "foot": false}, {"kind": "Box", "at": [13, 15, -34], "size": [2, 2, 1], "block": "rune_lamp", "foot": false}]},
+    {"id": "market_2", "at": [-8, 42], "keep": 11, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "market"}]},
+    {"id": "tavern_3", "at": [30, 46], "keep": 10, "dir": 1, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "tavern"}]},
+    {"id": "forge_4", "at": [-54, 40], "keep": 8, "parts": [{"kind": "Prefab", "at": [0, 0, 0], "id": "forge"}]},
+    {"id": "foundry_yard", "at": [80, 77], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "foundry_t2", "foot": false}]},
+    {"id": "coach_station", "at": [-52, 91], "dir": 2, "keep": 15, "parts": [{"kind": "Prefab", "id": "coach_station", "foot": false}]},
+    {"id": "warehouse_yard", "at": [-71, 123], "dir": 2, "keep": 14, "parts": [{"kind": "Prefab", "id": "warehouse_yard", "foot": false}]},
+    {"id": "civic_square", "at": [13, 123], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "civic_square", "foot": false}]},
+    {"id": "ritual_altar", "at": [-38, 118], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "altar_ancestor", "foot": false}]},
+    {"id": "underway_gate", "at": [84, 12], "dir": 1, "keep": 8, "parts": [{"kind": "Prefab", "id": "underway_gate", "foot": false}]},
+    {"id": "ratcatcher_post", "at": [-105, 47], "dir": 3, "keep": 8, "parts": [{"kind": "Prefab", "id": "ratcatcher_post", "foot": false}]},
+    {"id": "bastion_1", "at": [114, 96], "dir": 1, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "bastion_2", "at": [125, 78], "dir": 1, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "quarter_1", "at": [33, 101], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "forge", "foot": false}]},
+    {"id": "quarter_2", "at": [56, 116], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "dwarf_mine", "foot": false}]},
+    {"id": "quarter_3", "at": [114, 61], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "market", "foot": false}]}
+  ],
+  "textures": {"wall": ["bevel", "#858178", "#5a564e"], "roof": ["plate", "#4b5a5e", "#344043"], "paving": ["slab", "#8c867b", "#655f55"], "house": ["bevel", "#8f887b", "#625c50"], "base": ["bevel", "#6f6a62", "#4a4640"], "timber": "#4b3e31", "window": ["#8f8a5a", "#ffc46a"], "banner": ["#2f5a6b", "#dfc678"], "motif": "horn", "snow": 0.4},
+  "squares": []
+}

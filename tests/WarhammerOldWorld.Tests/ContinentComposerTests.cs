@@ -9,12 +9,12 @@ public class ContinentComposerTests
     private static readonly ContinentComposer Composer = Create(World);
 
     private static ContinentComposer Create(WarhammerWorldAtlas world)
-        => new(world, 24000, [ContinentComposer.CreateLayer(world, world.Continents[0], OldWorld.Natural)]);
+        => new(world, world.ReferenceSize, [ContinentComposer.CreateLayer(world, world.Continents[0], OldWorld.Natural)]);
 
     [Fact]
-    public void Seven_continents_are_registered_and_only_the_Old_World_is_enabled()
+    public void Nine_continents_are_registered_and_only_the_Old_World_is_enabled()
     {
-        Assert.Equal(["old_world_and_norsca", "ulthuan", "naggaroth", "lustria", "southlands", "dark_lands", "cathay"], World.Continents.Select(c => c.ContinentId));
+        Assert.Equal(["old_world_and_norsca", "ulthuan", "naggaroth", "lustria", "southlands", "dark_lands", "mountains_of_mourn", "cathay", "chaos_wastes_north"], World.Continents.Select(c => c.ContinentId));
         Assert.Equal("old_world_and_norsca", Assert.Single(World.Continents, c => c.IsEnabled).ContinentId);
     }
 
@@ -48,6 +48,8 @@ public class ContinentComposerTests
     [InlineData("southlands")]
     [InlineData("dark_lands")]
     [InlineData("cathay")]
+    [InlineData("mountains_of_mourn")]
+    [InlineData("chaos_wastes_north")]
     public void Disabled_continent_is_deep_ocean(string id)
     {
         WorldBounds slot = Composer.Slots.First(s => s.Manifest.ContinentId == id).Bounds;
@@ -66,6 +68,8 @@ public class ContinentComposerTests
         Assert.True(Of("lustria").MaxX < ulthuan.MinX && Of("lustria").MaxZ > ulthuan.MaxZ);
         Assert.True(Of("southlands").MinZ > old.MaxZ);
         Assert.True(Of("dark_lands").MinX > old.MaxX && Of("cathay").MinX > Of("dark_lands").MaxX);
+        Assert.True(Of("mountains_of_mourn").MinX > Of("dark_lands").MaxX && Of("mountains_of_mourn").MaxX < Of("cathay").MinX);
+        Assert.True(Of("chaos_wastes_north").MaxZ < old.MinZ);
 
         static WorldBounds Of(string id) => World.Continents.First(c => c.ContinentId == id).WorldBounds;
     }
@@ -91,7 +95,7 @@ public class ContinentComposerTests
     public void Bounds_scale_with_the_map(double size)
     {
         var composer = new ContinentComposer(World, size, []);
-        Assert.Equal(World.Continents[1].WorldBounds.MinX * size / 24000, composer.Slots[1].Bounds.MinX, 6);
+        Assert.Equal(World.Continents[1].WorldBounds.MinX * size / World.ReferenceSize, composer.Slots[1].Bounds.MinX, 6);
         Assert.True(composer.IsOpenOcean(0, 0));
     }
 

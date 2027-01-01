@@ -28,7 +28,7 @@ public sealed class OldWorldRasters
     public static OldWorldRasters Load(Func<string, byte[]> read)
         => new(PngImage.Decode(read(ElevationFile)), PngImage.Decode(read(HydrologyFile)), PngImage.Decode(read(BiomesFile)));
 
-    /// <summary>Висота над рівнем моря, бікубічно: піксель карти це 6..20 блоків, тож лінійна дала б помітні грані.</summary>
+    /// <summary>Висота над рівнем моря, бікубічно: піксель великої карти це 68 блоків, тож лінійна дала б помітні грані.</summary>
     public double Height(double u, double v)
     {
         double x = u * elevation.Width - 0.5, y = v * elevation.Height - 0.5;
@@ -43,6 +43,11 @@ public sealed class OldWorldRasters
 
         return (Cubic(rows[0], rows[1], rows[2], rows[3], fy) - HeightZero) / HeightStep;
     }
+
+    /// <summary>Сторона карти в пікселях.</summary>
+    public int Size => elevation.Width;
+
+    public int ProvinceAtPixel(int x, int y) => biomes[x, y, 0];
 
     public double Swamp(double u, double v) => Linear(hydrology, u, v, 1);
 

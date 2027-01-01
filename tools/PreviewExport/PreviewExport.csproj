@@ -9,7 +9,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\..\src\WarhammerOldWorld\**\Domain\**\*.cs" LinkBase="Domain" />
-    <EmbeddedResource Include="..\..\src\WarhammerOldWorld\assets\wholdworld\worldgen\continents\old_world_and_norsca\atlas.json" LogicalName="continents/old_world_and_norsca/atlas.json" />
+    <EmbeddedResource Include="..\..\src\WarhammerOldWorld\assets\wholdworld\worldgen\oldworld\atlas.json" LogicalName="oldworld/atlas.json" />
+    <EmbeddedResource Include="..\..\src\WarhammerOldWorld\assets\wholdworld\worldgen\oldworld\rivers_splines.json" LogicalName="oldworld/rivers_splines.json" />
     <EmbeddedResource Include="..\..\src\WarhammerOldWorld\data\*.json" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

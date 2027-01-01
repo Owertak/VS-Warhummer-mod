@@ -10,13 +10,13 @@ public class OldWorldAtlasTests
     private static readonly OldWorldTerrainEngine Terrain = OldWorld.Natural;
 
     [Fact]
-    public void Atlas_has_twelve_regions_and_enough_settlements()
+    public void Atlas_has_thirteen_regions_and_enough_settlements()
     {
-        Assert.Equal(12, Atlas.Regions.Count);
+        Assert.Equal(13, Atlas.Regions.Count);
         Assert.Equal(Enum.GetValues<ProvinceId>().Order(), Atlas.Regions.Select(r => r.Province).Order());
-        Assert.True(Atlas.Cities.Count >= 25);
+        Assert.True(Atlas.Cities.Count >= 38);
         Assert.True(Atlas.Villages.Count >= 50);
-        Assert.Equal(16, Atlas.Cities.Count(c => c.Flagship));
+        Assert.Equal(23, Atlas.Cities.Count(c => c.Flagship));
     }
 
     [Fact]
@@ -28,15 +28,14 @@ public class OldWorldAtlasTests
     }
 
     [Theory]
-    [InlineData(MapSize.Compact, 12000)]
-    [InlineData(MapSize.Campaign, 24000)]
-    [InlineData(MapSize.Grand, 40000)]
+    [InlineData(MapSize.Compact, 24000)]
+    [InlineData(MapSize.GrandOldWorld, 280000)]
     public void Map_sizes_match_the_design(MapSize size, int blocks) => Assert.Equal(blocks, MapProjection.For(Atlas, size).Size);
 
     [Fact]
     public void Projection_goes_there_and_back()
     {
-        MapProjection projection = MapProjection.For(Atlas, MapSize.Campaign);
+        MapProjection projection = MapProjection.For(Atlas, MapSize.Compact);
         (double u, double v) = projection.ToMap(1234, -5678);
         (double x, double z) = projection.ToBlocks(u, v);
         Assert.Equal(1234, x, 6);
@@ -47,8 +46,7 @@ public class OldWorldAtlasTests
 
     [Theory]
     [InlineData(MapSize.Compact)]
-    [InlineData(MapSize.Campaign)]
-    [InlineData(MapSize.Grand)]
+    [InlineData(MapSize.GrandOldWorld)]
     public void Settlements_never_overlap(MapSize size)
     {
         MapProjection projection = MapProjection.For(Atlas, size);
@@ -72,15 +70,14 @@ public class OldWorldAtlasTests
         => Assert.All(Atlas.Cities, c =>
         {
             Assert.InRange(Atlas.VillagesOf(c.Id).Count(), 2, 4);
-            Assert.All(Atlas.VillagesOf(c.Id), v => Assert.InRange(v.Distance, 250, 700));
+            Assert.All(Atlas.VillagesOf(c.Id), v => Assert.InRange(v.Distance, 250, 800));
         });
 
     [Fact]
     public void Sylvania_lies_east_of_Reikland_and_the_Wastes_lie_north()
     {
         Assert.True(OldWorld.Center("drakenhof").X > OldWorld.Center("altdorf").X + 2000);
-        Assert.True(OldWorld.Center("brass_keep").Z < OldWorld.Center("kislev").Z);
-        Assert.All(Atlas.Cities.Where(c => c.Id is not ("brass_keep" or "inevitable_city")),
+        Assert.All(Atlas.Cities.Where(c => c.Id != "inevitable_city"),
             c => Assert.True(c.At[1] > Atlas.FindCity("inevitable_city")!.At[1]));
         Assert.True(OldWorld.Center("black_crag").Z > OldWorld.Center("karaz_a_karak").Z);
     }
@@ -89,7 +86,7 @@ public class OldWorldAtlasTests
     public void South_and_west_are_laid_out_as_on_the_canon_map()
     {
         (double athelX, double athelZ) = OldWorld.Center("kings_glade");
-        Assert.True(OldWorld.Center("carcassonne").X < athelX && athelX < OldWorld.Center("karak_norn").X);
+        Assert.True(OldWorld.Center("carcassonne").X < athelX && athelZ > OldWorld.Center("karak_norn").Z);
         (int X, int Z) skaven = OldWorld.Center("skavenblight");
         Assert.True(OldWorld.Center("magritta").X < skaven.X && skaven.X < OldWorld.Center("miragliano").X);
         Assert.Equal("vaults", Atlas.FindCity("karak_izor")!.Province);
@@ -101,11 +98,12 @@ public class OldWorldAtlasTests
     public void Sartosa_is_an_island_in_the_Tilean_Sea()
     {
         (int x, int z) = OldWorld.Center("sartosa");
+        double step = Terrain.Projection.Size / 1500;
         Assert.True(Terrain.HeightAt(x, z) > 1);
         for (int degrees = 0; degrees < 360; degrees += 10)
         {
             double angle = degrees * Math.PI / 180;
-            Assert.True(Enumerable.Range(20, 45).Any(d => Terrain.HeightAt(x + Math.Cos(angle) * d * 16, z + Math.Sin(angle) * d * 16) < -5), $"land bridge at {degrees}");
+            Assert.True(Enumerable.Range(20, 45).Any(d => Terrain.HeightAt(x + Math.Cos(angle) * d * step, z + Math.Sin(angle) * d * step) < -5), $"land bridge at {degrees}");
         }
     }
 

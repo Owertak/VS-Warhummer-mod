@@ -12,18 +12,22 @@ public sealed class OldWorldTerrainEngine
     private readonly bool[] broken, settledSteppe;
     private readonly IReadOnlyList<SettlementGround> settlements;
     private readonly IRoadGround? roads;
+    private readonly ISiteGround? wayside;
+    private readonly RegionalRelief relief;
     private readonly Dictionary<(int, int), List<SettlementGround>> settlementCells = [];
     private const int SettlementCell = 256;
 
-    public OldWorldTerrainEngine(OldWorldAtlas atlas, OldWorldRasters rasters, MapProjection projection, OldWorldHydrologyEngine hydrology)
+    public OldWorldTerrainEngine(OldWorldAtlas atlas, OldWorldRasters rasters, MapProjection projection, VectorHydrologySpline hydrology)
         : this(atlas, rasters, projection, hydrology, [])
     {
     }
 
-    private OldWorldTerrainEngine(OldWorldAtlas atlas, OldWorldRasters rasters, MapProjection projection, OldWorldHydrologyEngine hydrology,
-        IReadOnlyList<SettlementGround> settlements, IRoadGround? roads = null)
+    private OldWorldTerrainEngine(OldWorldAtlas atlas, OldWorldRasters rasters, MapProjection projection, VectorHydrologySpline hydrology,
+        IReadOnlyList<SettlementGround> settlements, IRoadGround? roads = null, ISiteGround? wayside = null, VectorPassCarver? passes = null)
     {
-        (Atlas, Rasters, Projection, Hydrology, this.settlements, this.roads) = (atlas, rasters, projection, hydrology, settlements, roads);
+        (Atlas, Rasters, Projection, Hydrology, this.settlements, this.roads, this.wayside) = (atlas, rasters, projection, hydrology, settlements, roads, wayside);
+        Passes = passes ?? new VectorPassCarver(atlas, projection);
+        relief = new RegionalRelief(atlas, rasters, projection.Size);
         broken = [.. atlas.Provinces.Select(p => atlas.RegionOf(p).Relief == ReliefKind.Broken)];
         settledSteppe = [.. atlas.Provinces.Select(p => atlas.RegionOf(p).Relief is ReliefKind.Steppe or ReliefKind.Swamp)];
         foreach (SettlementGround ground in settlements)
@@ -45,15 +49,20 @@ public sealed class OldWorldTerrainEngine
 
     public MapProjection Projection { get; }
 
-    public OldWorldHydrologyEngine Hydrology { get; }
+    public VectorHydrologySpline Hydrology { get; }
+
+    public VectorPassCarver Passes { get; }
 
     public IReadOnlyList<SettlementGround> Settlements => settlements;
 
     /// <summary>Той самий рельєф, але з підготовленими майданчиками поселень.</summary>
-    public OldWorldTerrainEngine WithSettlements(IReadOnlyList<SettlementGround> grounds) => new(Atlas, Rasters, Projection, Hydrology, grounds);
+    public OldWorldTerrainEngine WithSettlements(IReadOnlyList<SettlementGround> grounds) => new(Atlas, Rasters, Projection, Hydrology, grounds, passes: Passes);
 
     /// <summary>Той самий рельєф із насипами й виїмками під трактами.</summary>
-    public OldWorldTerrainEngine WithRoads(IRoadGround field) => new(Atlas, Rasters, Projection, Hydrology, settlements, field);
+    public OldWorldTerrainEngine WithRoads(IRoadGround field) => new(Atlas, Rasters, Projection, Hydrology, settlements, field, wayside, Passes);
+
+    /// <summary>Той самий рельєф із майданчиками сіл, застав і диких місць, які рахуються на ходу.</summary>
+    public OldWorldTerrainEngine WithWayside(ISiteGround sites) => new(Atlas, Rasters, Projection, Hydrology, settlements, roads, sites, Passes);
 
     public AtlasProvince ProvinceAt(double x, double z)
     {
@@ -69,6 +78,11 @@ public sealed class OldWorldTerrainEngine
         double weight = site?.WeightAt(x, z) ?? 0;
         height = Hydrology.Carve(x, z, site?.Level(x, z, height) ?? height);
         height = site?.Shape(x, z, height) ?? height;
+        if (weight <= 0 && wayside?.GroundAt(x, z) is { } place)
+        {
+            height = place.Shape(x, z, Hydrology.Carve(x, z, place.Level(x, z, height)));
+        }
+
         if (roads?.DeckNear(x, z) is { } road && road.Weight > 0) height = Noise.Lerp(height, road.Deck, road.Weight * (1 - weight));
         return Math.Min(height, MaxHeight);
     }
@@ -99,6 +113,7 @@ public sealed class OldWorldTerrainEngine
         double shore = Noise.Smooth(0, 8, Math.Abs(height));
         double meadow = Noise.Fbm(x / 48, z / 48, 6001, 3) * (settledSteppe[province] ? 0.8 : 1.5) * (1 - swamp * 0.6);
         height += meadow * shore;
+        height += relief.At(x, z, u, v, height, rugged, swamp);
         if (rugged > 0.05 && height > 0)
         {
             double crest = Noise.Ridged(x / 74, z / 74, 6101, 4) - 0.45;
@@ -106,7 +121,7 @@ public sealed class OldWorldTerrainEngine
         }
 
         if (broken[province] && height > 4) height += Spires(x, z) * Noise.Smooth(4, 12, height);
-        return Math.Min(height, MaxHeight);
+        return Math.Min(Passes.Carve(x, z, height), MaxHeight);
     }
 
     /// <summary>Базальтові й обсидіанові шпилі Пусток: по одному на клітинку, і то не в кожній.</summary>

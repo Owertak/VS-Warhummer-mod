@@ -14,7 +14,7 @@ public class OldWorldMapTests
     [InlineData(LandmarkId.CastleDrakenhof, ProvinceId.Sylvania)]
     [InlineData(LandmarkId.KarazAKarak, ProvinceId.WorldsEdgeMountains)]
     [InlineData(LandmarkId.BlackCrag, ProvinceId.Badlands)]
-    [InlineData(LandmarkId.BrassKeep, ProvinceId.ChaosWastes)]
+    [InlineData(LandmarkId.Mousillon, ProvinceId.Bretonnia)]
     public void Surface_landmark_lies_in_its_canonical_province(LandmarkId landmark, ProvinceId expected)
     {
         LandmarkAnchor anchor = map.GetLandmark(landmark);

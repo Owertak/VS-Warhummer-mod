@@ -1,0 +1,125 @@
+{
+ "code": "pamphlet_board",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 2.5,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-south"
+  ],
+  "decorative": [
+   "*-south"
+  ],
+  "wholdworld": [
+   "*-south"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north": {
+   "base": "block/settlement/pamphlet_board",
+   "rotateY": 180
+  },
+  "*-east": {
+   "base": "block/settlement/pamphlet_board",
+   "rotateY": 90
+  },
+  "*-south": {
+   "base": "block/settlement/pamphlet_board",
+   "rotateY": 0
+  },
+  "*-west": {
+   "base": "block/settlement/pamphlet_board",
+   "rotateY": 270
+  }
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "collisionSelectionBoxesByType": {
+  "*-north": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.3125,
+    "x2": 1.0,
+    "y2": 1.75,
+    "z2": 0.6875,
+    "rotateY": 180
+   }
+  ],
+  "*-east": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.3125,
+    "x2": 1.0,
+    "y2": 1.75,
+    "z2": 0.6875,
+    "rotateY": 90
+   }
+  ],
+  "*-south": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.3125,
+    "x2": 1.0,
+    "y2": 1.75,
+    "z2": 0.6875
+   }
+  ],
+  "*-west": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.3125,
+    "x2": 1.0,
+    "y2": 1.75,
+    "z2": 0.6875,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.519,
+   "y": 0.875,
+   "z": 0.5
+  },
+  "scale": 0.57
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "continentId": "old_world_and_norsca",
+  "nameKey": "wholdworld:continent-old-world-and-norsca",
+  "worldBounds": {
+    "minX": -140000,
+    "minZ": -185000,
+    "maxX": 140000,
+    "maxZ": 95000
+  },
+  "isEnabled": true,
+  "folder": "oldworld",
+  "atlas": "atlas.json",
+  "elevation": "elevation.png",
+  "hydrology": "hydrology.png",
+  "biomesStrata": "biomes_strata.png",
+  "cities": "cities"
+}

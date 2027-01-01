@@ -143,21 +143,49 @@
       "vaul": "wholdworld:vaul_anvil",
       "cart": "wholdworld:hay_cart-{side}",
       "comet": "wholdworld:comet_monument",
-      "board": "wholdworld:contract_board-{side}"
+      "board": "wholdworld:contract_board-{side}",
+      "pamphlet": "wholdworld:pamphlet_board-{side}",
+      "sewer_grate": "wholdworld:sewer_grate",
+      "coach": "wholdworld:stagecoach-{side}",
+      "stained_glass": "wholdworld:stained_glass-{axis}",
+      "rail_track": "wholdworld:mine_rail-{axis}"
     }
   },
-  {"id": "empire_reikland", "house": "half_timbered", "blocks": {"dome": "wholdworld:material_block-gold_plate"}},
-  {"id": "empire_nuln", "house": "brick_townhouse", "blocks": {"board": "wholdworld:contract_board-{side}", "dome": "wholdworld:material_block-riveted_brass"}},
+  {
+    "id": "empire_reikland",
+    "house": "half_timbered",
+    "blocks": {
+      "dome": "wholdworld:material_block-gold_plate"
+    }
+  },
+  {
+    "id": "empire_nuln",
+    "house": "brick_townhouse",
+    "blocks": {
+      "board": "wholdworld:contract_board-{side}",
+      "dome": "wholdworld:material_block-riveted_brass"
+    }
+  },
   {
     "id": "empire_middenland",
     "house": "granite_house",
-    "blocks": {"board": "wholdworld:contract_board-{side}", "dome": "wholdworld:material_block-dark_slate", "brazier": "wholdworld:wolf_brazier-{side}"}
+    "blocks": {
+      "board": "wholdworld:contract_board-{side}",
+      "dome": "wholdworld:material_block-dark_slate",
+      "brazier": "wholdworld:wolf_brazier-{side}"
+    }
   },
   {
     "id": "sylvania_von_carstein",
     "house": "crooked_house",
-    "blocks": {"lamp": "wholdworld:witchfire_lantern", "dome": "wholdworld:material_block-dark_slate", "window": "wholdworld:city_window-{axis}-{city}"},
-    "prefabs": {"gatehouse": "gate_gothic"}
+    "blocks": {
+      "lamp": "wholdworld:witchfire_lantern",
+      "dome": "wholdworld:material_block-dark_slate",
+      "window": "wholdworld:city_window-{axis}-{city}"
+    },
+    "prefabs": {
+      "gatehouse": "gate_gothic"
+    }
   },
   {
     "id": "dwarfs_karaz_ankor",
@@ -169,7 +197,9 @@
       "dome": "wholdworld:material_block-riveted_brass",
       "milestone": "wholdworld:rune_column"
     },
-    "prefabs": {"gatehouse": "gate_dwarf"}
+    "prefabs": {
+      "gatehouse": "gate_dwarf"
+    }
   },
   {
     "id": "skaven_underempire",
@@ -181,19 +211,33 @@
       "rail": "wholdworld:skaven_scaffold",
       "milestone": "wholdworld:skaven_scaffold"
     },
-    "prefabs": {"gatehouse": "gate_skaven"}
+    "prefabs": {
+      "gatehouse": "gate_skaven"
+    }
   },
   {
     "id": "kislev",
     "house": "log_house",
-    "blocks": {"finial": "wholdworld:kislev_onion_finial", "dome": "wholdworld:material_block-dome_blue", "planks": "game:planks-pine-ud", "timber": "game:log-placed-pine-ud"},
-    "prefabs": {"gatehouse": "gate_kislev"}
+    "blocks": {
+      "finial": "wholdworld:kislev_onion_finial",
+      "dome": "wholdworld:material_block-dome_blue",
+      "planks": "game:planks-pine-ud",
+      "timber": "game:log-placed-pine-ud"
+    },
+    "prefabs": {
+      "gatehouse": "gate_kislev"
+    }
   },
   {
     "id": "bretonnia",
     "house": "thatched_house",
-    "blocks": {"finial": "wholdworld:bretonnia_lily_finial", "dome": "wholdworld:material_block-dome_blue"},
-    "prefabs": {"gatehouse": "gate_bretonnia"}
+    "blocks": {
+      "finial": "wholdworld:bretonnia_lily_finial",
+      "dome": "wholdworld:material_block-dome_blue"
+    },
+    "prefabs": {
+      "gatehouse": "gate_bretonnia"
+    }
   },
   {
     "id": "norsca_chaos",
@@ -207,7 +251,9 @@
       "timber": "game:log-placed-larch-ud",
       "window": "wholdworld:city_block-facade-{city}"
     },
-    "prefabs": {"gatehouse": "gate_norsca"}
+    "prefabs": {
+      "gatehouse": "gate_norsca"
+    }
   },
   {
     "id": "greenskins",
@@ -220,7 +266,9 @@
       "planks": "wholdworld:material_block-skaven_planks",
       "milestone": "wholdworld:orc_totem-{side}"
     },
-    "prefabs": {"gatehouse": "gate_orc"}
+    "prefabs": {
+      "gatehouse": "gate_orc"
+    }
   },
   {
     "id": "wood_elves",
@@ -234,12 +282,54 @@
       "planks": "wholdworld:material_block-elf_wood",
       "timber": "wholdworld:material_block-elf_bark"
     },
-    "prefabs": {"gatehouse": "gate_elf"}
+    "prefabs": {
+      "gatehouse": "gate_elf"
+    }
   },
   {
     "id": "southern_realms",
     "house": "southern_house",
-    "blocks": {"dome": "wholdworld:material_block-dome_terracotta", "planks": "game:planks-maple-ud"},
-    "prefabs": {"gatehouse": "gate_southern"}
+    "blocks": {
+      "dome": "wholdworld:material_block-dome_terracotta",
+      "planks": "game:planks-maple-ud"
+    },
+    "prefabs": {
+      "gatehouse": "gate_southern"
+    }
+  },
+  {
+    "id": "mousillon",
+    "house": "drowned_house",
+    "blocks": {
+      "lamp": "wholdworld:witchfire_lantern",
+      "dome": "wholdworld:material_block-dark_slate",
+      "finial": "wholdworld:bretonnia_lily_finial"
+    },
+    "prefabs": {
+      "gatehouse": "gate_bretonnia"
+    }
+  },
+  {
+    "id": "mootland",
+    "house": "moot_burrow",
+    "blocks": {
+      "dome": "wholdworld:material_block-elf_moss",
+      "hedge": "game:leaves-placed-larch"
+    },
+    "prefabs": {
+      "gatehouse": "gate_low"
+    }
+  },
+  {
+    "id": "albion",
+    "house": "albion_roundhouse",
+    "blocks": {
+      "lamp": "wholdworld:iron_brazier",
+      "milestone": "wholdworld:woodelf_waystone",
+      "window": "wholdworld:city_block-facade-{city}"
+    },
+    "prefabs": {
+      "gatehouse": "gate_low"
+    }
   }
 ]

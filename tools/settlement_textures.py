@@ -575,7 +575,7 @@ def materials() -> dict[str, np.ndarray]:
 
 def textures() -> dict[str, np.ndarray]:
     out = {f"block/material/{name}": image for name, image in materials().items()}
-    for path in sorted(WORLDGEN.glob("continents/*/cities/*.json")):
+    for path in sorted([*WORLDGEN.glob("*/cities/*.json"), *WORLDGEN.glob("*/sites/*.json")]):
         city = json.loads(path.read_text(encoding="utf-8"))
         if "textures" in city:
             out |= {f"block/city/{city['id']}/{part}": image for part, image in city_textures(city).items()}

@@ -26,6 +26,9 @@ public sealed class PartPainter(BlockCanvas canvas, MaterialSet materials, Settl
     /// <summary>Глибше за це фундамент не копають.</summary>
     private const int MaxFoundation = 60;
 
+    /// <summary>Висота моря у світі. Креслення рахують від неї.</summary>
+    public const int SeaLevel = 110;
+
     public List<SettlementAnchor> Anchors { get; } = [];
 
     public BlockCanvas Canvas => canvas;
@@ -108,9 +111,10 @@ public sealed class PartPainter(BlockCanvas canvas, MaterialSet materials, Settl
             case PartKind.House:
                 HouseBuilder.Build(this, catalog.House(p.Id ?? materials.Style.House), f, p.Size![0], p.Size[1], Math.Max(1, p.Floors), seed + salt);
                 break;
+            case PartKind.Shaft: Shaft(p, f); break;
             case PartKind.Anchor:
                 (int ax, int ay, int az) = f.Map(0, 0, 0);
-                Anchors.Add(new SettlementAnchor(p.Id!, ax, ay, az));
+                Anchors.Add(new SettlementAnchor(p.Id!, ax, ay, az, null, p.H));
                 break;
         }
     }
@@ -283,6 +287,44 @@ public sealed class PartPainter(BlockCanvas canvas, MaterialSet materials, Settl
                 for (int z = 0; z <= d; z += 2) Put(f, left, (step + 1) * pitch, z, decor);
             }
         }
+    }
+
+    // Ствол 3×3 із драбиною на північній стіні. Рівень дна рахуємо від моря, щоб усі входи сходилися з підземним шаром.
+    private void Shaft(Part p, Frame f)
+    {
+        int bottom = p.H - SeaLevel, depth = f.Y - bottom;
+        if (depth < 8) return;
+        int room = Math.Max(3, p.R);
+        for (int x = -room - 1; x <= room + 1; x++)
+        {
+            for (int z = -room - 1; z <= room + 1; z++)
+            {
+                bool wall = Math.Abs(x) > room || Math.Abs(z) > room;
+                for (int y = 0; y <= 6; y++) Put(f, x, y - depth, z, wall || y is 0 or 6 ? p.Block : "air");
+            }
+        }
+
+        for (int y = 1; y <= depth; y++)
+        {
+            for (int x = -2; x <= 2; x++)
+            {
+                for (int z = -2; z <= 2; z++)
+                {
+                    bool wall = Math.Abs(x) == 2 || Math.Abs(z) == 2;
+                    if (wall && y <= 6) continue;
+                    if (wall && y == depth) continue;
+                    Put(f, x, y - depth, z, wall ? p.Block : "air");
+                }
+            }
+
+            Put(f, 0, y - depth, -2, p.Block);
+            Put(f, 0, y - depth, -1, "ladder", 2);
+            if (y % 12 == 0 && y < depth - 2) Put(f, 1, y - depth, 1, "lamp");
+        }
+
+        Put(f, 2, 5 - depth, 2, "lamp");
+        (int ax, int ay, int az) = f.Map(0, 1 - depth, room - 1);
+        Anchors.Add(new SettlementAnchor("UnderwayEntranceAnchor", ax, ay, az, null, p.H));
     }
 
     // Отвір із напівкруглим або стрілчастим верхом. At це середина низу, арка веде вздовж z.

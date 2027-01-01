@@ -3,7 +3,7 @@ namespace WarhammerOldWorld.Core.Settlements.Domain;
 /// <summary>Кладе полотно за профілем: бруківку, насип, поруччя мосту, бики й кам'яні арки під ним.</summary>
 public static class PathPainter
 {
-    private const int PierStep = 16;
+    private const int PierStep = 22;
 
     /// <param name="put">Ставить блок за роллю матеріалу.</param>
     /// <param name="mark">Повідомляє про кожну клітинку полотна.</param>

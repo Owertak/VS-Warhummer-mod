@@ -4,7 +4,6 @@
   "worldattribute-wholdworldMapSize": "Карта Старого Світу",
   "worldattribute-wholdworldMapSize-desc": "Земля, річки, міста й дороги за картою Warhammer Fantasy. Розмір змінити після створення світу не можна.",
   "worldconfig-wholdworldMapSize-off": "Без карти, звичайна земля гри",
-  "worldconfig-wholdworldMapSize-compact": "Компактна, 12 000 блоків",
-  "worldconfig-wholdworldMapSize-campaign": "Кампанія, 24 000 блоків",
-  "worldconfig-wholdworldMapSize-grand": "Велика, 40 000 блоків"
+  "worldconfig-wholdworldMapSize-compact": "Компактна, 24 000 блоків (лише для перевірок)",
+  "worldconfig-wholdworldMapSize-grandoldworld": "Великий Старий Світ, 280 000 блоків"
 }

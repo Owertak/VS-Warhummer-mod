@@ -27,7 +27,7 @@ MATERIALS = {
     "Ice": ("black_ice",),
 }
 GLOWING = {"ember_ground": 90, "chaos_rune_obsidian": 48, "warp_vein_stone": 64, "elf_moss": 14}
-SOUNDS = {"Metal": "game:block/anvil", "Wood": "game:block/planks", "Cloth": "game:block/cloth", "Soil": "game:block/dirt", "Ice": "game:block/glass", "Plant": "game:block/plant"}
+SOUNDS = {"Metal": "game:block/anvil", "Wood": "game:block/planks", "Cloth": "game:block/cloth", "Soil": "game:block/dirt", "Ice": "game:block/glass", "Plant": "game:block/plant", "Glass": "game:block/glass"}
 FIRE_LIGHT, WARM_LIGHT, WARP_LIGHT, SPIRIT_LIGHT, RUNE_LIGHT, WITCH_LIGHT = [4, 5, 19], [6, 4, 16], [20, 6, 14], [27, 4, 14], [7, 5, 15], [18, 4, 12]
 
 
@@ -300,6 +300,74 @@ def comet_monument() -> Shape:
     s = look("grey_stone", "gold_plate", "white_marble").box("step", (1, 0, 1), (15, 2, 15), "grey_stone").box("plinth", (4, 2, 4), (12, 6, 12), "white_marble")
     s.disc("core", (8, 9, 8), 5, 3, "gold_plate").box("tail_mid", (7.2, 11, 7.2), (8.8, 16, 8.8), "gold_plate").box("tail_l", (4.6, 10.6, 7.4), (6, 15, 8.6), "gold_plate", rz=22).box("tail_r", (10, 10.6, 7.4), (11.4, 15, 8.6), "gold_plate", rz=-22)
     return s.box("ray_l", (3, 9.6, 7.4), (6, 10.8, 8.6), "gold_plate").box("ray_r", (10, 9.6, 7.4), (13, 10.8, 8.6), "gold_plate").box("ray_d", (7.2, 6, 7.2), (8.8, 9, 8.8), "gold_plate")
+
+
+def pamphlet_board() -> Shape:
+    """Дошка листівок: вузька, заввишки два блоки, з дашком, розшуками й новинами в кілька шарів."""
+    s = look("dark_oak", "oak", "black_iron", "grey_stone")
+    s.textures |= {"parchment": "wholdworld:material/parchment", "wax": "wholdworld:material/wax"}
+    s.box("plinth", (2, 0, 5), (14, 2, 11), "grey_stone").box("post_l", (1.6, 2, 7), (3.2, 27, 9), "dark_oak").box("post_r", (12.8, 2, 7), (14.4, 27, 9), "dark_oak")
+    for i in range(4):
+        s.box(f"plank{i}", (1.2, 8 + i * 4, 7.4), (14.8, 11.9 + i * 4, 8.6), "oak")
+    s.box("rail_low", (0.8, 7, 7), (15.2, 8, 9.2), "dark_oak").box("rail_top", (0.8, 24, 7), (15.2, 25, 9.2), "dark_oak")
+    sheets = ((1.8, 15.4, 7.4, 23.4, 4), (8.2, 16.6, 13.8, 23.6, -5), (2.4, 8.6, 6.2, 14.8, -7), (6.8, 8.4, 10.6, 15.8, 3), (10.8, 9.4, 14.2, 15.2, 6), (5.6, 13.2, 9.8, 18.4, -3))
+    for i, (x1, y1, x2, y2, turn) in enumerate(sheets):
+        z = 8.62 + i * 0.06
+        s.box(f"sheet{i}", (x1, y1, z), (x2, y2, z + 0.05), "parchment", rz=turn, fit=("north", "south")).box(f"nail{i}", ((x1 + x2) / 2 - 0.25, y2 - 0.9, z), ((x1 + x2) / 2 + 0.25, y2 - 0.4, z + 0.4), "black_iron")
+        if i % 2 == 0:
+            s.box(f"seal{i}", (x2 - 1.7, y1 + 0.5, z), (x2 - 0.5, y1 + 1.7, z + 0.2), "wax", rz=45)
+    s.box("roof_front", (-0.6, 26, 7), (16.6, 27, 13), "dark_oak", rx=28, origin=(8, 27, 8)).box("roof_back", (-0.6, 26, 3), (16.6, 27, 9), "dark_oak", rx=-28, origin=(8, 27, 8))
+    return s.box("ridge", (-1, 26.8, 7.2), (17, 28, 8.8), "oak").box("hook", (14.4, 20, 8), (17, 20.8, 8.8), "black_iron").box("bell", (15.8, 17.6, 7.4), (17.6, 20, 9.2), "black_iron")
+
+
+def sewer_grate() -> Shape:
+    s = look("grey_stone", "black_iron", "rusty_iron")
+    for name, start, end in (("n", (0, 0, 0), (16, 16, 2.4)), ("s", (0, 0, 13.6), (16, 16, 16)), ("w", (0, 0, 2.4), (2.4, 16, 13.6)), ("e", (13.6, 0, 2.4), (16, 16, 13.6))):
+        s.box(f"rim_{name}", start, end, "grey_stone")
+    for i in range(4):
+        s.box(f"bar{i}", (3.4 + i * 2.7, 13.6, 2.4), (4.6 + i * 2.7, 15.2, 13.6), "rusty_iron")
+    return s.box("cross", (2.4, 13, 7.2), (13.6, 14.6, 8.8), "black_iron").box("hinge", (5, 14.8, 1.8), (11, 15.8, 3), "black_iron").box("dark", (2.4, 0, 2.4), (13.6, 1, 13.6), "black_iron")
+
+
+def mine_rail() -> Shape:
+    """Вузькоколійка врівень із бруківкою: баласт, шпали й дві залізні рейки."""
+    s = look("grey_stone", "dark_oak", "rusty_iron", "black_iron").box("ballast", (0, 0, 0), (16, 14, 16), "grey_stone")
+    for i in range(3):
+        s.box(f"sleeper{i}", (1, 13.4, 1.2 + i * 5.4), (15, 15, 3.8 + i * 5.4), "dark_oak")
+    for i, x in enumerate((3, 11.4)):
+        s.box(f"rail{i}", (x, 15, 0), (x + 1.6, 16.4, 16), "rusty_iron").box(f"head{i}", (x - 0.2, 16.4, 0), (x + 1.8, 17, 16), "black_iron")
+    return s
+
+
+def stained_glass() -> Shape:
+    """Скляна стіна собору: одна картина у свинцевій сітці на весь блок, уночі світиться зсередини."""
+    s = look("stained_glass", "black_iron", "grey_stone").box("glass", (0, 0, 7.2), (16, 16, 8.8), "stained_glass", fit=("north", "south"), glow=110)
+    for i, x in enumerate((0, 7.6, 15.2)):
+        s.box(f"lead{i}", (x, 0, 6.9), (x + 0.8, 16, 9.1), "black_iron")
+    return s.box("bar_a", (0, 5, 6.95), (16, 5.7, 9.05), "black_iron").box("bar_b", (0, 10.6, 6.95), (16, 11.3, 9.05), "black_iron")
+
+
+def stagecoach() -> Shape:
+    """Поштовий диліжанс на дві коробки завдовжки: кузов, віконця, козли, скрині на даху й чотири колеса."""
+    s = look("dark_oak", "oak", "black_iron", "gold_plate", "lamp_glass", "cloth_red", "crate_wood", "rope")
+    s.box("chassis", (4, 6, -14), (12, 7.6, 29), "dark_oak").box("cabin", (0.6, 8, -8), (15.4, 22, 15), "cloth_red").box("belly", (1.6, 6.8, -6.4), (14.4, 8, 13.4), "dark_oak")
+    s.box("roof", (-0.4, 22, -9.4), (16.4, 23.4, 16.4), "dark_oak").box("trim_low", (0.2, 12.4, -8.3), (15.8, 13.4, 15.3), "gold_plate").box("trim_top", (0.2, 20.8, -8.3), (15.8, 21.6, 15.3), "gold_plate")
+    for side, x in (("l", 0.3), ("r", 15.1)):
+        s.box(f"door_{side}", (x, 8.6, 0), (x + 0.6, 21, 7), "dark_oak").box(f"pane_{side}", (x - 0.1, 14.4, 1), (x + 0.7, 20, 6), "lamp_glass", glow=70).box(f"step_{side}", (-1.6 if side == "l" else 15.4, 5, 1), (0.6 if side == "l" else 17.6, 5.8, 6), "black_iron")
+        for i, z in enumerate((-6.6, 9.2)):
+            s.box(f"window_{side}{i}", (x - 0.05, 14.4, z), (x + 0.65, 19.6, z + 4.2), "lamp_glass", glow=70)
+        for end, z, r in (("back", -7, 6.4), ("front", 20, 5)):
+            wx = -1.8 if side == "l" else 16
+            for turn in range(4):
+                s.box(f"rim_{side}{end}{turn}", (wx + turn * 0.01, 0.4, z - r * 0.42), (wx + 1.8 - turn * 0.01, 0.4 + 2 * r, z + r * 0.42), "dark_oak", rx=45 * turn, origin=(wx + 0.9, 0.4 + r, z))
+            s.box(f"hub_{side}{end}", (wx - 0.4, r - 0.8, z - 1.2), (wx + 2.2, r + 1.6, z + 1.2), "gold_plate")
+    s.box("axle_b", (-1, 5.8, -7.8), (17, 7.2, -6.2), "black_iron").box("axle_f", (-1, 4.6, 19.2), (17, 6, 20.8), "black_iron")
+    s.box("box_floor", (1.4, 11, 15), (14.6, 12, 23), "oak").box("box_seat", (1.4, 12, 15.4), (14.6, 15, 19), "dark_oak").box("box_back", (1.4, 15, 15.2), (14.6, 20, 16.4), "cloth_red").box("foot", (2, 8, 22), (14, 12.6, 23), "oak", rx=-20)
+    s.box("trunk_a", (2, 23.4, -7), (9, 28, 0), "crate_wood").box("trunk_b", (7, 23.4, 1.4), (14, 27, 7.6), "oak").box("roll", (2, 23.4, 9), (14, 26, 12), "rope").box("rail_l", (0, 25, -9), (0.8, 25.8, 16), "black_iron").box("rail_r", (15.2, 25, -9), (16, 25.8, 16), "black_iron")
+    for i, x in enumerate((0.6, 13.8)):
+        s.box(f"lamp{i}", (x, 15, 15.2), (x + 1.8, 18.4, 17), "lamp_glass", glow=200).box(f"lamp_cap{i}", (x - 0.3, 18.4, 14.9), (x + 2.1, 19.2, 17.3), "black_iron")
+    s.box("horn", (6.4, 16.4, -8.9), (9.6, 19.6, -8.2), "gold_plate", rz=45)
+    return s.box("shaft_l", (3.6, 5.4, 22), (4.8, 6.6, 31), "oak", rx=6, origin=(4, 6, 22)).box("shaft_r", (11.2, 5.4, 22), (12.4, 6.6, 31), "oak", rx=6, origin=(12, 6, 22))
 
 
 # ---------- Гноми ----------
@@ -800,6 +868,11 @@ def unique_blocks() -> tuple[dict[str, dict], dict[str, Shape]]:
     add("hay_cart", hay_cart, "Wood", 2, (0.4, 0, 0, 15.6, 12, 14), turn=FACING)
     add("great_cannon", great_cannon, "Metal", 6, (0.4, 0, 0, 15.6, 12, 16), turn=FACING)
     blocks["garrison_gun"] = garrison_guns()
+    add("pamphlet_board", pamphlet_board, "Wood", 2.5, (0, 0, 5, 16, 28, 11), turn=FACING)
+    add("sewer_grate", sewer_grate, "Metal", 5, (0, 0, 0, 16, 16, 16))
+    add("mine_rail", mine_rail, "Metal", 5, (0, 0, 0, 16, 16, 16), axis=AXIS_NORMAL)
+    add("stained_glass", stained_glass, "Glass", 2, (0, 0, 6.8, 16, 16, 9.2), axis=AXIS_NORMAL, light=[8, 3, 7])
+    add("stagecoach", stagecoach, "Wood", 4, [(0, 6, -14, 16, 24, 23), (0, 24, -8, 16, 28, 12)], turn=FACING)
     add("comet_monument", comet_monument, "Stone", 5, (1, 0, 1, 15, 16, 15))
     add("rune_column", rune_column, "Stone", 6, (1, 0, 1, 15, 16, 15), light=[27, 4, 6])
     add("dwarf_ancestor_head", ancestor_head, "Stone", 6, (1, 0, 0, 15, 16, 9), turn=FACING)
@@ -841,7 +914,9 @@ def unique_blocks() -> tuple[dict[str, dict], dict[str, Shape]]:
 
 
 def city_ids() -> list[str]:
-    return sorted(path.stem for path in (ASSETS / "worldgen" / "continents").glob("*/cities/*.json"))
+    """Міста й особливі місця з власними текстурами."""
+    worldgen = ASSETS / "worldgen"
+    return sorted(path.stem for folder in ("cities", "sites") for path in worldgen.glob(f"*/{folder}/*.json") if '"textures"' in path.read_text(encoding="utf-8"))
 
 
 def shapes() -> dict[str, Shape]:

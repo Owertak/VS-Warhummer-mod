@@ -1,788 +1,92 @@
 [
-  {
-    "id": "gatehouse",
-    "parts": [
-      {"kind": "Box", "at": [-7, 0, -4], "size": [15, 11, 9], "block": "wall", "trim": "trim", "crenel": true},
-      {"kind": "Tower", "at": [-8, 0, 0], "r": 4, "h": 17, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": true},
-      {"kind": "Cone", "at": [-8, 19, 0], "r": 5, "h": 12, "block": "roof", "trim": "finial"},
-      {"kind": "Tower", "at": [8, 0, 0], "r": 4, "h": 17, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": true},
-      {"kind": "Cone", "at": [8, 19, 0], "r": 5, "h": 12, "block": "roof", "trim": "finial"},
-      {"kind": "Arch", "at": [0, 1, -4], "width": 5, "h": 7, "thick": 9, "trim": "trim", "pitch": 1},
-      {"kind": "Box", "at": [-2, 0, -5], "size": [5, 1, 11], "block": "paving", "foot": false},
-      {"kind": "Box", "at": [-2, 7, 2], "size": [5, 1, 1], "block": "portcullis", "foot": false},
-      {"kind": "Box", "at": [-3, 9, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [3, 9, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [-5, 11, -3], "size": [11, 5, 7], "block": "facade", "hollow": true, "floors": 1, "windows": "window", "trim": "frame", "foot": false},
-      {"kind": "Gable", "at": [5, 16, -3], "size": [7, 11], "pitch": 1, "block": "roof", "dir": 1}
-    ]
-  },
-  {
-    "id": "gate_gothic",
-    "parts": [
-      {"kind": "Box", "at": [-7, 0, -4], "size": [15, 13, 9], "block": "wall", "trim": "trim", "crenel": true},
-      {"kind": "Tower", "at": [-7, 0, 0], "r": 3, "h": 22, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "gothic", "crenel": true},
-      {"kind": "Cone", "at": [-7, 24, 0], "r": 4, "h": 16, "block": "roof", "trim": "finial"},
-      {"kind": "Tower", "at": [7, 0, 0], "r": 3, "h": 22, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "gothic", "crenel": true},
-      {"kind": "Cone", "at": [7, 24, 0], "r": 4, "h": 16, "block": "roof", "trim": "finial"},
-      {"kind": "Arch", "at": [0, 1, -4], "width": 5, "h": 7, "thick": 9, "trim": "trim", "pitch": 1},
-      {"kind": "Box", "at": [-2, 0, -5], "size": [5, 1, 11], "block": "paving", "foot": false},
-      {"kind": "Box", "at": [-2, 7, 2], "size": [5, 1, 1], "block": "portcullis", "foot": false},
-      {"kind": "Box", "at": [-3, 10, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [3, 10, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [-5, 12, 5], "size": [1, 1, 1], "block": "gargoyle", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [5, 12, 5], "size": [1, 1, 1], "block": "gargoyle", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [-3, 11, 5], "size": [7, 1, 1], "block": "skulls", "foot": false}
-    ]
-  },
-  {
-    "id": "gate_dwarf",
-    "parts": [
-      {"kind": "Box", "at": [-14, 0, -5], "size": [29, 14, 11], "block": "wall", "trim": "trim"},
-      {"kind": "Box", "at": [-16, 0, -6], "size": [6, 20, 13], "block": "wall", "trim": "trim", "n": 2, "step": [27, 0, 0]},
-      {"kind": "Box", "at": [-10, 14, -4], "size": [21, 4, 9], "block": "trim", "crenel": true, "foot": false},
-      {"kind": "Figure", "at": [-13, 0, 9], "id": "ancestor", "scale": 1, "block": "trim", "trim": "brass"},
-      {"kind": "Figure", "at": [14, 0, 9], "id": "ancestor", "scale": 1, "block": "trim", "trim": "brass"},
-      {"kind": "Arch", "at": [0, 1, -5], "width": 7, "h": 9, "thick": 11, "trim": "brass", "pitch": 1},
-      {"kind": "Box", "at": [-3, 0, -6], "size": [7, 1, 14], "block": "paving", "foot": false},
-      {"kind": "Box", "at": [-3, 9, 3], "size": [7, 1, 1], "block": "portcullis", "foot": false},
-      {"kind": "Box", "at": [-9, 12, 6], "size": [1, 1, 1], "block": "ancestor", "dir": 2, "foot": false, "n": 7, "step": [3, 0, 0]},
-      {"kind": "Box", "at": [-5, 5, 6], "size": [1, 1, 1], "block": "rune_lamp", "foot": false},
-      {"kind": "Box", "at": [5, 5, 6], "size": [1, 1, 1], "block": "rune_lamp", "foot": false}
-    ]
-  },
-  {
-    "id": "gate_skaven",
-    "parts": [
-      {"kind": "Box", "at": [-9, 0, -2], "size": [4, 13, 5], "block": "wall", "chance": 1},
-      {"kind": "Box", "at": [6, 0, -2], "size": [4, 9, 5], "block": "wall"},
-      {"kind": "Ribs", "at": [0, 0, -2], "r": 7, "h": 13, "width": 5, "block": "rust", "thick": 2},
-      {"kind": "Box", "at": [-4, 9, 3], "size": [1, 1, 1], "block": "rat_sign", "dir": 2, "foot": false, "n": 3, "step": [4, 0, 0]},
-      {"kind": "Dome", "at": [0, 14, 0], "r": 3, "h": 3, "block": "brass"},
-      {"kind": "Box", "at": [-11, 0, 3], "size": [2, 8, 2], "block": "scaffold_floor", "n": 2, "step": [21, 0, 0]},
-      {"kind": "Box", "at": [-10, 8, 4], "size": [1, 1, 1], "block": "warp_lamp", "foot": false},
-      {"kind": "Box", "at": [11, 8, 4], "size": [1, 1, 1], "block": "warp_lamp", "foot": false},
-      {"kind": "Box", "at": [-2, 0, -3], "size": [5, 1, 8], "block": "paving", "foot": false}
-    ]
-  },
-  {
-    "id": "gate_kislev",
-    "parts": [
-      {"kind": "Box", "at": [-7, 0, -4], "size": [15, 11, 9], "block": "wall", "trim": "trim", "crenel": true},
-      {"kind": "Tower", "at": [-9, 0, 0], "r": 4, "h": 16, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": false},
-      {"kind": "Onion", "at": [-9, 17, 0], "r": 4, "h": 9, "block": "dome", "trim": "finial"},
-      {"kind": "Tower", "at": [9, 0, 0], "r": 4, "h": 16, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": false},
-      {"kind": "Onion", "at": [9, 17, 0], "r": 4, "h": 9, "block": "dome", "trim": "finial"},
-      {"kind": "Arch", "at": [0, 1, -4], "width": 5, "h": 7, "thick": 9, "trim": "trim", "pitch": 1},
-      {"kind": "Box", "at": [-2, 7, 2], "size": [5, 1, 1], "block": "portcullis", "foot": false},
-      {"kind": "Box", "at": [-2, 0, -5], "size": [5, 1, 11], "block": "paving", "foot": false},
-      {"kind": "Box", "at": [-4, 11, -3], "size": [9, 5, 7], "block": "planks", "hollow": true, "floors": 1, "windows": "window", "trim": "timber", "foot": false},
-      {"kind": "Pyramid", "at": [-5, 16, -4], "size": [11, 9], "h": 6, "block": "roof", "trim": "finial"},
-      {"kind": "Box", "at": [-3, 9, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [3, 9, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}
-    ]
-  },
-  {
-    "id": "gate_bretonnia",
-    "parts": [
-      {"kind": "Box", "at": [-7, 0, -4], "size": [15, 12, 9], "block": "wall", "trim": "trim", "crenel": true},
-      {"kind": "Tower", "at": [-7, 0, 0], "r": 3, "h": 20, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "window", "crenel": true},
-      {"kind": "Cone", "at": [-7, 22, 0], "r": 4, "h": 13, "block": "roof", "trim": "finial"},
-      {"kind": "Tower", "at": [7, 0, 0], "r": 3, "h": 20, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "window", "crenel": true},
-      {"kind": "Cone", "at": [7, 22, 0], "r": 4, "h": 13, "block": "roof", "trim": "finial"},
-      {"kind": "Arch", "at": [0, 1, -4], "width": 5, "h": 7, "thick": 9, "trim": "trim", "pitch": 1},
-      {"kind": "Box", "at": [-2, 0, -5], "size": [5, 1, 11], "block": "paving", "foot": false},
-      {"kind": "Box", "at": [-2, 7, 2], "size": [5, 1, 1], "block": "portcullis", "foot": false},
-      {"kind": "Box", "at": [-3, 9, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [3, 9, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [-6, 13, 4], "size": [1, 1, 1], "block": "lily_finial", "foot": false, "n": 5, "step": [3, 0, 0]}
-    ]
-  },
-  {
-    "id": "gate_norsca",
-    "parts": [
-      {"kind": "Box", "at": [-6, 0, -1], "size": [3, 11, 3], "block": "frost_log"},
-      {"kind": "Box", "at": [4, 0, -1], "size": [3, 11, 3], "block": "frost_log"},
-      {"kind": "Box", "at": [-8, 10, -1], "size": [17, 2, 3], "block": "frost_log", "foot": false},
-      {"kind": "Box", "at": [-8, 12, 0], "size": [1, 1, 1], "block": "dragon", "dir": 3, "foot": false},
-      {"kind": "Box", "at": [8, 12, 0], "size": [1, 1, 1], "block": "dragon", "dir": 1, "foot": false},
-      {"kind": "Box", "at": [-4, 9, 2], "size": [1, 1, 1], "block": "shields", "dir": 2, "foot": false, "n": 5, "step": [2, 0, 0]},
-      {"kind": "Box", "at": [-7, 1, 4], "size": [1, 1, 1], "block": "fjord_brazier", "foot": false},
-      {"kind": "Box", "at": [7, 1, 4], "size": [1, 1, 1], "block": "fjord_brazier", "foot": false},
-      {"kind": "Box", "at": [-2, 0, -3], "size": [5, 1, 7], "block": "paving", "foot": false},
-      {"kind": "Box", "at": [-5, 12, 0], "size": [1, 1, 1], "block": "bones", "foot": false},
-      {"kind": "Box", "at": [5, 12, 0], "size": [1, 1, 1], "block": "bones", "foot": false}
-    ]
-  },
-  {
-    "id": "gate_orc",
-    "parts": [
-      {"kind": "Box", "at": [-7, 0, -1], "size": [4, 12, 4], "block": "rust", "trim": "spike"},
-      {"kind": "Box", "at": [4, 0, -1], "size": [4, 10, 4], "block": "rust", "trim": "spike"},
-      {"kind": "Box", "at": [-8, 10, 0], "size": [17, 2, 2], "block": "timber", "foot": false},
-      {"kind": "Box", "at": [-7, 12, 0], "size": [1, 1, 1], "block": "spike", "foot": false, "n": 6, "step": [3, 0, 0]},
-      {"kind": "Figure", "at": [0, 12, 1], "id": "orc_head", "scale": 1, "block": "hide", "trim": "bone", "foot": false},
-      {"kind": "Box", "at": [-6, 1, 4], "size": [1, 1, 1], "block": "brazier", "foot": false},
-      {"kind": "Box", "at": [6, 1, 4], "size": [1, 1, 1], "block": "brazier", "foot": false},
-      {"kind": "Box", "at": [-3, 0, -3], "size": [7, 1, 7], "block": "paving", "foot": false},
-      {"kind": "Box", "at": [-5, 7, 3], "size": [1, 1, 1], "block": "totem", "dir": 2, "foot": false, "n": 2, "step": [10, 0, 0]}
-    ]
-  },
-  {
-    "id": "gate_elf",
-    "parts": [
-      {"kind": "Ribs", "at": [0, 0, 0], "r": 6, "h": 10, "width": 2, "block": "bark", "thick": 2, "trim": "spirit_lamp"},
-      {"kind": "Box", "at": [-7, 1, 3], "size": [1, 1, 1], "block": "waystone", "foot": false},
-      {"kind": "Box", "at": [7, 1, 3], "size": [1, 1, 1], "block": "waystone", "foot": false},
-      {"kind": "Box", "at": [-2, 0, -3], "size": [5, 1, 7], "block": "paving", "foot": false},
-      {"kind": "Dome", "at": [0, 10, 0], "r": 4, "h": 3, "block": "leaves"}
-    ]
-  },
-  {
-    "id": "gate_southern",
-    "parts": [
-      {"kind": "Box", "at": [-7, 0, -4], "size": [15, 12, 9], "block": "wall", "trim": "trim", "crenel": true},
-      {"kind": "Box", "at": [-12, 0, -3], "size": [7, 18, 7], "block": "wall", "hollow": true, "floors": 3, "windows": "window", "every": 4, "trim": "trim"},
-      {"kind": "Box", "at": [-13, 18, -4], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
-      {"kind": "Box", "at": [6, 0, -3], "size": [7, 18, 7], "block": "wall", "hollow": true, "floors": 3, "windows": "window", "every": 4, "trim": "trim"},
-      {"kind": "Box", "at": [5, 18, -4], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
-      {"kind": "Arch", "at": [0, 1, -4], "width": 5, "h": 8, "thick": 9, "trim": "cream", "pitch": 1},
-      {"kind": "Box", "at": [-2, 8, 2], "size": [5, 1, 1], "block": "portcullis", "foot": false},
-      {"kind": "Box", "at": [-2, 0, -5], "size": [5, 1, 11], "block": "paving", "foot": false},
-      {"kind": "Box", "at": [-4, 10, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [4, 10, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [-5, 11, 5], "size": [1, 1, 1], "block": "trim", "foot": false, "n": 11, "step": [1, 0, 0]}
-    ]
-  },
-  {
-    "id": "gate_low",
-    "parts": [
-      {"kind": "Box", "at": [-4, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false},
-      {"kind": "Box", "at": [4, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false}
-    ]
-  },
-  {
-    "id": "watch_platform",
-    "parts": [
-      {"kind": "Box", "at": [-2, 0, -2], "size": [1, 11, 1], "block": "timber", "n": 2, "step": [4, 0, 0]},
-      {"kind": "Box", "at": [-2, 0, 2], "size": [1, 11, 1], "block": "timber", "n": 2, "step": [4, 0, 0]},
-      {"kind": "Box", "at": [-3, 11, -3], "size": [7, 1, 7], "block": "planks", "foot": false},
-      {"kind": "Ring", "at": [0, 12, 0], "r": 4, "h": 1, "block": "rail", "foot": false},
-      {"kind": "Box", "at": [0, 12, 0], "size": [1, 1, 1], "block": "brazier", "foot": false},
-      {"kind": "Box", "at": [-2, 12, -2], "size": [1, 3, 1], "block": "timber", "n": 2, "step": [4, 0, 0], "foot": false},
-      {"kind": "Box", "at": [-2, 12, 2], "size": [1, 3, 1], "block": "timber", "n": 2, "step": [4, 0, 0], "foot": false},
-      {"kind": "Pyramid", "at": [-3, 15, -3], "size": [7, 7], "h": 4, "block": "roof"}
-    ]
-  },
-  {
-    "id": "port_crane",
-    "parts": [
-      {"kind": "Box", "at": [-1, 0, -1], "size": [3, 1, 3], "block": "planks", "foot": false},
-      {"kind": "Box", "at": [0, 1, 0], "size": [1, 9, 1], "block": "timber", "foot": false},
-      {"kind": "Line", "at": [0, 10, -3], "to": [0, 3, 10], "block": "timber"},
-      {"kind": "Line", "at": [0, 4, 0], "to": [0, 7, 5], "block": "timber"},
-      {"kind": "Box", "at": [0, 11, 7], "size": [1, 1, 1], "block": "crane", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [0, 7, 7], "size": [1, 4, 1], "block": "crane", "foot": false},
-      {"kind": "Box", "at": [0, 6, 7], "size": [1, 1, 1], "block": "crate", "foot": false},
-      {"kind": "Box", "at": [0, 9, -3], "size": [1, 1, 1], "block": "iron", "foot": false},
-      {"kind": "Box", "at": [3, 0, 1], "size": [1, 1, 1], "block": "crate", "foot": false},
-      {"kind": "Box", "at": [3, 1, 1], "size": [1, 1, 1], "block": "crate", "foot": false},
-      {"kind": "Box", "at": [4, 0, 0], "size": [1, 1, 1], "block": "barrel", "foot": false}
-    ]
-  },
-  {
-    "id": "iron_crane",
-    "parts": [
-      {"kind": "Box", "at": [-2, 0, -2], "size": [5, 2, 5], "block": "iron", "foot": false},
-      {"kind": "Box", "at": [-1, 2, -1], "size": [3, 10, 3], "block": "iron", "foot": false},
-      {"kind": "Line", "at": [0, 12, -5], "to": [0, 3, 15], "block": "brass", "width": 2},
-      {"kind": "Box", "at": [0, 13, 10], "size": [1, 1, 1], "block": "crane", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [0, 8, 10], "size": [1, 5, 1], "block": "crane", "foot": false},
-      {"kind": "Box", "at": [0, 7, 10], "size": [1, 1, 1], "block": "crate", "foot": false},
-      {"kind": "Box", "at": [-1, 11, -6], "size": [3, 3, 3], "block": "iron", "foot": false},
-      {"kind": "Box", "at": [2, 2, 2], "size": [1, 1, 1], "block": "pipe", "foot": false}
-    ]
-  },
-  {
-    "id": "stall",
-    "parts": [
-      {"kind": "Box", "at": [-1, 1, 0], "size": [3, 1, 1], "block": "stall", "foot": false},
-      {"kind": "Box", "at": [-1, 1, 1], "size": [1, 1, 1], "block": "crate", "foot": false}
-    ]
-  },
-  {
-    "id": "stall_blue",
-    "parts": [
-      {"kind": "Box", "at": [-1, 1, 0], "size": [3, 1, 1], "block": "stall_blue", "foot": false},
-      {"kind": "Box", "at": [1, 1, 1], "size": [1, 1, 1], "block": "barrel", "foot": false}
-    ]
-  },
-  {
-    "id": "stall_green",
-    "parts": [
-      {"kind": "Box", "at": [-1, 1, 0], "size": [3, 1, 1], "block": "stall_green", "foot": false},
-      {"kind": "Box", "at": [0, 1, -1], "size": [1, 1, 1], "block": "crate", "foot": false}
-    ]
-  },
+  {"id": "gatehouse", "parts": [{"kind": "Box", "at": [-7, 0, -4], "size": [15, 11, 9], "block": "wall", "trim": "trim", "crenel": true}, {"kind": "Tower", "at": [-8, 0, 0], "r": 4, "h": 17, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [-8, 19, 0], "r": 5, "h": 12, "block": "roof", "trim": "finial"}, {"kind": "Tower", "at": [8, 0, 0], "r": 4, "h": 17, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [8, 19, 0], "r": 5, "h": 12, "block": "roof", "trim": "finial"}, {"kind": "Arch", "at": [0, 1, -4], "width": 5, "h": 7, "thick": 9, "trim": "trim", "pitch": 1}, {"kind": "Box", "at": [-2, 0, -5], "size": [5, 1, 11], "block": "paving", "foot": false}, {"kind": "Box", "at": [-2, 7, 2], "size": [5, 1, 1], "block": "portcullis", "foot": false}, {"kind": "Box", "at": [-3, 9, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [3, 9, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [-5, 11, -3], "size": [11, 5, 7], "block": "facade", "hollow": true, "floors": 1, "windows": "window", "trim": "frame", "foot": false}, {"kind": "Gable", "at": [5, 16, -3], "size": [7, 11], "pitch": 1, "block": "roof", "dir": 1}]},
+  {"id": "gate_gothic", "parts": [{"kind": "Box", "at": [-7, 0, -4], "size": [15, 13, 9], "block": "wall", "trim": "trim", "crenel": true}, {"kind": "Tower", "at": [-7, 0, 0], "r": 3, "h": 22, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "gothic", "crenel": true}, {"kind": "Cone", "at": [-7, 24, 0], "r": 4, "h": 16, "block": "roof", "trim": "finial"}, {"kind": "Tower", "at": [7, 0, 0], "r": 3, "h": 22, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "gothic", "crenel": true}, {"kind": "Cone", "at": [7, 24, 0], "r": 4, "h": 16, "block": "roof", "trim": "finial"}, {"kind": "Arch", "at": [0, 1, -4], "width": 5, "h": 7, "thick": 9, "trim": "trim", "pitch": 1}, {"kind": "Box", "at": [-2, 0, -5], "size": [5, 1, 11], "block": "paving", "foot": false}, {"kind": "Box", "at": [-2, 7, 2], "size": [5, 1, 1], "block": "portcullis", "foot": false}, {"kind": "Box", "at": [-3, 10, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [3, 10, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [-5, 12, 5], "size": [1, 1, 1], "block": "gargoyle", "dir": 2, "foot": false}, {"kind": "Box", "at": [5, 12, 5], "size": [1, 1, 1], "block": "gargoyle", "dir": 2, "foot": false}, {"kind": "Box", "at": [-3, 11, 5], "size": [7, 1, 1], "block": "skulls", "foot": false}]},
+  {"id": "gate_dwarf", "parts": [{"kind": "Box", "at": [-14, 0, -5], "size": [29, 14, 11], "block": "wall", "trim": "trim"}, {"kind": "Box", "at": [-16, 0, -6], "size": [6, 20, 13], "block": "wall", "trim": "trim", "n": 2, "step": [27, 0, 0]}, {"kind": "Box", "at": [-10, 14, -4], "size": [21, 4, 9], "block": "trim", "crenel": true, "foot": false}, {"kind": "Figure", "at": [-13, 0, 9], "id": "ancestor", "scale": 1, "block": "trim", "trim": "brass"}, {"kind": "Figure", "at": [14, 0, 9], "id": "ancestor", "scale": 1, "block": "trim", "trim": "brass"}, {"kind": "Arch", "at": [0, 1, -5], "width": 7, "h": 9, "thick": 11, "trim": "brass", "pitch": 1}, {"kind": "Box", "at": [-3, 0, -6], "size": [7, 1, 14], "block": "paving", "foot": false}, {"kind": "Box", "at": [-3, 9, 3], "size": [7, 1, 1], "block": "portcullis", "foot": false}, {"kind": "Box", "at": [-9, 12, 6], "size": [1, 1, 1], "block": "ancestor", "dir": 2, "foot": false, "n": 7, "step": [3, 0, 0]}, {"kind": "Box", "at": [-5, 5, 6], "size": [1, 1, 1], "block": "rune_lamp", "foot": false}, {"kind": "Box", "at": [5, 5, 6], "size": [1, 1, 1], "block": "rune_lamp", "foot": false}]},
+  {"id": "gate_skaven", "parts": [{"kind": "Box", "at": [-9, 0, -2], "size": [4, 13, 5], "block": "wall", "chance": 1}, {"kind": "Box", "at": [6, 0, -2], "size": [4, 9, 5], "block": "wall"}, {"kind": "Ribs", "at": [0, 0, -2], "r": 7, "h": 13, "width": 5, "block": "rust", "thick": 2}, {"kind": "Box", "at": [-4, 9, 3], "size": [1, 1, 1], "block": "rat_sign", "dir": 2, "foot": false, "n": 3, "step": [4, 0, 0]}, {"kind": "Dome", "at": [0, 14, 0], "r": 3, "h": 3, "block": "brass"}, {"kind": "Box", "at": [-11, 0, 3], "size": [2, 8, 2], "block": "scaffold_floor", "n": 2, "step": [21, 0, 0]}, {"kind": "Box", "at": [-10, 8, 4], "size": [1, 1, 1], "block": "warp_lamp", "foot": false}, {"kind": "Box", "at": [11, 8, 4], "size": [1, 1, 1], "block": "warp_lamp", "foot": false}, {"kind": "Box", "at": [-2, 0, -3], "size": [5, 1, 8], "block": "paving", "foot": false}]},
+  {"id": "gate_kislev", "parts": [{"kind": "Box", "at": [-7, 0, -4], "size": [15, 11, 9], "block": "wall", "trim": "trim", "crenel": true}, {"kind": "Tower", "at": [-9, 0, 0], "r": 4, "h": 16, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": false}, {"kind": "Onion", "at": [-9, 17, 0], "r": 4, "h": 9, "block": "dome", "trim": "finial"}, {"kind": "Tower", "at": [9, 0, 0], "r": 4, "h": 16, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": false}, {"kind": "Onion", "at": [9, 17, 0], "r": 4, "h": 9, "block": "dome", "trim": "finial"}, {"kind": "Arch", "at": [0, 1, -4], "width": 5, "h": 7, "thick": 9, "trim": "trim", "pitch": 1}, {"kind": "Box", "at": [-2, 7, 2], "size": [5, 1, 1], "block": "portcullis", "foot": false}, {"kind": "Box", "at": [-2, 0, -5], "size": [5, 1, 11], "block": "paving", "foot": false}, {"kind": "Box", "at": [-4, 11, -3], "size": [9, 5, 7], "block": "planks", "hollow": true, "floors": 1, "windows": "window", "trim": "timber", "foot": false}, {"kind": "Pyramid", "at": [-5, 16, -4], "size": [11, 9], "h": 6, "block": "roof", "trim": "finial"}, {"kind": "Box", "at": [-3, 9, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [3, 9, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}]},
+  {"id": "gate_bretonnia", "parts": [{"kind": "Box", "at": [-7, 0, -4], "size": [15, 12, 9], "block": "wall", "trim": "trim", "crenel": true}, {"kind": "Tower", "at": [-7, 0, 0], "r": 3, "h": 20, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [-7, 22, 0], "r": 4, "h": 13, "block": "roof", "trim": "finial"}, {"kind": "Tower", "at": [7, 0, 0], "r": 3, "h": 20, "block": "wall", "trim": "trim", "hollow": true, "floors": 3, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [7, 22, 0], "r": 4, "h": 13, "block": "roof", "trim": "finial"}, {"kind": "Arch", "at": [0, 1, -4], "width": 5, "h": 7, "thick": 9, "trim": "trim", "pitch": 1}, {"kind": "Box", "at": [-2, 0, -5], "size": [5, 1, 11], "block": "paving", "foot": false}, {"kind": "Box", "at": [-2, 7, 2], "size": [5, 1, 1], "block": "portcullis", "foot": false}, {"kind": "Box", "at": [-3, 9, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [3, 9, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [-6, 13, 4], "size": [1, 1, 1], "block": "lily_finial", "foot": false, "n": 5, "step": [3, 0, 0]}]},
+  {"id": "gate_norsca", "parts": [{"kind": "Box", "at": [-6, 0, -1], "size": [3, 11, 3], "block": "frost_log"}, {"kind": "Box", "at": [4, 0, -1], "size": [3, 11, 3], "block": "frost_log"}, {"kind": "Box", "at": [-8, 10, -1], "size": [17, 2, 3], "block": "frost_log", "foot": false}, {"kind": "Box", "at": [-8, 12, 0], "size": [1, 1, 1], "block": "dragon", "dir": 3, "foot": false}, {"kind": "Box", "at": [8, 12, 0], "size": [1, 1, 1], "block": "dragon", "dir": 1, "foot": false}, {"kind": "Box", "at": [-4, 9, 2], "size": [1, 1, 1], "block": "shields", "dir": 2, "foot": false, "n": 5, "step": [2, 0, 0]}, {"kind": "Box", "at": [-7, 1, 4], "size": [1, 1, 1], "block": "fjord_brazier", "foot": false}, {"kind": "Box", "at": [7, 1, 4], "size": [1, 1, 1], "block": "fjord_brazier", "foot": false}, {"kind": "Box", "at": [-2, 0, -3], "size": [5, 1, 7], "block": "paving", "foot": false}, {"kind": "Box", "at": [-5, 12, 0], "size": [1, 1, 1], "block": "bones", "foot": false}, {"kind": "Box", "at": [5, 12, 0], "size": [1, 1, 1], "block": "bones", "foot": false}]},
+  {"id": "gate_orc", "parts": [{"kind": "Box", "at": [-7, 0, -1], "size": [4, 12, 4], "block": "rust", "trim": "spike"}, {"kind": "Box", "at": [4, 0, -1], "size": [4, 10, 4], "block": "rust", "trim": "spike"}, {"kind": "Box", "at": [-8, 10, 0], "size": [17, 2, 2], "block": "timber", "foot": false}, {"kind": "Box", "at": [-7, 12, 0], "size": [1, 1, 1], "block": "spike", "foot": false, "n": 6, "step": [3, 0, 0]}, {"kind": "Figure", "at": [0, 12, 1], "id": "orc_head", "scale": 1, "block": "hide", "trim": "bone", "foot": false}, {"kind": "Box", "at": [-6, 1, 4], "size": [1, 1, 1], "block": "brazier", "foot": false}, {"kind": "Box", "at": [6, 1, 4], "size": [1, 1, 1], "block": "brazier", "foot": false}, {"kind": "Box", "at": [-3, 0, -3], "size": [7, 1, 7], "block": "paving", "foot": false}, {"kind": "Box", "at": [-5, 7, 3], "size": [1, 1, 1], "block": "totem", "dir": 2, "foot": false, "n": 2, "step": [10, 0, 0]}]},
+  {"id": "gate_elf", "parts": [{"kind": "Ribs", "at": [0, 0, 0], "r": 6, "h": 10, "width": 2, "block": "bark", "thick": 2, "trim": "spirit_lamp"}, {"kind": "Box", "at": [-7, 1, 3], "size": [1, 1, 1], "block": "waystone", "foot": false}, {"kind": "Box", "at": [7, 1, 3], "size": [1, 1, 1], "block": "waystone", "foot": false}, {"kind": "Box", "at": [-2, 0, -3], "size": [5, 1, 7], "block": "paving", "foot": false}, {"kind": "Dome", "at": [0, 10, 0], "r": 4, "h": 3, "block": "leaves"}]},
+  {"id": "gate_southern", "parts": [{"kind": "Box", "at": [-7, 0, -4], "size": [15, 12, 9], "block": "wall", "trim": "trim", "crenel": true}, {"kind": "Box", "at": [-12, 0, -3], "size": [7, 18, 7], "block": "wall", "hollow": true, "floors": 3, "windows": "window", "every": 4, "trim": "trim"}, {"kind": "Box", "at": [-13, 18, -4], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false}, {"kind": "Box", "at": [6, 0, -3], "size": [7, 18, 7], "block": "wall", "hollow": true, "floors": 3, "windows": "window", "every": 4, "trim": "trim"}, {"kind": "Box", "at": [5, 18, -4], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false}, {"kind": "Arch", "at": [0, 1, -4], "width": 5, "h": 8, "thick": 9, "trim": "cream", "pitch": 1}, {"kind": "Box", "at": [-2, 8, 2], "size": [5, 1, 1], "block": "portcullis", "foot": false}, {"kind": "Box", "at": [-2, 0, -5], "size": [5, 1, 11], "block": "paving", "foot": false}, {"kind": "Box", "at": [-4, 10, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [4, 10, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [-5, 11, 5], "size": [1, 1, 1], "block": "trim", "foot": false, "n": 11, "step": [1, 0, 0]}]},
+  {"id": "gate_low", "parts": [{"kind": "Box", "at": [-4, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false}, {"kind": "Box", "at": [4, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false}]},
+  {"id": "watch_platform", "parts": [{"kind": "Box", "at": [-2, 0, -2], "size": [1, 11, 1], "block": "timber", "n": 2, "step": [4, 0, 0]}, {"kind": "Box", "at": [-2, 0, 2], "size": [1, 11, 1], "block": "timber", "n": 2, "step": [4, 0, 0]}, {"kind": "Box", "at": [-3, 11, -3], "size": [7, 1, 7], "block": "planks", "foot": false}, {"kind": "Ring", "at": [0, 12, 0], "r": 4, "h": 1, "block": "rail", "foot": false}, {"kind": "Box", "at": [0, 12, 0], "size": [1, 1, 1], "block": "brazier", "foot": false}, {"kind": "Box", "at": [-2, 12, -2], "size": [1, 3, 1], "block": "timber", "n": 2, "step": [4, 0, 0], "foot": false}, {"kind": "Box", "at": [-2, 12, 2], "size": [1, 3, 1], "block": "timber", "n": 2, "step": [4, 0, 0], "foot": false}, {"kind": "Pyramid", "at": [-3, 15, -3], "size": [7, 7], "h": 4, "block": "roof"}]},
+  {"id": "port_crane", "parts": [{"kind": "Box", "at": [-1, 0, -1], "size": [3, 1, 3], "block": "planks", "foot": false}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 9, 1], "block": "timber", "foot": false}, {"kind": "Line", "at": [0, 10, -3], "to": [0, 3, 10], "block": "timber"}, {"kind": "Line", "at": [0, 4, 0], "to": [0, 7, 5], "block": "timber"}, {"kind": "Box", "at": [0, 11, 7], "size": [1, 1, 1], "block": "crane", "dir": 2, "foot": false}, {"kind": "Box", "at": [0, 7, 7], "size": [1, 4, 1], "block": "crane", "foot": false}, {"kind": "Box", "at": [0, 6, 7], "size": [1, 1, 1], "block": "crate", "foot": false}, {"kind": "Box", "at": [0, 9, -3], "size": [1, 1, 1], "block": "iron", "foot": false}, {"kind": "Box", "at": [3, 0, 1], "size": [1, 1, 1], "block": "crate", "foot": false}, {"kind": "Box", "at": [3, 1, 1], "size": [1, 1, 1], "block": "crate", "foot": false}, {"kind": "Box", "at": [4, 0, 0], "size": [1, 1, 1], "block": "barrel", "foot": false}]},
+  {"id": "iron_crane", "parts": [{"kind": "Box", "at": [-2, 0, -2], "size": [5, 2, 5], "block": "iron", "foot": false}, {"kind": "Box", "at": [-1, 2, -1], "size": [3, 10, 3], "block": "iron", "foot": false}, {"kind": "Line", "at": [0, 12, -5], "to": [0, 3, 15], "block": "brass", "width": 2}, {"kind": "Box", "at": [0, 13, 10], "size": [1, 1, 1], "block": "crane", "dir": 2, "foot": false}, {"kind": "Box", "at": [0, 8, 10], "size": [1, 5, 1], "block": "crane", "foot": false}, {"kind": "Box", "at": [0, 7, 10], "size": [1, 1, 1], "block": "crate", "foot": false}, {"kind": "Box", "at": [-1, 11, -6], "size": [3, 3, 3], "block": "iron", "foot": false}, {"kind": "Box", "at": [2, 2, 2], "size": [1, 1, 1], "block": "pipe", "foot": false}]},
+  {"id": "stall", "parts": [{"kind": "Box", "at": [-1, 1, 0], "size": [3, 1, 1], "block": "stall", "foot": false}, {"kind": "Box", "at": [-1, 1, 1], "size": [1, 1, 1], "block": "crate", "foot": false}]},
+  {"id": "stall_blue", "parts": [{"kind": "Box", "at": [-1, 1, 0], "size": [3, 1, 1], "block": "stall_blue", "foot": false}, {"kind": "Box", "at": [1, 1, 1], "size": [1, 1, 1], "block": "barrel", "foot": false}]},
+  {"id": "stall_green", "parts": [{"kind": "Box", "at": [-1, 1, 0], "size": [3, 1, 1], "block": "stall_green", "foot": false}, {"kind": "Box", "at": [0, 1, -1], "size": [1, 1, 1], "block": "crate", "foot": false}]},
   {"id": "stall_gold", "parts": [{"kind": "Box", "at": [-1, 1, 0], "size": [3, 1, 1], "block": "stall_gold", "foot": false}]},
-  {
-    "id": "market",
-    "parts": [
-      {"kind": "Prefab", "at": [-6, 0, -4], "id": "stall"},
-      {"kind": "Prefab", "at": [0, 0, -6], "id": "stall_blue"},
-      {"kind": "Prefab", "at": [6, 0, -4], "id": "stall_green", "dir": 1},
-      {"kind": "Prefab", "at": [-5, 0, 4], "id": "stall_gold", "dir": 2},
-      {"kind": "Prefab", "at": [4, 0, 5], "id": "stall", "dir": 3},
-      {"kind": "Box", "at": [8, 1, 3], "size": [1, 1, 1], "block": "cart", "dir": 1, "foot": false},
-      {"kind": "Box", "at": [-8, 1, 1], "size": [1, 1, 1], "block": "crate", "foot": false},
-      {"kind": "Box", "at": [-8, 2, 1], "size": [1, 1, 1], "block": "crate", "foot": false}
-    ]
-  },
-  {
-    "id": "tent_red",
-    "parts": [
-      {"kind": "Cone", "at": [0, 4, 0], "r": 4, "h": 6, "block": "cloth_red", "trim": "banner", "hollow": true},
-      {"kind": "Tower", "at": [0, 1, 0], "r": 3, "h": 3, "block": "cloth_white", "trim": "cloth_red", "hollow": true, "foot": false},
-      {"kind": "Box", "at": [-1, 1, 2], "size": [3, 2, 3], "block": "air", "foot": false}
-    ]
-  },
-  {
-    "id": "tent_blue",
-    "parts": [
-      {"kind": "Cone", "at": [0, 4, 0], "r": 4, "h": 6, "block": "cloth_blue", "trim": "banner", "hollow": true},
-      {"kind": "Tower", "at": [0, 1, 0], "r": 3, "h": 3, "block": "cloth_white", "trim": "cloth_blue", "hollow": true, "foot": false},
-      {"kind": "Box", "at": [-1, 1, 2], "size": [3, 2, 3], "block": "air", "foot": false}
-    ]
-  },
-  {
-    "id": "tent_green",
-    "parts": [
-      {"kind": "Cone", "at": [0, 4, 0], "r": 4, "h": 6, "block": "cloth_green", "trim": "banner", "hollow": true},
-      {"kind": "Tower", "at": [0, 1, 0], "r": 3, "h": 3, "block": "cloth_white", "trim": "cloth_green", "hollow": true, "foot": false},
-      {"kind": "Box", "at": [-1, 1, 2], "size": [3, 2, 3], "block": "air", "foot": false}
-    ]
-  },
-  {
-    "id": "tent_white",
-    "parts": [
-      {"kind": "Cone", "at": [0, 4, 0], "r": 4, "h": 6, "block": "cloth_white", "trim": "banner", "hollow": true},
-      {"kind": "Tower", "at": [0, 1, 0], "r": 3, "h": 3, "block": "cloth_white", "trim": "cloth_white", "hollow": true, "foot": false},
-      {"kind": "Box", "at": [-1, 1, 2], "size": [3, 2, 3], "block": "air", "foot": false}
-    ]
-  },
-  {
-    "id": "tent_purple",
-    "parts": [
-      {"kind": "Cone", "at": [0, 4, 0], "r": 4, "h": 6, "block": "cloth_purple", "trim": "banner", "hollow": true},
-      {"kind": "Tower", "at": [0, 1, 0], "r": 3, "h": 3, "block": "cloth_white", "trim": "cloth_purple", "hollow": true, "foot": false},
-      {"kind": "Box", "at": [-1, 1, 2], "size": [3, 2, 3], "block": "air", "foot": false}
-    ]
-  },
-  {
-    "id": "tent_yellow",
-    "parts": [
-      {"kind": "Cone", "at": [0, 4, 0], "r": 4, "h": 6, "block": "cloth_yellow", "trim": "banner", "hollow": true},
-      {"kind": "Tower", "at": [0, 1, 0], "r": 3, "h": 3, "block": "cloth_white", "trim": "cloth_yellow", "hollow": true, "foot": false},
-      {"kind": "Box", "at": [-1, 1, 2], "size": [3, 2, 3], "block": "air", "foot": false}
-    ]
-  },
-  {
-    "id": "windmill",
-    "parts": [
-      {"kind": "Tower", "at": [0, 0, 0], "r": 4, "h": 12, "block": "facade", "trim": "frame", "hollow": true, "floors": 2, "windows": "window", "crenel": false},
-      {"kind": "Cone", "at": [0, 13, 0], "r": 4, "h": 6, "block": "roof", "trim": "finial"},
-      {"kind": "Line", "at": [0, 10, 5], "to": [0, 10, 0], "block": "timber"},
-      {"kind": "Line", "at": [0, 10, 5], "to": [0, -9, 0], "block": "timber"},
-      {"kind": "Line", "at": [0, 10, 5], "to": [10, 0, 0], "block": "timber"},
-      {"kind": "Line", "at": [0, 10, 5], "to": [-10, 0, 0], "block": "timber"},
-      {"kind": "Box", "at": [1, 12, 5], "size": [2, 8, 1], "block": "cloth_white", "foot": false},
-      {"kind": "Box", "at": [-2, 1, 5], "size": [2, 8, 1], "block": "cloth_white", "foot": false},
-      {"kind": "Box", "at": [2, 8, 5], "size": [8, 2, 1], "block": "cloth_white", "foot": false},
-      {"kind": "Box", "at": [-10, 11, 5], "size": [8, 2, 1], "block": "cloth_white", "foot": false},
-      {"kind": "Box", "at": [0, 10, 6], "size": [1, 1, 1], "block": "iron", "foot": false}
-    ]
-  },
-  {
-    "id": "watermill",
-    "parts": [
-      {"kind": "House", "at": [-4, 0, -5], "size": [8, 10], "floors": 2},
-      {"kind": "Tower", "at": [6, -1, 0], "r": 1, "h": 1, "block": "timber", "hollow": false, "foot": false},
-      {"kind": "Line", "at": [5, 6, 0], "to": [0, -6, 0], "block": "timber"},
-      {"kind": "Line", "at": [5, 3, -3], "to": [0, 0, 6], "block": "timber"},
-      {"kind": "Line", "at": [5, 1, -2], "to": [0, 4, 4], "block": "planks"},
-      {"kind": "Line", "at": [5, 5, -2], "to": [0, -4, 4], "block": "planks"}
-    ]
-  },
-  {
-    "id": "well",
-    "parts": [
-      {"kind": "Ring", "at": [0, 1, 0], "r": 2, "width": 1, "h": 1, "block": "base"},
-      {"kind": "Box", "at": [-1, 0, -1], "size": [3, 1, 3], "block": "water", "foot": false},
-      {"kind": "Box", "at": [-2, 2, 0], "size": [1, 3, 1], "block": "timber", "n": 2, "step": [4, 0, 0], "foot": false},
-      {"kind": "Gable", "at": [-2, 5, -1], "size": [5, 3], "block": "roof"}
-    ]
-  },
-  {
-    "id": "field",
-    "parts": [
-      {"kind": "Box", "at": [-8, 0, -6], "size": [17, 1, 13], "block": "furrow", "foot": false},
-      {"kind": "Box", "at": [-8, 1, -6], "size": [17, 1, 1], "block": "crop", "n": 7, "step": [0, 0, 2], "foot": false}
-    ]
-  },
-  {
-    "id": "vineyard",
-    "parts": [
-      {"kind": "Box", "at": [-9, 0, -7], "size": [19, 1, 15], "block": "furrow", "foot": false},
-      {"kind": "Box", "at": [-9, 1, -7], "size": [19, 2, 1], "block": "hedge", "n": 5, "step": [0, 0, 3], "foot": false}
-    ]
-  },
-  {
-    "id": "orchard",
-    "parts": [
-      {"kind": "Tree", "at": [-6, 0, -5], "r": 1, "h": 5, "block": "timber", "trim": "leaves", "n": 3, "step": [6, 0, 0], "scale": 3},
-      {"kind": "Tree", "at": [-6, 0, 5], "r": 1, "h": 5, "block": "timber", "trim": "leaves", "n": 3, "step": [6, 0, 0], "scale": 3}
-    ]
-  },
+  {"id": "market", "parts": [{"kind": "Prefab", "at": [-6, 0, -4], "id": "stall"}, {"kind": "Prefab", "at": [0, 0, -6], "id": "stall_blue"}, {"kind": "Prefab", "at": [6, 0, -4], "id": "stall_green", "dir": 1}, {"kind": "Prefab", "at": [-5, 0, 4], "id": "stall_gold", "dir": 2}, {"kind": "Prefab", "at": [4, 0, 5], "id": "stall", "dir": 3}, {"kind": "Box", "at": [8, 1, 3], "size": [1, 1, 1], "block": "cart", "dir": 1, "foot": false}, {"kind": "Box", "at": [-8, 1, 1], "size": [1, 1, 1], "block": "crate", "foot": false}, {"kind": "Box", "at": [-8, 2, 1], "size": [1, 1, 1], "block": "crate", "foot": false}]},
+  {"id": "tent_red", "parts": [{"kind": "Cone", "at": [0, 4, 0], "r": 4, "h": 6, "block": "cloth_red", "trim": "banner", "hollow": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 3, "h": 3, "block": "cloth_white", "trim": "cloth_red", "hollow": true, "foot": false}, {"kind": "Box", "at": [-1, 1, 2], "size": [3, 2, 3], "block": "air", "foot": false}]},
+  {"id": "tent_blue", "parts": [{"kind": "Cone", "at": [0, 4, 0], "r": 4, "h": 6, "block": "cloth_blue", "trim": "banner", "hollow": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 3, "h": 3, "block": "cloth_white", "trim": "cloth_blue", "hollow": true, "foot": false}, {"kind": "Box", "at": [-1, 1, 2], "size": [3, 2, 3], "block": "air", "foot": false}]},
+  {"id": "tent_green", "parts": [{"kind": "Cone", "at": [0, 4, 0], "r": 4, "h": 6, "block": "cloth_green", "trim": "banner", "hollow": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 3, "h": 3, "block": "cloth_white", "trim": "cloth_green", "hollow": true, "foot": false}, {"kind": "Box", "at": [-1, 1, 2], "size": [3, 2, 3], "block": "air", "foot": false}]},
+  {"id": "tent_white", "parts": [{"kind": "Cone", "at": [0, 4, 0], "r": 4, "h": 6, "block": "cloth_white", "trim": "banner", "hollow": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 3, "h": 3, "block": "cloth_white", "trim": "cloth_white", "hollow": true, "foot": false}, {"kind": "Box", "at": [-1, 1, 2], "size": [3, 2, 3], "block": "air", "foot": false}]},
+  {"id": "tent_purple", "parts": [{"kind": "Cone", "at": [0, 4, 0], "r": 4, "h": 6, "block": "cloth_purple", "trim": "banner", "hollow": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 3, "h": 3, "block": "cloth_white", "trim": "cloth_purple", "hollow": true, "foot": false}, {"kind": "Box", "at": [-1, 1, 2], "size": [3, 2, 3], "block": "air", "foot": false}]},
+  {"id": "tent_yellow", "parts": [{"kind": "Cone", "at": [0, 4, 0], "r": 4, "h": 6, "block": "cloth_yellow", "trim": "banner", "hollow": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 3, "h": 3, "block": "cloth_white", "trim": "cloth_yellow", "hollow": true, "foot": false}, {"kind": "Box", "at": [-1, 1, 2], "size": [3, 2, 3], "block": "air", "foot": false}]},
+  {"id": "windmill", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 4, "h": 12, "block": "facade", "trim": "frame", "hollow": true, "floors": 2, "windows": "window", "crenel": false}, {"kind": "Cone", "at": [0, 13, 0], "r": 4, "h": 6, "block": "roof", "trim": "finial"}, {"kind": "Line", "at": [0, 10, 5], "to": [0, 10, 0], "block": "timber"}, {"kind": "Line", "at": [0, 10, 5], "to": [0, -9, 0], "block": "timber"}, {"kind": "Line", "at": [0, 10, 5], "to": [10, 0, 0], "block": "timber"}, {"kind": "Line", "at": [0, 10, 5], "to": [-10, 0, 0], "block": "timber"}, {"kind": "Box", "at": [1, 12, 5], "size": [2, 8, 1], "block": "cloth_white", "foot": false}, {"kind": "Box", "at": [-2, 1, 5], "size": [2, 8, 1], "block": "cloth_white", "foot": false}, {"kind": "Box", "at": [2, 8, 5], "size": [8, 2, 1], "block": "cloth_white", "foot": false}, {"kind": "Box", "at": [-10, 11, 5], "size": [8, 2, 1], "block": "cloth_white", "foot": false}, {"kind": "Box", "at": [0, 10, 6], "size": [1, 1, 1], "block": "iron", "foot": false}]},
+  {"id": "watermill", "parts": [{"kind": "House", "at": [-4, 0, -5], "size": [8, 10], "floors": 2}, {"kind": "Tower", "at": [6, -1, 0], "r": 1, "h": 1, "block": "timber", "hollow": false, "foot": false}, {"kind": "Line", "at": [5, 6, 0], "to": [0, -6, 0], "block": "timber"}, {"kind": "Line", "at": [5, 3, -3], "to": [0, 0, 6], "block": "timber"}, {"kind": "Line", "at": [5, 1, -2], "to": [0, 4, 4], "block": "planks"}, {"kind": "Line", "at": [5, 5, -2], "to": [0, -4, 4], "block": "planks"}]},
+  {"id": "well", "parts": [{"kind": "Ring", "at": [0, 1, 0], "r": 2, "width": 1, "h": 1, "block": "base"}, {"kind": "Box", "at": [-1, 0, -1], "size": [3, 1, 3], "block": "water", "foot": false}, {"kind": "Box", "at": [-2, 2, 0], "size": [1, 3, 1], "block": "timber", "n": 2, "step": [4, 0, 0], "foot": false}, {"kind": "Gable", "at": [-2, 5, -1], "size": [5, 3], "block": "roof"}]},
+  {"id": "field", "parts": [{"kind": "Box", "at": [-8, 0, -6], "size": [17, 1, 13], "block": "furrow", "foot": false}, {"kind": "Box", "at": [-8, 1, -6], "size": [17, 1, 1], "block": "crop", "n": 7, "step": [0, 0, 2], "foot": false}]},
+  {"id": "vineyard", "parts": [{"kind": "Box", "at": [-9, 0, -7], "size": [19, 1, 15], "block": "furrow", "foot": false}, {"kind": "Box", "at": [-9, 1, -7], "size": [19, 2, 1], "block": "hedge", "n": 5, "step": [0, 0, 3], "foot": false}]},
+  {"id": "orchard", "parts": [{"kind": "Tree", "at": [-6, 0, -5], "r": 1, "h": 5, "block": "timber", "trim": "leaves", "n": 3, "step": [6, 0, 0], "scale": 3}, {"kind": "Tree", "at": [-6, 0, 5], "r": 1, "h": 5, "block": "timber", "trim": "leaves", "n": 3, "step": [6, 0, 0], "scale": 3}]},
   {"id": "small_tree", "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 1, "h": 7, "block": "timber", "trim": "leaves", "scale": 4}]},
-  {
-    "id": "dead_tree",
-    "parts": [
-      {"kind": "Box", "at": [0, 0, 0], "size": [1, 9, 1], "block": "timber"},
-      {"kind": "Line", "at": [0, 5, 0], "to": [4, 4, 1], "block": "timber"},
-      {"kind": "Line", "at": [0, 6, 0], "to": [-3, 4, -2], "block": "timber"},
-      {"kind": "Line", "at": [0, 7, 0], "to": [1, 4, 3], "block": "timber"}
-    ]
-  },
-  {
-    "id": "graves",
-    "parts": [
-      {"kind": "Box", "at": [-6, 1, -4], "size": [1, 1, 1], "block": "gravestone", "dir": 2, "foot": false, "n": 4, "step": [4, 0, 0]},
-      {"kind": "Box", "at": [-6, 1, 0], "size": [1, 1, 1], "block": "gravestone_old", "dir": 2, "foot": false, "n": 4, "step": [4, 0, 0]},
-      {"kind": "Box", "at": [-5, 1, 4], "size": [1, 1, 1], "block": "gravestone", "dir": 2, "foot": false, "n": 4, "step": [4, 0, 0]},
-      {"kind": "Box", "at": [8, 1, 2], "size": [1, 1, 1], "block": "witchfire", "foot": false}
-    ]
-  },
-  {
-    "id": "crypt",
-    "parts": [
-      {"kind": "Box", "at": [-3, 0, -4], "size": [7, 6, 9], "block": "wall", "hollow": true, "floors": 1, "windows": "gothic", "trim": "trim", "door": "x"},
-      {"kind": "Gable", "at": [-3, 7, -4], "size": [7, 9], "pitch": 2, "block": "roof", "trim": "spike"},
-      {"kind": "Box", "at": [-3, 5, 5], "size": [1, 1, 1], "block": "gargoyle", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [3, 5, 5], "size": [1, 1, 1], "block": "gargoyle", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [-4, 1, 6], "size": [1, 1, 1], "block": "witchfire", "foot": false},
-      {"kind": "Box", "at": [4, 1, 6], "size": [1, 1, 1], "block": "witchfire", "foot": false},
-      {"kind": "Box", "at": [-1, 1, -2], "size": [3, 1, 3], "block": "base", "foot": false},
-      {"kind": "Box", "at": [0, -5, -3], "size": [1, 6, 1], "block": "ladder", "foot": false},
-      {"kind": "Box", "at": [-5, -7, -7], "size": [11, 5, 9], "block": "base", "foot": false},
-      {"kind": "Box", "at": [-4, -6, -6], "size": [9, 3, 7], "block": "air", "foot": false},
-      {"kind": "Box", "at": [-3, -6, -5], "size": [1, 1, 1], "block": "bones", "foot": false, "n": 3, "step": [3, 0, 2]}
-    ]
-  },
-  {
-    "id": "gallows",
-    "parts": [
-      {"kind": "Box", "at": [-3, 0, -2], "size": [7, 2, 5], "block": "planks", "foot": false},
-      {"kind": "Box", "at": [-3, 2, 0], "size": [1, 6, 1], "block": "timber", "foot": false},
-      {"kind": "Box", "at": [3, 2, 0], "size": [1, 6, 1], "block": "timber", "foot": false},
-      {"kind": "Box", "at": [-4, 8, 0], "size": [9, 1, 1], "block": "timber", "foot": false},
-      {"kind": "Box", "at": [-1, 7, 0], "size": [1, 1, 1], "block": "gibbet", "foot": false},
-      {"kind": "Box", "at": [1, 7, 0], "size": [1, 1, 1], "block": "gibbet", "foot": false}
-    ]
-  },
-  {
-    "id": "chapel",
-    "parts": [
-      {"kind": "Box", "at": [-4, 0, -7], "size": [9, 8, 15], "block": "wall", "hollow": true, "floors": 1, "windows": "gothic", "trim": "trim", "door": "x"},
-      {"kind": "Gable", "at": [-4, 9, -7], "size": [9, 15], "pitch": 2, "block": "roof"},
-      {"kind": "Box", "at": [-2, 0, -12], "size": [5, 17, 5], "block": "wall", "hollow": true, "floors": 2, "windows": "window", "every": 4, "trim": "trim"},
-      {"kind": "Box", "at": [-3, 17, -13], "size": [7, 1, 7], "block": "trim", "crenel": true, "foot": false},
-      {"kind": "Pyramid", "at": [-3, 19, -13], "size": [7, 7], "h": 9, "block": "roof", "trim": "finial"},
-      {"kind": "Box", "at": [0, 17, -10], "size": [1, 1, 1], "block": "bell", "foot": false},
-      {"kind": "Box", "at": [-3, 1, 2], "size": [1, 1, 1], "block": "chair", "foot": false, "n": 3, "step": [3, 0, 0]},
-      {"kind": "Box", "at": [-1, 1, -5], "size": [3, 1, 1], "block": "trim", "foot": false},
-      {"kind": "Box", "at": [-2, 2, -5], "size": [1, 1, 1], "block": "lamp", "foot": false},
-      {"kind": "Box", "at": [2, 2, -5], "size": [1, 1, 1], "block": "lamp", "foot": false}
-    ]
-  },
-  {
-    "id": "tavern",
-    "parts": [
-      {"kind": "House", "at": [-6, 0, -8], "size": [12, 15], "floors": 3},
-      {"kind": "Box", "at": [-8, 1, 8], "size": [1, 1, 1], "block": "barrel", "foot": false},
-      {"kind": "Box", "at": [-8, 2, 8], "size": [1, 1, 1], "block": "barrel", "foot": false},
-      {"kind": "Box", "at": [7, 1, 8], "size": [1, 1, 1], "block": "table", "foot": false},
-      {"kind": "Box", "at": [8, 1, 8], "size": [1, 1, 1], "block": "chair", "foot": false},
-      {"kind": "Box", "at": [-5, 1, 8], "size": [1, 1, 1], "block": "arms_stall", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [-4, 1, 8], "size": [1, 1, 1], "block": "bench", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [5, 1, 9], "size": [1, 1, 1], "block": "board", "dir": 2, "foot": false},
-      {"kind": "Anchor", "at": [5, 1, 9], "id": "ContractBoard"},
-      {"kind": "Box", "at": [-3, 4, 8], "size": [1, 1, 1], "block": "lamp", "foot": false},
-      {"kind": "Box", "at": [-4, 1, 0], "size": [1, 1, 1], "block": "table", "foot": false},
-      {"kind": "Box", "at": [-3, 1, 0], "size": [1, 1, 1], "block": "chair", "foot": false},
-      {"kind": "Box", "at": [3, 1, -3], "size": [1, 1, 1], "block": "table", "foot": false},
-      {"kind": "Box", "at": [2, 1, -3], "size": [1, 1, 1], "block": "chair", "foot": false},
-      {"kind": "Box", "at": [-5, 1, -6], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 4, "step": [1, 0, 0]}
-    ]
-  },
-  {
-    "id": "barracks",
-    "parts": [
-      {"kind": "Box", "at": [-11, 0, -4], "size": [23, 9, 9], "block": "wall", "hollow": true, "floors": 2, "windows": "loophole", "trim": "trim", "door": "x"},
-      {"kind": "Gable", "at": [11, 10, -4], "size": [9, 23], "pitch": 1, "block": "roof", "dir": 1},
-      {"kind": "Box", "at": [-8, 6, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [0, 6, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [8, 6, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [-9, 1, 7], "size": [1, 1, 1], "block": "cannon", "dir": 2, "foot": false, "n": 2, "step": [18, 0, 0]},
-      {"kind": "Box", "at": [6, 1, 7], "size": [1, 1, 1], "block": "bench", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [-10, 0, 6], "size": [21, 1, 13], "block": "earth", "foot": false},
-      {"kind": "Box", "at": [-6, 1, 12], "size": [1, 1, 1], "block": "timber", "foot": false, "n": 4, "step": [4, 0, 0]},
-      {"kind": "Box", "at": [-6, 2, 12], "size": [1, 1, 1], "block": "hay", "foot": false, "n": 4, "step": [4, 0, 0]}
-    ]
-  },
-  {
-    "id": "stables",
-    "parts": [
-      {"kind": "Box", "at": [-9, 0, -4], "size": [19, 5, 9], "block": "planks", "trim": "timber", "hollow": true, "floors": 1},
-      {"kind": "Box", "at": [-8, 1, 4], "size": [3, 3, 1], "block": "air", "n": 4, "step": [5, 0, 0], "foot": false},
-      {"kind": "Gable", "at": [9, 6, -4], "size": [9, 19], "pitch": 1, "block": "roof", "dir": 1},
-      {"kind": "Box", "at": [-7, 1, 0], "size": [1, 1, 1], "block": "hay", "foot": false, "n": 4, "step": [5, 0, 0]},
-      {"kind": "Box", "at": [11, 1, 3], "size": [1, 1, 1], "block": "cart", "foot": false}
-    ]
-  },
-  {
-    "id": "forge",
-    "parts": [
-      {"kind": "Box", "at": [-5, 0, -4], "size": [11, 7, 9], "block": "base", "hollow": true, "floors": 1, "windows": "window", "trim": "trim", "door": "x"},
-      {"kind": "Gable", "at": [-5, 8, -4], "size": [11, 9], "pitch": 1, "block": "roof"},
-      {"kind": "Box", "at": [3, 1, -3], "size": [2, 14, 2], "block": "chimney", "foot": false},
-      {"kind": "Box", "at": [3, 15, -3], "size": [2, 1, 2], "block": "chimney_top", "foot": false},
-      {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "game:anvil-iron", "foot": false},
-      {"kind": "Box", "at": [2, 1, -2], "size": [1, 1, 1], "block": "ember", "foot": false},
-      {"kind": "Box", "at": [-4, 1, -3], "size": [1, 1, 1], "block": "barrel", "foot": false},
-      {"kind": "Box", "at": [4, 1, 2], "size": [1, 1, 1], "block": "bench", "dir": 3, "foot": false},
-      {"kind": "Box", "at": [-7, 1, 3], "size": [1, 1, 1], "block": "crate", "foot": false}
-    ]
-  },
-  {
-    "id": "foundry",
-    "parts": [
-      {"kind": "Box", "at": [-12, 0, -8], "size": [25, 13, 17], "block": "base", "hollow": true, "floors": 2, "windows": "window", "trim": "trim", "door": "x"},
-      {"kind": "Gable", "at": [12, 14, -8], "size": [17, 25], "pitch": 1, "block": "roof", "dir": 1},
-      {"kind": "Tower", "at": [-9, 0, -10], "r": 2, "h": 32, "block": "chimney", "trim": "iron", "hollow": false, "floors": 5, "crenel": false},
-      {"kind": "Ring", "at": [-9, 32, -10], "r": 2, "h": 2, "block": "chimney_top", "foot": false},
-      {"kind": "Tower", "at": [0, 0, -10], "r": 2, "h": 38, "block": "chimney", "trim": "iron", "hollow": false, "floors": 6, "crenel": false},
-      {"kind": "Ring", "at": [0, 38, -10], "r": 2, "h": 2, "block": "chimney_top", "foot": false},
-      {"kind": "Tower", "at": [9, 0, -10], "r": 2, "h": 30, "block": "chimney", "trim": "iron", "hollow": false, "floors": 5, "crenel": false},
-      {"kind": "Ring", "at": [9, 30, -10], "r": 2, "h": 2, "block": "chimney_top", "foot": false},
-      {"kind": "Tower", "at": [-6, 1, -2], "r": 3, "h": 9, "block": "brass", "hollow": true, "foot": false},
-      {"kind": "Box", "at": [-7, 1, -3], "size": [3, 1, 3], "block": "lava", "foot": false},
-      {"kind": "Box", "at": [3, 1, 2], "size": [8, 2, 1], "block": "pipe_we", "foot": false},
-      {"kind": "Box", "at": [14, 1, -4], "size": [1, 9, 1], "block": "pipe", "n": 3, "step": [0, 0, 4], "foot": false},
-      {"kind": "Line", "at": [-20, 1, 11], "to": [40, 0, 0], "block": "iron"},
-      {"kind": "Line", "at": [-20, 1, 13], "to": [40, 0, 0], "block": "iron"},
-      {"kind": "Box", "at": [-14, 1, 15], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 5, "step": [2, 0, 0]},
-      {"kind": "Box", "at": [-11, 1, 4], "size": [1, 1, 1], "block": "bench", "dir": 1, "foot": false}
-    ]
-  },
-  {
-    "id": "lighthouse",
-    "parts": [
-      {"kind": "Tower", "at": [0, 0, 0], "r": 5, "h": 12, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": false},
-      {
-        "kind": "Tower",
-        "at": [0, 12, 0],
-        "r": 4,
-        "h": 14,
-        "block": "wall",
-        "trim": "trim",
-        "hollow": true,
-        "floors": 2,
-        "windows": "window",
-        "crenel": true,
-        "foot": false
-      },
-      {"kind": "Tower", "at": [0, 28, 0], "r": 2, "h": 4, "block": "window", "trim": "trim", "hollow": true, "foot": false},
-      {"kind": "Box", "at": [0, 28, 0], "size": [1, 1, 1], "block": "flame", "foot": false},
-      {"kind": "Box", "at": [0, 27, 0], "size": [1, 1, 1], "block": "brazier", "foot": false},
-      {"kind": "Cone", "at": [0, 33, 0], "r": 4, "h": 5, "block": "roof", "trim": "finial"}
-    ]
-  },
-  {
-    "id": "watchtower",
-    "parts": [
-      {"kind": "Box", "at": [-3, 0, -3], "size": [7, 17, 7], "block": "wall", "hollow": true, "floors": 2, "windows": "window", "every": 4, "trim": "trim"},
-      {"kind": "Box", "at": [-4, 17, -4], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
-      {"kind": "Pyramid", "at": [-4, 19, -4], "size": [9, 9], "h": 7, "block": "roof", "trim": "finial"},
-      {"kind": "Box", "at": [0, 19, 0], "size": [1, 1, 1], "block": "brazier", "foot": false},
-      {"kind": "Ring", "at": [0, 0, 0], "r": 9, "h": 4, "width": 1, "block": "rail"},
-      {"kind": "Box", "at": [0, 12, 4], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}
-    ]
-  },
-  {
-    "id": "standing_stones",
-    "parts": [
-      {"kind": "Box", "at": [0, 0, 0], "size": [1, 5, 1], "block": "base", "n": 9, "around": 8},
-      {"kind": "Box", "at": [-1, 0, -1], "size": [3, 1, 3], "block": "trim", "foot": false},
-      {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false}
-    ]
-  },
-  {
-    "id": "waystones",
-    "parts": [
-      {"kind": "Figure", "at": [0, 0, -9], "id": "waystone", "scale": 1, "block": "base", "trim": "waystone"},
-      {"kind": "Figure", "at": [8, 0, -4], "id": "waystone", "scale": 1, "block": "base", "trim": "waystone"},
-      {"kind": "Figure", "at": [8, 0, 5], "id": "waystone", "scale": 1, "block": "base", "trim": "waystone"},
-      {"kind": "Figure", "at": [0, 0, 9], "id": "waystone", "scale": 1, "block": "base", "trim": "waystone"},
-      {"kind": "Figure", "at": [-8, 0, 5], "id": "waystone", "scale": 1, "block": "base", "trim": "waystone"},
-      {"kind": "Figure", "at": [-8, 0, -4], "id": "waystone", "scale": 1, "block": "base", "trim": "waystone"},
-      {"kind": "Ring", "at": [0, 0, 0], "r": 5, "width": 1, "h": 1, "block": "moss"},
-      {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "waystone", "foot": false}
-    ]
-  },
-  {
-    "id": "comet",
-    "parts": [
-      {"kind": "Tower", "at": [0, 0, 0], "r": 4, "h": 2, "block": "trim", "foot": true},
-      {"kind": "Box", "at": [-1, 2, -1], "size": [3, 4, 3], "block": "marble", "foot": false},
-      {"kind": "Figure", "at": [0, 6, 0], "id": "comet", "scale": 1, "block": "gold", "trim": "gold", "foot": false},
-      {"kind": "Box", "at": [0, 14, 0], "size": [1, 1, 1], "block": "comet", "foot": false},
-      {"kind": "Box", "at": [0, 2, 0], "size": [1, 1, 1], "block": "brazier", "foot": false, "n": 4, "around": 3}
-    ]
-  },
-  {
-    "id": "fountain",
-    "parts": [
-      {"kind": "Ring", "at": [0, 1, 0], "r": 5, "width": 1, "h": 1, "block": "trim"},
-      {"kind": "Tower", "at": [0, 0, 0], "r": 4, "h": 0, "block": "water", "trim": "water", "foot": false},
-      {"kind": "Box", "at": [0, 1, 0], "size": [1, 4, 1], "block": "marble", "foot": false},
-      {"kind": "Box", "at": [0, 5, 0], "size": [1, 1, 1], "block": "water", "foot": false}
-    ]
-  },
-  {
-    "id": "training_yard",
-    "parts": [
-      {"kind": "Box", "at": [-10, 0, -8], "size": [21, 1, 17], "block": "earth", "foot": false},
-      {"kind": "Ring", "at": [0, 1, 0], "r": 11, "h": 1, "width": 1, "block": "rail", "foot": false},
-      {"kind": "Box", "at": [-6, 1, -4], "size": [1, 1, 1], "block": "timber", "foot": false, "n": 4, "step": [4, 0, 0]},
-      {"kind": "Box", "at": [-6, 2, -4], "size": [1, 1, 1], "block": "hay", "foot": false, "n": 4, "step": [4, 0, 0]},
-      {"kind": "Box", "at": [-6, 1, 5], "size": [1, 1, 1], "block": "crate", "foot": false, "n": 3, "step": [6, 0, 0]}
-    ]
-  },
-  {
-    "id": "dwarf_mine",
-    "parts": [
-      {"kind": "Box", "at": [-5, 0, -3], "size": [11, 9, 5], "block": "wall", "trim": "trim"},
-      {"kind": "Arch", "at": [0, 1, -3], "width": 5, "h": 6, "thick": 5, "trim": "brass", "pitch": 1},
-      {"kind": "Box", "at": [-2, 1, -20], "size": [5, 4, 17], "block": "air", "foot": false},
-      {"kind": "Box", "at": [-3, 0, -20], "size": [7, 1, 22], "block": "paving", "foot": false},
-      {"kind": "Box", "at": [-3, 1, -5], "size": [1, 1, 1], "block": "timber", "foot": false, "n": 4, "step": [0, 0, -4]},
-      {"kind": "Box", "at": [3, 1, -5], "size": [1, 1, 1], "block": "timber", "foot": false, "n": 4, "step": [0, 0, -4]},
-      {"kind": "Box", "at": [-2, 4, -7], "size": [1, 1, 1], "block": "rune_lamp", "foot": false, "n": 3, "step": [0, 0, -5]},
-      {"kind": "Line", "at": [0, 1, -18], "to": [0, 0, 28], "block": "iron"},
-      {"kind": "Box", "at": [0, 7, 2], "size": [1, 1, 1], "block": "ancestor", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [3, 1, 6], "size": [1, 1, 1], "block": "crate", "foot": false},
-      {"kind": "Box", "at": [-4, 1, 7], "size": [1, 1, 1], "block": "barrel", "foot": false}
-    ]
-  },
-  {
-    "id": "mine",
-    "parts": [
-      {"kind": "Box", "at": [-4, 0, -2], "size": [9, 1, 5], "block": "planks", "foot": false},
-      {"kind": "Box", "at": [-2, -26, -2], "size": [5, 27, 5], "block": "planks", "foot": false},
-      {"kind": "Box", "at": [-1, -26, -1], "size": [3, 28, 3], "block": "air", "foot": false},
-      {"kind": "Box", "at": [-1, -26, -1], "size": [1, 27, 1], "block": "ladder", "foot": false},
-      {"kind": "Box", "at": [-12, -26, -1], "size": [24, 3, 3], "block": "air", "foot": false},
-      {"kind": "Box", "at": [-10, -24, 0], "size": [1, 1, 1], "block": "lamp", "foot": false, "n": 4, "step": [7, 0, 0]},
-      {"kind": "Box", "at": [-3, 1, -3], "size": [1, 8, 1], "block": "timber", "n": 2, "step": [6, 0, 0]},
-      {"kind": "Box", "at": [-3, 1, 3], "size": [1, 8, 1], "block": "timber", "n": 2, "step": [6, 0, 0]},
-      {"kind": "Gable", "at": [-3, 9, -3], "size": [7, 7], "block": "roof"},
-      {"kind": "Box", "at": [0, 8, 0], "size": [1, 1, 1], "block": "crane", "foot": false},
-      {"kind": "Box", "at": [6, 1, 0], "size": [1, 1, 1], "block": "crate", "foot": false, "n": 3, "step": [0, 0, 2]}
-    ]
-  },
-  {
-    "id": "skaven_burrow",
-    "parts": [
-      {"kind": "Dome", "at": [0, 0, 0], "r": 7, "h": 5, "block": "earth"},
-      {"kind": "Arch", "at": [0, 0, 2], "width": 3, "h": 3, "thick": 6, "trim": "scaffold_floor", "pitch": 1},
-      {"kind": "Box", "at": [-1, -9, -1], "size": [3, 10, 3], "block": "air", "foot": false},
-      {"kind": "Box", "at": [-1, -9, -1], "size": [1, 10, 1], "block": "ladder", "foot": false},
-      {"kind": "Box", "at": [-1, -9, -2], "size": [3, 10, 1], "block": "scaffold_floor", "foot": false},
-      {"kind": "Dome", "at": [0, -12, 0], "r": 7, "h": 5, "block": "air", "hollow": true},
-      {"kind": "Tower", "at": [0, -12, 0], "r": 6, "h": 4, "block": "air", "trim": "air", "foot": false},
-      {"kind": "Box", "at": [3, -12, 2], "size": [1, 1, 1], "block": "warpstone", "foot": false},
-      {"kind": "Box", "at": [-4, -12, 1], "size": [1, 1, 1], "block": "bones", "foot": false},
-      {"kind": "Box", "at": [2, 3, 7], "size": [1, 1, 1], "block": "rat_sign", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [-3, 1, 8], "size": [1, 1, 1], "block": "warp_lamp", "foot": false}
-    ]
-  },
-  {
-    "id": "skaven_tower",
-    "parts": [
-      {"kind": "Box", "at": [-3, 0, -3], "size": [1, 20, 1], "block": "timber", "n": 2, "step": [6, 0, 0]},
-      {"kind": "Box", "at": [-3, 0, 3], "size": [1, 20, 1], "block": "timber", "n": 2, "step": [6, 0, 0]},
-      {"kind": "Box", "at": [-4, 9, -4], "size": [9, 1, 8], "block": "scaffold_floor", "foot": false},
-      {"kind": "Box", "at": [-3, 16, -4], "size": [8, 1, 9], "block": "scaffold_floor", "foot": false},
-      {"kind": "Line", "at": [-3, 0, -3], "to": [6, 9, 0], "block": "timber"},
-      {"kind": "Line", "at": [3, 9, 3], "to": [-6, 7, 0], "block": "timber"},
-      {"kind": "Box", "at": [-4, 17, -4], "size": [1, 1, 1], "block": "spike", "foot": false, "n": 3, "step": [4, 0, 0]},
-      {"kind": "Box", "at": [0, 17, 0], "size": [1, 1, 1], "block": "warp_lamp", "foot": false},
-      {"kind": "Box", "at": [0, 12, 4], "size": [1, 1, 1], "block": "rat_sign", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [-2, 1, -3], "size": [1, 16, 1], "block": "ladder", "foot": false}
-    ]
-  },
-  {
-    "id": "orc_idol",
-    "parts": [
-      {"kind": "Figure", "at": [0, 0, 0], "id": "orc_idol", "scale": 2, "block": "base", "trim": "bone"},
-      {"kind": "Box", "at": [0, 8, 5], "size": [1, 1, 1], "block": "ember", "foot": false},
-      {"kind": "Box", "at": [-9, 1, 9], "size": [1, 1, 1], "block": "brazier", "foot": false},
-      {"kind": "Box", "at": [9, 1, 9], "size": [1, 1, 1], "block": "brazier", "foot": false},
-      {"kind": "Scatter", "at": [0, 0, 10], "r": 9, "h": 9, "block": "bones"}
-    ]
-  },
-  {
-    "id": "orc_totem",
-    "parts": [
-      {"kind": "Box", "at": [0, 0, 0], "size": [1, 9, 1], "block": "timber"},
-      {"kind": "Box", "at": [0, 6, 1], "size": [1, 1, 1], "block": "totem", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [0, 4, 1], "size": [1, 1, 1], "block": "totem", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [-2, 7, 0], "size": [5, 1, 1], "block": "timber", "foot": false},
-      {"kind": "Box", "at": [-2, 8, 0], "size": [1, 1, 1], "block": "bones", "foot": false},
-      {"kind": "Box", "at": [2, 8, 0], "size": [1, 1, 1], "block": "bones", "foot": false},
-      {"kind": "Box", "at": [0, 9, 0], "size": [1, 1, 1], "block": "spike", "foot": false}
-    ]
-  },
-  {
-    "id": "campfire",
-    "parts": [
-      {"kind": "Ring", "at": [0, 0, 0], "r": 2, "width": 1, "h": 1, "block": "base"},
-      {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false},
-      {"kind": "Box", "at": [-3, 1, 0], "size": [1, 1, 1], "block": "timber", "foot": false, "n": 2, "step": [6, 0, 0]}
-    ]
-  },
-  {
-    "id": "totem_ring",
-    "parts": [
-      {"kind": "Box", "at": [0, 0, 0], "size": [1, 7, 1], "block": "timber", "n": 7, "around": 7},
-      {"kind": "Box", "at": [0, 7, 0], "size": [1, 1, 1], "block": "bones", "foot": false, "n": 7, "around": 7},
-      {"kind": "Prefab", "at": [0, 0, 0], "id": "campfire"},
-      {"kind": "Box", "at": [0, 1, -5], "size": [1, 1, 1], "block": "khorne", "foot": false}
-    ]
-  },
-  {
-    "id": "whale_ribs",
-    "parts": [
-      {"kind": "Ribs", "at": [0, 0, -8], "r": 5, "h": 7, "width": 1, "block": "bone", "n": 6, "step": [0, 0, 3]},
-      {"kind": "Box", "at": [0, 7, -8], "size": [1, 1, 17], "block": "bone", "foot": false},
-      {"kind": "Figure", "at": [0, 0, 12], "id": "skull", "scale": 1, "block": "bone", "trim": "bone"}
-    ]
-  },
-  {
-    "id": "longship",
-    "parts": [
-      {"kind": "Line", "at": [0, 1, -10], "to": [0, 0, 20], "arc": -2, "width": 3, "thick": 2, "block": "planks"},
-      {"kind": "Line", "at": [-2, 1, -7], "to": [0, 0, 14], "block": "timber", "arc": -1},
-      {"kind": "Line", "at": [2, 1, -7], "to": [0, 0, 14], "block": "timber", "arc": -1},
-      {"kind": "Line", "at": [0, 2, 10], "to": [0, 5, 3], "block": "timber"},
-      {"kind": "Line", "at": [0, 2, -10], "to": [0, 4, -3], "block": "timber"},
-      {"kind": "Box", "at": [0, 8, 13], "size": [1, 1, 1], "block": "dragon", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [0, 1, 0], "size": [1, 11, 1], "block": "timber", "foot": false},
-      {"kind": "Box", "at": [-4, 10, 0], "size": [9, 1, 1], "block": "timber", "foot": false},
-      {"kind": "Box", "at": [-3, 6, 0], "size": [7, 4, 1], "block": "cloth_red", "foot": false},
-      {"kind": "Box", "at": [-3, 2, -5], "size": [1, 1, 1], "block": "shields", "dir": 3, "foot": false, "n": 4, "step": [0, 0, 3]},
-      {"kind": "Box", "at": [3, 2, -5], "size": [1, 1, 1], "block": "shields", "dir": 1, "foot": false, "n": 4, "step": [0, 0, 3]}
-    ]
-  },
-  {
-    "id": "wrecked_ship",
-    "parts": [
-      {"kind": "Line", "at": [0, 1, -12], "to": [0, 1, 24], "block": "planks", "width": 3, "arc": -1},
-      {"kind": "Ribs", "at": [0, 7, -8], "r": 4, "h": -7, "width": 1, "block": "timber", "n": 5, "step": [0, 0, 4], "foot": false},
-      {"kind": "Box", "at": [0, 1, 2], "size": [1, 9, 1], "block": "timber"},
-      {"kind": "Line", "at": [0, 9, 2], "to": [5, -4, 3], "block": "timber"}
-    ]
-  },
-  {
-    "id": "ice_tower",
-    "parts": [
-      {"kind": "Tower", "at": [0, 0, 0], "r": 4, "h": 15, "block": "ice", "trim": "glacier", "hollow": true, "floors": 2, "crenel": true},
-      {"kind": "Box", "at": [0, 17, 0], "size": [1, 1, 1], "block": "fjord_brazier", "foot": false},
-      {"kind": "Box", "at": [0, 0, 0], "size": [1, 1, 1], "block": "spike", "foot": false, "n": 8, "around": 7}
-    ]
-  },
-  {
-    "id": "hunters",
-    "parts": [
-      {"kind": "House", "at": [-10, 0, -8], "size": [7, 13], "floors": 1},
-      {"kind": "Box", "at": [4, 1, -4], "size": [1, 4, 1], "block": "timber", "n": 3, "step": [3, 0, 0]},
-      {"kind": "Box", "at": [4, 4, -4], "size": [7, 1, 1], "block": "timber", "foot": false},
-      {"kind": "Box", "at": [4, 2, -4], "size": [7, 2, 1], "block": "hide", "foot": false},
-      {"kind": "Prefab", "at": [3, 0, 5], "id": "campfire"},
-      {"kind": "Ribs", "at": [10, 0, 6], "r": 3, "h": 5, "width": 1, "block": "bone", "n": 3, "step": [0, 0, 2]}
-    ]
-  },
-  {
-    "id": "elf_tree_house",
-    "parts": [
-      {"kind": "Tree", "at": [0, 0, 0], "r": 3, "h": 26, "block": "bark", "trim": "leaves", "scale": 9, "hollow": true},
-      {"kind": "Tower", "at": [0, 12, 0], "r": 7, "h": 0, "block": "elf_wood", "trim": "elf_wood", "foot": false},
-      {"kind": "Ring", "at": [0, 13, 0], "r": 7, "width": 1, "h": 1, "block": "rail", "foot": false},
-      {"kind": "Box", "at": [0, 13, 0], "size": [1, 1, 1], "block": "spirit_lamp", "foot": false, "n": 4, "around": 6},
-      {"kind": "Box", "at": [4, 0, 0], "size": [1, 13, 1], "block": "ladder", "foot": false, "dir": 3}
-    ]
-  },
+  {"id": "dead_tree", "parts": [{"kind": "Box", "at": [0, 0, 0], "size": [1, 9, 1], "block": "timber"}, {"kind": "Line", "at": [0, 5, 0], "to": [4, 4, 1], "block": "timber"}, {"kind": "Line", "at": [0, 6, 0], "to": [-3, 4, -2], "block": "timber"}, {"kind": "Line", "at": [0, 7, 0], "to": [1, 4, 3], "block": "timber"}]},
+  {"id": "graves", "parts": [{"kind": "Box", "at": [-6, 1, -4], "size": [1, 1, 1], "block": "gravestone", "dir": 2, "foot": false, "n": 4, "step": [4, 0, 0]}, {"kind": "Box", "at": [-6, 1, 0], "size": [1, 1, 1], "block": "gravestone_old", "dir": 2, "foot": false, "n": 4, "step": [4, 0, 0]}, {"kind": "Box", "at": [-5, 1, 4], "size": [1, 1, 1], "block": "gravestone", "dir": 2, "foot": false, "n": 4, "step": [4, 0, 0]}, {"kind": "Box", "at": [8, 1, 2], "size": [1, 1, 1], "block": "witchfire", "foot": false}]},
+  {"id": "crypt", "parts": [{"kind": "Box", "at": [-3, 0, -4], "size": [7, 6, 9], "block": "wall", "hollow": true, "floors": 1, "windows": "gothic", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [-3, 7, -4], "size": [7, 9], "pitch": 2, "block": "roof", "trim": "spike"}, {"kind": "Box", "at": [-3, 5, 5], "size": [1, 1, 1], "block": "gargoyle", "dir": 2, "foot": false}, {"kind": "Box", "at": [3, 5, 5], "size": [1, 1, 1], "block": "gargoyle", "dir": 2, "foot": false}, {"kind": "Box", "at": [-4, 1, 6], "size": [1, 1, 1], "block": "witchfire", "foot": false}, {"kind": "Box", "at": [4, 1, 6], "size": [1, 1, 1], "block": "witchfire", "foot": false}, {"kind": "Box", "at": [-1, 1, -2], "size": [3, 1, 3], "block": "base", "foot": false}, {"kind": "Box", "at": [0, -5, -3], "size": [1, 6, 1], "block": "ladder", "foot": false}, {"kind": "Box", "at": [-5, -7, -7], "size": [11, 5, 9], "block": "base", "foot": false}, {"kind": "Box", "at": [-4, -6, -6], "size": [9, 3, 7], "block": "air", "foot": false}, {"kind": "Box", "at": [-3, -6, -5], "size": [1, 1, 1], "block": "bones", "foot": false, "n": 3, "step": [3, 0, 2]}]},
+  {"id": "gallows", "parts": [{"kind": "Box", "at": [-3, 0, -2], "size": [7, 2, 5], "block": "planks", "foot": false}, {"kind": "Box", "at": [-3, 2, 0], "size": [1, 6, 1], "block": "timber", "foot": false}, {"kind": "Box", "at": [3, 2, 0], "size": [1, 6, 1], "block": "timber", "foot": false}, {"kind": "Box", "at": [-4, 8, 0], "size": [9, 1, 1], "block": "timber", "foot": false}, {"kind": "Box", "at": [-1, 7, 0], "size": [1, 1, 1], "block": "gibbet", "foot": false}, {"kind": "Box", "at": [1, 7, 0], "size": [1, 1, 1], "block": "gibbet", "foot": false}]},
+  {"id": "chapel", "parts": [{"kind": "Box", "at": [-4, 0, -7], "size": [9, 8, 15], "block": "wall", "hollow": true, "floors": 1, "windows": "gothic", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [-4, 9, -7], "size": [9, 15], "pitch": 2, "block": "roof"}, {"kind": "Box", "at": [-2, 0, -12], "size": [5, 17, 5], "block": "wall", "hollow": true, "floors": 2, "windows": "window", "every": 4, "trim": "trim"}, {"kind": "Box", "at": [-3, 17, -13], "size": [7, 1, 7], "block": "trim", "crenel": true, "foot": false}, {"kind": "Pyramid", "at": [-3, 19, -13], "size": [7, 7], "h": 9, "block": "roof", "trim": "finial"}, {"kind": "Box", "at": [0, 17, -10], "size": [1, 1, 1], "block": "bell", "foot": false}, {"kind": "Box", "at": [-3, 1, 2], "size": [1, 1, 1], "block": "chair", "foot": false, "n": 3, "step": [3, 0, 0]}, {"kind": "Box", "at": [-1, 1, -5], "size": [3, 1, 1], "block": "trim", "foot": false}, {"kind": "Box", "at": [-2, 2, -5], "size": [1, 1, 1], "block": "lamp", "foot": false}, {"kind": "Box", "at": [2, 2, -5], "size": [1, 1, 1], "block": "lamp", "foot": false}]},
+  {"id": "tavern", "parts": [{"kind": "House", "at": [-6, 0, -8], "size": [12, 15], "floors": 3}, {"kind": "Box", "at": [-8, 1, 8], "size": [1, 1, 1], "block": "barrel", "foot": false}, {"kind": "Box", "at": [-8, 2, 8], "size": [1, 1, 1], "block": "barrel", "foot": false}, {"kind": "Box", "at": [7, 1, 8], "size": [1, 1, 1], "block": "table", "foot": false}, {"kind": "Box", "at": [8, 1, 8], "size": [1, 1, 1], "block": "chair", "foot": false}, {"kind": "Box", "at": [-5, 1, 8], "size": [1, 1, 1], "block": "arms_stall", "dir": 2, "foot": false}, {"kind": "Box", "at": [-4, 1, 8], "size": [1, 1, 1], "block": "bench", "dir": 2, "foot": false}, {"kind": "Box", "at": [5, 1, 9], "size": [1, 1, 1], "block": "board", "dir": 2, "foot": false}, {"kind": "Anchor", "at": [5, 1, 9], "id": "ContractBoard"}, {"kind": "Box", "at": [-3, 4, 8], "size": [1, 1, 1], "block": "lamp", "foot": false}, {"kind": "Box", "at": [-4, 1, 0], "size": [1, 1, 1], "block": "table", "foot": false}, {"kind": "Box", "at": [-3, 1, 0], "size": [1, 1, 1], "block": "chair", "foot": false}, {"kind": "Box", "at": [3, 1, -3], "size": [1, 1, 1], "block": "table", "foot": false}, {"kind": "Box", "at": [2, 1, -3], "size": [1, 1, 1], "block": "chair", "foot": false}, {"kind": "Box", "at": [-5, 1, -6], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 4, "step": [1, 0, 0]}]},
+  {"id": "barracks", "parts": [{"kind": "Box", "at": [-11, 0, -4], "size": [23, 9, 9], "block": "wall", "hollow": true, "floors": 2, "windows": "loophole", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [11, 10, -4], "size": [9, 23], "pitch": 1, "block": "roof", "dir": 1}, {"kind": "Box", "at": [-8, 6, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [0, 6, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [8, 6, 5], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [-9, 1, 7], "size": [1, 1, 1], "block": "cannon", "dir": 2, "foot": false, "n": 2, "step": [18, 0, 0]}, {"kind": "Box", "at": [6, 1, 7], "size": [1, 1, 1], "block": "bench", "dir": 2, "foot": false}, {"kind": "Box", "at": [-10, 0, 6], "size": [21, 1, 13], "block": "earth", "foot": false}, {"kind": "Box", "at": [-6, 1, 12], "size": [1, 1, 1], "block": "timber", "foot": false, "n": 4, "step": [4, 0, 0]}, {"kind": "Box", "at": [-6, 2, 12], "size": [1, 1, 1], "block": "hay", "foot": false, "n": 4, "step": [4, 0, 0]}]},
+  {"id": "stables", "parts": [{"kind": "Box", "at": [-9, 0, -4], "size": [19, 5, 9], "block": "planks", "trim": "timber", "hollow": true, "floors": 1}, {"kind": "Box", "at": [-8, 1, 4], "size": [3, 3, 1], "block": "air", "n": 4, "step": [5, 0, 0], "foot": false}, {"kind": "Gable", "at": [9, 6, -4], "size": [9, 19], "pitch": 1, "block": "roof", "dir": 1}, {"kind": "Box", "at": [-7, 1, 0], "size": [1, 1, 1], "block": "hay", "foot": false, "n": 4, "step": [5, 0, 0]}, {"kind": "Box", "at": [11, 1, 3], "size": [1, 1, 1], "block": "cart", "foot": false}]},
+  {"id": "forge", "parts": [{"kind": "Box", "at": [-5, 0, -4], "size": [11, 7, 9], "block": "base", "hollow": true, "floors": 1, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [-5, 8, -4], "size": [11, 9], "pitch": 1, "block": "roof"}, {"kind": "Box", "at": [3, 1, -3], "size": [2, 14, 2], "block": "chimney", "foot": false}, {"kind": "Box", "at": [3, 15, -3], "size": [2, 1, 2], "block": "chimney_top", "foot": false}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "game:anvil-iron", "foot": false}, {"kind": "Box", "at": [2, 1, -2], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [-4, 1, -3], "size": [1, 1, 1], "block": "barrel", "foot": false}, {"kind": "Box", "at": [4, 1, 2], "size": [1, 1, 1], "block": "bench", "dir": 3, "foot": false}, {"kind": "Box", "at": [-7, 1, 3], "size": [1, 1, 1], "block": "crate", "foot": false}]},
+  {"id": "foundry", "parts": [{"kind": "Box", "at": [-12, 0, -8], "size": [25, 13, 17], "block": "base", "hollow": true, "floors": 2, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [12, 14, -8], "size": [17, 25], "pitch": 1, "block": "roof", "dir": 1}, {"kind": "Tower", "at": [-9, 0, -10], "r": 2, "h": 32, "block": "chimney", "trim": "iron", "hollow": false, "floors": 5, "crenel": false}, {"kind": "Ring", "at": [-9, 32, -10], "r": 2, "h": 2, "block": "chimney_top", "foot": false}, {"kind": "Tower", "at": [0, 0, -10], "r": 2, "h": 38, "block": "chimney", "trim": "iron", "hollow": false, "floors": 6, "crenel": false}, {"kind": "Ring", "at": [0, 38, -10], "r": 2, "h": 2, "block": "chimney_top", "foot": false}, {"kind": "Tower", "at": [9, 0, -10], "r": 2, "h": 30, "block": "chimney", "trim": "iron", "hollow": false, "floors": 5, "crenel": false}, {"kind": "Ring", "at": [9, 30, -10], "r": 2, "h": 2, "block": "chimney_top", "foot": false}, {"kind": "Tower", "at": [-6, 1, -2], "r": 3, "h": 9, "block": "brass", "hollow": true, "foot": false}, {"kind": "Box", "at": [-7, 1, -3], "size": [3, 1, 3], "block": "lava", "foot": false}, {"kind": "Box", "at": [3, 1, 2], "size": [8, 2, 1], "block": "pipe_we", "foot": false}, {"kind": "Box", "at": [14, 1, -4], "size": [1, 9, 1], "block": "pipe", "n": 3, "step": [0, 0, 4], "foot": false}, {"kind": "Line", "at": [-20, 1, 11], "to": [40, 0, 0], "block": "iron"}, {"kind": "Line", "at": [-20, 1, 13], "to": [40, 0, 0], "block": "iron"}, {"kind": "Box", "at": [-14, 1, 15], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 5, "step": [2, 0, 0]}, {"kind": "Box", "at": [-11, 1, 4], "size": [1, 1, 1], "block": "bench", "dir": 1, "foot": false}]},
+  {"id": "lighthouse", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 5, "h": 12, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": false}, {"kind": "Tower", "at": [0, 12, 0], "r": 4, "h": 14, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": true, "foot": false}, {"kind": "Tower", "at": [0, 28, 0], "r": 2, "h": 4, "block": "window", "trim": "trim", "hollow": true, "foot": false}, {"kind": "Box", "at": [0, 28, 0], "size": [1, 1, 1], "block": "flame", "foot": false}, {"kind": "Box", "at": [0, 27, 0], "size": [1, 1, 1], "block": "brazier", "foot": false}, {"kind": "Cone", "at": [0, 33, 0], "r": 4, "h": 5, "block": "roof", "trim": "finial"}]},
+  {"id": "watchtower", "parts": [{"kind": "Box", "at": [-3, 0, -3], "size": [7, 17, 7], "block": "wall", "hollow": true, "floors": 2, "windows": "window", "every": 4, "trim": "trim"}, {"kind": "Box", "at": [-4, 17, -4], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false}, {"kind": "Pyramid", "at": [-4, 19, -4], "size": [9, 9], "h": 7, "block": "roof", "trim": "finial"}, {"kind": "Box", "at": [0, 19, 0], "size": [1, 1, 1], "block": "brazier", "foot": false}, {"kind": "Ring", "at": [0, 0, 0], "r": 9, "h": 4, "width": 1, "block": "rail"}, {"kind": "Box", "at": [0, 12, 4], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}]},
+  {"id": "standing_stones", "parts": [{"kind": "Box", "at": [0, 0, 0], "size": [1, 5, 1], "block": "base", "n": 9, "around": 8}, {"kind": "Box", "at": [-1, 0, -1], "size": [3, 1, 3], "block": "trim", "foot": false}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false}]},
+  {"id": "waystones", "parts": [{"kind": "Figure", "at": [0, 0, -9], "id": "waystone", "scale": 1, "block": "base", "trim": "waystone"}, {"kind": "Figure", "at": [8, 0, -4], "id": "waystone", "scale": 1, "block": "base", "trim": "waystone"}, {"kind": "Figure", "at": [8, 0, 5], "id": "waystone", "scale": 1, "block": "base", "trim": "waystone"}, {"kind": "Figure", "at": [0, 0, 9], "id": "waystone", "scale": 1, "block": "base", "trim": "waystone"}, {"kind": "Figure", "at": [-8, 0, 5], "id": "waystone", "scale": 1, "block": "base", "trim": "waystone"}, {"kind": "Figure", "at": [-8, 0, -4], "id": "waystone", "scale": 1, "block": "base", "trim": "waystone"}, {"kind": "Ring", "at": [0, 0, 0], "r": 5, "width": 1, "h": 1, "block": "moss"}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "waystone", "foot": false}]},
+  {"id": "comet", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 4, "h": 2, "block": "trim", "foot": true}, {"kind": "Box", "at": [-1, 2, -1], "size": [3, 4, 3], "block": "marble", "foot": false}, {"kind": "Figure", "at": [0, 6, 0], "id": "comet", "scale": 1, "block": "gold", "trim": "gold", "foot": false}, {"kind": "Box", "at": [0, 14, 0], "size": [1, 1, 1], "block": "comet", "foot": false}, {"kind": "Box", "at": [0, 2, 0], "size": [1, 1, 1], "block": "brazier", "foot": false, "n": 4, "around": 3}]},
+  {"id": "fountain", "parts": [{"kind": "Ring", "at": [0, 1, 0], "r": 5, "width": 1, "h": 1, "block": "trim"}, {"kind": "Tower", "at": [0, 0, 0], "r": 4, "h": 0, "block": "water", "trim": "water", "foot": false}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 4, 1], "block": "marble", "foot": false}, {"kind": "Box", "at": [0, 5, 0], "size": [1, 1, 1], "block": "water", "foot": false}]},
+  {"id": "training_yard", "parts": [{"kind": "Box", "at": [-10, 0, -8], "size": [21, 1, 17], "block": "earth", "foot": false}, {"kind": "Ring", "at": [0, 1, 0], "r": 11, "h": 1, "width": 1, "block": "rail", "foot": false}, {"kind": "Box", "at": [-6, 1, -4], "size": [1, 1, 1], "block": "timber", "foot": false, "n": 4, "step": [4, 0, 0]}, {"kind": "Box", "at": [-6, 2, -4], "size": [1, 1, 1], "block": "hay", "foot": false, "n": 4, "step": [4, 0, 0]}, {"kind": "Box", "at": [-6, 1, 5], "size": [1, 1, 1], "block": "crate", "foot": false, "n": 3, "step": [6, 0, 0]}]},
+  {"id": "dwarf_mine", "parts": [{"kind": "Box", "at": [-5, 0, -3], "size": [11, 9, 5], "block": "wall", "trim": "trim"}, {"kind": "Arch", "at": [0, 1, -3], "width": 5, "h": 6, "thick": 5, "trim": "brass", "pitch": 1}, {"kind": "Box", "at": [-2, 1, -20], "size": [5, 4, 17], "block": "air", "foot": false}, {"kind": "Box", "at": [-3, 0, -20], "size": [7, 1, 22], "block": "paving", "foot": false}, {"kind": "Box", "at": [-3, 1, -5], "size": [1, 1, 1], "block": "timber", "foot": false, "n": 4, "step": [0, 0, -4]}, {"kind": "Box", "at": [3, 1, -5], "size": [1, 1, 1], "block": "timber", "foot": false, "n": 4, "step": [0, 0, -4]}, {"kind": "Box", "at": [-2, 4, -7], "size": [1, 1, 1], "block": "rune_lamp", "foot": false, "n": 3, "step": [0, 0, -5]}, {"kind": "Line", "at": [0, 1, -18], "to": [0, 0, 28], "block": "iron"}, {"kind": "Box", "at": [0, 7, 2], "size": [1, 1, 1], "block": "ancestor", "dir": 2, "foot": false}, {"kind": "Box", "at": [3, 1, 6], "size": [1, 1, 1], "block": "crate", "foot": false}, {"kind": "Box", "at": [-4, 1, 7], "size": [1, 1, 1], "block": "barrel", "foot": false}]},
+  {"id": "mine", "parts": [{"kind": "Box", "at": [-4, 0, -2], "size": [9, 1, 5], "block": "planks", "foot": false}, {"kind": "Box", "at": [-2, -26, -2], "size": [5, 27, 5], "block": "planks", "foot": false}, {"kind": "Box", "at": [-1, -26, -1], "size": [3, 28, 3], "block": "air", "foot": false}, {"kind": "Box", "at": [-1, -26, -1], "size": [1, 27, 1], "block": "ladder", "foot": false}, {"kind": "Box", "at": [-12, -26, -1], "size": [24, 3, 3], "block": "air", "foot": false}, {"kind": "Box", "at": [-10, -24, 0], "size": [1, 1, 1], "block": "lamp", "foot": false, "n": 4, "step": [7, 0, 0]}, {"kind": "Box", "at": [-3, 1, -3], "size": [1, 8, 1], "block": "timber", "n": 2, "step": [6, 0, 0]}, {"kind": "Box", "at": [-3, 1, 3], "size": [1, 8, 1], "block": "timber", "n": 2, "step": [6, 0, 0]}, {"kind": "Gable", "at": [-3, 9, -3], "size": [7, 7], "block": "roof"}, {"kind": "Box", "at": [0, 8, 0], "size": [1, 1, 1], "block": "crane", "foot": false}, {"kind": "Box", "at": [6, 1, 0], "size": [1, 1, 1], "block": "crate", "foot": false, "n": 3, "step": [0, 0, 2]}]},
+  {"id": "skaven_burrow", "parts": [{"kind": "Dome", "at": [0, 0, 0], "r": 7, "h": 5, "block": "earth"}, {"kind": "Arch", "at": [0, 0, 2], "width": 3, "h": 3, "thick": 6, "trim": "scaffold_floor", "pitch": 1}, {"kind": "Box", "at": [-1, -9, -1], "size": [3, 10, 3], "block": "air", "foot": false}, {"kind": "Box", "at": [-1, -9, -1], "size": [1, 10, 1], "block": "ladder", "foot": false}, {"kind": "Box", "at": [-1, -9, -2], "size": [3, 10, 1], "block": "scaffold_floor", "foot": false}, {"kind": "Dome", "at": [0, -12, 0], "r": 7, "h": 5, "block": "air", "hollow": true}, {"kind": "Tower", "at": [0, -12, 0], "r": 6, "h": 4, "block": "air", "trim": "air", "foot": false}, {"kind": "Box", "at": [3, -12, 2], "size": [1, 1, 1], "block": "warpstone", "foot": false}, {"kind": "Box", "at": [-4, -12, 1], "size": [1, 1, 1], "block": "bones", "foot": false}, {"kind": "Box", "at": [2, 3, 7], "size": [1, 1, 1], "block": "rat_sign", "dir": 2, "foot": false}, {"kind": "Box", "at": [-3, 1, 8], "size": [1, 1, 1], "block": "warp_lamp", "foot": false}]},
+  {"id": "skaven_tower", "parts": [{"kind": "Box", "at": [-3, 0, -3], "size": [1, 20, 1], "block": "timber", "n": 2, "step": [6, 0, 0]}, {"kind": "Box", "at": [-3, 0, 3], "size": [1, 20, 1], "block": "timber", "n": 2, "step": [6, 0, 0]}, {"kind": "Box", "at": [-4, 9, -4], "size": [9, 1, 8], "block": "scaffold_floor", "foot": false}, {"kind": "Box", "at": [-3, 16, -4], "size": [8, 1, 9], "block": "scaffold_floor", "foot": false}, {"kind": "Line", "at": [-3, 0, -3], "to": [6, 9, 0], "block": "timber"}, {"kind": "Line", "at": [3, 9, 3], "to": [-6, 7, 0], "block": "timber"}, {"kind": "Box", "at": [-4, 17, -4], "size": [1, 1, 1], "block": "spike", "foot": false, "n": 3, "step": [4, 0, 0]}, {"kind": "Box", "at": [0, 17, 0], "size": [1, 1, 1], "block": "warp_lamp", "foot": false}, {"kind": "Box", "at": [0, 12, 4], "size": [1, 1, 1], "block": "rat_sign", "dir": 2, "foot": false}, {"kind": "Box", "at": [-2, 1, -3], "size": [1, 16, 1], "block": "ladder", "foot": false}]},
+  {"id": "orc_idol", "parts": [{"kind": "Figure", "at": [0, 0, 0], "id": "orc_idol", "scale": 2, "block": "base", "trim": "bone"}, {"kind": "Box", "at": [0, 8, 5], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [-9, 1, 9], "size": [1, 1, 1], "block": "brazier", "foot": false}, {"kind": "Box", "at": [9, 1, 9], "size": [1, 1, 1], "block": "brazier", "foot": false}, {"kind": "Scatter", "at": [0, 0, 10], "r": 9, "h": 9, "block": "bones"}]},
+  {"id": "orc_totem", "parts": [{"kind": "Box", "at": [0, 0, 0], "size": [1, 9, 1], "block": "timber"}, {"kind": "Box", "at": [0, 6, 1], "size": [1, 1, 1], "block": "totem", "dir": 2, "foot": false}, {"kind": "Box", "at": [0, 4, 1], "size": [1, 1, 1], "block": "totem", "dir": 2, "foot": false}, {"kind": "Box", "at": [-2, 7, 0], "size": [5, 1, 1], "block": "timber", "foot": false}, {"kind": "Box", "at": [-2, 8, 0], "size": [1, 1, 1], "block": "bones", "foot": false}, {"kind": "Box", "at": [2, 8, 0], "size": [1, 1, 1], "block": "bones", "foot": false}, {"kind": "Box", "at": [0, 9, 0], "size": [1, 1, 1], "block": "spike", "foot": false}]},
+  {"id": "campfire", "parts": [{"kind": "Ring", "at": [0, 0, 0], "r": 2, "width": 1, "h": 1, "block": "base"}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false}, {"kind": "Box", "at": [-3, 1, 0], "size": [1, 1, 1], "block": "timber", "foot": false, "n": 2, "step": [6, 0, 0]}]},
+  {"id": "totem_ring", "parts": [{"kind": "Box", "at": [0, 0, 0], "size": [1, 7, 1], "block": "timber", "n": 7, "around": 7}, {"kind": "Box", "at": [0, 7, 0], "size": [1, 1, 1], "block": "bones", "foot": false, "n": 7, "around": 7}, {"kind": "Prefab", "at": [0, 0, 0], "id": "campfire"}, {"kind": "Box", "at": [0, 1, -5], "size": [1, 1, 1], "block": "khorne", "foot": false}]},
+  {"id": "whale_ribs", "parts": [{"kind": "Ribs", "at": [0, 0, -8], "r": 5, "h": 7, "width": 1, "block": "bone", "n": 6, "step": [0, 0, 3]}, {"kind": "Box", "at": [0, 7, -8], "size": [1, 1, 17], "block": "bone", "foot": false}, {"kind": "Figure", "at": [0, 0, 12], "id": "skull", "scale": 1, "block": "bone", "trim": "bone"}]},
+  {"id": "longship", "parts": [{"kind": "Line", "at": [0, 1, -10], "to": [0, 0, 20], "arc": -2, "width": 3, "thick": 2, "block": "planks"}, {"kind": "Line", "at": [-2, 1, -7], "to": [0, 0, 14], "block": "timber", "arc": -1}, {"kind": "Line", "at": [2, 1, -7], "to": [0, 0, 14], "block": "timber", "arc": -1}, {"kind": "Line", "at": [0, 2, 10], "to": [0, 5, 3], "block": "timber"}, {"kind": "Line", "at": [0, 2, -10], "to": [0, 4, -3], "block": "timber"}, {"kind": "Box", "at": [0, 8, 13], "size": [1, 1, 1], "block": "dragon", "dir": 2, "foot": false}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 11, 1], "block": "timber", "foot": false}, {"kind": "Box", "at": [-4, 10, 0], "size": [9, 1, 1], "block": "timber", "foot": false}, {"kind": "Box", "at": [-3, 6, 0], "size": [7, 4, 1], "block": "cloth_red", "foot": false}, {"kind": "Box", "at": [-3, 2, -5], "size": [1, 1, 1], "block": "shields", "dir": 3, "foot": false, "n": 4, "step": [0, 0, 3]}, {"kind": "Box", "at": [3, 2, -5], "size": [1, 1, 1], "block": "shields", "dir": 1, "foot": false, "n": 4, "step": [0, 0, 3]}]},
+  {"id": "wrecked_ship", "parts": [{"kind": "Line", "at": [0, 1, -12], "to": [0, 1, 24], "block": "planks", "width": 3, "arc": -1}, {"kind": "Ribs", "at": [0, 7, -8], "r": 4, "h": -7, "width": 1, "block": "timber", "n": 5, "step": [0, 0, 4], "foot": false}, {"kind": "Box", "at": [0, 1, 2], "size": [1, 9, 1], "block": "timber"}, {"kind": "Line", "at": [0, 9, 2], "to": [5, -4, 3], "block": "timber"}]},
+  {"id": "ice_tower", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 4, "h": 15, "block": "ice", "trim": "glacier", "hollow": true, "floors": 2, "crenel": true}, {"kind": "Box", "at": [0, 17, 0], "size": [1, 1, 1], "block": "fjord_brazier", "foot": false}, {"kind": "Box", "at": [0, 0, 0], "size": [1, 1, 1], "block": "spike", "foot": false, "n": 8, "around": 7}]},
+  {"id": "hunters", "parts": [{"kind": "House", "at": [-10, 0, -8], "size": [7, 13], "floors": 1}, {"kind": "Box", "at": [4, 1, -4], "size": [1, 4, 1], "block": "timber", "n": 3, "step": [3, 0, 0]}, {"kind": "Box", "at": [4, 4, -4], "size": [7, 1, 1], "block": "timber", "foot": false}, {"kind": "Box", "at": [4, 2, -4], "size": [7, 2, 1], "block": "hide", "foot": false}, {"kind": "Prefab", "at": [3, 0, 5], "id": "campfire"}, {"kind": "Ribs", "at": [10, 0, 6], "r": 3, "h": 5, "width": 1, "block": "bone", "n": 3, "step": [0, 0, 2]}]},
+  {"id": "elf_tree_house", "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 3, "h": 26, "block": "bark", "trim": "leaves", "scale": 9, "hollow": true}, {"kind": "Tower", "at": [0, 12, 0], "r": 7, "h": 0, "block": "elf_wood", "trim": "elf_wood", "foot": false}, {"kind": "Ring", "at": [0, 13, 0], "r": 7, "width": 1, "h": 1, "block": "rail", "foot": false}, {"kind": "Box", "at": [0, 13, 0], "size": [1, 1, 1], "block": "spirit_lamp", "foot": false, "n": 4, "around": 6}, {"kind": "Box", "at": [4, 0, 0], "size": [1, 13, 1], "block": "ladder", "foot": false, "dir": 3}]},
   {"id": "oak", "parts": [{"kind": "Tree", "at": [0, 0, 0], "r": 2, "h": 17, "block": "bark", "trim": "leaves", "scale": 8}]},
-  {
-    "id": "villa",
-    "parts": [
-      {"kind": "House", "at": [-7, 0, -8], "size": [14, 12], "floors": 2, "id": "palazzo"},
-      {"kind": "Box", "at": [-8, 0, 4], "size": [17, 1, 9], "block": "paving", "foot": false},
-      {"kind": "Box", "at": [-8, 1, 12], "size": [1, 1, 1], "block": "column", "foot": false, "n": 5, "step": [4, 0, 0]},
-      {"kind": "Box", "at": [-8, 2, 12], "size": [1, 1, 1], "block": "column", "foot": false, "n": 5, "step": [4, 0, 0]},
-      {"kind": "Box", "at": [-8, 3, 12], "size": [17, 1, 1], "block": "cream", "foot": false},
-      {"kind": "Prefab", "at": [0, 0, 8], "id": "fountain"}
-    ]
-  },
-  {
-    "id": "campanile",
-    "parts": [
-      {"kind": "Box", "at": [-3, 0, -3], "size": [7, 28, 7], "block": "wall", "hollow": true, "floors": 4, "windows": "window", "every": 4, "trim": "trim"},
-      {"kind": "Box", "at": [-4, 28, -4], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false},
-      {"kind": "Box", "at": [-2, 30, -2], "size": [1, 5, 1], "block": "cream", "n": 2, "step": [4, 0, 0], "foot": false},
-      {"kind": "Box", "at": [-2, 30, 2], "size": [1, 5, 1], "block": "cream", "n": 2, "step": [4, 0, 0], "foot": false},
-      {"kind": "Box", "at": [0, 32, 0], "size": [1, 1, 1], "block": "bell", "foot": false},
-      {"kind": "Box", "at": [-1, 30, 2], "size": [1, 1, 1], "block": "bell_arch", "foot": false, "n": 3, "step": [1, 0, 0]},
-      {"kind": "Pyramid", "at": [-3, 35, -3], "size": [7, 7], "h": 8, "block": "roof", "trim": "gold"}
-    ]
-  },
-  {
-    "id": "standard",
-    "parts": [
-      {"kind": "Box", "at": [0, 1, 0], "size": [1, 8, 1], "block": "timber", "foot": false},
-      {"kind": "Box", "at": [0, 8, 1], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [0, 6, 1], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [0, 9, 0], "size": [1, 1, 1], "block": "finial", "foot": false}
-    ]
-  },
-  {
-    "id": "manor",
-    "parts": [
-      {"kind": "Box", "at": [-8, 0, -5], "size": [17, 10, 11], "block": "wall", "hollow": true, "floors": 2, "windows": "window", "trim": "trim", "door": "x"},
-      {"kind": "Gable", "at": [8, 11, -5], "size": [11, 17], "pitch": 2, "block": "roof", "dir": 1},
-      {"kind": "Tower", "at": [-9, 0, -5], "r": 3, "h": 16, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": true},
-      {"kind": "Cone", "at": [-9, 18, -5], "r": 4, "h": 11, "block": "roof", "trim": "finial"},
-      {"kind": "Tower", "at": [9, 0, -5], "r": 3, "h": 13, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": true},
-      {"kind": "Cone", "at": [9, 15, -5], "r": 4, "h": 9, "block": "roof", "trim": "finial"},
-      {"kind": "Box", "at": [-4, 7, 6], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false},
-      {"kind": "Box", "at": [4, 7, 6], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}
-    ]
-  },
-  {
-    "id": "range_target",
-    "parts": [
-      {"kind": "Box", "at": [0, 1, 0], "size": [1, 2, 1], "block": "timber", "foot": false},
-      {"kind": "Box", "at": [-1, 3, 0], "size": [3, 3, 1], "block": "hay", "foot": false},
-      {"kind": "Box", "at": [0, 4, 1], "size": [1, 1, 1], "block": "cloth_red", "foot": false}
-    ]
-  }
+  {"id": "villa", "parts": [{"kind": "House", "at": [-7, 0, -8], "size": [14, 12], "floors": 2, "id": "palazzo"}, {"kind": "Box", "at": [-8, 0, 4], "size": [17, 1, 9], "block": "paving", "foot": false}, {"kind": "Box", "at": [-8, 1, 12], "size": [1, 1, 1], "block": "column", "foot": false, "n": 5, "step": [4, 0, 0]}, {"kind": "Box", "at": [-8, 2, 12], "size": [1, 1, 1], "block": "column", "foot": false, "n": 5, "step": [4, 0, 0]}, {"kind": "Box", "at": [-8, 3, 12], "size": [17, 1, 1], "block": "cream", "foot": false}, {"kind": "Prefab", "at": [0, 0, 8], "id": "fountain"}]},
+  {"id": "campanile", "parts": [{"kind": "Box", "at": [-3, 0, -3], "size": [7, 28, 7], "block": "wall", "hollow": true, "floors": 4, "windows": "window", "every": 4, "trim": "trim"}, {"kind": "Box", "at": [-4, 28, -4], "size": [9, 1, 9], "block": "trim", "crenel": true, "foot": false}, {"kind": "Box", "at": [-2, 30, -2], "size": [1, 5, 1], "block": "cream", "n": 2, "step": [4, 0, 0], "foot": false}, {"kind": "Box", "at": [-2, 30, 2], "size": [1, 5, 1], "block": "cream", "n": 2, "step": [4, 0, 0], "foot": false}, {"kind": "Box", "at": [0, 32, 0], "size": [1, 1, 1], "block": "bell", "foot": false}, {"kind": "Box", "at": [-1, 30, 2], "size": [1, 1, 1], "block": "bell_arch", "foot": false, "n": 3, "step": [1, 0, 0]}, {"kind": "Pyramid", "at": [-3, 35, -3], "size": [7, 7], "h": 8, "block": "roof", "trim": "gold"}]},
+  {"id": "standard", "parts": [{"kind": "Box", "at": [0, 1, 0], "size": [1, 8, 1], "block": "timber", "foot": false}, {"kind": "Box", "at": [0, 8, 1], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [0, 6, 1], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [0, 9, 0], "size": [1, 1, 1], "block": "finial", "foot": false}]},
+  {"id": "manor", "parts": [{"kind": "Box", "at": [-8, 0, -5], "size": [17, 10, 11], "block": "wall", "hollow": true, "floors": 2, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [8, 11, -5], "size": [11, 17], "pitch": 2, "block": "roof", "dir": 1}, {"kind": "Tower", "at": [-9, 0, -5], "r": 3, "h": 16, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [-9, 18, -5], "r": 4, "h": 11, "block": "roof", "trim": "finial"}, {"kind": "Tower", "at": [9, 0, -5], "r": 3, "h": 13, "block": "wall", "trim": "trim", "hollow": true, "floors": 2, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [9, 15, -5], "r": 4, "h": 9, "block": "roof", "trim": "finial"}, {"kind": "Box", "at": [-4, 7, 6], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}, {"kind": "Box", "at": [4, 7, 6], "size": [1, 1, 1], "block": "banner", "dir": 2, "foot": false}]},
+  {"id": "range_target", "parts": [{"kind": "Box", "at": [0, 1, 0], "size": [1, 2, 1], "block": "timber", "foot": false}, {"kind": "Box", "at": [-1, 3, 0], "size": [3, 3, 1], "block": "hay", "foot": false}, {"kind": "Box", "at": [0, 4, 1], "size": [1, 1, 1], "block": "cloth_red", "foot": false}]},
+  {"id": "civic_square", "parts": [{"kind": "Box", "at": [-9, 0, -9], "size": [19, 1, 19], "block": "paving", "foot": true}, {"kind": "Box", "at": [-7, 1, -7], "size": [1, 5, 1], "block": "timber", "foot": false, "n": 4, "step": [4, 0, 0]}, {"kind": "Box", "at": [-7, 1, -3], "size": [1, 5, 1], "block": "timber", "foot": false, "n": 4, "step": [4, 0, 0]}, {"kind": "Box", "at": [-8, 6, -8], "size": [15, 1, 7], "block": "cloth_red", "foot": false}, {"kind": "Box", "at": [-8, 6, -8], "size": [15, 1, 1], "block": "cloth_white", "foot": false}, {"kind": "Box", "at": [-8, 6, -5], "size": [15, 1, 1], "block": "cloth_white", "foot": false}, {"kind": "Box", "at": [-5, 1, -6], "size": [1, 1, 1], "block": "arms_stall", "foot": false, "dir": 2}, {"kind": "Box", "at": [-1, 1, -6], "size": [1, 1, 1], "block": "bench", "foot": false, "dir": 2}, {"kind": "Box", "at": [3, 1, -6], "size": [1, 1, 1], "block": "stall", "foot": false, "dir": 2}, {"kind": "Box", "at": [-7, 1, -5], "size": [1, 1, 1], "block": "crate", "foot": false}, {"kind": "Box", "at": [-7, 2, -5], "size": [1, 1, 1], "block": "crate", "foot": false}, {"kind": "Box", "at": [5, 1, -4], "size": [1, 1, 1], "block": "barrel", "foot": false}, {"kind": "Box", "at": [-4, 1, 5], "size": [1, 1, 1], "block": "board", "foot": false, "dir": 2}, {"kind": "Anchor", "id": "ContractBoard", "at": [-4, 1, 5]}, {"kind": "Box", "at": [4, 1, 5], "size": [1, 1, 1], "block": "pamphlet", "foot": false, "dir": 2}, {"kind": "Anchor", "id": "PamphletBoard", "at": [4, 1, 5]}, {"kind": "Anchor", "id": "ArmsStall", "at": [-5, 1, -6]}, {"kind": "Anchor", "id": "ArmourersBench", "at": [-1, 1, -6]}, {"kind": "Box", "at": [-1, 1, 0], "size": [3, 1, 3], "block": "base", "foot": false}, {"kind": "Box", "at": [0, 2, 1], "size": [1, 1, 1], "block": "lamp", "foot": false}, {"kind": "Box", "at": [-8, 1, 8], "size": [1, 1, 1], "block": "lamp", "foot": false, "n": 2, "step": [16, 0, 0]}, {"kind": "Box", "at": [7, 1, 0], "size": [1, 1, 1], "block": "cart", "foot": false, "dir": 1}]},
+  {"id": "coach_station", "parts": [{"kind": "Box", "at": [-12, 0, -9], "size": [25, 1, 19], "block": "paving", "foot": true}, {"kind": "Box", "at": [-12, 0, -9], "size": [13, 6, 8], "block": "facade", "foot": true, "hollow": true, "floors": 1, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [0, 7, -9], "size": [8, 13], "pitch": 1, "block": "roof", "dir": 1}, {"kind": "Box", "at": [-10, 1, -2], "size": [3, 3, 1], "block": "air", "foot": false, "n": 3, "step": [4, 0, 0]}, {"kind": "Box", "at": [-10, 1, -6], "size": [1, 1, 1], "block": "hay", "foot": false, "n": 3, "step": [4, 0, 0]}, {"kind": "Box", "at": [4, 0, -9], "size": [9, 8, 8], "block": "facade", "foot": true, "hollow": true, "floors": 2, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [4, 9, -9], "size": [9, 8], "pitch": 2, "block": "roof"}, {"kind": "Box", "at": [8, 5, -1], "size": [1, 1, 1], "block": "lamp", "foot": false}, {"kind": "Box", "at": [0, 1, 3], "size": [1, 1, 1], "block": "coach", "foot": false, "dir": 1}, {"kind": "Box", "at": [-8, 1, 4], "size": [1, 1, 1], "block": "cart", "foot": false, "dir": 1}, {"kind": "Box", "at": [10, 1, 4], "size": [1, 1, 1], "block": "signpost", "foot": false}, {"kind": "Box", "at": [11, 1, 1], "size": [1, 1, 1], "block": "barrel", "foot": false}, {"kind": "Box", "at": [3, 1, -3], "size": [1, 1, 1], "block": "crate", "foot": false}, {"kind": "Box", "at": [3, 2, -3], "size": [1, 1, 1], "block": "crate", "foot": false}, {"kind": "Box", "at": [-12, 1, 9], "size": [1, 1, 1], "block": "lamp", "foot": false, "n": 2, "step": [24, 0, 0]}, {"kind": "Anchor", "id": "StagecoachStationAnchor", "at": [0, 1, 6]}]},
+  {"id": "warehouse_yard", "parts": [{"kind": "Box", "at": [-12, 0, -9], "size": [25, 1, 19], "block": "paving", "foot": true}, {"kind": "Box", "at": [-11, 0, -8], "size": [14, 8, 11], "block": "base", "foot": true, "hollow": true, "floors": 1, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [2, 9, -8], "size": [11, 14], "pitch": 1, "block": "roof", "dir": 1}, {"kind": "Box", "at": [-8, 1, 2], "size": [3, 4, 1], "block": "air", "foot": false, "n": 2, "step": [6, 0, 0]}, {"kind": "Box", "at": [-9, 1, -6], "size": [1, 1, 1], "block": "crate", "foot": false, "n": 6, "step": [2, 0, 0]}, {"kind": "Box", "at": [-9, 2, -6], "size": [1, 1, 1], "block": "crate", "foot": false, "n": 3, "step": [4, 0, 0]}, {"kind": "Box", "at": [-8, 1, -3], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 4, "step": [3, 0, 0]}, {"kind": "Prefab", "at": [8, 0, -2], "id": "port_crane", "foot": false}, {"kind": "Box", "at": [6, 1, 6], "size": [1, 1, 1], "block": "crate", "foot": false, "n": 3, "step": [2, 0, 0]}, {"kind": "Box", "at": [8, 2, 6], "size": [1, 1, 1], "block": "crate", "foot": false}, {"kind": "Box", "at": [-6, 1, 6], "size": [1, 1, 1], "block": "cart", "foot": false, "dir": 1}, {"kind": "Box", "at": [-11, 1, 8], "size": [1, 1, 1], "block": "lamp", "foot": false, "n": 2, "step": [22, 0, 0]}, {"kind": "Anchor", "id": "WarehouseAnchor", "at": [3, 1, 4]}]},
+  {"id": "foundry_t2", "parts": [{"kind": "Box", "at": [-8, 0, -7], "size": [17, 1, 15], "block": "base", "foot": true}, {"kind": "Box", "at": [-7, 0, -6], "size": [15, 7, 9], "block": "base", "foot": true, "hollow": true, "floors": 1, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [7, 8, -6], "size": [9, 15], "pitch": 1, "block": "roof", "dir": 1}, {"kind": "Tower", "at": [-4, 0, -7], "r": 1, "h": 16, "block": "chimney", "trim": "iron", "hollow": false, "foot": true}, {"kind": "Ring", "at": [-4, 17, -7], "r": 1, "h": 1, "block": "chimney_top", "foot": false}, {"kind": "Box", "at": [-3, 0, 4], "size": [7, 1, 4], "block": "iron", "foot": false}, {"kind": "Box", "at": [-3, 1, 4], "size": [1, 2, 1], "block": "iron", "foot": false, "n": 2, "step": [6, 0, 0]}, {"kind": "Box", "at": [-1, 0, 5], "size": [3, 1, 2], "block": "ember", "foot": false}, {"kind": "Box", "at": [-6, 1, 5], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 2, "step": [2, 0, 0]}, {"kind": "Box", "at": [5, 1, 5], "size": [1, 1, 1], "block": "crate", "foot": false, "n": 2, "step": [1, 0, 0]}, {"kind": "Box", "at": [0, 0, 6], "size": [1, 1, 3], "block": "rail_track", "foot": false}, {"kind": "Anchor", "id": "FoundryMultiblockAnchor", "at": [0, 1, 6], "h": 2}]},
+  {"id": "foundry_t3", "parts": [{"kind": "Box", "at": [-12, 0, -11], "size": [25, 1, 23], "block": "base", "foot": true}, {"kind": "Box", "at": [-11, 0, -10], "size": [23, 11, 13], "block": "base", "foot": true, "hollow": true, "floors": 2, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [11, 12, -10], "size": [13, 23], "pitch": 1, "block": "roof", "dir": 1}, {"kind": "Tower", "at": [-8, 0, -11], "r": 2, "h": 25, "block": "chimney", "trim": "iron", "hollow": false, "foot": true}, {"kind": "Ring", "at": [-8, 26, -11], "r": 2, "h": 1, "block": "chimney_top", "foot": false}, {"kind": "Tower", "at": [-2, 0, -11], "r": 2, "h": 29, "block": "chimney", "trim": "iron", "hollow": false, "foot": true}, {"kind": "Ring", "at": [-2, 30, -11], "r": 2, "h": 1, "block": "chimney_top", "foot": false}, {"kind": "Box", "at": [-4, 0, 4], "size": [9, 1, 7], "block": "iron", "foot": false}, {"kind": "Box", "at": [-3, 1, 4], "size": [1, 2, 1], "block": "iron", "foot": false, "n": 2, "step": [6, 0, 0]}, {"kind": "Box", "at": [-1, 0, 5], "size": [3, 1, 2], "block": "ember", "foot": false}, {"kind": "Box", "at": [-10, 1, 9], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 2, "step": [2, 0, 0]}, {"kind": "Box", "at": [9, 1, 9], "size": [1, 1, 1], "block": "crate", "foot": false, "n": 2, "step": [1, 0, 0]}, {"kind": "Box", "at": [0, 0, 10], "size": [1, 1, 3], "block": "rail_track", "foot": false}, {"kind": "Anchor", "id": "FoundryMultiblockAnchor", "at": [0, 1, 6], "h": 3}, {"kind": "Prefab", "at": [9, 0, 2], "id": "iron_crane", "foot": false}, {"kind": "Box", "at": [-11, 8, 3], "size": [1, 1, 8], "block": "pipe_ns", "foot": false}]},
+  {"id": "foundry_t4", "parts": [{"kind": "Box", "at": [-13, 0, -12], "size": [27, 1, 25], "block": "base", "foot": true}, {"kind": "Box", "at": [-12, 0, -11], "size": [25, 14, 14], "block": "base", "foot": true, "hollow": true, "floors": 2, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [12, 15, -11], "size": [14, 25], "pitch": 1, "block": "roof", "dir": 1}, {"kind": "Tower", "at": [-9, 0, -12], "r": 2, "h": 33, "block": "chimney", "trim": "iron", "hollow": false, "foot": true}, {"kind": "Ring", "at": [-9, 34, -12], "r": 2, "h": 1, "block": "chimney_top", "foot": false}, {"kind": "Tower", "at": [-3, 0, -12], "r": 2, "h": 37, "block": "chimney", "trim": "iron", "hollow": false, "foot": true}, {"kind": "Ring", "at": [-3, 38, -12], "r": 2, "h": 1, "block": "chimney_top", "foot": false}, {"kind": "Tower", "at": [3, 0, -12], "r": 2, "h": 33, "block": "chimney", "trim": "iron", "hollow": false, "foot": true}, {"kind": "Ring", "at": [3, 34, -12], "r": 2, "h": 1, "block": "chimney_top", "foot": false}, {"kind": "Box", "at": [-4, 0, 4], "size": [9, 1, 7], "block": "iron", "foot": false}, {"kind": "Box", "at": [-3, 1, 4], "size": [1, 2, 1], "block": "iron", "foot": false, "n": 2, "step": [6, 0, 0]}, {"kind": "Box", "at": [-1, 0, 5], "size": [3, 1, 2], "block": "ember", "foot": false}, {"kind": "Box", "at": [-11, 1, 10], "size": [1, 1, 1], "block": "barrel", "foot": false, "n": 2, "step": [2, 0, 0]}, {"kind": "Box", "at": [10, 1, 10], "size": [1, 1, 1], "block": "crate", "foot": false, "n": 2, "step": [1, 0, 0]}, {"kind": "Box", "at": [0, 0, 11], "size": [1, 1, 3], "block": "rail_track", "foot": false}, {"kind": "Anchor", "id": "FoundryMultiblockAnchor", "at": [0, 1, 6], "h": 4}, {"kind": "Prefab", "at": [10, 0, 2], "id": "iron_crane", "foot": false}, {"kind": "Box", "at": [-12, 8, 3], "size": [1, 1, 9], "block": "pipe_ns", "foot": false}, {"kind": "Figure", "at": [-9, 0, 7], "id": "forge_head", "scale": 1, "block": "iron", "trim": "brass", "dir": 0}]},
+  {"id": "altar_sigmar", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 9, "h": 0, "block": "paving", "trim": "paving", "foot": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 6, "h": 0, "block": "trim", "trim": "trim", "foot": false}, {"kind": "Tower", "at": [0, 2, 0], "r": 4, "h": 0, "block": "base", "trim": "base", "foot": false}, {"kind": "Box", "at": [-1, 3, 0], "size": [3, 1, 1], "block": "trim", "foot": false}, {"kind": "Figure", "at": [0, 4, -1], "id": "comet", "scale": 1, "block": "gold", "trim": "gold", "dir": 0}, {"kind": "Anchor", "id": "RitualAltarAnchor", "at": [0, 3, 3]}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false, "n": 4, "around": 7}]},
+  {"id": "altar_dark", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 9, "h": 0, "block": "obsidian", "trim": "obsidian", "foot": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 6, "h": 0, "block": "blood", "trim": "blood", "foot": false}, {"kind": "Tower", "at": [0, 2, 0], "r": 4, "h": 0, "block": "obsidian", "trim": "obsidian", "foot": false}, {"kind": "Box", "at": [-1, 3, 0], "size": [3, 1, 1], "block": "bone", "foot": false}, {"kind": "Box", "at": [0, 4, 0], "size": [1, 1, 1], "block": "skulls", "foot": false}, {"kind": "Anchor", "id": "RitualAltarAnchor", "at": [0, 3, 3]}, {"kind": "Box", "at": [0, 0, 0], "size": [1, 7, 1], "block": "chaos_rune", "n": 8, "around": 8, "foot": false}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false, "n": 4, "around": 5}, {"kind": "Box", "at": [0, 7, 0], "size": [1, 1, 1], "block": "spike", "foot": false, "n": 8, "around": 8}]},
+  {"id": "altar_horned", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 9, "h": 0, "block": "warp_vein", "trim": "warp_vein", "foot": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 6, "h": 0, "block": "scaffold_floor", "trim": "scaffold_floor", "foot": false}, {"kind": "Figure", "at": [0, 2, -3], "id": "horned_rat", "scale": 1, "block": "rust", "trim": "warp_glow", "dir": 0}, {"kind": "Box", "at": [0, 2, 2], "size": [1, 1, 1], "block": "warpstone", "foot": false}, {"kind": "Anchor", "id": "RitualAltarAnchor", "at": [0, 2, 3]}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "warp_lamp", "foot": false, "n": 5, "around": 7}]},
+  {"id": "altar_gork", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 9, "h": 0, "block": "base", "trim": "base", "foot": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 5, "h": 0, "block": "bone", "trim": "bone", "foot": false}, {"kind": "Figure", "at": [0, 2, -2], "id": "orc_head", "scale": 1, "block": "base", "trim": "bone", "dir": 0}, {"kind": "Anchor", "id": "RitualAltarAnchor", "at": [0, 2, 3]}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "totem", "foot": false, "n": 5, "around": 7}, {"kind": "Box", "at": [0, 1, 6], "size": [1, 1, 1], "block": "brazier", "foot": false}]},
+  {"id": "altar_isha", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 9, "h": 0, "block": "moss", "trim": "moss", "foot": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 5, "h": 0, "block": "moss", "trim": "moss", "foot": false}, {"kind": "Figure", "at": [0, 2, -1], "id": "waystone", "scale": 1, "block": "marble", "trim": "spirit_lamp", "dir": 0}, {"kind": "Anchor", "id": "RitualAltarAnchor", "at": [0, 2, 3]}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "waystone", "foot": false, "n": 6, "around": 8}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "spirit_lamp", "foot": false, "n": 3, "around": 5}]},
+  {"id": "altar_ancestor", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 9, "h": 0, "block": "paving", "trim": "paving", "foot": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 6, "h": 0, "block": "base", "trim": "base", "foot": false}, {"kind": "Tower", "at": [0, 2, 0], "r": 4, "h": 0, "block": "trim", "trim": "trim", "foot": false}, {"kind": "Figure", "at": [0, 3, -2], "id": "ancestor", "scale": 1, "block": "base", "trim": "gold", "dir": 0}, {"kind": "Box", "at": [-1, 3, 2], "size": [3, 1, 1], "block": "brass", "foot": false}, {"kind": "Anchor", "id": "RitualAltarAnchor", "at": [0, 3, 3]}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "rune", "foot": false, "n": 6, "around": 8}]},
+  {"id": "altar_lady", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 9, "h": 0, "block": "paving", "trim": "paving", "foot": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 5, "h": 0, "block": "marble", "trim": "marble", "foot": false}, {"kind": "Figure", "at": [0, 2, -1], "id": "lady", "scale": 1, "block": "marble", "trim": "gold", "dir": 0}, {"kind": "Anchor", "id": "RitualAltarAnchor", "at": [0, 2, 3]}, {"kind": "Ring", "at": [0, 0, 0], "r": 8, "h": 1, "width": 2, "block": "water", "foot": false}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "lily_finial", "foot": false, "n": 4, "around": 6}]},
+  {"id": "altar_lady_dead", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 9, "h": 0, "block": "paving", "trim": "paving", "foot": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 5, "h": 0, "block": "base", "trim": "base", "foot": false}, {"kind": "Figure", "at": [0, 2, -1], "id": "lady", "scale": 1, "block": "base", "trim": "skulls", "dir": 0}, {"kind": "Anchor", "id": "RitualAltarAnchor", "at": [0, 2, 3]}, {"kind": "Ring", "at": [0, 0, 0], "r": 8, "h": 1, "width": 2, "block": "water", "foot": false}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "witchfire", "foot": false, "n": 4, "around": 6}, {"kind": "Box", "at": [3, 1, 2], "size": [1, 1, 1], "block": "bones", "foot": false}]},
+  {"id": "altar_blood", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 9, "h": 0, "block": "paving", "trim": "paving", "foot": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 6, "h": 0, "block": "base", "trim": "base", "foot": false}, {"kind": "Tower", "at": [0, 2, 0], "r": 4, "h": 0, "block": "obsidian", "trim": "obsidian", "foot": false}, {"kind": "Box", "at": [-1, 3, -1], "size": [3, 1, 1], "block": "base", "foot": false}, {"kind": "Box", "at": [0, 3, -3], "size": [1, 5, 1], "block": "obsidian", "foot": false}, {"kind": "Box", "at": [-1, 6, -3], "size": [3, 1, 1], "block": "obsidian", "foot": false}, {"kind": "Anchor", "id": "RitualAltarAnchor", "at": [0, 3, 3]}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "witchfire", "foot": false, "n": 5, "around": 7}, {"kind": "Box", "at": [0, 1, 7], "size": [1, 1, 1], "block": "gargoyle", "foot": false, "dir": 2}]},
+  {"id": "altar_ursun", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 9, "h": 0, "block": "paving", "trim": "paving", "foot": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 5, "h": 0, "block": "timber", "trim": "timber", "foot": false}, {"kind": "Figure", "at": [0, 2, -2], "id": "bear", "scale": 1, "block": "timber", "trim": "ice", "dir": 0}, {"kind": "Anchor", "id": "RitualAltarAnchor", "at": [0, 2, 3]}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "brazier", "foot": false, "n": 4, "around": 7}]},
+  {"id": "altar_hearth", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 8, "h": 0, "block": "lane", "trim": "lane", "foot": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 3, "h": 0, "block": "base", "trim": "base", "foot": false}, {"kind": "Box", "at": [-1, 2, -1], "size": [3, 2, 2], "block": "base", "foot": false}, {"kind": "Box", "at": [0, 2, 1], "size": [1, 1, 1], "block": "ember", "foot": false}, {"kind": "Box", "at": [0, 4, -1], "size": [1, 4, 1], "block": "chimney", "foot": false}, {"kind": "Box", "at": [0, 8, -1], "size": [1, 1, 1], "block": "chimney_top", "foot": false}, {"kind": "Anchor", "id": "RitualAltarAnchor", "at": [0, 2, 3]}, {"kind": "Box", "at": [0, 1, 0], "size": [1, 1, 1], "block": "chair", "foot": false, "n": 6, "around": 6}, {"kind": "Box", "at": [5, 1, -5], "size": [1, 1, 1], "block": "hay", "foot": false}]},
+  {"id": "altar_myrmidia", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 9, "h": 0, "block": "paving", "trim": "paving", "foot": true}, {"kind": "Tower", "at": [0, 1, 0], "r": 6, "h": 0, "block": "marble", "trim": "marble", "foot": false}, {"kind": "Figure", "at": [0, 2, -2], "id": "eagle", "scale": 1, "block": "gold", "trim": "marble", "dir": 0}, {"kind": "Anchor", "id": "RitualAltarAnchor", "at": [0, 2, 3]}, {"kind": "Box", "at": [0, 0, 0], "size": [1, 7, 1], "block": "column", "foot": false, "n": 8, "around": 8}]},
+  {"id": "underway_gate", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 5, "h": 0, "block": "base", "trim": "base"}, {"kind": "Box", "at": [-4, 1, -4], "size": [2, 5, 2], "block": "base", "foot": false}, {"kind": "Box", "at": [3, 1, -4], "size": [2, 5, 2], "block": "base", "foot": false}, {"kind": "Box", "at": [-4, 1, 3], "size": [2, 5, 2], "block": "base", "foot": false}, {"kind": "Box", "at": [3, 1, 3], "size": [2, 5, 2], "block": "base", "foot": false}, {"kind": "Box", "at": [-4, 6, -4], "size": [9, 1, 9], "block": "trim", "foot": false}, {"kind": "Pyramid", "at": [-4, 7, -4], "size": [9, 9], "h": 4, "block": "roof", "trim": "finial", "hollow": true}, {"kind": "Shaft", "at": [0, 0, 0], "h": 48, "r": 6, "block": "base"}, {"kind": "Box", "at": [-3, 1, 0], "size": [1, 1, 1], "block": "rail", "foot": false}, {"kind": "Box", "at": [3, 1, 0], "size": [1, 1, 1], "block": "rail", "foot": false}]},
+  {"id": "ratcatcher_post", "parts": [{"kind": "Box", "at": [-5, 0, -5], "size": [11, 1, 11], "block": "lane", "foot": true}, {"kind": "Box", "at": [-5, 0, -5], "size": [7, 4, 6], "block": "facade", "foot": true, "hollow": true, "floors": 1, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [-5, 5, -5], "size": [7, 6], "pitch": 1, "block": "roof"}, {"kind": "Box", "at": [2, -4, 1], "size": [4, 1, 4], "block": "base", "foot": false}, {"kind": "Box", "at": [2, -3, 1], "size": [4, 3, 4], "block": "base", "foot": false, "hollow": true, "floors": 1}, {"kind": "Box", "at": [3, -3, 2], "size": [2, 3, 2], "block": "air", "foot": false}, {"kind": "Box", "at": [3, 0, 2], "size": [2, 1, 2], "block": "sewer_grate", "foot": false}, {"kind": "Box", "at": [3, -3, 2], "size": [1, 3, 1], "block": "ladder", "foot": false}, {"kind": "Box", "at": [4, 1, -2], "size": [1, 1, 1], "block": "barrel", "foot": false}, {"kind": "Box", "at": [-3, 1, 3], "size": [1, 1, 1], "block": "crate", "foot": false}, {"kind": "Box", "at": [5, 1, 5], "size": [1, 1, 1], "block": "lamp", "foot": false}, {"kind": "Box", "at": [0, 1, 3], "size": [1, 1, 1], "block": "bones", "foot": false}, {"kind": "Anchor", "id": "SewerRatCatcherPostAnchor", "at": [3, 1, 4]}]},
+  {"id": "gun_bastion", "parts": [{"kind": "Tower", "at": [0, 0, 0], "r": 5, "h": 4, "block": "base", "trim": "trim", "crenel": true, "foot": true}, {"kind": "Box", "at": [0, 5, -2], "size": [1, 1, 1], "block": "cannon", "foot": false, "dir": 2}, {"kind": "Box", "at": [-2, 5, 1], "size": [1, 1, 1], "block": "barrel", "foot": false}, {"kind": "Box", "at": [2, 5, 1], "size": [1, 1, 1], "block": "crate", "foot": false}, {"kind": "Box", "at": [0, 5, 3], "size": [1, 1, 1], "block": "lamp", "foot": false}, {"kind": "Box", "at": [0, 1, 5], "size": [1, 4, 2], "block": "air", "foot": false}, {"kind": "Stairs", "at": [0, 1, 8], "h": 4, "width": 1, "block": "base"}, {"kind": "Anchor", "id": "BastionGunAnchor", "at": [0, 5, -2]}]}
 ]

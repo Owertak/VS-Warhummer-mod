@@ -40,6 +40,9 @@ public enum PartKind
     Prefab,
     House,
 
+    /// <summary>Колодязь зі сходами до підземелля на рівні H світу, внизу зала. Сюди підключиться Підімперія й Глибинні шляхи.</summary>
+    Shaft,
+
     /// <summary>Точка для інших систем: ShipyardAnchor, ContractBoard, Signpost.</summary>
     Anchor
 }
@@ -86,7 +89,8 @@ public sealed record WallPlan(
 /// <param name="Side">Куди дивиться брама.</param>
 /// <param name="Style">Код збірки з prefabs.json, що стоїть у проїзді.</param>
 /// <param name="Road">Точка за містом, де закінчується тракт.</param>
-public sealed record GatePlan(int[] At, CompassDirection Side, string NameKey, string Style = "gatehouse", int[]? Road = null, int Width = 5);
+/// <param name="Inner">Брама старого муру всередині міста: міжміські тракти до неї не ведуть.</param>
+public sealed record GatePlan(int[] At, CompassDirection Side, string NameKey, string Style = "gatehouse", int[]? Road = null, int Width = 5, bool Inner = false);
 
 public sealed record StreetPlan(IReadOnlyList<double[]> Points, int Width = 4, string Block = "paving", bool Houses = true, bool Bridge = true);
 
@@ -102,9 +106,10 @@ public enum StreetPattern
 /// <summary>Район: сітка провулків і свій характер забудови.</summary>
 /// <param name="Points">Межа району.</param>
 /// <param name="House">Код типу будинків із houses.json, типово від культури міста.</param>
+/// <param name="Ceiling">Вище за це над рівнем міста не будувати: за кварталом може стояти скеля.</param>
 public sealed record DistrictPlan(
     string Id, IReadOnlyList<double[]> Points, StreetPattern Pattern = StreetPattern.Organic, double Spacing = 24, double Angle = 0,
-    string? House = null, double Density = 0.85, int MinFloors = 1, int MaxFloors = 3, string Lane = "lane", int Tier = 1);
+    string? House = null, double Density = 0.85, int MinFloors = 1, int MaxFloors = 3, string Lane = "lane", int Tier = 1, double? Ceiling = null);
 
 public sealed record SquarePlan(double[] At, double Radius, string Block = "paving", IReadOnlyList<double[]>? Points = null);
 
@@ -151,7 +156,9 @@ public sealed record SettlementPlan(
         Landmarks = [.. Landmarks.Select(l => l with { At = Turn(l.At), Dir = l.Dir + 1 })],
         Ground = Ground?.Select(g => g with
         {
-            At = g.At is null ? null : Turn(g.At), Points = Turn(g.Points), Half = g.Half is null ? null : [g.Half[1], g.Half[0]]
+            At = g.At is null ? null : Turn(g.At),
+            Points = Turn(g.Points),
+            Half = g.Half is null ? null : [g.Half[1], g.Half[0]]
         }).ToArray(),
         Walls = Walls?.Select(w => w with { Points = Turn(w.Points) }).ToArray(),
         Gates = Gates?.Select(g => g with { At = Turn(g.At), Side = Turn(g.Side), Road = g.Road is null ? null : Turn(g.Road) }).ToArray(),
@@ -228,4 +235,5 @@ public sealed record Prefab(string Id, IReadOnlyList<Part> Parts);
 public sealed record Figure(string Id, IReadOnlyDictionary<string, string> Legend, IReadOnlyList<string[]> Layers);
 
 /// <summary>Точка, яку використовують інші системи: верф Етапу 3, дошка контрактів, дороговказ.</summary>
-public sealed record SettlementAnchor(string Type, int X, int Y, int Z, string? NameKey = null);
+/// <param name="Level">Рівень того, що тут стоятиме: наприклад, ливарня T2, T3 чи T4. Нуль, якщо рівень не важить.</param>
+public sealed record SettlementAnchor(string Type, int X, int Y, int Z, string? NameKey = null, int Level = 0);
