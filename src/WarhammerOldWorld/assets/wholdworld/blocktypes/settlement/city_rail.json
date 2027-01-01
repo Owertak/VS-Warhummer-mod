@@ -5,43 +5,61 @@
    "code": "city",
    "states": [
     "akendorf",
+    "alexandronov",
     "altar_of_crimson_harvest",
     "altdorf",
     "averheim",
     "barak_varr",
+    "bastonne",
     "bay_of_blades",
     "bechafen",
+    "bilbali",
     "black_crag",
+    "black_iron",
     "bordeleaux",
     "brass_keep",
+    "brionne",
     "carcassonne",
     "carroburg",
     "couronne",
     "drakenhof",
+    "ekrund",
     "eldertholl",
     "erengrad",
     "eschen",
+    "fort_jakova",
+    "fort_soll",
+    "galbaraz",
     "grunburg",
     "hell_pit",
     "helmgart",
     "hergig",
     "inevitable_city",
+    "iron_rock",
+    "karak_azgal",
     "karak_eight_peaks",
     "karak_hirn",
     "karak_izor",
     "karak_kadrin",
     "karak_norn",
+    "karak_ungor",
     "karak_ziflin",
     "karaz_a_karak",
+    "kemperbad",
     "kings_glade",
     "kislev",
     "kraka_drak",
+    "l_anguille",
     "la_maisontaal",
     "longship_graveyard",
+    "luccini",
+    "lyonesse",
     "magritta",
     "marienburg",
+    "matorca",
     "middenheim",
     "miragliano",
+    "montfort",
     "mousillon",
     "myrmidens",
     "nuln",
@@ -49,12 +67,15 @@
     "parravon",
     "pfeildorf",
     "praag",
+    "remas",
     "salzenmund",
     "sartosa",
+    "schwartzhafen",
     "silver_pinnacle",
     "skavenblight",
     "talabheim",
     "templehof",
+    "tobaro",
     "tor_lithanel",
     "tower_of_khrakk",
     "ubersreik",
@@ -85,23 +106,1352 @@
  "shape": {
   "base": "block/settlement/city_rail"
  },
- "textures": {
-  "trim": {
-   "base": "block/city/{city}/trim"
+ "texturesByType": {
+  "*-akendorf": {
+   "trim": {
+    "base": "block/city/akendorf/trim"
+   },
+   "wall": {
+    "base": "block/city/akendorf/wall",
+    "alternates": [
+     {
+      "base": "block/city/akendorf/wall_1"
+     },
+     {
+      "base": "block/city/akendorf/wall_2"
+     },
+     {
+      "base": "block/city/akendorf/wall_3"
+     }
+    ]
+   }
   },
-  "wall": {
-   "base": "block/city/{city}/wall",
-   "alternates": [
-    {
-     "base": "block/city/{city}/wall_1"
-    },
-    {
-     "base": "block/city/{city}/wall_2"
-    },
-    {
-     "base": "block/city/{city}/wall_3"
-    }
-   ]
+  "*-alexandronov": {
+   "trim": {
+    "base": "block/city/praag/trim"
+   },
+   "wall": {
+    "base": "block/city/alexandronov/wall"
+   }
+  },
+  "*-altar_of_crimson_harvest": {
+   "trim": {
+    "base": "block/city/altar_of_crimson_harvest/trim"
+   },
+   "wall": {
+    "base": "block/city/altar_of_crimson_harvest/wall",
+    "alternates": [
+     {
+      "base": "block/city/altar_of_crimson_harvest/wall_1"
+     },
+     {
+      "base": "block/city/altar_of_crimson_harvest/wall_2"
+     },
+     {
+      "base": "block/city/altar_of_crimson_harvest/wall_3"
+     }
+    ]
+   }
+  },
+  "*-altdorf": {
+   "trim": {
+    "base": "block/city/altdorf/trim"
+   },
+   "wall": {
+    "base": "block/city/altdorf/wall",
+    "alternates": [
+     {
+      "base": "block/city/altdorf/wall_1"
+     },
+     {
+      "base": "block/city/altdorf/wall_2"
+     },
+     {
+      "base": "block/city/altdorf/wall_3"
+     }
+    ]
+   }
+  },
+  "*-averheim": {
+   "trim": {
+    "base": "block/city/averheim/trim"
+   },
+   "wall": {
+    "base": "block/city/averheim/wall",
+    "alternates": [
+     {
+      "base": "block/city/averheim/wall_1"
+     },
+     {
+      "base": "block/city/averheim/wall_2"
+     },
+     {
+      "base": "block/city/averheim/wall_3"
+     }
+    ]
+   }
+  },
+  "*-barak_varr": {
+   "trim": {
+    "base": "block/city/barak_varr/trim"
+   },
+   "wall": {
+    "base": "block/city/barak_varr/wall",
+    "alternates": [
+     {
+      "base": "block/city/barak_varr/wall_1"
+     },
+     {
+      "base": "block/city/barak_varr/wall_2"
+     },
+     {
+      "base": "block/city/barak_varr/wall_3"
+     }
+    ]
+   }
+  },
+  "*-bastonne": {
+   "trim": {
+    "base": "block/city/carcassonne/trim"
+   },
+   "wall": {
+    "base": "block/city/bastonne/wall"
+   }
+  },
+  "*-bay_of_blades": {
+   "trim": {
+    "base": "block/city/bay_of_blades/trim"
+   },
+   "wall": {
+    "base": "block/city/bay_of_blades/wall",
+    "alternates": [
+     {
+      "base": "block/city/bay_of_blades/wall_1"
+     },
+     {
+      "base": "block/city/bay_of_blades/wall_2"
+     },
+     {
+      "base": "block/city/bay_of_blades/wall_3"
+     }
+    ]
+   }
+  },
+  "*-bechafen": {
+   "trim": {
+    "base": "block/city/bechafen/trim"
+   },
+   "wall": {
+    "base": "block/city/bechafen/wall",
+    "alternates": [
+     {
+      "base": "block/city/bechafen/wall_1"
+     },
+     {
+      "base": "block/city/bechafen/wall_2"
+     },
+     {
+      "base": "block/city/bechafen/wall_3"
+     }
+    ]
+   }
+  },
+  "*-bilbali": {
+   "trim": {
+    "base": "block/city/akendorf/trim"
+   },
+   "wall": {
+    "base": "block/city/bilbali/wall"
+   }
+  },
+  "*-black_crag": {
+   "trim": {
+    "base": "block/city/black_crag/trim"
+   },
+   "wall": {
+    "base": "block/city/black_crag/wall",
+    "alternates": [
+     {
+      "base": "block/city/black_crag/wall_1"
+     },
+     {
+      "base": "block/city/black_crag/wall_2"
+     },
+     {
+      "base": "block/city/black_crag/wall_3"
+     }
+    ]
+   }
+  },
+  "*-black_iron": {
+   "trim": {
+    "base": "block/city/black_crag/trim"
+   },
+   "wall": {
+    "base": "block/city/black_iron/wall"
+   }
+  },
+  "*-bordeleaux": {
+   "trim": {
+    "base": "block/city/bordeleaux/trim"
+   },
+   "wall": {
+    "base": "block/city/bordeleaux/wall",
+    "alternates": [
+     {
+      "base": "block/city/bordeleaux/wall_1"
+     },
+     {
+      "base": "block/city/bordeleaux/wall_2"
+     },
+     {
+      "base": "block/city/bordeleaux/wall_3"
+     }
+    ]
+   }
+  },
+  "*-brass_keep": {
+   "trim": {
+    "base": "block/city/brass_keep/trim"
+   },
+   "wall": {
+    "base": "block/city/brass_keep/wall",
+    "alternates": [
+     {
+      "base": "block/city/brass_keep/wall_1"
+     },
+     {
+      "base": "block/city/brass_keep/wall_2"
+     },
+     {
+      "base": "block/city/brass_keep/wall_3"
+     }
+    ]
+   }
+  },
+  "*-brionne": {
+   "trim": {
+    "base": "block/city/parravon/trim"
+   },
+   "wall": {
+    "base": "block/city/brionne/wall"
+   }
+  },
+  "*-carcassonne": {
+   "trim": {
+    "base": "block/city/carcassonne/trim"
+   },
+   "wall": {
+    "base": "block/city/carcassonne/wall",
+    "alternates": [
+     {
+      "base": "block/city/carcassonne/wall_1"
+     },
+     {
+      "base": "block/city/carcassonne/wall_2"
+     },
+     {
+      "base": "block/city/carcassonne/wall_3"
+     }
+    ]
+   }
+  },
+  "*-carroburg": {
+   "trim": {
+    "base": "block/city/carroburg/trim"
+   },
+   "wall": {
+    "base": "block/city/carroburg/wall",
+    "alternates": [
+     {
+      "base": "block/city/carroburg/wall_1"
+     },
+     {
+      "base": "block/city/carroburg/wall_2"
+     },
+     {
+      "base": "block/city/carroburg/wall_3"
+     }
+    ]
+   }
+  },
+  "*-couronne": {
+   "trim": {
+    "base": "block/city/couronne/trim"
+   },
+   "wall": {
+    "base": "block/city/couronne/wall",
+    "alternates": [
+     {
+      "base": "block/city/couronne/wall_1"
+     },
+     {
+      "base": "block/city/couronne/wall_2"
+     },
+     {
+      "base": "block/city/couronne/wall_3"
+     }
+    ]
+   }
+  },
+  "*-drakenhof": {
+   "trim": {
+    "base": "block/city/drakenhof/trim"
+   },
+   "wall": {
+    "base": "block/city/drakenhof/wall",
+    "alternates": [
+     {
+      "base": "block/city/drakenhof/wall_1"
+     },
+     {
+      "base": "block/city/drakenhof/wall_2"
+     },
+     {
+      "base": "block/city/drakenhof/wall_3"
+     }
+    ]
+   }
+  },
+  "*-ekrund": {
+   "trim": {
+    "base": "block/city/karak_kadrin/trim"
+   },
+   "wall": {
+    "base": "block/city/ekrund/wall"
+   }
+  },
+  "*-eldertholl": {
+   "trim": {
+    "base": "block/city/eldertholl/trim"
+   },
+   "wall": {
+    "base": "block/city/eldertholl/wall",
+    "alternates": [
+     {
+      "base": "block/city/eldertholl/wall_1"
+     },
+     {
+      "base": "block/city/eldertholl/wall_2"
+     },
+     {
+      "base": "block/city/eldertholl/wall_3"
+     }
+    ]
+   }
+  },
+  "*-erengrad": {
+   "trim": {
+    "base": "block/city/erengrad/trim"
+   },
+   "wall": {
+    "base": "block/city/erengrad/wall",
+    "alternates": [
+     {
+      "base": "block/city/erengrad/wall_1"
+     },
+     {
+      "base": "block/city/erengrad/wall_2"
+     },
+     {
+      "base": "block/city/erengrad/wall_3"
+     }
+    ]
+   }
+  },
+  "*-eschen": {
+   "trim": {
+    "base": "block/city/eschen/trim"
+   },
+   "wall": {
+    "base": "block/city/eschen/wall",
+    "alternates": [
+     {
+      "base": "block/city/eschen/wall_1"
+     },
+     {
+      "base": "block/city/eschen/wall_2"
+     },
+     {
+      "base": "block/city/eschen/wall_3"
+     }
+    ]
+   }
+  },
+  "*-fort_jakova": {
+   "trim": {
+    "base": "block/city/erengrad/trim"
+   },
+   "wall": {
+    "base": "block/city/fort_jakova/wall"
+   }
+  },
+  "*-fort_soll": {
+   "trim": {
+    "base": "block/city/wissenburg/trim"
+   },
+   "wall": {
+    "base": "block/city/fort_soll/wall"
+   }
+  },
+  "*-galbaraz": {
+   "trim": {
+    "base": "block/city/black_crag/trim"
+   },
+   "wall": {
+    "base": "block/city/galbaraz/wall"
+   }
+  },
+  "*-grunburg": {
+   "trim": {
+    "base": "block/city/grunburg/trim"
+   },
+   "wall": {
+    "base": "block/city/grunburg/wall",
+    "alternates": [
+     {
+      "base": "block/city/grunburg/wall_1"
+     },
+     {
+      "base": "block/city/grunburg/wall_2"
+     },
+     {
+      "base": "block/city/grunburg/wall_3"
+     }
+    ]
+   }
+  },
+  "*-hell_pit": {
+   "trim": {
+    "base": "block/city/hell_pit/trim"
+   },
+   "wall": {
+    "base": "block/city/hell_pit/wall",
+    "alternates": [
+     {
+      "base": "block/city/hell_pit/wall_1"
+     },
+     {
+      "base": "block/city/hell_pit/wall_2"
+     },
+     {
+      "base": "block/city/hell_pit/wall_3"
+     }
+    ]
+   }
+  },
+  "*-helmgart": {
+   "trim": {
+    "base": "block/city/helmgart/trim"
+   },
+   "wall": {
+    "base": "block/city/helmgart/wall",
+    "alternates": [
+     {
+      "base": "block/city/helmgart/wall_1"
+     },
+     {
+      "base": "block/city/helmgart/wall_2"
+     },
+     {
+      "base": "block/city/helmgart/wall_3"
+     }
+    ]
+   }
+  },
+  "*-hergig": {
+   "trim": {
+    "base": "block/city/hergig/trim"
+   },
+   "wall": {
+    "base": "block/city/hergig/wall",
+    "alternates": [
+     {
+      "base": "block/city/hergig/wall_1"
+     },
+     {
+      "base": "block/city/hergig/wall_2"
+     },
+     {
+      "base": "block/city/hergig/wall_3"
+     }
+    ]
+   }
+  },
+  "*-inevitable_city": {
+   "trim": {
+    "base": "block/city/inevitable_city/trim"
+   },
+   "wall": {
+    "base": "block/city/inevitable_city/wall",
+    "alternates": [
+     {
+      "base": "block/city/inevitable_city/wall_1"
+     },
+     {
+      "base": "block/city/inevitable_city/wall_2"
+     },
+     {
+      "base": "block/city/inevitable_city/wall_3"
+     }
+    ]
+   }
+  },
+  "*-iron_rock": {
+   "trim": {
+    "base": "block/city/black_crag/trim"
+   },
+   "wall": {
+    "base": "block/city/iron_rock/wall"
+   }
+  },
+  "*-karak_azgal": {
+   "trim": {
+    "base": "block/city/karak_hirn/trim"
+   },
+   "wall": {
+    "base": "block/city/karak_azgal/wall"
+   }
+  },
+  "*-karak_eight_peaks": {
+   "trim": {
+    "base": "block/city/karak_eight_peaks/trim"
+   },
+   "wall": {
+    "base": "block/city/karak_eight_peaks/wall",
+    "alternates": [
+     {
+      "base": "block/city/karak_eight_peaks/wall_1"
+     },
+     {
+      "base": "block/city/karak_eight_peaks/wall_2"
+     },
+     {
+      "base": "block/city/karak_eight_peaks/wall_3"
+     }
+    ]
+   }
+  },
+  "*-karak_hirn": {
+   "trim": {
+    "base": "block/city/karak_hirn/trim"
+   },
+   "wall": {
+    "base": "block/city/karak_hirn/wall",
+    "alternates": [
+     {
+      "base": "block/city/karak_hirn/wall_1"
+     },
+     {
+      "base": "block/city/karak_hirn/wall_2"
+     },
+     {
+      "base": "block/city/karak_hirn/wall_3"
+     }
+    ]
+   }
+  },
+  "*-karak_izor": {
+   "trim": {
+    "base": "block/city/karak_izor/trim"
+   },
+   "wall": {
+    "base": "block/city/karak_izor/wall",
+    "alternates": [
+     {
+      "base": "block/city/karak_izor/wall_1"
+     },
+     {
+      "base": "block/city/karak_izor/wall_2"
+     },
+     {
+      "base": "block/city/karak_izor/wall_3"
+     }
+    ]
+   }
+  },
+  "*-karak_kadrin": {
+   "trim": {
+    "base": "block/city/karak_kadrin/trim"
+   },
+   "wall": {
+    "base": "block/city/karak_kadrin/wall",
+    "alternates": [
+     {
+      "base": "block/city/karak_kadrin/wall_1"
+     },
+     {
+      "base": "block/city/karak_kadrin/wall_2"
+     },
+     {
+      "base": "block/city/karak_kadrin/wall_3"
+     }
+    ]
+   }
+  },
+  "*-karak_norn": {
+   "trim": {
+    "base": "block/city/karak_norn/trim"
+   },
+   "wall": {
+    "base": "block/city/karak_norn/wall",
+    "alternates": [
+     {
+      "base": "block/city/karak_norn/wall_1"
+     },
+     {
+      "base": "block/city/karak_norn/wall_2"
+     },
+     {
+      "base": "block/city/karak_norn/wall_3"
+     }
+    ]
+   }
+  },
+  "*-karak_ungor": {
+   "trim": {
+    "base": "block/city/karak_norn/trim"
+   },
+   "wall": {
+    "base": "block/city/karak_ungor/wall"
+   }
+  },
+  "*-karak_ziflin": {
+   "trim": {
+    "base": "block/city/karak_ziflin/trim"
+   },
+   "wall": {
+    "base": "block/city/karak_ziflin/wall",
+    "alternates": [
+     {
+      "base": "block/city/karak_ziflin/wall_1"
+     },
+     {
+      "base": "block/city/karak_ziflin/wall_2"
+     },
+     {
+      "base": "block/city/karak_ziflin/wall_3"
+     }
+    ]
+   }
+  },
+  "*-karaz_a_karak": {
+   "trim": {
+    "base": "block/city/karaz_a_karak/trim"
+   },
+   "wall": {
+    "base": "block/city/karaz_a_karak/wall",
+    "alternates": [
+     {
+      "base": "block/city/karaz_a_karak/wall_1"
+     },
+     {
+      "base": "block/city/karaz_a_karak/wall_2"
+     },
+     {
+      "base": "block/city/karaz_a_karak/wall_3"
+     }
+    ]
+   }
+  },
+  "*-kemperbad": {
+   "trim": {
+    "base": "block/city/wurtbad/trim"
+   },
+   "wall": {
+    "base": "block/city/kemperbad/wall"
+   }
+  },
+  "*-kings_glade": {
+   "trim": {
+    "base": "block/city/kings_glade/trim"
+   },
+   "wall": {
+    "base": "block/city/kings_glade/wall",
+    "alternates": [
+     {
+      "base": "block/city/kings_glade/wall_1"
+     },
+     {
+      "base": "block/city/kings_glade/wall_2"
+     },
+     {
+      "base": "block/city/kings_glade/wall_3"
+     }
+    ]
+   }
+  },
+  "*-kislev": {
+   "trim": {
+    "base": "block/city/kislev/trim"
+   },
+   "wall": {
+    "base": "block/city/kislev/wall",
+    "alternates": [
+     {
+      "base": "block/city/kislev/wall_1"
+     },
+     {
+      "base": "block/city/kislev/wall_2"
+     },
+     {
+      "base": "block/city/kislev/wall_3"
+     }
+    ]
+   }
+  },
+  "*-kraka_drak": {
+   "trim": {
+    "base": "block/city/kraka_drak/trim"
+   },
+   "wall": {
+    "base": "block/city/kraka_drak/wall",
+    "alternates": [
+     {
+      "base": "block/city/kraka_drak/wall_1"
+     },
+     {
+      "base": "block/city/kraka_drak/wall_2"
+     },
+     {
+      "base": "block/city/kraka_drak/wall_3"
+     }
+    ]
+   }
+  },
+  "*-l_anguille": {
+   "trim": {
+    "base": "block/city/bordeleaux/trim"
+   },
+   "wall": {
+    "base": "block/city/l_anguille/wall"
+   }
+  },
+  "*-la_maisontaal": {
+   "trim": {
+    "base": "block/city/la_maisontaal/trim"
+   },
+   "wall": {
+    "base": "block/city/la_maisontaal/wall",
+    "alternates": [
+     {
+      "base": "block/city/la_maisontaal/wall_1"
+     },
+     {
+      "base": "block/city/la_maisontaal/wall_2"
+     },
+     {
+      "base": "block/city/la_maisontaal/wall_3"
+     }
+    ]
+   }
+  },
+  "*-longship_graveyard": {
+   "trim": {
+    "base": "block/city/longship_graveyard/trim"
+   },
+   "wall": {
+    "base": "block/city/longship_graveyard/wall",
+    "alternates": [
+     {
+      "base": "block/city/longship_graveyard/wall_1"
+     },
+     {
+      "base": "block/city/longship_graveyard/wall_2"
+     },
+     {
+      "base": "block/city/longship_graveyard/wall_3"
+     }
+    ]
+   }
+  },
+  "*-luccini": {
+   "trim": {
+    "base": "block/city/myrmidens/trim"
+   },
+   "wall": {
+    "base": "block/city/luccini/wall"
+   }
+  },
+  "*-lyonesse": {
+   "trim": {
+    "base": "block/city/parravon/trim"
+   },
+   "wall": {
+    "base": "block/city/lyonesse/wall"
+   }
+  },
+  "*-magritta": {
+   "trim": {
+    "base": "block/city/magritta/trim"
+   },
+   "wall": {
+    "base": "block/city/magritta/wall",
+    "alternates": [
+     {
+      "base": "block/city/magritta/wall_1"
+     },
+     {
+      "base": "block/city/magritta/wall_2"
+     },
+     {
+      "base": "block/city/magritta/wall_3"
+     }
+    ]
+   }
+  },
+  "*-marienburg": {
+   "trim": {
+    "base": "block/city/marienburg/trim"
+   },
+   "wall": {
+    "base": "block/city/marienburg/wall",
+    "alternates": [
+     {
+      "base": "block/city/marienburg/wall_1"
+     },
+     {
+      "base": "block/city/marienburg/wall_2"
+     },
+     {
+      "base": "block/city/marienburg/wall_3"
+     }
+    ]
+   }
+  },
+  "*-matorca": {
+   "trim": {
+    "base": "block/city/myrmidens/trim"
+   },
+   "wall": {
+    "base": "block/city/matorca/wall"
+   }
+  },
+  "*-middenheim": {
+   "trim": {
+    "base": "block/city/middenheim/trim"
+   },
+   "wall": {
+    "base": "block/city/middenheim/wall",
+    "alternates": [
+     {
+      "base": "block/city/middenheim/wall_1"
+     },
+     {
+      "base": "block/city/middenheim/wall_2"
+     },
+     {
+      "base": "block/city/middenheim/wall_3"
+     }
+    ]
+   }
+  },
+  "*-miragliano": {
+   "trim": {
+    "base": "block/city/miragliano/trim"
+   },
+   "wall": {
+    "base": "block/city/miragliano/wall",
+    "alternates": [
+     {
+      "base": "block/city/miragliano/wall_1"
+     },
+     {
+      "base": "block/city/miragliano/wall_2"
+     },
+     {
+      "base": "block/city/miragliano/wall_3"
+     }
+    ]
+   }
+  },
+  "*-montfort": {
+   "trim": {
+    "base": "block/city/couronne/trim"
+   },
+   "wall": {
+    "base": "block/city/montfort/wall"
+   }
+  },
+  "*-mousillon": {
+   "trim": {
+    "base": "block/city/mousillon/trim"
+   },
+   "wall": {
+    "base": "block/city/mousillon/wall",
+    "alternates": [
+     {
+      "base": "block/city/mousillon/wall_1"
+     },
+     {
+      "base": "block/city/mousillon/wall_2"
+     },
+     {
+      "base": "block/city/mousillon/wall_3"
+     }
+    ]
+   }
+  },
+  "*-myrmidens": {
+   "trim": {
+    "base": "block/city/myrmidens/trim"
+   },
+   "wall": {
+    "base": "block/city/myrmidens/wall",
+    "alternates": [
+     {
+      "base": "block/city/myrmidens/wall_1"
+     },
+     {
+      "base": "block/city/myrmidens/wall_2"
+     },
+     {
+      "base": "block/city/myrmidens/wall_3"
+     }
+    ]
+   }
+  },
+  "*-nuln": {
+   "trim": {
+    "base": "block/city/nuln/trim"
+   },
+   "wall": {
+    "base": "block/city/nuln/wall",
+    "alternates": [
+     {
+      "base": "block/city/nuln/wall_1"
+     },
+     {
+      "base": "block/city/nuln/wall_2"
+     },
+     {
+      "base": "block/city/nuln/wall_3"
+     }
+    ]
+   }
+  },
+  "*-oak_of_ages": {
+   "trim": {
+    "base": "block/city/oak_of_ages/trim"
+   },
+   "wall": {
+    "base": "block/city/oak_of_ages/wall",
+    "alternates": [
+     {
+      "base": "block/city/oak_of_ages/wall_1"
+     },
+     {
+      "base": "block/city/oak_of_ages/wall_2"
+     },
+     {
+      "base": "block/city/oak_of_ages/wall_3"
+     }
+    ]
+   }
+  },
+  "*-parravon": {
+   "trim": {
+    "base": "block/city/parravon/trim"
+   },
+   "wall": {
+    "base": "block/city/parravon/wall",
+    "alternates": [
+     {
+      "base": "block/city/parravon/wall_1"
+     },
+     {
+      "base": "block/city/parravon/wall_2"
+     },
+     {
+      "base": "block/city/parravon/wall_3"
+     }
+    ]
+   }
+  },
+  "*-pfeildorf": {
+   "trim": {
+    "base": "block/city/pfeildorf/trim"
+   },
+   "wall": {
+    "base": "block/city/pfeildorf/wall",
+    "alternates": [
+     {
+      "base": "block/city/pfeildorf/wall_1"
+     },
+     {
+      "base": "block/city/pfeildorf/wall_2"
+     },
+     {
+      "base": "block/city/pfeildorf/wall_3"
+     }
+    ]
+   }
+  },
+  "*-praag": {
+   "trim": {
+    "base": "block/city/praag/trim"
+   },
+   "wall": {
+    "base": "block/city/praag/wall",
+    "alternates": [
+     {
+      "base": "block/city/praag/wall_1"
+     },
+     {
+      "base": "block/city/praag/wall_2"
+     },
+     {
+      "base": "block/city/praag/wall_3"
+     }
+    ]
+   }
+  },
+  "*-remas": {
+   "trim": {
+    "base": "block/city/myrmidens/trim"
+   },
+   "wall": {
+    "base": "block/city/remas/wall"
+   }
+  },
+  "*-salzenmund": {
+   "trim": {
+    "base": "block/city/salzenmund/trim"
+   },
+   "wall": {
+    "base": "block/city/salzenmund/wall",
+    "alternates": [
+     {
+      "base": "block/city/salzenmund/wall_1"
+     },
+     {
+      "base": "block/city/salzenmund/wall_2"
+     },
+     {
+      "base": "block/city/salzenmund/wall_3"
+     }
+    ]
+   }
+  },
+  "*-sartosa": {
+   "trim": {
+    "base": "block/city/sartosa/trim"
+   },
+   "wall": {
+    "base": "block/city/sartosa/wall",
+    "alternates": [
+     {
+      "base": "block/city/sartosa/wall_1"
+     },
+     {
+      "base": "block/city/sartosa/wall_2"
+     },
+     {
+      "base": "block/city/sartosa/wall_3"
+     }
+    ]
+   }
+  },
+  "*-schwartzhafen": {
+   "trim": {
+    "base": "block/city/templehof/trim"
+   },
+   "wall": {
+    "base": "block/city/schwartzhafen/wall"
+   }
+  },
+  "*-silver_pinnacle": {
+   "trim": {
+    "base": "block/city/silver_pinnacle/trim"
+   },
+   "wall": {
+    "base": "block/city/silver_pinnacle/wall",
+    "alternates": [
+     {
+      "base": "block/city/silver_pinnacle/wall_1"
+     },
+     {
+      "base": "block/city/silver_pinnacle/wall_2"
+     },
+     {
+      "base": "block/city/silver_pinnacle/wall_3"
+     }
+    ]
+   }
+  },
+  "*-skavenblight": {
+   "trim": {
+    "base": "block/city/skavenblight/trim"
+   },
+   "wall": {
+    "base": "block/city/skavenblight/wall",
+    "alternates": [
+     {
+      "base": "block/city/skavenblight/wall_1"
+     },
+     {
+      "base": "block/city/skavenblight/wall_2"
+     },
+     {
+      "base": "block/city/skavenblight/wall_3"
+     }
+    ]
+   }
+  },
+  "*-talabheim": {
+   "trim": {
+    "base": "block/city/talabheim/trim"
+   },
+   "wall": {
+    "base": "block/city/talabheim/wall",
+    "alternates": [
+     {
+      "base": "block/city/talabheim/wall_1"
+     },
+     {
+      "base": "block/city/talabheim/wall_2"
+     },
+     {
+      "base": "block/city/talabheim/wall_3"
+     }
+    ]
+   }
+  },
+  "*-templehof": {
+   "trim": {
+    "base": "block/city/templehof/trim"
+   },
+   "wall": {
+    "base": "block/city/templehof/wall",
+    "alternates": [
+     {
+      "base": "block/city/templehof/wall_1"
+     },
+     {
+      "base": "block/city/templehof/wall_2"
+     },
+     {
+      "base": "block/city/templehof/wall_3"
+     }
+    ]
+   }
+  },
+  "*-tobaro": {
+   "trim": {
+    "base": "block/city/akendorf/trim"
+   },
+   "wall": {
+    "base": "block/city/tobaro/wall"
+   }
+  },
+  "*-tor_lithanel": {
+   "trim": {
+    "base": "block/city/tor_lithanel/trim"
+   },
+   "wall": {
+    "base": "block/city/tor_lithanel/wall",
+    "alternates": [
+     {
+      "base": "block/city/tor_lithanel/wall_1"
+     },
+     {
+      "base": "block/city/tor_lithanel/wall_2"
+     },
+     {
+      "base": "block/city/tor_lithanel/wall_3"
+     }
+    ]
+   }
+  },
+  "*-tower_of_khrakk": {
+   "trim": {
+    "base": "block/city/tower_of_khrakk/trim"
+   },
+   "wall": {
+    "base": "block/city/tower_of_khrakk/wall",
+    "alternates": [
+     {
+      "base": "block/city/tower_of_khrakk/wall_1"
+     },
+     {
+      "base": "block/city/tower_of_khrakk/wall_2"
+     },
+     {
+      "base": "block/city/tower_of_khrakk/wall_3"
+     }
+    ]
+   }
+  },
+  "*-ubersreik": {
+   "trim": {
+    "base": "block/city/ubersreik/trim"
+   },
+   "wall": {
+    "base": "block/city/ubersreik/wall",
+    "alternates": [
+     {
+      "base": "block/city/ubersreik/wall_1"
+     },
+     {
+      "base": "block/city/ubersreik/wall_2"
+     },
+     {
+      "base": "block/city/ubersreik/wall_3"
+     }
+    ]
+   }
+  },
+  "*-vauls_anvil_athel": {
+   "trim": {
+    "base": "block/city/vauls_anvil_athel/trim"
+   },
+   "wall": {
+    "base": "block/city/vauls_anvil_athel/wall",
+    "alternates": [
+     {
+      "base": "block/city/vauls_anvil_athel/wall_1"
+     },
+     {
+      "base": "block/city/vauls_anvil_athel/wall_2"
+     },
+     {
+      "base": "block/city/vauls_anvil_athel/wall_3"
+     }
+    ]
+   }
+  },
+  "*-waldenhof": {
+   "trim": {
+    "base": "block/city/waldenhof/trim"
+   },
+   "wall": {
+    "base": "block/city/waldenhof/wall",
+    "alternates": [
+     {
+      "base": "block/city/waldenhof/wall_1"
+     },
+     {
+      "base": "block/city/waldenhof/wall_2"
+     },
+     {
+      "base": "block/city/waldenhof/wall_3"
+     }
+    ]
+   }
+  },
+  "*-waterfall_palace": {
+   "trim": {
+    "base": "block/city/waterfall_palace/trim"
+   },
+   "wall": {
+    "base": "block/city/waterfall_palace/wall",
+    "alternates": [
+     {
+      "base": "block/city/waterfall_palace/wall_1"
+     },
+     {
+      "base": "block/city/waterfall_palace/wall_2"
+     },
+     {
+      "base": "block/city/waterfall_palace/wall_3"
+     }
+    ]
+   }
+  },
+  "*-winter_pyre": {
+   "trim": {
+    "base": "block/city/winter_pyre/trim"
+   },
+   "wall": {
+    "base": "block/city/winter_pyre/wall",
+    "alternates": [
+     {
+      "base": "block/city/winter_pyre/wall_1"
+     },
+     {
+      "base": "block/city/winter_pyre/wall_2"
+     },
+     {
+      "base": "block/city/winter_pyre/wall_3"
+     }
+    ]
+   }
+  },
+  "*-wissenburg": {
+   "trim": {
+    "base": "block/city/wissenburg/trim"
+   },
+   "wall": {
+    "base": "block/city/wissenburg/wall",
+    "alternates": [
+     {
+      "base": "block/city/wissenburg/wall_1"
+     },
+     {
+      "base": "block/city/wissenburg/wall_2"
+     },
+     {
+      "base": "block/city/wissenburg/wall_3"
+     }
+    ]
+   }
+  },
+  "*-wolfenburg": {
+   "trim": {
+    "base": "block/city/wolfenburg/trim"
+   },
+   "wall": {
+    "base": "block/city/wolfenburg/wall",
+    "alternates": [
+     {
+      "base": "block/city/wolfenburg/wall_1"
+     },
+     {
+      "base": "block/city/wolfenburg/wall_2"
+     },
+     {
+      "base": "block/city/wolfenburg/wall_3"
+     }
+    ]
+   }
+  },
+  "*-wurtbad": {
+   "trim": {
+    "base": "block/city/wurtbad/trim"
+   },
+   "wall": {
+    "base": "block/city/wurtbad/wall",
+    "alternates": [
+     {
+      "base": "block/city/wurtbad/wall_1"
+     },
+     {
+      "base": "block/city/wurtbad/wall_2"
+     },
+     {
+      "base": "block/city/wurtbad/wall_3"
+     }
+    ]
+   }
+  },
+  "*-zhufbar": {
+   "trim": {
+    "base": "block/city/zhufbar/trim"
+   },
+   "wall": {
+    "base": "block/city/zhufbar/wall",
+    "alternates": [
+     {
+      "base": "block/city/zhufbar/wall_1"
+     },
+     {
+      "base": "block/city/zhufbar/wall_2"
+     },
+     {
+      "base": "block/city/zhufbar/wall_3"
+     }
+    ]
+   }
   }
  },
  "sidesolid": {

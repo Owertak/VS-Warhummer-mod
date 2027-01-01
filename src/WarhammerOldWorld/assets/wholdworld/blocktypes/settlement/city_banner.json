@@ -9,43 +9,61 @@
    "code": "city",
    "states": [
     "akendorf",
+    "alexandronov",
     "altar_of_crimson_harvest",
     "altdorf",
     "averheim",
     "barak_varr",
+    "bastonne",
     "bay_of_blades",
     "bechafen",
+    "bilbali",
     "black_crag",
+    "black_iron",
     "bordeleaux",
     "brass_keep",
+    "brionne",
     "carcassonne",
     "carroburg",
     "couronne",
     "drakenhof",
+    "ekrund",
     "eldertholl",
     "erengrad",
     "eschen",
+    "fort_jakova",
+    "fort_soll",
+    "galbaraz",
     "grunburg",
     "hell_pit",
     "helmgart",
     "hergig",
     "inevitable_city",
+    "iron_rock",
+    "karak_azgal",
     "karak_eight_peaks",
     "karak_hirn",
     "karak_izor",
     "karak_kadrin",
     "karak_norn",
+    "karak_ungor",
     "karak_ziflin",
     "karaz_a_karak",
+    "kemperbad",
     "kings_glade",
     "kislev",
     "kraka_drak",
+    "l_anguille",
     "la_maisontaal",
     "longship_graveyard",
+    "luccini",
+    "lyonesse",
     "magritta",
     "marienburg",
+    "matorca",
     "middenheim",
     "miragliano",
+    "montfort",
     "mousillon",
     "myrmidens",
     "nuln",
@@ -53,12 +71,15 @@
     "parravon",
     "pfeildorf",
     "praag",
+    "remas",
     "salzenmund",
     "sartosa",
+    "schwartzhafen",
     "silver_pinnacle",
     "skavenblight",
     "talabheim",
     "templehof",
+    "tobaro",
     "tor_lithanel",
     "tower_of_khrakk",
     "ubersreik",
@@ -114,9 +135,421 @@
    "rotateY": 270
   }
  },
- "textures": {
-  "banner": {
-   "base": "block/city/{city}/banner"
+ "texturesByType": {
+  "*-akendorf": {
+   "banner": {
+    "base": "block/city/akendorf/banner"
+   }
+  },
+  "*-alexandronov": {
+   "banner": {
+    "base": "block/city/alexandronov/banner"
+   }
+  },
+  "*-altar_of_crimson_harvest": {
+   "banner": {
+    "base": "block/city/altar_of_crimson_harvest/banner"
+   }
+  },
+  "*-altdorf": {
+   "banner": {
+    "base": "block/city/altdorf/banner"
+   }
+  },
+  "*-averheim": {
+   "banner": {
+    "base": "block/city/averheim/banner"
+   }
+  },
+  "*-barak_varr": {
+   "banner": {
+    "base": "block/city/barak_varr/banner"
+   }
+  },
+  "*-bastonne": {
+   "banner": {
+    "base": "block/city/bastonne/banner"
+   }
+  },
+  "*-bay_of_blades": {
+   "banner": {
+    "base": "block/city/bay_of_blades/banner"
+   }
+  },
+  "*-bechafen": {
+   "banner": {
+    "base": "block/city/bechafen/banner"
+   }
+  },
+  "*-bilbali": {
+   "banner": {
+    "base": "block/city/bilbali/banner"
+   }
+  },
+  "*-black_crag": {
+   "banner": {
+    "base": "block/city/black_crag/banner"
+   }
+  },
+  "*-black_iron": {
+   "banner": {
+    "base": "block/city/black_iron/banner"
+   }
+  },
+  "*-bordeleaux": {
+   "banner": {
+    "base": "block/city/bordeleaux/banner"
+   }
+  },
+  "*-brass_keep": {
+   "banner": {
+    "base": "block/city/brass_keep/banner"
+   }
+  },
+  "*-brionne": {
+   "banner": {
+    "base": "block/city/brionne/banner"
+   }
+  },
+  "*-carcassonne": {
+   "banner": {
+    "base": "block/city/carcassonne/banner"
+   }
+  },
+  "*-carroburg": {
+   "banner": {
+    "base": "block/city/carroburg/banner"
+   }
+  },
+  "*-couronne": {
+   "banner": {
+    "base": "block/city/couronne/banner"
+   }
+  },
+  "*-drakenhof": {
+   "banner": {
+    "base": "block/city/drakenhof/banner"
+   }
+  },
+  "*-ekrund": {
+   "banner": {
+    "base": "block/city/ekrund/banner"
+   }
+  },
+  "*-eldertholl": {
+   "banner": {
+    "base": "block/city/eldertholl/banner"
+   }
+  },
+  "*-erengrad": {
+   "banner": {
+    "base": "block/city/erengrad/banner"
+   }
+  },
+  "*-eschen": {
+   "banner": {
+    "base": "block/city/eschen/banner"
+   }
+  },
+  "*-fort_jakova": {
+   "banner": {
+    "base": "block/city/fort_jakova/banner"
+   }
+  },
+  "*-fort_soll": {
+   "banner": {
+    "base": "block/city/fort_soll/banner"
+   }
+  },
+  "*-galbaraz": {
+   "banner": {
+    "base": "block/city/galbaraz/banner"
+   }
+  },
+  "*-grunburg": {
+   "banner": {
+    "base": "block/city/grunburg/banner"
+   }
+  },
+  "*-hell_pit": {
+   "banner": {
+    "base": "block/city/hell_pit/banner"
+   }
+  },
+  "*-helmgart": {
+   "banner": {
+    "base": "block/city/helmgart/banner"
+   }
+  },
+  "*-hergig": {
+   "banner": {
+    "base": "block/city/hergig/banner"
+   }
+  },
+  "*-inevitable_city": {
+   "banner": {
+    "base": "block/city/inevitable_city/banner"
+   }
+  },
+  "*-iron_rock": {
+   "banner": {
+    "base": "block/city/iron_rock/banner"
+   }
+  },
+  "*-karak_azgal": {
+   "banner": {
+    "base": "block/city/karak_azgal/banner"
+   }
+  },
+  "*-karak_eight_peaks": {
+   "banner": {
+    "base": "block/city/karak_eight_peaks/banner"
+   }
+  },
+  "*-karak_hirn": {
+   "banner": {
+    "base": "block/city/karak_hirn/banner"
+   }
+  },
+  "*-karak_izor": {
+   "banner": {
+    "base": "block/city/karak_izor/banner"
+   }
+  },
+  "*-karak_kadrin": {
+   "banner": {
+    "base": "block/city/karak_kadrin/banner"
+   }
+  },
+  "*-karak_norn": {
+   "banner": {
+    "base": "block/city/karak_norn/banner"
+   }
+  },
+  "*-karak_ungor": {
+   "banner": {
+    "base": "block/city/karak_ungor/banner"
+   }
+  },
+  "*-karak_ziflin": {
+   "banner": {
+    "base": "block/city/karak_ziflin/banner"
+   }
+  },
+  "*-karaz_a_karak": {
+   "banner": {
+    "base": "block/city/karaz_a_karak/banner"
+   }
+  },
+  "*-kemperbad": {
+   "banner": {
+    "base": "block/city/kemperbad/banner"
+   }
+  },
+  "*-kings_glade": {
+   "banner": {
+    "base": "block/city/kings_glade/banner"
+   }
+  },
+  "*-kislev": {
+   "banner": {
+    "base": "block/city/kislev/banner"
+   }
+  },
+  "*-kraka_drak": {
+   "banner": {
+    "base": "block/city/kraka_drak/banner"
+   }
+  },
+  "*-l_anguille": {
+   "banner": {
+    "base": "block/city/l_anguille/banner"
+   }
+  },
+  "*-la_maisontaal": {
+   "banner": {
+    "base": "block/city/la_maisontaal/banner"
+   }
+  },
+  "*-longship_graveyard": {
+   "banner": {
+    "base": "block/city/longship_graveyard/banner"
+   }
+  },
+  "*-luccini": {
+   "banner": {
+    "base": "block/city/luccini/banner"
+   }
+  },
+  "*-lyonesse": {
+   "banner": {
+    "base": "block/city/lyonesse/banner"
+   }
+  },
+  "*-magritta": {
+   "banner": {
+    "base": "block/city/magritta/banner"
+   }
+  },
+  "*-marienburg": {
+   "banner": {
+    "base": "block/city/marienburg/banner"
+   }
+  },
+  "*-matorca": {
+   "banner": {
+    "base": "block/city/matorca/banner"
+   }
+  },
+  "*-middenheim": {
+   "banner": {
+    "base": "block/city/middenheim/banner"
+   }
+  },
+  "*-miragliano": {
+   "banner": {
+    "base": "block/city/miragliano/banner"
+   }
+  },
+  "*-montfort": {
+   "banner": {
+    "base": "block/city/montfort/banner"
+   }
+  },
+  "*-mousillon": {
+   "banner": {
+    "base": "block/city/mousillon/banner"
+   }
+  },
+  "*-myrmidens": {
+   "banner": {
+    "base": "block/city/myrmidens/banner"
+   }
+  },
+  "*-nuln": {
+   "banner": {
+    "base": "block/city/nuln/banner"
+   }
+  },
+  "*-oak_of_ages": {
+   "banner": {
+    "base": "block/city/oak_of_ages/banner"
+   }
+  },
+  "*-parravon": {
+   "banner": {
+    "base": "block/city/parravon/banner"
+   }
+  },
+  "*-pfeildorf": {
+   "banner": {
+    "base": "block/city/pfeildorf/banner"
+   }
+  },
+  "*-praag": {
+   "banner": {
+    "base": "block/city/praag/banner"
+   }
+  },
+  "*-remas": {
+   "banner": {
+    "base": "block/city/remas/banner"
+   }
+  },
+  "*-salzenmund": {
+   "banner": {
+    "base": "block/city/salzenmund/banner"
+   }
+  },
+  "*-sartosa": {
+   "banner": {
+    "base": "block/city/sartosa/banner"
+   }
+  },
+  "*-schwartzhafen": {
+   "banner": {
+    "base": "block/city/schwartzhafen/banner"
+   }
+  },
+  "*-silver_pinnacle": {
+   "banner": {
+    "base": "block/city/silver_pinnacle/banner"
+   }
+  },
+  "*-skavenblight": {
+   "banner": {
+    "base": "block/city/skavenblight/banner"
+   }
+  },
+  "*-talabheim": {
+   "banner": {
+    "base": "block/city/talabheim/banner"
+   }
+  },
+  "*-templehof": {
+   "banner": {
+    "base": "block/city/templehof/banner"
+   }
+  },
+  "*-tobaro": {
+   "banner": {
+    "base": "block/city/tobaro/banner"
+   }
+  },
+  "*-tor_lithanel": {
+   "banner": {
+    "base": "block/city/tor_lithanel/banner"
+   }
+  },
+  "*-tower_of_khrakk": {
+   "banner": {
+    "base": "block/city/tower_of_khrakk/banner"
+   }
+  },
+  "*-ubersreik": {
+   "banner": {
+    "base": "block/city/ubersreik/banner"
+   }
+  },
+  "*-vauls_anvil_athel": {
+   "banner": {
+    "base": "block/city/vauls_anvil_athel/banner"
+   }
+  },
+  "*-waldenhof": {
+   "banner": {
+    "base": "block/city/waldenhof/banner"
+   }
+  },
+  "*-waterfall_palace": {
+   "banner": {
+    "base": "block/city/waterfall_palace/banner"
+   }
+  },
+  "*-winter_pyre": {
+   "banner": {
+    "base": "block/city/winter_pyre/banner"
+   }
+  },
+  "*-wissenburg": {
+   "banner": {
+    "base": "block/city/wissenburg/banner"
+   }
+  },
+  "*-wolfenburg": {
+   "banner": {
+    "base": "block/city/wolfenburg/banner"
+   }
+  },
+  "*-wurtbad": {
+   "banner": {
+    "base": "block/city/wurtbad/banner"
+   }
+  },
+  "*-zhufbar": {
+   "banner": {
+    "base": "block/city/zhufbar/banner"
+   }
   }
  },
  "sidesolid": {

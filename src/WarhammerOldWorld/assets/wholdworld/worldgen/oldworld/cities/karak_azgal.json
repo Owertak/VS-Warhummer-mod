@@ -1,0 +1,57 @@
+{
+  "id": "karak_azgal",
+  "layoutType": "DragonHollow",
+  "radius": 174,
+  "ground": [
+    {"shape": "Beyond", "mode": "Raise", "height": 52, "points": [[-150, -70], [150, -70]], "slope": 8, "rough": 6},
+    {"shape": "Disc", "mode": "Lower", "height": -8, "at": [-62, 10], "radius": 20, "slope": 6, "rough": 6}
+  ],
+  "walls": [
+    {"square": true, "height": 14, "thick": 4, "every": 40, "towerRadius": 5, "towerRise": 6, "points": [[146, -53], [150, -40], [154, -27], [156, -14], [157, 0], [157, 14], [155, 27], [151, 40], [145, 53], [139, 65], [131, 76], [122, 86], [114, 95], [105, 105], [96, 114], [87, 124], [77, 133], [66, 141], [54, 148], [41, 154], [28, 157], [14, 159], [0, 159], [-14, 159], [-27, 152], [-39, 147], [-52, 142], [-63, 136], [-75, 130], [-86, 123], [-97, 116], [-107, 107], [-117, 98], [-126, 88], [-134, 77], [-140, 65], [-146, 53], [-150, 40], [-154, 27], [-156, 14], [-157, 0], [-157, -14], [-155, -27], [-151, -40], [-145, -53], [-139, -65]], "open": true},
+    {"points": [[0.0, -104.0], [83.0, -48.0], [90.0, 52.0], [0.0, 96.0], [-90.0, 52.0], [-83.0, -48.0]], "height": 18, "thick": 4, "every": 30, "towerRadius": 4, "towerRise": 7, "square": true}
+  ],
+  "gates": [
+    {"at": [0, 159], "side": "South", "nameKey": "wholdworld:gate-south", "style": "gatehouse", "road": [0, 185]},
+    {"at": [0, 96], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 122], "inner": true},
+    {"at": [-196, 0], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-222, 0]}
+  ],
+  "streets": [
+    {"points": [[0.0, 122.0], [0.0, 96.0], [9.0, 48.0], [0.0, 30.0]], "width": 6},
+    {"points": [[-222.0, 0.0], [-196.0, 0.0], [-98.0, -9.0], [-30.0, 0.0]], "width": 5},
+    {"points": [[0.0, 122.0], [0.0, 159.0], [0.0, 185.0]], "width": 6},
+    {"points": [[123.1, 0.0], [124.2, 10.9], [122.6, 21.6], [121.2, 32.5], [120.1, 43.7], [116.4, 54.3], [111.7, 64.5], [103.8, 72.7], [95.6, 80.2], [86.1, 86.1], [77.5, 92.4], [69.7, 99.5], [60.5, 104.8], [51.7, 110.8], [42.2, 115.9], [32.5, 121.3], [22.1, 125.5], [11.2, 128.3], [0.0, 128.2], [-11.1, 126.8], [-21.7, 122.9], [-31.7, 118.1], [-41.1, 112.8], [-50.5, 108.4], [-59.7, 103.5], [-69.5, 99.2], [-78.1, 93.1], [-87.3, 87.3], [-97.2, 81.6], [-105.5, 73.9], [-113.1, 65.3], [-117.2, 54.7], [-120.4, 43.8], [-121.1, 32.4], [-122.3, 21.6], [-123.9, 10.8], [-123.1, 0.0], [-122.7, -10.7], [-121.1, -21.4], [-119.8, -32.1], [-117.3, -42.7], [-113.7, -53.0], [-107.8, -62.3]], "width": 5, "houses": true},
+    {"points": [[109.2, -63.0], [114.5, -53.4], [117.6, -42.8], [119.6, -32.1], [120.8, -21.3], [122.5, -10.7], [123.1, 0.0]], "width": 5, "houses": true}
+  ],
+  "squares": [
+    {"at": [0, 0], "radius": 30}
+  ],
+  "districts": [
+    {"id": "treasure_seekers", "points": [[43.0, 74.0], [-15.0, 85.0], [-66.0, 55.0], [-26.0, 22.0], [-6.0, 33.0], [17.0, 29.0]], "pattern": "Organic", "spacing": 18, "density": 0.75, "maxFloors": 2},
+    {"id": "oathsworn", "points": [[-74.0, 43.0], [-85.0, -15.0], [-55.0, -66.0], [-22.0, -26.0], [-33.0, -6.0], [-29.0, 17.0]], "pattern": "Grid", "spacing": 20, "density": 0.75, "maxFloors": 2},
+    {"id": "outer_1", "points": [[117.0, 79.0], [103.0, 94.0], [90.0, 108.0], [75.0, 122.0], [58.0, 135.0], [39.0, 145.0], [18.0, 150.0], [12.0, 99.0], [25.0, 94.0], [37.0, 86.0], [49.0, 80.0], [62.0, 75.0], [76.0, 69.0], [93.0, 63.0]], "pattern": "Grid", "spacing": 20, "angle": 30, "house": "dwarf_house", "minFloors": 1, "maxFloors": 2, "density": 0.85, "ceiling": 16},
+    {"id": "outer_2", "points": [[12.0, 150.0], [-9.0, 148.0], [-30.0, 142.0], [-48.0, 134.0], [-66.0, 124.0], [-84.0, 114.0], [-100.0, 102.0], [-70.0, 71.0], [-57.0, 78.0], [-44.0, 83.0], [-32.0, 88.0], [-20.0, 95.0], [-6.0, 103.0], [8.0, 103.0]], "pattern": "Radial", "spacing": 20, "angle": 33, "house": "dwarf_house", "minFloors": 1, "maxFloors": 2, "density": 0.85, "ceiling": 16},
+    {"id": "outer_3", "points": [[-104.0, 98.0], [-118.0, 83.0], [-130.0, 66.0], [-139.0, 47.0], [-145.0, 27.0], [-148.0, 6.0], [-148.0, -15.0], [-94.0, -10.0], [-94.0, 4.0], [-95.0, 18.0], [-98.0, 33.0], [-100.0, 51.0], [-89.0, 62.0], [-75.0, 70.0]], "pattern": "Grid", "spacing": 20, "angle": 37, "house": "dwarf_house", "minFloors": 1, "maxFloors": 2, "density": 0.7, "ceiling": 16},
+    {"id": "outer_4", "points": [[-147.0, -21.0], [-141.0, -42.0], [-131.0, -60.0], [-119.0, -76.0], [-105.0, -91.0], [-92.0, -106.0], [-77.0, -120.0], [-51.0, -79.0], [-62.0, -71.0], [-76.0, -66.0], [-87.0, -56.0], [-94.0, -43.0], [-93.0, -27.0], [-93.0, -14.0]], "pattern": "Grid", "spacing": 24, "angle": 63, "house": "dwarf_house", "minFloors": 1, "maxFloors": 2, "density": 0.85, "ceiling": 16},
+    {"id": "outer_5", "points": [[140.0, -44.0], [145.0, -24.0], [148.0, -3.0], [147.0, 18.0], [142.0, 39.0], [133.0, 57.0], [121.0, 74.0], [95.0, 59.0], [100.0, 43.0], [96.0, 26.0], [96.0, 12.0], [94.0, -2.0], [93.0, -15.0], [93.0, -29.0]], "pattern": "Grid", "spacing": 18, "angle": 38, "house": "dwarf_house", "minFloors": 1, "maxFloors": 2, "density": 0.85, "ceiling": 16}
+  ],
+  "landmarks": [
+    {"id": "azgal_gate", "at": [0, 0], "nameKey": "wholdworld:place-azgal-gate", "keep": 24, "parts": [{"kind": "Box", "at": [-14, 0, -6], "size": [27, 24, 13], "block": "base", "hollow": true, "floors": 3, "windows": "loophole", "trim": "trim", "door": "x"}, {"kind": "Box", "at": [-15, 24, -7], "size": [29, 2, 15], "block": "trim", "crenel": true, "foot": false}, {"kind": "Box", "at": [-4, 0, 6], "size": [9, 12, 2], "block": "air", "foot": false}, {"kind": "Box", "at": [-6, 12, 7], "size": [13, 2, 2], "block": "trim", "foot": false}, {"kind": "Figure", "at": [17, 0, 8], "id": "ancestor", "scale": 2, "block": "base", "trim": "gold"}, {"kind": "Figure", "at": [-17, 0, 8], "id": "ancestor", "scale": 2, "block": "base", "trim": "gold"}]},
+    {"id": "azgal_hoard_tent", "at": [34, 40], "keep": 11, "parts": [{"kind": "Prefab", "id": "market"}]},
+    {"id": "azgal_bones", "at": [-30, 44], "keep": 14, "parts": [{"kind": "Figure", "at": [0, 0, 0], "id": "dragon_head", "scale": 1, "block": "bone", "trim": "bone"}]},
+    {"id": "karak_azgal_tavern", "at": [52, 30], "keep": 10, "parts": [{"kind": "Prefab", "id": "tavern"}]},
+    {"id": "foundry_yard", "at": [-109, 68], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "foundry_t2", "foot": false}]},
+    {"id": "coach_station", "at": [99, 21], "dir": 1, "keep": 15, "parts": [{"kind": "Prefab", "id": "coach_station", "foot": false}]},
+    {"id": "warehouse_yard", "at": [-73, 94], "dir": 2, "keep": 14, "parts": [{"kind": "Prefab", "id": "warehouse_yard", "foot": false}]},
+    {"id": "civic_square", "at": [-91, -48], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "civic_square", "foot": false}]},
+    {"id": "ritual_altar", "at": [107, 67], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "altar_ancestor", "foot": false}]},
+    {"id": "underway_gate", "at": [-137, 0], "dir": 3, "keep": 8, "parts": [{"kind": "Prefab", "id": "underway_gate", "foot": false}]},
+    {"id": "ratcatcher_post", "at": [-129, -47], "dir": 3, "keep": 8, "parts": [{"kind": "Prefab", "id": "ratcatcher_post", "foot": false}]},
+    {"id": "bastion_1", "at": [53, 108], "dir": 2, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "bastion_2", "at": [-45, 93], "dir": 2, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "quarter_1", "at": [-21, 121], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "forge", "foot": false}]},
+    {"id": "quarter_2", "at": [96, -20], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "dwarf_mine", "foot": false}]},
+    {"id": "quarter_3", "at": [-120, 34], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "market", "foot": false}]}
+  ],
+  "baseHeight": 34,
+  "textures": {"wall": ["bevel", "#7a6258", "#4e3c36"], "roof": ["plate", "#6a2a20", "#481812"], "paving": ["slab", "#8c867b", "#655f55"], "house": ["bevel", "#8f887b", "#625c50"], "base": ["bevel", "#6f6a62", "#4a4640"], "timber": "#4b3e31", "window": ["#8f8a5a", "#ffc46a"], "banner": ["#8a2418", "#e0b050"], "motif": "anvil", "snow": 0.4, "soot": 0.35, "donor": "karak_hirn"}
+}

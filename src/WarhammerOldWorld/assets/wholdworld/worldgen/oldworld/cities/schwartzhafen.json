@@ -1,0 +1,57 @@
+{
+  "id": "schwartzhafen",
+  "layoutType": "BlackMereTown",
+  "radius": 180,
+  "ground": [
+    {"shape": "Disc", "mode": "Lower", "height": -3, "at": [-10, 54], "radius": 30, "slope": 10, "rough": 6, "sea": true}
+  ],
+  "walls": [
+    {"height": 14, "thick": 4, "every": 40, "towerRadius": 5, "towerRise": 6, "points": [[157, 0], [155, 14], [153, 27], [149, 40], [144, 52], [139, 65], [134, 77], [128, 90], [122, 102], [114, 114], [106, 126], [95, 136], [83, 144], [69, 149], [55, 152], [41, 153], [27, 154], [13, 154], [0, 153], [-13, 153], [-27, 152], [-40, 150], [-53, 147], [-66, 142], [-79, 136], [-90, 129], [-102, 121], [-113, 113], [-123, 104], [-133, 93], [-142, 82], [-149, 70], [-154, 56], [-157, 42], [-157, 28], [-155, 14], [-153, 0], [-151, -13], [-149, -26], [-147, -39], [-145, -53], [-142, -66], [-137, -79], [-131, -92], [-124, -104], [-114, -114], [-104, -124], [-93, -132], [-81, -140], [-68, -146], [-55, -152], [-42, -156], [-28, -158], [-14, -158], [0, -156], [13, -153], [26, -150], [39, -146], [52, -142], [65, -139], [78, -135], [91, -130], [104, -124], [116, -116], [126, -106], [135, -94], [141, -81], [146, -68], [150, -55], [153, -41], [155, -27], [156, -14]]},
+    {"points": [[0.0, -115.0], [76.0, -60.0], [104.0, 24.0], [46.0, 96.0], [-42.0, 87.0], [-112.0, 26.0], [-72.0, -57.0]], "height": 12, "thick": 4, "every": 30, "towerRadius": 4, "towerRise": 7}
+  ],
+  "gates": [
+    {"at": [0, -288], "side": "North", "nameKey": "wholdworld:gate-north", "road": [0, -314]},
+    {"at": [-893, 0], "side": "West", "nameKey": "wholdworld:gate-west", "road": [-919, 0]},
+    {"at": [159, 0], "side": "East", "nameKey": "wholdworld:gate-east", "road": [185, 0]}
+  ],
+  "streets": [
+    {"points": [[0.0, -314.0], [0.0, -288.0], [-9.0, -144.0], [0.0, -26.0]], "width": 6},
+    {"points": [[-919.0, 0.0], [-893.0, 0.0], [-446.0, -9.0], [-26.0, 0.0]], "width": 5},
+    {"points": [[185.0, 0.0], [159.0, 0.0], [80.0, 9.0], [26.0, 0.0]], "width": 5},
+    {"points": [[128.8, 0.0], [129.5, 11.3], [130.5, 23.0], [127.5, 34.2], [122.3, 44.5], [116.6, 54.4], [110.5, 63.8], [104.1, 72.9], [98.4, 82.6], [93.0, 93.0], [85.3, 101.7], [77.4, 110.5], [69.0, 119.4], [58.0, 124.3], [46.0, 126.3], [34.0, 127.0], [22.1, 125.1], [10.9, 124.1], [0.0, 124.1], [-10.8, 123.7], [-21.6, 122.7], [-32.4, 120.8], [-43.4, 119.3], [-53.8, 115.4], [-63.8, 110.4], [-73.3, 104.6], [-81.4, 97.0], [-91.0, 91.0], [-99.3, 83.3], [-108.1, 75.7], [-116.2, 67.1], [-123.2, 57.4], [-130.2, 47.4], [-134.3, 36.0], [-135.5, 23.9], [-134.0, 11.7], [-130.1, 0.0], [-125.7, -11.0], [-122.6, -21.6], [-119.3, -32.0], [-115.6, -42.1], [-112.6, -52.5], [-108.6, -62.7], [-104.6, -73.3], [-98.2, -82.4], [-89.7, -89.7], [-81.5, -97.1], [-72.7, -103.8], [-64.1, -111.0], [-54.8, -117.6], [-44.9, -123.4], [-34.3, -128.2], [-23.5, -133.2], [-12.0, -136.8], [-0.0, -136.2], [11.8, -134.5], [22.7, -129.0], [33.0, -123.1], [43.2, -118.6], [53.1, -113.8], [63.5, -110.0], [72.9, -104.1], [83.6, -99.6], [92.7, -92.7], [100.7, -84.5], [107.4, -75.2], [113.0, -65.2], [116.1, -54.1], [119.6, -43.5], [122.3, -32.8], [124.3, -21.9], [127.0, -11.1], [128.8, 0.0]], "width": 5, "houses": true}
+  ],
+  "squares": [
+    {"at": [0, 0], "radius": 26}
+  ],
+  "districts": [
+    {"id": "fishers_dead", "points": [[79.0, -46.0], [88.0, 24.0], [46.0, 79.0], [18.0, 31.0], [35.0, 9.0], [31.0, -18.0]], "pattern": "Organic", "spacing": 19, "density": 0.75, "maxFloors": 2},
+    {"id": "ash_lanes", "points": [[-46.0, 79.0], [-88.0, 24.0], [-79.0, -46.0], [-31.0, -18.0], [-35.0, 9.0], [-18.0, 31.0]], "pattern": "Organic", "spacing": 17, "density": 0.75, "maxFloors": 2},
+    {"id": "old_court", "points": [[-70.0, -59.0], [0.0, 91.0], [70.0, -59.0], [28.0, -23.0], [0.0, 36.0], [-28.0, -23.0]], "pattern": "Radial", "spacing": 20, "density": 0.75, "maxFloors": 2},
+    {"id": "outer_1", "points": [[147.0, 12.0], [142.0, 32.0], [135.0, 52.0], [127.0, 71.0], [118.0, 90.0], [107.0, 109.0], [93.0, 126.0], [65.0, 88.0], [74.0, 76.0], [82.0, 62.0], [93.0, 52.0], [105.0, 40.0], [112.0, 25.0], [109.0, 9.0]], "pattern": "Organic", "spacing": 18, "angle": 31, "house": "crooked_house", "minFloors": 1, "maxFloors": 2, "density": 0.72, "ceiling": 16},
+    {"id": "outer_2", "points": [[88.0, 130.0], [68.0, 140.0], [46.0, 144.0], [24.0, 145.0], [3.0, 144.0], [-17.0, 144.0], [-38.0, 141.0], [-26.0, 97.0], [-12.0, 99.0], [2.0, 100.0], [17.0, 102.0], [33.0, 104.0], [50.0, 104.0], [61.0, 90.0]], "pattern": "Organic", "spacing": 22, "angle": 30, "house": "ruined_house", "minFloors": 1, "maxFloors": 2, "density": 0.72, "ceiling": 16},
+    {"id": "outer_3", "points": [[-44.0, 140.0], [-64.0, 133.0], [-83.0, 123.0], [-100.0, 111.0], [-117.0, 98.0], [-132.0, 81.0], [-143.0, 62.0], [-105.0, 46.0], [-90.0, 56.0], [-79.0, 66.0], [-67.0, 74.0], [-57.0, 86.0], [-45.0, 93.0], [-31.0, 98.0]], "pattern": "Radial", "spacing": 22, "angle": 9, "house": "crooked_house", "minFloors": 1, "maxFloors": 2, "density": 0.57, "ceiling": 16},
+    {"id": "outer_4", "points": [[-145.0, 56.0], [-148.0, 34.0], [-146.0, 12.0], [-143.0, -8.0], [-139.0, -29.0], [-136.0, -49.0], [-132.0, -70.0], [-86.0, -45.0], [-91.0, -33.0], [-101.0, -21.0], [-109.0, -6.0], [-118.0, 10.0], [-118.0, 27.0], [-110.0, 43.0]], "pattern": "Organic", "spacing": 20, "angle": 76, "house": "crooked_house", "minFloors": 1, "maxFloors": 2, "density": 0.72, "ceiling": 16},
+    {"id": "outer_5", "points": [[-129.0, -76.0], [-119.0, -95.0], [-105.0, -111.0], [-88.0, -125.0], [-69.0, -136.0], [-49.0, -144.0], [-28.0, -149.0], [-21.0, -110.0], [-34.0, -100.0], [-45.0, -89.0], [-56.0, -79.0], [-67.0, -71.0], [-78.0, -62.0], [-84.0, -49.0]], "pattern": "Organic", "spacing": 22, "angle": 57, "house": "ruined_house", "minFloors": 1, "maxFloors": 2, "density": 0.72, "ceiling": 16},
+    {"id": "outer_6", "points": [[-22.0, -149.0], [0.0, -147.0], [20.0, -142.0], [40.0, -136.0], [60.0, -131.0], [80.0, -125.0], [100.0, -116.0], [67.0, -78.0], [54.0, -84.0], [43.0, -94.0], [31.0, -105.0], [17.0, -117.0], [0.0, -121.0], [-17.0, -117.0]], "pattern": "Radial", "spacing": 20, "angle": 48, "house": "crooked_house", "minFloors": 1, "maxFloors": 2, "density": 0.57, "ceiling": 16},
+    {"id": "outer_7", "points": [[106.0, -113.0], [122.0, -97.0], [133.0, -78.0], [140.0, -57.0], [145.0, -36.0], [147.0, -15.0], [147.0, 6.0], [109.0, 4.0], [102.0, -11.0], [97.0, -24.0], [93.0, -38.0], [89.0, -52.0], [80.0, -64.0], [70.0, -75.0]], "pattern": "Organic", "spacing": 20, "angle": 89, "house": "crooked_house", "minFloors": 1, "maxFloors": 2, "density": 0.72, "ceiling": 16}
+  ],
+  "landmarks": [
+    {"id": "schwartz_manor", "at": [0, 0], "nameKey": "wholdworld:place-schwartz-manor", "keep": 20, "parts": [{"kind": "Box", "at": [-10, 0, -8], "size": [19, 19, 15], "block": "wall", "hollow": true, "floors": 3, "windows": "gothic", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [-10, 20, -8], "size": [19, 15], "pitch": 2, "block": "roof", "trim": "finial"}, {"kind": "Tower", "at": [-11, 0, -9], "r": 3, "h": 30, "block": "wall", "trim": "trim", "hollow": true, "floors": 5, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [-11, 32, -9], "r": 4, "h": 15, "block": "roof", "trim": "spike"}, {"kind": "Tower", "at": [10, 0, -9], "r": 3, "h": 33, "block": "wall", "trim": "trim", "hollow": true, "floors": 5, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [10, 35, -9], "r": 4, "h": 15, "block": "roof", "trim": "spike"}, {"kind": "Tower", "at": [-11, 0, 8], "r": 3, "h": 28, "block": "wall", "trim": "trim", "hollow": true, "floors": 4, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [-11, 30, 8], "r": 4, "h": 15, "block": "roof", "trim": "spike"}, {"kind": "Tower", "at": [10, 0, 8], "r": 3, "h": 32, "block": "wall", "trim": "trim", "hollow": true, "floors": 5, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [10, 34, 8], "r": 4, "h": 15, "block": "roof", "trim": "spike"}]},
+    {"id": "schwartz_graves", "at": [44, 34], "keep": 10, "parts": [{"kind": "Prefab", "id": "graves"}]},
+    {"id": "schwartz_gallows", "at": [-40, 40], "keep": 8, "parts": [{"kind": "Prefab", "id": "gallows"}]},
+    {"id": "schwartzhafen_tavern", "at": [0, 64], "keep": 10, "parts": [{"kind": "Prefab", "id": "tavern"}]},
+    {"id": "foundry_yard", "at": [-79, -117], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "foundry_t2", "foot": false}]},
+    {"id": "coach_station", "at": [-49, 100], "dir": 2, "keep": 15, "parts": [{"kind": "Prefab", "id": "coach_station", "foot": false}]},
+    {"id": "warehouse_yard", "at": [86, -96], "dir": 0, "keep": 14, "parts": [{"kind": "Prefab", "id": "warehouse_yard", "foot": false}]},
+    {"id": "civic_square", "at": [93, 50], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "civic_square", "foot": false}]},
+    {"id": "ritual_altar", "at": [117, 16], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "altar_blood", "foot": false}]},
+    {"id": "underway_gate", "at": [-125, -56], "dir": 3, "keep": 8, "parts": [{"kind": "Prefab", "id": "underway_gate", "foot": false}]},
+    {"id": "ratcatcher_post", "at": [99, -21], "dir": 1, "keep": 8, "parts": [{"kind": "Prefab", "id": "ratcatcher_post", "foot": false}]},
+    {"id": "bastion_1", "at": [34, 137], "dir": 2, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "bastion_2", "at": [139, -10], "dir": 1, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "quarter_1", "at": [89, -55], "dir": 1, "keep": 12, "parts": [{"kind": "Prefab", "id": "graves", "foot": false}]},
+    {"id": "quarter_2", "at": [34, 104], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "crypt", "foot": false}]},
+    {"id": "quarter_3", "at": [49, -100], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "dead_tree", "foot": false}]}
+  ],
+  "textures": {"wall": ["ashlar", "#3c3a44", "#222129"], "roof": ["slate", "#262332", "#16141f"], "paving": ["plank", "#54493a", "#3b3328"], "house": ["plaster", "#8a8a6e", "#3a3a2c"], "base": ["rubble", "#3f443a", "#292d25"], "timber": "#221e18", "window": ["#22251f", "#b9d070"], "banner": ["#241028", "#b9c0c8"], "motif": "heron", "moss": 0.7, "donor": "templehof"}
+}

@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from settlement_blocks import ALTERNATES
+from settlement_blocks import ALTERNATES, OWN_PARTS
 
 SIZE = 64  # сторона картинки в пікселях
 FIELD = 32  # сторона в одиницях малюнка: візерунки описано в них, а піксель це пів одиниці
@@ -543,6 +543,10 @@ def city_textures(city: dict) -> dict[str, np.ndarray]:
 
     out = {part: weather(image, seed(part), look, part) for part, image in out.items()}
     out = {part: painted(image, seed(part)) for part, image in out.items()}
+    if look.get("donor"):
+        banner = look["banner"]
+        flag_image = flag(seed("banner"), banner[0], banner[1], crest, banner[2] if len(banner) > 2 else None)
+        return {part: flag_image if part == "banner" else out[part] for part in OWN_PARTS}
     joints = {"facade": look.get("infill", look["wall"])[2], "lane": look["paving"][2]}
     for part, count in ALTERNATES.items():
         out |= {f"{part}_{i}": alternate(out[part], f"{seed(part)}_{i}", rgb(joints[part] if part in joints else look[part][2]), part) for i in range(1, count + 1)}

@@ -98,9 +98,12 @@ public sealed class StrategicMapElement : GuiElement
         foreach (MapIcon icon in icons) Draw(icon, beat);
         DrawPlayer(view);
         api.Render.PopScissor();
+        // Поза ножицями: підказка біля краю карти виходить за полотно.
+        DrawTip();
     }
 
-    public override void PostRenderInteractiveElements(float deltaTime)
+    // Малює лише звідси: у PostRender гра 1.22 вже вимкнула шейдер gui, і будь-яка картинка там валить клієнт.
+    private void DrawTip()
     {
         int mouseX = api.Input.MouseX, mouseY = api.Input.MouseY;
         if (grabbed is not null || !IsPositionInside(mouseX, mouseY)) return;

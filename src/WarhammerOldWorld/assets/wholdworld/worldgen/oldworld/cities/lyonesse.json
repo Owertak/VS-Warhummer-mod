@@ -1,0 +1,60 @@
+{
+  "id": "lyonesse",
+  "layoutType": "ThreeWardCastle",
+  "radius": 186,
+  "ground": [
+    {"shape": "Disc", "mode": "Raise", "height": 9, "at": [0, -10], "radius": 52, "slope": 16, "rough": 4}
+  ],
+  "walls": [
+    {"height": 16, "thick": 4, "every": 40, "towerRadius": 5, "towerRise": 6, "points": [[157, 0], [158, 14], [159, 28], [159, 43], [157, 57], [153, 72], [147, 85], [139, 98], [130, 109], [119, 119], [107, 128], [95, 136], [83, 144], [70, 151], [57, 156], [43, 160], [29, 162], [14, 160], [0, 160], [-14, 160], [-27, 153], [-40, 150], [-53, 147], [-67, 144], [-80, 139], [-94, 134], [-106, 126], [-117, 117], [-127, 107], [-136, 95], [-144, 83], [-151, 70], [-157, 57], [-163, 44], [-167, 30], [-170, 15], [-170, 0], [-168, -15], [-163, -29], [-157, -42], [-150, -55], [-143, -67], [-136, -79], [-129, -90], [-121, -102], [-113, -113], [-103, -123], [-92, -132], [-81, -140], [-68, -146], [-55, -151], [-42, -156], [-28, -161], [-14, -168], [0, -168], [15, -168], [30, -169], [45, -166], [58, -161], [71, -153], [83, -144], [94, -134], [104, -124], [114, -114], [123, -104], [132, -93], [140, -81], [146, -68], [150, -55], [153, -41], [155, -27], [156, -14]]},
+    {"points": [[-96, -84], [96, -66], [96, 84], [-96, 66]], "height": 15, "thick": 4, "every": 30, "towerRadius": 4, "towerRise": 7}
+  ],
+  "gates": [
+    {"at": [0, -168], "side": "North", "nameKey": "wholdworld:gate-north", "style": "gatehouse", "road": [0, -194]},
+    {"at": [0, 160], "side": "South", "nameKey": "wholdworld:gate-south", "style": "gatehouse", "road": [0, 186]},
+    {"at": [0, 0], "side": "North", "nameKey": "wholdworld:gate-north", "road": [0, -26], "inner": true},
+    {"at": [0, 0], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 26], "inner": true},
+    {"at": [800, 0], "side": "East", "nameKey": "wholdworld:gate-east", "road": [826, 0]}
+  ],
+  "streets": [
+    {"points": [[0.0, -26.0], [0.0, 0.0], [-9.0, 0.0], [0.0, -30.0]], "width": 6},
+    {"points": [[0.0, 26.0], [0.0, 0.0], [9.0, 0.0], [0.0, 30.0]], "width": 5},
+    {"points": [[826.0, 0.0], [800.0, 0.0], [400.0, 9.0], [30.0, 0.0]], "width": 5},
+    {"points": [[0.0, -26.0], [0.0, -168.0], [0.0, -194.0]], "width": 6},
+    {"points": [[0.0, 26.0], [0.0, 160.0], [0.0, 186.0]], "width": 6},
+    {"points": [[128.1, 0.0], [128.5, 11.2], [129.8, 22.9], [130.2, 34.9], [129.4, 47.1], [127.0, 59.2], [124.4, 71.8], [118.8, 83.2], [110.7, 92.9], [101.8, 101.8], [91.2, 108.7], [78.6, 112.3], [66.3, 114.8], [54.8, 117.5], [43.3, 119.0], [32.3, 120.6], [21.3, 120.7], [10.6, 121.0], [0.0, 118.7], [-10.2, 117.1], [-20.3, 115.0], [-30.2, 112.7], [-40.6, 111.5], [-51.2, 109.9], [-62.0, 107.3], [-73.5, 105.0], [-84.8, 101.1], [-95.8, 95.8], [-108.4, 91.0], [-115.9, 81.2], [-122.5, 70.7], [-125.7, 58.6], [-129.4, 47.1], [-132.2, 35.4], [-133.9, 23.6], [-134.2, 11.7], [-134.5, 0.0], [-133.2, -11.7], [-131.9, -23.3], [-129.3, -34.7], [-125.9, -45.8], [-121.9, -56.8], [-118.7, -68.5], [-113.5, -79.5], [-106.6, -89.4], [-98.8, -98.8], [-89.2, -106.3], [-77.2, -110.2], [-65.0, -112.7], [-53.7, -115.1], [-42.4, -116.5], [-31.8, -118.6], [-21.2, -120.2], [-10.7, -122.7], [-0.0, -122.9], [10.8, -123.6], [21.7, -122.9], [32.3, -120.7], [43.1, -118.4], [53.4, -114.6], [63.3, -109.7], [73.7, -105.3], [84.0, -100.1], [94.2, -94.2], [106.6, -89.4], [114.0, -79.8], [120.5, -69.6], [123.2, -57.5], [125.9, -45.8], [127.3, -34.1], [127.7, -22.5], [127.4, -11.1], [128.1, 0.0]], "width": 5, "houses": true}
+  ],
+  "squares": [
+    {"at": [0, 0], "radius": 30}
+  ],
+  "districts": [
+    {"id": "vassals", "points": [[47.0, -82.0], [94.0, -8.0], [61.0, 72.0], [24.0, 29.0], [37.0, -3.0], [19.0, -32.0]], "pattern": "Organic", "spacing": 18, "density": 0.75, "maxFloors": 2},
+    {"id": "seafolk", "points": [[-61.0, 72.0], [-94.0, -8.0], [-47.0, -82.0], [-19.0, -32.0], [-37.0, -3.0], [-24.0, 29.0]], "pattern": "Radial", "spacing": 19, "density": 0.75, "maxFloors": 2},
+    {"id": "outer_1", "points": [[139.0, 82.0], [125.0, 100.0], [108.0, 115.0], [90.0, 129.0], [71.0, 140.0], [50.0, 149.0], [28.0, 153.0], [16.0, 85.0], [30.0, 87.0], [46.0, 90.0], [65.0, 93.0], [86.0, 91.0], [98.0, 78.0], [105.0, 62.0]], "pattern": "Organic", "spacing": 24, "angle": 4, "house": "thatched_house", "minFloors": 1, "maxFloors": 2, "density": 0.82, "ceiling": 16},
+    {"id": "outer_2", "points": [[22.0, 153.0], [0.0, 150.0], [-21.0, 146.0], [-41.0, 141.0], [-62.0, 136.0], [-83.0, 129.0], [-102.0, 118.0], [-68.0, 79.0], [-51.0, 80.0], [-37.0, 81.0], [-24.0, 83.0], [-12.0, 82.0], [0.0, 83.0], [12.0, 85.0]], "pattern": "Organic", "spacing": 20, "angle": 14, "house": "farmhouse", "minFloors": 1, "maxFloors": 2, "density": 0.82, "ceiling": 16},
+    {"id": "outer_3", "points": [[-107.0, 114.0], [-123.0, 98.0], [-135.0, 79.0], [-146.0, 60.0], [-155.0, 39.0], [-161.0, 16.0], [-160.0, -7.0], [-104.0, -4.0], [-103.0, 11.0], [-104.0, 26.0], [-105.0, 43.0], [-105.0, 62.0], [-95.0, 76.0], [-73.0, 78.0]], "pattern": "Organic", "spacing": 20, "angle": 8, "house": "thatched_house", "minFloors": 1, "maxFloors": 2, "density": 0.67, "ceiling": 16},
+    {"id": "outer_4", "points": [[-159.0, -13.0], [-151.0, -35.0], [-140.0, -54.0], [-129.0, -72.0], [-118.0, -90.0], [-105.0, -108.0], [-90.0, -123.0], [-67.0, -91.0], [-87.0, -89.0], [-99.0, -76.0], [-106.0, -60.0], [-105.0, -41.0], [-104.0, -24.0], [-104.0, -9.0]], "pattern": "Radial", "spacing": 20, "angle": 70, "house": "thatched_house", "minFloors": 1, "maxFloors": 2, "density": 0.82, "ceiling": 16},
+    {"id": "outer_5", "points": [[-85.0, -126.0], [-66.0, -137.0], [-46.0, -145.0], [-25.0, -152.0], [-3.0, -158.0], [20.0, -161.0], [43.0, -157.0], [22.0, -80.0], [10.0, -82.0], [-2.0, -83.0], [-14.0, -85.0], [-28.0, -88.0], [-42.0, -88.0], [-61.0, -91.0]], "pattern": "Organic", "spacing": 18, "angle": 80, "house": "farmhouse", "minFloors": 1, "maxFloors": 2, "density": 0.82, "ceiling": 16},
+    {"id": "outer_6", "points": [[49.0, -155.0], [69.0, -144.0], [87.0, -129.0], [102.0, -113.0], [117.0, -97.0], [130.0, -80.0], [139.0, -60.0], [106.0, -46.0], [104.0, -64.0], [94.0, -78.0], [72.0, -79.0], [53.0, -79.0], [39.0, -80.0], [26.0, -82.0]], "pattern": "Radial", "spacing": 24, "angle": 75, "house": "thatched_house", "minFloors": 1, "maxFloors": 2, "density": 0.67, "ceiling": 16},
+    {"id": "outer_7", "points": [[141.0, -54.0], [145.0, -33.0], [147.0, -12.0], [149.0, 9.0], [150.0, 31.0], [149.0, 54.0], [142.0, 76.0], [108.0, 57.0], [106.0, 38.0], [105.0, 22.0], [104.0, 6.0], [104.0, -8.0], [104.0, -24.0], [106.0, -40.0]], "pattern": "Radial", "spacing": 24, "angle": 67, "house": "thatched_house", "minFloors": 1, "maxFloors": 2, "density": 0.82, "ceiling": 16}
+  ],
+  "landmarks": [
+    {"id": "lyonesse_keep", "at": [0, 0], "nameKey": "wholdworld:place-lyonesse-keep", "keep": 24, "parts": [{"kind": "Box", "at": [-13, 0, -10], "size": [25, 17, 19], "block": "wall", "hollow": true, "floors": 2, "windows": "window", "trim": "trim", "door": "x"}, {"kind": "Gable", "at": [-13, 18, -10], "size": [25, 19], "pitch": 2, "block": "roof", "trim": "finial"}, {"kind": "Tower", "at": [-14, 0, -11], "r": 4, "h": 28, "block": "wall", "trim": "trim", "hollow": true, "floors": 4, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [-14, 30, -11], "r": 5, "h": 14, "block": "roof", "trim": "lily_finial"}, {"kind": "Tower", "at": [13, 0, -11], "r": 4, "h": 31, "block": "wall", "trim": "trim", "hollow": true, "floors": 5, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [13, 33, -11], "r": 5, "h": 14, "block": "roof", "trim": "lily_finial"}, {"kind": "Tower", "at": [-14, 0, 10], "r": 4, "h": 26, "block": "wall", "trim": "trim", "hollow": true, "floors": 4, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [-14, 28, 10], "r": 5, "h": 14, "block": "roof", "trim": "lily_finial"}, {"kind": "Tower", "at": [13, 0, 10], "r": 4, "h": 30, "block": "wall", "trim": "trim", "hollow": true, "floors": 5, "windows": "window", "crenel": true}, {"kind": "Cone", "at": [13, 32, 10], "r": 5, "h": 14, "block": "roof", "trim": "lily_finial"}]},
+    {"id": "lyonesse_lists", "at": [-52, 30], "keep": 12, "parts": [{"kind": "Prefab", "id": "training_yard"}]},
+    {"id": "lyonesse_stables", "at": [50, -40], "keep": 12, "parts": [{"kind": "Prefab", "id": "stables"}]},
+    {"id": "lyonesse_tavern", "at": [57, 33], "keep": 10, "parts": [{"kind": "Prefab", "id": "tavern"}]},
+    {"id": "foundry_yard", "at": [22, 90], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "foundry_t2", "foot": false}]},
+    {"id": "coach_station", "at": [-31, 94], "dir": 2, "keep": 15, "parts": [{"kind": "Prefab", "id": "coach_station", "foot": false}]},
+    {"id": "warehouse_yard", "at": [-22, -90], "dir": 0, "keep": 14, "parts": [{"kind": "Prefab", "id": "warehouse_yard", "foot": false}]},
+    {"id": "civic_square", "at": [44, 136], "dir": 2, "keep": 12, "parts": [{"kind": "Prefab", "id": "civic_square", "foot": false}]},
+    {"id": "ritual_altar", "at": [-52, -91], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "altar_lady", "foot": false}]},
+    {"id": "underway_gate", "at": [21, -121], "dir": 0, "keep": 8, "parts": [{"kind": "Prefab", "id": "underway_gate", "foot": false}]},
+    {"id": "ratcatcher_post", "at": [25, -98], "dir": 0, "keep": 8, "parts": [{"kind": "Prefab", "id": "ratcatcher_post", "foot": false}]},
+    {"id": "bastion_1", "at": [-143, -30], "dir": 3, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "bastion_2", "at": [128, 18], "dir": 1, "keep": 7, "parts": [{"kind": "Prefab", "id": "gun_bastion", "foot": false}]},
+    {"id": "quarter_1", "at": [-88, -85], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "chapel", "foot": false}]},
+    {"id": "quarter_2", "at": [-38, -116], "dir": 0, "keep": 12, "parts": [{"kind": "Prefab", "id": "orchard", "foot": false}]},
+    {"id": "quarter_3", "at": [-97, 94], "dir": 3, "keep": 12, "parts": [{"kind": "Prefab", "id": "fountain", "foot": false}]}
+  ],
+  "textures": {"wall": ["ashlar", "#d9d3bd", "#99937c"], "roof": ["slate", "#2f5a46", "#1f3d2f"], "paving": ["slab", "#b3b5ae", "#85877f"], "house": ["plaster", "#e6e3d4", "#6f7f94"], "base": ["ashlar", "#a9aca8", "#777b77"], "timber": "#4f463c", "window": ["#7e8a96", "#a8c8e0"], "banner": ["#c22a2a", "#f0d060"], "motif": "lion", "snow": 0.15, "donor": "parravon"}
+}

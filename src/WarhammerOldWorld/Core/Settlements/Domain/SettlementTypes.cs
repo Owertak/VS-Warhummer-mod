@@ -128,7 +128,8 @@ public sealed record HarbourPlan(
 /// <param name="Motif">Знак міста на прапорі та фризі.</param>
 public sealed record CityTextureProfile(
     string[] Wall, string[] Roof, string[] Paving, string[] House, string[] Base, string Timber, string[] Window, string[] Banner, string Motif,
-    double Soot = 0, double Moss = 0, double Snow = 0, double Gold = 0);
+    double Soot = 0, double Moss = 0, double Snow = 0, double Gold = 0,
+    string? Donor = null);
 
 /// <summary>План міста або типу села. Один формат для обох, тому нове місто чи село це лише новий файл.</summary>
 /// <param name="Radius">Радіус забудови. За ним поселення плавно сходить у рельєф.</param>

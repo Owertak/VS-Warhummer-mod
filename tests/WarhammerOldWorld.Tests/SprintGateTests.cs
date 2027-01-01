@@ -27,7 +27,8 @@ public sealed class SprintGateTests
         }
     }
 
-    private static string[] Open => [.. OldWorld.Atlas.Cities.Select(c => c.Id).Where(id => !OneForest.Contains(id))];
+    // Замки, форти й порти 0.3.2 стоять між великими містами навмисне: «півгодини верхи» це міра між колишніми містами.
+    private static string[] Open => [.. OldWorld.Atlas.Cities.Select(c => c.Id).Where(id => !OneForest.Contains(id) && !Towns032.Ids.Contains(id))];
 
     public static TheoryData<string> OpenCities => [.. Open];
 
