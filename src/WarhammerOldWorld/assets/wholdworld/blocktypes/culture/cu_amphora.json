@@ -1,0 +1,72 @@
+{
+ "code": "cu_amphora",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "southern"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "shapeByType": {
+  "*-southern": {
+   "base": "wholdworld:block/culture/southern/amphora"
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-southern": [
+   {
+    "x1": 0.0938,
+    "y1": 0.0,
+    "z1": 0.2812,
+    "x2": 0.8938,
+    "y2": 0.9375,
+    "z2": 0.8063
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-southern*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.494,
+    "y": 0.469,
+    "z": 0.544
+   },
+   "scale": 1.07
+  }
+ }
+}

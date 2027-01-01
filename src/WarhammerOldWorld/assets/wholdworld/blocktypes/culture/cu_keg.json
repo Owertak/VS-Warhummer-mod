@@ -1,0 +1,130 @@
+{
+ "code": "cu_keg",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "dwarfs"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-dwarfs-north": {
+   "base": "wholdworld:block/culture/dwarfs/keg",
+   "rotateY": 0
+  },
+  "*-dwarfs-west": {
+   "base": "wholdworld:block/culture/dwarfs/keg",
+   "rotateY": 90
+  },
+  "*-dwarfs-south": {
+   "base": "wholdworld:block/culture/dwarfs/keg",
+   "rotateY": 180
+  },
+  "*-dwarfs-east": {
+   "base": "wholdworld:block/culture/dwarfs/keg",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-dwarfs-north": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ],
+  "*-dwarfs-west": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   }
+  ],
+  "*-dwarfs-south": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 180
+   }
+  ],
+  "*-dwarfs-east": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-dwarfs-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.562,
+    "y": 0.556,
+    "z": 0.5
+   },
+   "scale": 0.9
+  }
+ }
+}

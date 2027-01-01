@@ -1,0 +1,910 @@
+{
+ "code": "cu_statue",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "empire",
+    "bretonnia",
+    "dwarfs",
+    "kislev",
+    "vampire",
+    "wood_elves",
+    "southern",
+    "orcs",
+    "norsca",
+    "skaven",
+    "chaos"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-empire-north": {
+   "base": "wholdworld:block/culture/empire/statue",
+   "rotateY": 0
+  },
+  "*-empire-west": {
+   "base": "wholdworld:block/culture/empire/statue",
+   "rotateY": 90
+  },
+  "*-empire-south": {
+   "base": "wholdworld:block/culture/empire/statue",
+   "rotateY": 180
+  },
+  "*-empire-east": {
+   "base": "wholdworld:block/culture/empire/statue",
+   "rotateY": 270
+  },
+  "*-bretonnia-north": {
+   "base": "wholdworld:block/culture/bretonnia/statue",
+   "rotateY": 0
+  },
+  "*-bretonnia-west": {
+   "base": "wholdworld:block/culture/bretonnia/statue",
+   "rotateY": 90
+  },
+  "*-bretonnia-south": {
+   "base": "wholdworld:block/culture/bretonnia/statue",
+   "rotateY": 180
+  },
+  "*-bretonnia-east": {
+   "base": "wholdworld:block/culture/bretonnia/statue",
+   "rotateY": 270
+  },
+  "*-dwarfs-north": {
+   "base": "wholdworld:block/culture/dwarfs/statue",
+   "rotateY": 0
+  },
+  "*-dwarfs-west": {
+   "base": "wholdworld:block/culture/dwarfs/statue",
+   "rotateY": 90
+  },
+  "*-dwarfs-south": {
+   "base": "wholdworld:block/culture/dwarfs/statue",
+   "rotateY": 180
+  },
+  "*-dwarfs-east": {
+   "base": "wholdworld:block/culture/dwarfs/statue",
+   "rotateY": 270
+  },
+  "*-kislev-north": {
+   "base": "wholdworld:block/culture/kislev/statue",
+   "rotateY": 0
+  },
+  "*-kislev-west": {
+   "base": "wholdworld:block/culture/kislev/statue",
+   "rotateY": 90
+  },
+  "*-kislev-south": {
+   "base": "wholdworld:block/culture/kislev/statue",
+   "rotateY": 180
+  },
+  "*-kislev-east": {
+   "base": "wholdworld:block/culture/kislev/statue",
+   "rotateY": 270
+  },
+  "*-vampire-north": {
+   "base": "wholdworld:block/culture/vampire/statue",
+   "rotateY": 0
+  },
+  "*-vampire-west": {
+   "base": "wholdworld:block/culture/vampire/statue",
+   "rotateY": 90
+  },
+  "*-vampire-south": {
+   "base": "wholdworld:block/culture/vampire/statue",
+   "rotateY": 180
+  },
+  "*-vampire-east": {
+   "base": "wholdworld:block/culture/vampire/statue",
+   "rotateY": 270
+  },
+  "*-wood_elves-north": {
+   "base": "wholdworld:block/culture/wood_elves/statue",
+   "rotateY": 0
+  },
+  "*-wood_elves-west": {
+   "base": "wholdworld:block/culture/wood_elves/statue",
+   "rotateY": 90
+  },
+  "*-wood_elves-south": {
+   "base": "wholdworld:block/culture/wood_elves/statue",
+   "rotateY": 180
+  },
+  "*-wood_elves-east": {
+   "base": "wholdworld:block/culture/wood_elves/statue",
+   "rotateY": 270
+  },
+  "*-southern-north": {
+   "base": "wholdworld:block/culture/southern/statue",
+   "rotateY": 0
+  },
+  "*-southern-west": {
+   "base": "wholdworld:block/culture/southern/statue",
+   "rotateY": 90
+  },
+  "*-southern-south": {
+   "base": "wholdworld:block/culture/southern/statue",
+   "rotateY": 180
+  },
+  "*-southern-east": {
+   "base": "wholdworld:block/culture/southern/statue",
+   "rotateY": 270
+  },
+  "*-orcs-north": {
+   "base": "wholdworld:block/culture/orcs/statue",
+   "rotateY": 0
+  },
+  "*-orcs-west": {
+   "base": "wholdworld:block/culture/orcs/statue",
+   "rotateY": 90
+  },
+  "*-orcs-south": {
+   "base": "wholdworld:block/culture/orcs/statue",
+   "rotateY": 180
+  },
+  "*-orcs-east": {
+   "base": "wholdworld:block/culture/orcs/statue",
+   "rotateY": 270
+  },
+  "*-norsca-north": {
+   "base": "wholdworld:block/culture/norsca/statue",
+   "rotateY": 0
+  },
+  "*-norsca-west": {
+   "base": "wholdworld:block/culture/norsca/statue",
+   "rotateY": 90
+  },
+  "*-norsca-south": {
+   "base": "wholdworld:block/culture/norsca/statue",
+   "rotateY": 180
+  },
+  "*-norsca-east": {
+   "base": "wholdworld:block/culture/norsca/statue",
+   "rotateY": 270
+  },
+  "*-skaven-north": {
+   "base": "wholdworld:block/culture/skaven/statue",
+   "rotateY": 0
+  },
+  "*-skaven-west": {
+   "base": "wholdworld:block/culture/skaven/statue",
+   "rotateY": 90
+  },
+  "*-skaven-south": {
+   "base": "wholdworld:block/culture/skaven/statue",
+   "rotateY": 180
+  },
+  "*-skaven-east": {
+   "base": "wholdworld:block/culture/skaven/statue",
+   "rotateY": 270
+  },
+  "*-chaos-north": {
+   "base": "wholdworld:block/culture/chaos/statue",
+   "rotateY": 0
+  },
+  "*-chaos-west": {
+   "base": "wholdworld:block/culture/chaos/statue",
+   "rotateY": 90
+  },
+  "*-chaos-south": {
+   "base": "wholdworld:block/culture/chaos/statue",
+   "rotateY": 180
+  },
+  "*-chaos-east": {
+   "base": "wholdworld:block/culture/chaos/statue",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-empire-north": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ],
+  "*-empire-west": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   }
+  ],
+  "*-empire-south": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 180
+   }
+  ],
+  "*-empire-east": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 270
+   }
+  ],
+  "*-bretonnia-north": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ],
+  "*-bretonnia-west": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   }
+  ],
+  "*-bretonnia-south": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 180
+   }
+  ],
+  "*-bretonnia-east": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 270
+   }
+  ],
+  "*-dwarfs-north": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.9187,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ],
+  "*-dwarfs-west": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.9187,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   }
+  ],
+  "*-dwarfs-south": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.9187,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 180
+   }
+  ],
+  "*-dwarfs-east": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.9187,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 270
+   }
+  ],
+  "*-kislev-north": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ],
+  "*-kislev-west": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   }
+  ],
+  "*-kislev-south": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 180
+   }
+  ],
+  "*-kislev-east": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 270
+   }
+  ],
+  "*-vampire-north": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ],
+  "*-vampire-west": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   }
+  ],
+  "*-vampire-south": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 180
+   }
+  ],
+  "*-vampire-east": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 270
+   }
+  ],
+  "*-wood_elves-north": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ],
+  "*-wood_elves-west": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   }
+  ],
+  "*-wood_elves-south": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 180
+   }
+  ],
+  "*-wood_elves-east": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 270
+   }
+  ],
+  "*-southern-north": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ],
+  "*-southern-west": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   }
+  ],
+  "*-southern-south": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 180
+   }
+  ],
+  "*-southern-east": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 270
+   }
+  ],
+  "*-orcs-north": [
+   {
+    "x1": 0.0312,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.95,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ],
+  "*-orcs-west": [
+   {
+    "x1": 0.0312,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.95,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   }
+  ],
+  "*-orcs-south": [
+   {
+    "x1": 0.0312,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.95,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 180
+   }
+  ],
+  "*-orcs-east": [
+   {
+    "x1": 0.0312,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.95,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 270
+   }
+  ],
+  "*-norsca-north": [
+   {
+    "x1": 0.0688,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.9313,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ],
+  "*-norsca-west": [
+   {
+    "x1": 0.0688,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.9313,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   }
+  ],
+  "*-norsca-south": [
+   {
+    "x1": 0.0688,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.9313,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 180
+   }
+  ],
+  "*-norsca-east": [
+   {
+    "x1": 0.0688,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.9313,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 270
+   }
+  ],
+  "*-skaven-north": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ],
+  "*-skaven-west": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   }
+  ],
+  "*-skaven-south": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 180
+   }
+  ],
+  "*-skaven-east": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 270
+   }
+  ],
+  "*-chaos-north": [
+   {
+    "x1": 0.0312,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.95,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ],
+  "*-chaos-west": [
+   {
+    "x1": 0.0312,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.95,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 90
+   }
+  ],
+  "*-chaos-south": [
+   {
+    "x1": 0.0312,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.95,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 180
+   }
+  ],
+  "*-chaos-east": [
+   {
+    "x1": 0.0312,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.95,
+    "y2": 1.0,
+    "z2": 0.875,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-empire-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.694,
+    "z": 0.5
+   },
+   "scale": 0.72
+  },
+  "*-bretonnia-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.75,
+    "z": 0.5
+   },
+   "scale": 0.67
+  },
+  "*-dwarfs-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.491,
+    "y": 0.594,
+    "z": 0.5
+   },
+   "scale": 0.84
+  },
+  "*-kislev-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.704,
+    "z": 0.5
+   },
+   "scale": 0.71
+  },
+  "*-vampire-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.709,
+    "z": 0.5
+   },
+   "scale": 0.71
+  },
+  "*-wood_elves-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.762,
+    "z": 0.5
+   },
+   "scale": 0.66
+  },
+  "*-southern-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.694,
+    "z": 0.5
+   },
+   "scale": 0.72
+  },
+  "*-orcs-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.491,
+    "y": 0.71,
+    "z": 0.5
+   },
+   "scale": 0.7
+  },
+  "*-norsca-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.725,
+    "z": 0.5
+   },
+   "scale": 0.69
+  },
+  "*-skaven-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.631,
+    "z": 0.5
+   },
+   "scale": 0.79
+  },
+  "*-chaos-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.491,
+    "y": 0.681,
+    "z": 0.5
+   },
+   "scale": 0.73
+  }
+ }
+}

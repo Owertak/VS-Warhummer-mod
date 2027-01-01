@@ -14,6 +14,8 @@
     <EmbeddedResource Include="..\..\src\WarhammerOldWorld\data\*.json" LogicalName="%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\src\WarhammerOldWorld\assets\wholdworld\music\soundscapes.json" LogicalName="soundscapes.json" />
     <EmbeddedResource Include="..\..\src\WarhammerOldWorld\assets\wholdworld\lang\*.json" LogicalName="lang/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\src\WarhammerOldWorld\assets\wholdworld\blocktypes\culture\*.json" LogicalName="culture-block/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\src\WarhammerOldWorld\assets\wholdworld\shapes\block\culture\**\*.json" LogicalName="culture-shape/%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- Карта, плани міст і сіл: ті самі файли, що потрапляють у гру. -->
     <EmbeddedResource Include="..\..\src\WarhammerOldWorld\assets\wholdworld\worldgen\**\*.*" LogicalName="$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
   </ItemGroup>

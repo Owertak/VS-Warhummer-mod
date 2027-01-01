@@ -290,7 +290,9 @@ def check_types(documents, domains, index: AssetIndex, report: Report) -> tuple[
             report.error(path, f"невідома група варіантів {unknown}, додайте її до WORLD_PROPERTIES")
             continue
 
-        if not document.get("creativeinventory", {}).get(MOD_TAB):
+        # Контейнери стоять у вкладці готовими стосиками з типом, а не кодами варіантів.
+        stacked = [entry for entries in document.get("creativeinventoryStacksByType", {}).values() for entry in entries]
+        if not document.get("creativeinventory", {}).get(MOD_TAB) and not any(MOD_TAB in entry.get("tabs", []) and entry.get("stacks") for entry in stacked):
             report.error(path, f"немає у вкладці мода: додайте \"{MOD_TAB}\" до creativeinventory")
 
         for variant in variants(document):

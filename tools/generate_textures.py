@@ -393,7 +393,9 @@ def main() -> int:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(encode_png(pixels))
     settlement = settlement_textures.save_all(OUTPUT)
-    print(f"Згенеровано текстур: {len(generated)}, для поселень: {settlement}")
+    from culture import pack
+
+    print(f"Згенеровано текстур: {len(generated)}, для поселень: {settlement}, культурних: {pack.save_textures(OUTPUT)}")
     return 0
 
 

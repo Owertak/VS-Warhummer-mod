@@ -1,0 +1,144 @@
+{
+ "code": "cu_door",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "empire",
+    "bretonnia",
+    "dwarfs",
+    "kislev",
+    "vampire",
+    "wood_elves",
+    "southern",
+    "orcs",
+    "norsca",
+    "skaven",
+    "chaos"
+   ]
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 4,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "class": "BlockGeneric",
+ "entityClass": "Generic",
+ "behaviors": [
+  {
+   "name": "Lockable"
+  },
+  {
+   "name": "Door"
+  },
+  {
+   "name": "BlockEntityInteract"
+  }
+ ],
+ "entityBehaviors": [
+  {
+   "name": "Door"
+  }
+ ],
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "renderPass": "OpaqueNoCull",
+ "faceCullMode": "NeverCull",
+ "sideAo": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "replaceable": 500,
+ "attributes": {
+  "width": 1,
+  "height": 2,
+  "openSound": "sounds/block/door",
+  "closeSound": "sounds/block/door",
+  "easingSpeed": 10,
+  "handbook": {
+   "groupBy": [
+    "cu_door-*"
+   ]
+  }
+ },
+ "shapeByType": {
+  "*-empire": {
+   "base": "wholdworld:block/culture/empire/door"
+  },
+  "*-bretonnia": {
+   "base": "wholdworld:block/culture/bretonnia/door"
+  },
+  "*-dwarfs": {
+   "base": "wholdworld:block/culture/dwarfs/door"
+  },
+  "*-kislev": {
+   "base": "wholdworld:block/culture/kislev/door"
+  },
+  "*-vampire": {
+   "base": "wholdworld:block/culture/vampire/door"
+  },
+  "*-wood_elves": {
+   "base": "wholdworld:block/culture/wood_elves/door"
+  },
+  "*-southern": {
+   "base": "wholdworld:block/culture/southern/door"
+  },
+  "*-orcs": {
+   "base": "wholdworld:block/culture/orcs/door"
+  },
+  "*-norsca": {
+   "base": "wholdworld:block/culture/norsca/door"
+  },
+  "*-skaven": {
+   "base": "wholdworld:block/culture/skaven/door"
+  },
+  "*-chaos": {
+   "base": "wholdworld:block/culture/chaos/door"
+  }
+ },
+ "collisionSelectionBox": {
+  "x1": 0,
+  "y1": 0,
+  "z1": 0.875,
+  "x2": 1,
+  "y2": 1,
+  "z2": 1
+ },
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 1.0,
+   "z": 0.94
+  },
+  "scale": 0.95
+ }
+}

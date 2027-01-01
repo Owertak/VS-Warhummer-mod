@@ -1,0 +1,130 @@
+{
+ "code": "cu_dragon_head",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "norsca"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-norsca-north": {
+   "base": "wholdworld:block/culture/norsca/dragon_head",
+   "rotateY": 0
+  },
+  "*-norsca-west": {
+   "base": "wholdworld:block/culture/norsca/dragon_head",
+   "rotateY": 90
+  },
+  "*-norsca-south": {
+   "base": "wholdworld:block/culture/norsca/dragon_head",
+   "rotateY": 180
+  },
+  "*-norsca-east": {
+   "base": "wholdworld:block/culture/norsca/dragon_head",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-norsca-north": [
+   {
+    "x1": 0.3,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.7,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-norsca-west": [
+   {
+    "x1": 0.3,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.7,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 90
+   }
+  ],
+  "*-norsca-south": [
+   {
+    "x1": 0.3,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.7,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 180
+   }
+  ],
+  "*-norsca-east": [
+   {
+    "x1": 0.3,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.7,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-norsca-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 1.0,
+    "z": 0.531
+   },
+   "scale": 0.5
+  }
+ }
+}

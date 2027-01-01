@@ -1,0 +1,130 @@
+{
+ "code": "cu_tent",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "bretonnia"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-bretonnia-north": {
+   "base": "wholdworld:block/culture/bretonnia/tent",
+   "rotateY": 0
+  },
+  "*-bretonnia-west": {
+   "base": "wholdworld:block/culture/bretonnia/tent",
+   "rotateY": 90
+  },
+  "*-bretonnia-south": {
+   "base": "wholdworld:block/culture/bretonnia/tent",
+   "rotateY": 180
+  },
+  "*-bretonnia-east": {
+   "base": "wholdworld:block/culture/bretonnia/tent",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-bretonnia-north": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-bretonnia-west": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 90
+   }
+  ],
+  "*-bretonnia-south": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 180
+   }
+  ],
+  "*-bretonnia-east": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-bretonnia-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.875,
+    "z": 0.5
+   },
+   "scale": 0.57
+  }
+ }
+}

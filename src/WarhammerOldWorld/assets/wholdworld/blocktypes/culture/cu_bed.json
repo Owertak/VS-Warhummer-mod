@@ -1,0 +1,628 @@
+{
+ "code": "cu_bed",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "empire",
+    "bretonnia",
+    "dwarfs",
+    "kislev",
+    "vampire",
+    "wood_elves",
+    "southern",
+    "orcs",
+    "norsca",
+    "skaven",
+    "chaos"
+   ]
+  },
+  {
+   "code": "part",
+   "states": [
+    "head",
+    "feet"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "class": "BlockBed",
+ "entityClassByType": {
+  "*-head-*": "Bed"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-head-north"
+  ],
+  "decorative": [
+   "*-head-north"
+  ],
+  "wholdworld": [
+   "*-head-north"
+  ]
+ },
+ "attributes": {
+  "sleepEfficiency": 0.75
+ },
+ "shapeByType": {
+  "*-empire-head-north": {
+   "base": "wholdworld:block/culture/empire/bed_head",
+   "rotateY": 90
+  },
+  "*-empire-head-east": {
+   "base": "wholdworld:block/culture/empire/bed_head",
+   "rotateY": 0
+  },
+  "*-empire-head-south": {
+   "base": "wholdworld:block/culture/empire/bed_head",
+   "rotateY": 270
+  },
+  "*-empire-head-west": {
+   "base": "wholdworld:block/culture/empire/bed_head",
+   "rotateY": 180
+  },
+  "*-empire-feet-north": {
+   "base": "wholdworld:block/culture/empire/bed_feet",
+   "rotateY": 90
+  },
+  "*-empire-feet-east": {
+   "base": "wholdworld:block/culture/empire/bed_feet",
+   "rotateY": 0
+  },
+  "*-empire-feet-south": {
+   "base": "wholdworld:block/culture/empire/bed_feet",
+   "rotateY": 270
+  },
+  "*-empire-feet-west": {
+   "base": "wholdworld:block/culture/empire/bed_feet",
+   "rotateY": 180
+  },
+  "*-bretonnia-head-north": {
+   "base": "wholdworld:block/culture/bretonnia/bed_head",
+   "rotateY": 90
+  },
+  "*-bretonnia-head-east": {
+   "base": "wholdworld:block/culture/bretonnia/bed_head",
+   "rotateY": 0
+  },
+  "*-bretonnia-head-south": {
+   "base": "wholdworld:block/culture/bretonnia/bed_head",
+   "rotateY": 270
+  },
+  "*-bretonnia-head-west": {
+   "base": "wholdworld:block/culture/bretonnia/bed_head",
+   "rotateY": 180
+  },
+  "*-bretonnia-feet-north": {
+   "base": "wholdworld:block/culture/bretonnia/bed_feet",
+   "rotateY": 90
+  },
+  "*-bretonnia-feet-east": {
+   "base": "wholdworld:block/culture/bretonnia/bed_feet",
+   "rotateY": 0
+  },
+  "*-bretonnia-feet-south": {
+   "base": "wholdworld:block/culture/bretonnia/bed_feet",
+   "rotateY": 270
+  },
+  "*-bretonnia-feet-west": {
+   "base": "wholdworld:block/culture/bretonnia/bed_feet",
+   "rotateY": 180
+  },
+  "*-dwarfs-head-north": {
+   "base": "wholdworld:block/culture/dwarfs/bed_head",
+   "rotateY": 90
+  },
+  "*-dwarfs-head-east": {
+   "base": "wholdworld:block/culture/dwarfs/bed_head",
+   "rotateY": 0
+  },
+  "*-dwarfs-head-south": {
+   "base": "wholdworld:block/culture/dwarfs/bed_head",
+   "rotateY": 270
+  },
+  "*-dwarfs-head-west": {
+   "base": "wholdworld:block/culture/dwarfs/bed_head",
+   "rotateY": 180
+  },
+  "*-dwarfs-feet-north": {
+   "base": "wholdworld:block/culture/dwarfs/bed_feet",
+   "rotateY": 90
+  },
+  "*-dwarfs-feet-east": {
+   "base": "wholdworld:block/culture/dwarfs/bed_feet",
+   "rotateY": 0
+  },
+  "*-dwarfs-feet-south": {
+   "base": "wholdworld:block/culture/dwarfs/bed_feet",
+   "rotateY": 270
+  },
+  "*-dwarfs-feet-west": {
+   "base": "wholdworld:block/culture/dwarfs/bed_feet",
+   "rotateY": 180
+  },
+  "*-kislev-head-north": {
+   "base": "wholdworld:block/culture/kislev/bed_head",
+   "rotateY": 90
+  },
+  "*-kislev-head-east": {
+   "base": "wholdworld:block/culture/kislev/bed_head",
+   "rotateY": 0
+  },
+  "*-kislev-head-south": {
+   "base": "wholdworld:block/culture/kislev/bed_head",
+   "rotateY": 270
+  },
+  "*-kislev-head-west": {
+   "base": "wholdworld:block/culture/kislev/bed_head",
+   "rotateY": 180
+  },
+  "*-kislev-feet-north": {
+   "base": "wholdworld:block/culture/kislev/bed_feet",
+   "rotateY": 90
+  },
+  "*-kislev-feet-east": {
+   "base": "wholdworld:block/culture/kislev/bed_feet",
+   "rotateY": 0
+  },
+  "*-kislev-feet-south": {
+   "base": "wholdworld:block/culture/kislev/bed_feet",
+   "rotateY": 270
+  },
+  "*-kislev-feet-west": {
+   "base": "wholdworld:block/culture/kislev/bed_feet",
+   "rotateY": 180
+  },
+  "*-vampire-head-north": {
+   "base": "wholdworld:block/culture/vampire/bed_head",
+   "rotateY": 90
+  },
+  "*-vampire-head-east": {
+   "base": "wholdworld:block/culture/vampire/bed_head",
+   "rotateY": 0
+  },
+  "*-vampire-head-south": {
+   "base": "wholdworld:block/culture/vampire/bed_head",
+   "rotateY": 270
+  },
+  "*-vampire-head-west": {
+   "base": "wholdworld:block/culture/vampire/bed_head",
+   "rotateY": 180
+  },
+  "*-vampire-feet-north": {
+   "base": "wholdworld:block/culture/vampire/bed_feet",
+   "rotateY": 90
+  },
+  "*-vampire-feet-east": {
+   "base": "wholdworld:block/culture/vampire/bed_feet",
+   "rotateY": 0
+  },
+  "*-vampire-feet-south": {
+   "base": "wholdworld:block/culture/vampire/bed_feet",
+   "rotateY": 270
+  },
+  "*-vampire-feet-west": {
+   "base": "wholdworld:block/culture/vampire/bed_feet",
+   "rotateY": 180
+  },
+  "*-wood_elves-head-north": {
+   "base": "wholdworld:block/culture/wood_elves/bed_head",
+   "rotateY": 90
+  },
+  "*-wood_elves-head-east": {
+   "base": "wholdworld:block/culture/wood_elves/bed_head",
+   "rotateY": 0
+  },
+  "*-wood_elves-head-south": {
+   "base": "wholdworld:block/culture/wood_elves/bed_head",
+   "rotateY": 270
+  },
+  "*-wood_elves-head-west": {
+   "base": "wholdworld:block/culture/wood_elves/bed_head",
+   "rotateY": 180
+  },
+  "*-wood_elves-feet-north": {
+   "base": "wholdworld:block/culture/wood_elves/bed_feet",
+   "rotateY": 90
+  },
+  "*-wood_elves-feet-east": {
+   "base": "wholdworld:block/culture/wood_elves/bed_feet",
+   "rotateY": 0
+  },
+  "*-wood_elves-feet-south": {
+   "base": "wholdworld:block/culture/wood_elves/bed_feet",
+   "rotateY": 270
+  },
+  "*-wood_elves-feet-west": {
+   "base": "wholdworld:block/culture/wood_elves/bed_feet",
+   "rotateY": 180
+  },
+  "*-southern-head-north": {
+   "base": "wholdworld:block/culture/southern/bed_head",
+   "rotateY": 90
+  },
+  "*-southern-head-east": {
+   "base": "wholdworld:block/culture/southern/bed_head",
+   "rotateY": 0
+  },
+  "*-southern-head-south": {
+   "base": "wholdworld:block/culture/southern/bed_head",
+   "rotateY": 270
+  },
+  "*-southern-head-west": {
+   "base": "wholdworld:block/culture/southern/bed_head",
+   "rotateY": 180
+  },
+  "*-southern-feet-north": {
+   "base": "wholdworld:block/culture/southern/bed_feet",
+   "rotateY": 90
+  },
+  "*-southern-feet-east": {
+   "base": "wholdworld:block/culture/southern/bed_feet",
+   "rotateY": 0
+  },
+  "*-southern-feet-south": {
+   "base": "wholdworld:block/culture/southern/bed_feet",
+   "rotateY": 270
+  },
+  "*-southern-feet-west": {
+   "base": "wholdworld:block/culture/southern/bed_feet",
+   "rotateY": 180
+  },
+  "*-orcs-head-north": {
+   "base": "wholdworld:block/culture/orcs/bed_head",
+   "rotateY": 90
+  },
+  "*-orcs-head-east": {
+   "base": "wholdworld:block/culture/orcs/bed_head",
+   "rotateY": 0
+  },
+  "*-orcs-head-south": {
+   "base": "wholdworld:block/culture/orcs/bed_head",
+   "rotateY": 270
+  },
+  "*-orcs-head-west": {
+   "base": "wholdworld:block/culture/orcs/bed_head",
+   "rotateY": 180
+  },
+  "*-orcs-feet-north": {
+   "base": "wholdworld:block/culture/orcs/bed_feet",
+   "rotateY": 90
+  },
+  "*-orcs-feet-east": {
+   "base": "wholdworld:block/culture/orcs/bed_feet",
+   "rotateY": 0
+  },
+  "*-orcs-feet-south": {
+   "base": "wholdworld:block/culture/orcs/bed_feet",
+   "rotateY": 270
+  },
+  "*-orcs-feet-west": {
+   "base": "wholdworld:block/culture/orcs/bed_feet",
+   "rotateY": 180
+  },
+  "*-norsca-head-north": {
+   "base": "wholdworld:block/culture/norsca/bed_head",
+   "rotateY": 90
+  },
+  "*-norsca-head-east": {
+   "base": "wholdworld:block/culture/norsca/bed_head",
+   "rotateY": 0
+  },
+  "*-norsca-head-south": {
+   "base": "wholdworld:block/culture/norsca/bed_head",
+   "rotateY": 270
+  },
+  "*-norsca-head-west": {
+   "base": "wholdworld:block/culture/norsca/bed_head",
+   "rotateY": 180
+  },
+  "*-norsca-feet-north": {
+   "base": "wholdworld:block/culture/norsca/bed_feet",
+   "rotateY": 90
+  },
+  "*-norsca-feet-east": {
+   "base": "wholdworld:block/culture/norsca/bed_feet",
+   "rotateY": 0
+  },
+  "*-norsca-feet-south": {
+   "base": "wholdworld:block/culture/norsca/bed_feet",
+   "rotateY": 270
+  },
+  "*-norsca-feet-west": {
+   "base": "wholdworld:block/culture/norsca/bed_feet",
+   "rotateY": 180
+  },
+  "*-skaven-head-north": {
+   "base": "wholdworld:block/culture/skaven/bed_head",
+   "rotateY": 90
+  },
+  "*-skaven-head-east": {
+   "base": "wholdworld:block/culture/skaven/bed_head",
+   "rotateY": 0
+  },
+  "*-skaven-head-south": {
+   "base": "wholdworld:block/culture/skaven/bed_head",
+   "rotateY": 270
+  },
+  "*-skaven-head-west": {
+   "base": "wholdworld:block/culture/skaven/bed_head",
+   "rotateY": 180
+  },
+  "*-skaven-feet-north": {
+   "base": "wholdworld:block/culture/skaven/bed_feet",
+   "rotateY": 90
+  },
+  "*-skaven-feet-east": {
+   "base": "wholdworld:block/culture/skaven/bed_feet",
+   "rotateY": 0
+  },
+  "*-skaven-feet-south": {
+   "base": "wholdworld:block/culture/skaven/bed_feet",
+   "rotateY": 270
+  },
+  "*-skaven-feet-west": {
+   "base": "wholdworld:block/culture/skaven/bed_feet",
+   "rotateY": 180
+  },
+  "*-chaos-head-north": {
+   "base": "wholdworld:block/culture/chaos/bed_head",
+   "rotateY": 90
+  },
+  "*-chaos-head-east": {
+   "base": "wholdworld:block/culture/chaos/bed_head",
+   "rotateY": 0
+  },
+  "*-chaos-head-south": {
+   "base": "wholdworld:block/culture/chaos/bed_head",
+   "rotateY": 270
+  },
+  "*-chaos-head-west": {
+   "base": "wholdworld:block/culture/chaos/bed_head",
+   "rotateY": 180
+  },
+  "*-chaos-feet-north": {
+   "base": "wholdworld:block/culture/chaos/bed_feet",
+   "rotateY": 90
+  },
+  "*-chaos-feet-east": {
+   "base": "wholdworld:block/culture/chaos/bed_feet",
+   "rotateY": 0
+  },
+  "*-chaos-feet-south": {
+   "base": "wholdworld:block/culture/chaos/bed_feet",
+   "rotateY": 270
+  },
+  "*-chaos-feet-west": {
+   "base": "wholdworld:block/culture/chaos/bed_feet",
+   "rotateY": 180
+  }
+ },
+ "collisionSelectionBox": {
+  "x1": 0,
+  "y1": 0,
+  "z1": 0,
+  "x2": 1,
+  "y2": 0.55,
+  "z2": 1
+ },
+ "guiTransformByType": {
+  "*-empire-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.491,
+    "y": 0.531,
+    "z": 0.5
+   },
+   "scale": 0.94
+  },
+  "*-bretonnia-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.562,
+    "z": 0.5
+   },
+   "scale": 0.89
+  },
+  "*-dwarfs-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.531,
+    "z": 0.5
+   },
+   "scale": 0.94
+  },
+  "*-kislev-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.544,
+    "z": 0.5
+   },
+   "scale": 0.92
+  },
+  "*-vampire-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.55,
+    "z": 0.5
+   },
+   "scale": 0.91
+  },
+  "*-wood_elves-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.544,
+    "z": 0.5
+   },
+   "scale": 0.92
+  },
+  "*-southern-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.481,
+    "y": 0.531,
+    "z": 0.5
+   },
+   "scale": 0.94
+  },
+  "*-orcs-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.475,
+    "y": 0.544,
+    "z": 0.484
+   },
+   "scale": 0.92
+  },
+  "*-norsca-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.491,
+    "y": 0.553,
+    "z": 0.5
+   },
+   "scale": 0.87
+  },
+  "*-skaven-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.537,
+    "z": 0.5
+   },
+   "scale": 0.93
+  },
+  "*-chaos-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.491,
+    "y": 0.506,
+    "z": 0.5
+   },
+   "scale": 0.99
+  }
+ }
+}

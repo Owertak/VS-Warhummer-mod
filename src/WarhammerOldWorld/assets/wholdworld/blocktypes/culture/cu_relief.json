@@ -1,0 +1,130 @@
+{
+ "code": "cu_relief",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "dwarfs"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-dwarfs-north": {
+   "base": "wholdworld:block/culture/dwarfs/relief",
+   "rotateY": 0
+  },
+  "*-dwarfs-west": {
+   "base": "wholdworld:block/culture/dwarfs/relief",
+   "rotateY": 90
+  },
+  "*-dwarfs-south": {
+   "base": "wholdworld:block/culture/dwarfs/relief",
+   "rotateY": 180
+  },
+  "*-dwarfs-east": {
+   "base": "wholdworld:block/culture/dwarfs/relief",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-dwarfs-north": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.3125
+   }
+  ],
+  "*-dwarfs-west": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.3125,
+    "rotateY": 90
+   }
+  ],
+  "*-dwarfs-south": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.3125,
+    "rotateY": 180
+   }
+  ],
+  "*-dwarfs-east": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.3125,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-dwarfs-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.156
+   },
+   "scale": 1.0
+  }
+ }
+}

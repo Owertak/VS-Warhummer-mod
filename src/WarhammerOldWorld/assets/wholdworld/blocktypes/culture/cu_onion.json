@@ -1,0 +1,72 @@
+{
+ "code": "cu_onion",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "kislev"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "shapeByType": {
+  "*-kislev": {
+   "base": "wholdworld:block/culture/kislev/onion"
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-kislev": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.2938,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.7063
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-kislev*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.906,
+    "z": 0.5
+   },
+   "scale": 0.55
+  }
+ }
+}

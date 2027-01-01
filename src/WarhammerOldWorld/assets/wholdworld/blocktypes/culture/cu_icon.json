@@ -1,0 +1,137 @@
+{
+ "code": "cu_icon",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "kislev"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-kislev-north": {
+   "base": "wholdworld:block/culture/kislev/icon",
+   "rotateY": 0
+  },
+  "*-kislev-west": {
+   "base": "wholdworld:block/culture/kislev/icon",
+   "rotateY": 90
+  },
+  "*-kislev-south": {
+   "base": "wholdworld:block/culture/kislev/icon",
+   "rotateY": 180
+  },
+  "*-kislev-east": {
+   "base": "wholdworld:block/culture/kislev/icon",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-kislev-north": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.25
+   }
+  ],
+  "*-kislev-west": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.25,
+    "rotateY": 90
+   }
+  ],
+  "*-kislev-south": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.25,
+    "rotateY": 180
+   }
+  ],
+  "*-kislev-east": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.25,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-kislev-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.656,
+    "z": 0.125
+   },
+   "scale": 0.76
+  }
+ },
+ "lightHsvByType": {
+  "*-kislev*": [
+   5,
+   4,
+   8
+  ]
+ }
+}

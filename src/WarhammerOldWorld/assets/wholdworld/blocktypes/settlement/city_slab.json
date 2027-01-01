@@ -116,9 +116,6 @@
      },
      {
       "base": "block/city/akendorf/paving_2"
-     },
-     {
-      "base": "block/city/akendorf/paving_3"
      }
     ]
    },
@@ -128,10 +125,18 @@
   },
   "*-alexandronov": {
    "paving": {
-    "base": "block/city/praag/paving"
+    "base": "block/city/praag/paving",
+    "alternates": [
+     {
+      "base": "block/city/praag/paving_1"
+     },
+     {
+      "base": "block/city/praag/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/praag/base"
+    "base": "block/city/erengrad/base"
    }
   },
   "*-altar_of_crimson_harvest": {
@@ -143,9 +148,6 @@
      },
      {
       "base": "block/city/altar_of_crimson_harvest/paving_2"
-     },
-     {
-      "base": "block/city/altar_of_crimson_harvest/paving_3"
      }
     ]
    },
@@ -162,9 +164,6 @@
      },
      {
       "base": "block/city/altdorf/paving_2"
-     },
-     {
-      "base": "block/city/altdorf/paving_3"
      }
     ]
    },
@@ -181,9 +180,6 @@
      },
      {
       "base": "block/city/averheim/paving_2"
-     },
-     {
-      "base": "block/city/averheim/paving_3"
      }
     ]
    },
@@ -200,9 +196,6 @@
      },
      {
       "base": "block/city/barak_varr/paving_2"
-     },
-     {
-      "base": "block/city/barak_varr/paving_3"
      }
     ]
    },
@@ -212,10 +205,18 @@
   },
   "*-bastonne": {
    "paving": {
-    "base": "block/city/carcassonne/paving"
+    "base": "block/city/carcassonne/paving",
+    "alternates": [
+     {
+      "base": "block/city/carcassonne/paving_1"
+     },
+     {
+      "base": "block/city/carcassonne/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/carcassonne/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-bay_of_blades": {
@@ -227,14 +228,11 @@
      },
      {
       "base": "block/city/bay_of_blades/paving_2"
-     },
-     {
-      "base": "block/city/bay_of_blades/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/bay_of_blades/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-bechafen": {
@@ -246,9 +244,6 @@
      },
      {
       "base": "block/city/bechafen/paving_2"
-     },
-     {
-      "base": "block/city/bechafen/paving_3"
      }
     ]
    },
@@ -258,7 +253,15 @@
   },
   "*-bilbali": {
    "paving": {
-    "base": "block/city/akendorf/paving"
+    "base": "block/city/akendorf/paving",
+    "alternates": [
+     {
+      "base": "block/city/akendorf/paving_1"
+     },
+     {
+      "base": "block/city/akendorf/paving_2"
+     }
+    ]
    },
    "base": {
     "base": "block/city/akendorf/base"
@@ -273,9 +276,6 @@
      },
      {
       "base": "block/city/black_crag/paving_2"
-     },
-     {
-      "base": "block/city/black_crag/paving_3"
      }
     ]
    },
@@ -285,7 +285,15 @@
   },
   "*-black_iron": {
    "paving": {
-    "base": "block/city/black_crag/paving"
+    "base": "block/city/black_crag/paving",
+    "alternates": [
+     {
+      "base": "block/city/black_crag/paving_1"
+     },
+     {
+      "base": "block/city/black_crag/paving_2"
+     }
+    ]
    },
    "base": {
     "base": "block/city/black_crag/base"
@@ -300,9 +308,6 @@
      },
      {
       "base": "block/city/bordeleaux/paving_2"
-     },
-     {
-      "base": "block/city/bordeleaux/paving_3"
      }
     ]
    },
@@ -319,9 +324,6 @@
      },
      {
       "base": "block/city/brass_keep/paving_2"
-     },
-     {
-      "base": "block/city/brass_keep/paving_3"
      }
     ]
    },
@@ -331,10 +333,18 @@
   },
   "*-brionne": {
    "paving": {
-    "base": "block/city/parravon/paving"
+    "base": "block/city/parravon/paving",
+    "alternates": [
+     {
+      "base": "block/city/parravon/paving_1"
+     },
+     {
+      "base": "block/city/parravon/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/parravon/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-carcassonne": {
@@ -346,14 +356,11 @@
      },
      {
       "base": "block/city/carcassonne/paving_2"
-     },
-     {
-      "base": "block/city/carcassonne/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/carcassonne/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-carroburg": {
@@ -365,14 +372,11 @@
      },
      {
       "base": "block/city/carroburg/paving_2"
-     },
-     {
-      "base": "block/city/carroburg/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/carroburg/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-couronne": {
@@ -384,14 +388,11 @@
      },
      {
       "base": "block/city/couronne/paving_2"
-     },
-     {
-      "base": "block/city/couronne/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/couronne/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-drakenhof": {
@@ -403,9 +404,6 @@
      },
      {
       "base": "block/city/drakenhof/paving_2"
-     },
-     {
-      "base": "block/city/drakenhof/paving_3"
      }
     ]
    },
@@ -415,10 +413,18 @@
   },
   "*-ekrund": {
    "paving": {
-    "base": "block/city/karak_kadrin/paving"
+    "base": "block/city/karak_kadrin/paving",
+    "alternates": [
+     {
+      "base": "block/city/karak_kadrin/paving_1"
+     },
+     {
+      "base": "block/city/karak_kadrin/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/karak_kadrin/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-eldertholl": {
@@ -430,9 +436,6 @@
      },
      {
       "base": "block/city/eldertholl/paving_2"
-     },
-     {
-      "base": "block/city/eldertholl/paving_3"
      }
     ]
    },
@@ -449,9 +452,6 @@
      },
      {
       "base": "block/city/erengrad/paving_2"
-     },
-     {
-      "base": "block/city/erengrad/paving_3"
      }
     ]
    },
@@ -468,19 +468,24 @@
      },
      {
       "base": "block/city/eschen/paving_2"
-     },
-     {
-      "base": "block/city/eschen/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/eschen/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-fort_jakova": {
    "paving": {
-    "base": "block/city/erengrad/paving"
+    "base": "block/city/erengrad/paving",
+    "alternates": [
+     {
+      "base": "block/city/erengrad/paving_1"
+     },
+     {
+      "base": "block/city/erengrad/paving_2"
+     }
+    ]
    },
    "base": {
     "base": "block/city/erengrad/base"
@@ -488,15 +493,31 @@
   },
   "*-fort_soll": {
    "paving": {
-    "base": "block/city/wissenburg/paving"
+    "base": "block/city/wissenburg/paving",
+    "alternates": [
+     {
+      "base": "block/city/wissenburg/paving_1"
+     },
+     {
+      "base": "block/city/wissenburg/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/wissenburg/base"
+    "base": "block/city/averheim/base"
    }
   },
   "*-galbaraz": {
    "paving": {
-    "base": "block/city/black_crag/paving"
+    "base": "block/city/black_crag/paving",
+    "alternates": [
+     {
+      "base": "block/city/black_crag/paving_1"
+     },
+     {
+      "base": "block/city/black_crag/paving_2"
+     }
+    ]
    },
    "base": {
     "base": "block/city/black_crag/base"
@@ -511,14 +532,11 @@
      },
      {
       "base": "block/city/grunburg/paving_2"
-     },
-     {
-      "base": "block/city/grunburg/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/grunburg/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-hell_pit": {
@@ -530,9 +548,6 @@
      },
      {
       "base": "block/city/hell_pit/paving_2"
-     },
-     {
-      "base": "block/city/hell_pit/paving_3"
      }
     ]
    },
@@ -549,14 +564,11 @@
      },
      {
       "base": "block/city/helmgart/paving_2"
-     },
-     {
-      "base": "block/city/helmgart/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/helmgart/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-hergig": {
@@ -568,14 +580,11 @@
      },
      {
       "base": "block/city/hergig/paving_2"
-     },
-     {
-      "base": "block/city/hergig/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/hergig/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-inevitable_city": {
@@ -587,19 +596,24 @@
      },
      {
       "base": "block/city/inevitable_city/paving_2"
-     },
-     {
-      "base": "block/city/inevitable_city/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/inevitable_city/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-iron_rock": {
    "paving": {
-    "base": "block/city/black_crag/paving"
+    "base": "block/city/black_crag/paving",
+    "alternates": [
+     {
+      "base": "block/city/black_crag/paving_1"
+     },
+     {
+      "base": "block/city/black_crag/paving_2"
+     }
+    ]
    },
    "base": {
     "base": "block/city/black_crag/base"
@@ -607,10 +621,18 @@
   },
   "*-karak_azgal": {
    "paving": {
-    "base": "block/city/karak_hirn/paving"
+    "base": "block/city/karak_hirn/paving",
+    "alternates": [
+     {
+      "base": "block/city/karak_hirn/paving_1"
+     },
+     {
+      "base": "block/city/karak_hirn/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/karak_hirn/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_eight_peaks": {
@@ -622,14 +644,11 @@
      },
      {
       "base": "block/city/karak_eight_peaks/paving_2"
-     },
-     {
-      "base": "block/city/karak_eight_peaks/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/karak_eight_peaks/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_hirn": {
@@ -641,14 +660,11 @@
      },
      {
       "base": "block/city/karak_hirn/paving_2"
-     },
-     {
-      "base": "block/city/karak_hirn/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/karak_hirn/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_izor": {
@@ -660,14 +676,11 @@
      },
      {
       "base": "block/city/karak_izor/paving_2"
-     },
-     {
-      "base": "block/city/karak_izor/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/karak_izor/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_kadrin": {
@@ -679,14 +692,11 @@
      },
      {
       "base": "block/city/karak_kadrin/paving_2"
-     },
-     {
-      "base": "block/city/karak_kadrin/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/karak_kadrin/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_norn": {
@@ -698,22 +708,27 @@
      },
      {
       "base": "block/city/karak_norn/paving_2"
-     },
-     {
-      "base": "block/city/karak_norn/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/karak_norn/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_ungor": {
    "paving": {
-    "base": "block/city/karak_norn/paving"
+    "base": "block/city/karak_norn/paving",
+    "alternates": [
+     {
+      "base": "block/city/karak_norn/paving_1"
+     },
+     {
+      "base": "block/city/karak_norn/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/karak_norn/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_ziflin": {
@@ -725,14 +740,11 @@
      },
      {
       "base": "block/city/karak_ziflin/paving_2"
-     },
-     {
-      "base": "block/city/karak_ziflin/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/karak_ziflin/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karaz_a_karak": {
@@ -744,22 +756,27 @@
      },
      {
       "base": "block/city/karaz_a_karak/paving_2"
-     },
-     {
-      "base": "block/city/karaz_a_karak/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/karaz_a_karak/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-kemperbad": {
    "paving": {
-    "base": "block/city/wurtbad/paving"
+    "base": "block/city/wurtbad/paving",
+    "alternates": [
+     {
+      "base": "block/city/wurtbad/paving_1"
+     },
+     {
+      "base": "block/city/wurtbad/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/wurtbad/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-kings_glade": {
@@ -771,9 +788,6 @@
      },
      {
       "base": "block/city/kings_glade/paving_2"
-     },
-     {
-      "base": "block/city/kings_glade/paving_3"
      }
     ]
    },
@@ -790,14 +804,11 @@
      },
      {
       "base": "block/city/kislev/paving_2"
-     },
-     {
-      "base": "block/city/kislev/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/kislev/base"
+    "base": "block/city/erengrad/base"
    }
   },
   "*-kraka_drak": {
@@ -809,19 +820,24 @@
      },
      {
       "base": "block/city/kraka_drak/paving_2"
-     },
-     {
-      "base": "block/city/kraka_drak/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/kraka_drak/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-l_anguille": {
    "paving": {
-    "base": "block/city/bordeleaux/paving"
+    "base": "block/city/bordeleaux/paving",
+    "alternates": [
+     {
+      "base": "block/city/bordeleaux/paving_1"
+     },
+     {
+      "base": "block/city/bordeleaux/paving_2"
+     }
+    ]
    },
    "base": {
     "base": "block/city/bordeleaux/base"
@@ -836,14 +852,11 @@
      },
      {
       "base": "block/city/la_maisontaal/paving_2"
-     },
-     {
-      "base": "block/city/la_maisontaal/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/la_maisontaal/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-longship_graveyard": {
@@ -855,30 +868,43 @@
      },
      {
       "base": "block/city/longship_graveyard/paving_2"
-     },
-     {
-      "base": "block/city/longship_graveyard/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/longship_graveyard/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-luccini": {
    "paving": {
-    "base": "block/city/myrmidens/paving"
+    "base": "block/city/myrmidens/paving",
+    "alternates": [
+     {
+      "base": "block/city/myrmidens/paving_1"
+     },
+     {
+      "base": "block/city/myrmidens/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/myrmidens/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-lyonesse": {
    "paving": {
-    "base": "block/city/parravon/paving"
+    "base": "block/city/parravon/paving",
+    "alternates": [
+     {
+      "base": "block/city/parravon/paving_1"
+     },
+     {
+      "base": "block/city/parravon/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/parravon/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-magritta": {
@@ -890,14 +916,11 @@
      },
      {
       "base": "block/city/magritta/paving_2"
-     },
-     {
-      "base": "block/city/magritta/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/magritta/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-marienburg": {
@@ -909,22 +932,27 @@
      },
      {
       "base": "block/city/marienburg/paving_2"
-     },
-     {
-      "base": "block/city/marienburg/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/marienburg/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-matorca": {
    "paving": {
-    "base": "block/city/myrmidens/paving"
+    "base": "block/city/myrmidens/paving",
+    "alternates": [
+     {
+      "base": "block/city/myrmidens/paving_1"
+     },
+     {
+      "base": "block/city/myrmidens/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/myrmidens/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-middenheim": {
@@ -936,14 +964,11 @@
      },
      {
       "base": "block/city/middenheim/paving_2"
-     },
-     {
-      "base": "block/city/middenheim/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/middenheim/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-miragliano": {
@@ -955,22 +980,27 @@
      },
      {
       "base": "block/city/miragliano/paving_2"
-     },
-     {
-      "base": "block/city/miragliano/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/miragliano/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-montfort": {
    "paving": {
-    "base": "block/city/couronne/paving"
+    "base": "block/city/couronne/paving",
+    "alternates": [
+     {
+      "base": "block/city/couronne/paving_1"
+     },
+     {
+      "base": "block/city/couronne/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/couronne/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-mousillon": {
@@ -982,9 +1012,6 @@
      },
      {
       "base": "block/city/mousillon/paving_2"
-     },
-     {
-      "base": "block/city/mousillon/paving_3"
      }
     ]
    },
@@ -1001,14 +1028,11 @@
      },
      {
       "base": "block/city/myrmidens/paving_2"
-     },
-     {
-      "base": "block/city/myrmidens/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/myrmidens/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-nuln": {
@@ -1020,14 +1044,11 @@
      },
      {
       "base": "block/city/nuln/paving_2"
-     },
-     {
-      "base": "block/city/nuln/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/nuln/base"
+    "base": "block/city/averheim/base"
    }
   },
   "*-oak_of_ages": {
@@ -1039,14 +1060,11 @@
      },
      {
       "base": "block/city/oak_of_ages/paving_2"
-     },
-     {
-      "base": "block/city/oak_of_ages/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/oak_of_ages/base"
+    "base": "block/city/kings_glade/base"
    }
   },
   "*-parravon": {
@@ -1058,14 +1076,11 @@
      },
      {
       "base": "block/city/parravon/paving_2"
-     },
-     {
-      "base": "block/city/parravon/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/parravon/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-pfeildorf": {
@@ -1077,14 +1092,11 @@
      },
      {
       "base": "block/city/pfeildorf/paving_2"
-     },
-     {
-      "base": "block/city/pfeildorf/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/pfeildorf/base"
+    "base": "block/city/averheim/base"
    }
   },
   "*-praag": {
@@ -1096,22 +1108,27 @@
      },
      {
       "base": "block/city/praag/paving_2"
-     },
-     {
-      "base": "block/city/praag/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/praag/base"
+    "base": "block/city/erengrad/base"
    }
   },
   "*-remas": {
    "paving": {
-    "base": "block/city/myrmidens/paving"
+    "base": "block/city/myrmidens/paving",
+    "alternates": [
+     {
+      "base": "block/city/myrmidens/paving_1"
+     },
+     {
+      "base": "block/city/myrmidens/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/myrmidens/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-salzenmund": {
@@ -1123,14 +1140,11 @@
      },
      {
       "base": "block/city/salzenmund/paving_2"
-     },
-     {
-      "base": "block/city/salzenmund/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/salzenmund/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-sartosa": {
@@ -1142,22 +1156,27 @@
      },
      {
       "base": "block/city/sartosa/paving_2"
-     },
-     {
-      "base": "block/city/sartosa/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/sartosa/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-schwartzhafen": {
    "paving": {
-    "base": "block/city/templehof/paving"
+    "base": "block/city/templehof/paving",
+    "alternates": [
+     {
+      "base": "block/city/templehof/paving_1"
+     },
+     {
+      "base": "block/city/templehof/paving_2"
+     }
+    ]
    },
    "base": {
-    "base": "block/city/templehof/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-silver_pinnacle": {
@@ -1169,14 +1188,11 @@
      },
      {
       "base": "block/city/silver_pinnacle/paving_2"
-     },
-     {
-      "base": "block/city/silver_pinnacle/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/silver_pinnacle/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-skavenblight": {
@@ -1188,14 +1204,11 @@
      },
      {
       "base": "block/city/skavenblight/paving_2"
-     },
-     {
-      "base": "block/city/skavenblight/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/skavenblight/base"
+    "base": "block/city/hell_pit/base"
    }
   },
   "*-talabheim": {
@@ -1207,14 +1220,11 @@
      },
      {
       "base": "block/city/talabheim/paving_2"
-     },
-     {
-      "base": "block/city/talabheim/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/talabheim/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-templehof": {
@@ -1226,19 +1236,24 @@
      },
      {
       "base": "block/city/templehof/paving_2"
-     },
-     {
-      "base": "block/city/templehof/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/templehof/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-tobaro": {
    "paving": {
-    "base": "block/city/akendorf/paving"
+    "base": "block/city/akendorf/paving",
+    "alternates": [
+     {
+      "base": "block/city/akendorf/paving_1"
+     },
+     {
+      "base": "block/city/akendorf/paving_2"
+     }
+    ]
    },
    "base": {
     "base": "block/city/akendorf/base"
@@ -1253,9 +1268,6 @@
      },
      {
       "base": "block/city/tor_lithanel/paving_2"
-     },
-     {
-      "base": "block/city/tor_lithanel/paving_3"
      }
     ]
    },
@@ -1272,14 +1284,11 @@
      },
      {
       "base": "block/city/tower_of_khrakk/paving_2"
-     },
-     {
-      "base": "block/city/tower_of_khrakk/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/tower_of_khrakk/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-ubersreik": {
@@ -1291,14 +1300,11 @@
      },
      {
       "base": "block/city/ubersreik/paving_2"
-     },
-     {
-      "base": "block/city/ubersreik/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/ubersreik/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-vauls_anvil_athel": {
@@ -1310,14 +1316,11 @@
      },
      {
       "base": "block/city/vauls_anvil_athel/paving_2"
-     },
-     {
-      "base": "block/city/vauls_anvil_athel/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/vauls_anvil_athel/base"
+    "base": "block/city/kings_glade/base"
    }
   },
   "*-waldenhof": {
@@ -1329,14 +1332,11 @@
      },
      {
       "base": "block/city/waldenhof/paving_2"
-     },
-     {
-      "base": "block/city/waldenhof/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/waldenhof/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-waterfall_palace": {
@@ -1348,14 +1348,11 @@
      },
      {
       "base": "block/city/waterfall_palace/paving_2"
-     },
-     {
-      "base": "block/city/waterfall_palace/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/waterfall_palace/base"
+    "base": "block/city/kings_glade/base"
    }
   },
   "*-winter_pyre": {
@@ -1367,14 +1364,11 @@
      },
      {
       "base": "block/city/winter_pyre/paving_2"
-     },
-     {
-      "base": "block/city/winter_pyre/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/winter_pyre/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-wissenburg": {
@@ -1386,14 +1380,11 @@
      },
      {
       "base": "block/city/wissenburg/paving_2"
-     },
-     {
-      "base": "block/city/wissenburg/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/wissenburg/base"
+    "base": "block/city/averheim/base"
    }
   },
   "*-wolfenburg": {
@@ -1405,14 +1396,11 @@
      },
      {
       "base": "block/city/wolfenburg/paving_2"
-     },
-     {
-      "base": "block/city/wolfenburg/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/wolfenburg/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-wurtbad": {
@@ -1424,14 +1412,11 @@
      },
      {
       "base": "block/city/wurtbad/paving_2"
-     },
-     {
-      "base": "block/city/wurtbad/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/wurtbad/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-zhufbar": {
@@ -1443,14 +1428,11 @@
      },
      {
       "base": "block/city/zhufbar/paving_2"
-     },
-     {
-      "base": "block/city/zhufbar/paving_3"
      }
     ]
    },
    "base": {
-    "base": "block/city/zhufbar/base"
+    "base": "block/city/barak_varr/base"
    }
   }
  },

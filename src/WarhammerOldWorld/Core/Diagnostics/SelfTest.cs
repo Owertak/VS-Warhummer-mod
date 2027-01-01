@@ -23,6 +23,7 @@ public sealed class SelfTest(
 
     private const string Domain = "wholdworld";
     private const double SurfaceY = 110;
+    private const int MinimumCultureVariants = 600;
     private static readonly string[] RequiredLanguages = ["uk", "en"];
     private static readonly string[] RequiredItems =
     [
@@ -48,6 +49,7 @@ public sealed class SelfTest(
             ("visual-identity", CheckVisualIdentity),
             ("content", CheckContent),
             ("creative-tab", CheckCreativeTab),
+            ("culture-pack", CheckCulturePack),
             .. moduleChecks
         ];
 
@@ -144,11 +146,33 @@ public sealed class SelfTest(
             : (true, $"items={RequiredItems.Length} blocks={RequiredBlocks.Length}");
     }
 
+    /// <summary>
+    /// Культурний пак завантажився цілком: жоден варіант не загубився, а скрині, двері й ліжка дістали
+    /// саме ті класи й поведінки гри, без яких вони лишаться нерухомими декораціями.
+    /// </summary>
+    private (bool, string) CheckCulturePack()
+    {
+        Block[] pack = [.. api.World.Blocks.Where(b => b.Code?.Domain == Domain && b.Code.Path.StartsWith("cu_", StringComparison.Ordinal))];
+        int variants = pack.Select(b => b.FirstCodePart() + "/" + (b.Variant["culture"] ?? b.Variant["kind"])).Distinct().Count();
+        string[] broken = [.. pack.Where(b => b.FirstCodePart() switch
+        {
+            "cu_chest" or "cu_cabinet" or "cu_cask" or "cu_loot" => b.GetType().Name != "BlockGenericTypedContainer" || b.EntityClass is null,
+            "cu_bed" or "cu_cot" => b.GetType().Name != "BlockBed",
+            "cu_door" or "cu_gate" => !b.BlockEntityBehaviors.Any(e => e.Name == "Door"),
+            _ => b.Id == 0
+        }).Select(b => b.Code.Path)];
+        return broken.Length > 0 || variants < MinimumCultureVariants
+            ? (false, $"variants={variants} broken={string.Join(',', broken.Take(8))}")
+            : (true, $"variants={variants} blocks={pack.Length}");
+    }
+
     /// <summary>Кожна родина предметів і блоків мода має хоч один варіант у власній вкладці творчого інвентаря.</summary>
     private (bool, string) CheckCreativeTab()
     {
         CollectibleObject[] own = [.. api.World.Collectibles.Where(c => c.Code?.Domain == Domain)];
-        CollectibleObject[] shown = [.. own.Where(c => c.CreativeInventoryTabs?.Contains(Domain) == true)];
+        // Контейнери стоять у вкладці стосиками з типом, решта кодами варіантів.
+        CollectibleObject[] shown = [.. own.Where(c => c.CreativeInventoryTabs?.Contains(Domain) == true
+                                                     || c.CreativeInventoryStacks?.Any(s => s.Tabs.Contains(Domain)) == true)];
         string[] hidden = [.. own.Select(Family).Except(shown.Select(Family))];
         bool ordered = api.Assets.Get(new AssetLocation("game", "config/creativetabs.json")).ToText().Contains($"\"{Domain}\"");
         return hidden.Length > 0 || !ordered

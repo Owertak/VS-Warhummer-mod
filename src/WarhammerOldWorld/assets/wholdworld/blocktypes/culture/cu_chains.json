@@ -1,0 +1,130 @@
+{
+ "code": "cu_chains",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "chaos"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-chaos-north": {
+   "base": "wholdworld:block/culture/chaos/chains",
+   "rotateY": 0
+  },
+  "*-chaos-west": {
+   "base": "wholdworld:block/culture/chaos/chains",
+   "rotateY": 90
+  },
+  "*-chaos-south": {
+   "base": "wholdworld:block/culture/chaos/chains",
+   "rotateY": 180
+  },
+  "*-chaos-east": {
+   "base": "wholdworld:block/culture/chaos/chains",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-chaos-north": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.3,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.8875
+   }
+  ],
+  "*-chaos-west": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.3,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.8875,
+    "rotateY": 90
+   }
+  ],
+  "*-chaos-south": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.3,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.8875,
+    "rotateY": 180
+   }
+  ],
+  "*-chaos-east": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.3,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.8875,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-chaos-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.475,
+    "z": 0.594
+   },
+   "scale": 0.85
+  }
+ }
+}

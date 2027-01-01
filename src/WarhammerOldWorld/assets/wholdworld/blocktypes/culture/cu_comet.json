@@ -1,0 +1,72 @@
+{
+ "code": "cu_comet",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "empire"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "shapeByType": {
+  "*-empire": {
+   "base": "wholdworld:block/culture/empire/comet"
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-empire": [
+   {
+    "x1": 0.1875,
+    "y1": 0.0,
+    "z1": 0.1875,
+    "x2": 0.8125,
+    "y2": 1.0,
+    "z2": 0.8125
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-empire*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 1.031,
+    "z": 0.5
+   },
+   "scale": 0.48
+  }
+ }
+}

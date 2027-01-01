@@ -1,0 +1,66 @@
+{
+ "code": "cu_small_candles",
+ "blockmaterial": "Wood",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "wholdworld:block/culture/shared/candles"
+ },
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.1875,
+   "y1": 0.0,
+   "z1": 0.3688,
+   "x2": 0.8125,
+   "y2": 0.65,
+   "z2": 0.6813
+  }
+ ],
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.325,
+   "z": 0.526
+  },
+  "scale": 1.54
+ },
+ "lightHsv": [
+  4,
+  3,
+  11
+ ]
+}

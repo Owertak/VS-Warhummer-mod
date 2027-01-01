@@ -1,0 +1,61 @@
+{
+ "code": "cu_small_books",
+ "blockmaterial": "Wood",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "wholdworld:block/culture/shared/books"
+ },
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.1875,
+   "y1": 0.0,
+   "z1": 0.2812,
+   "x2": 0.8125,
+   "y2": 0.45,
+   "z2": 0.7188
+  }
+ ],
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.225,
+   "z": 0.5
+  },
+  "scale": 1.88
+ }
+}

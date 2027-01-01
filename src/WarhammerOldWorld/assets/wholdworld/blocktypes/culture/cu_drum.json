@@ -1,0 +1,72 @@
+{
+ "code": "cu_drum",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "orcs"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "shapeByType": {
+  "*-orcs": {
+   "base": "wholdworld:block/culture/orcs/drum"
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-orcs": [
+   {
+    "x1": 0.0312,
+    "y1": 0.0,
+    "z1": 0.1375,
+    "x2": 0.9688,
+    "y2": 1.0,
+    "z2": 0.9375
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-orcs*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.588,
+    "z": 0.537
+   },
+   "scale": 0.85
+  }
+ }
+}

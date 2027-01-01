@@ -1,0 +1,97 @@
+{
+ "code": "cu_trim",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "empire",
+    "bretonnia",
+    "dwarfs",
+    "kislev",
+    "vampire",
+    "wood_elves",
+    "southern",
+    "orcs",
+    "norsca",
+    "skaven",
+    "chaos"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 5,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "drawtype": "Cube",
+ "replaceable": 200,
+ "lightAbsorption": 99,
+ "texturesByType": {
+  "*-empire": {
+   "all": {
+    "base": "wholdworld:block/culture/empire/trim"
+   }
+  },
+  "*-bretonnia": {
+   "all": {
+    "base": "wholdworld:block/culture/bretonnia/trim"
+   }
+  },
+  "*-dwarfs": {
+   "all": {
+    "base": "wholdworld:block/culture/dwarfs/trim"
+   }
+  },
+  "*-kislev": {
+   "all": {
+    "base": "wholdworld:block/culture/kislev/trim"
+   }
+  },
+  "*-vampire": {
+   "all": {
+    "base": "wholdworld:block/culture/vampire/trim"
+   }
+  },
+  "*-wood_elves": {
+   "all": {
+    "base": "wholdworld:block/culture/wood_elves/trim"
+   }
+  },
+  "*-southern": {
+   "all": {
+    "base": "wholdworld:block/culture/southern/trim"
+   }
+  },
+  "*-orcs": {
+   "all": {
+    "base": "wholdworld:block/culture/orcs/trim"
+   }
+  },
+  "*-norsca": {
+   "all": {
+    "base": "wholdworld:block/culture/norsca/trim"
+   }
+  },
+  "*-skaven": {
+   "all": {
+    "base": "wholdworld:block/culture/skaven/trim"
+   }
+  },
+  "*-chaos": {
+   "all": {
+    "base": "wholdworld:block/culture/chaos/trim"
+   }
+  }
+ }
+}

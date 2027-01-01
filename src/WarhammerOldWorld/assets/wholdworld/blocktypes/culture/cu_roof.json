@@ -1,0 +1,97 @@
+{
+ "code": "cu_roof",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "empire",
+    "bretonnia",
+    "dwarfs",
+    "kislev",
+    "vampire",
+    "wood_elves",
+    "southern",
+    "orcs",
+    "norsca",
+    "skaven",
+    "chaos"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 5,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "drawtype": "Cube",
+ "replaceable": 200,
+ "lightAbsorption": 99,
+ "texturesByType": {
+  "*-empire": {
+   "all": {
+    "base": "wholdworld:block/culture/empire/roof"
+   }
+  },
+  "*-bretonnia": {
+   "all": {
+    "base": "wholdworld:block/culture/bretonnia/roof"
+   }
+  },
+  "*-dwarfs": {
+   "all": {
+    "base": "wholdworld:block/culture/dwarfs/roof"
+   }
+  },
+  "*-kislev": {
+   "all": {
+    "base": "wholdworld:block/culture/kislev/roof"
+   }
+  },
+  "*-vampire": {
+   "all": {
+    "base": "wholdworld:block/culture/vampire/roof"
+   }
+  },
+  "*-wood_elves": {
+   "all": {
+    "base": "wholdworld:block/culture/wood_elves/roof"
+   }
+  },
+  "*-southern": {
+   "all": {
+    "base": "wholdworld:block/culture/southern/roof"
+   }
+  },
+  "*-orcs": {
+   "all": {
+    "base": "wholdworld:block/culture/orcs/roof"
+   }
+  },
+  "*-norsca": {
+   "all": {
+    "base": "wholdworld:block/culture/norsca/roof"
+   }
+  },
+  "*-skaven": {
+   "all": {
+    "base": "wholdworld:block/culture/skaven/roof"
+   }
+  },
+  "*-chaos": {
+   "all": {
+    "base": "wholdworld:block/culture/chaos/roof"
+   }
+  }
+ }
+}

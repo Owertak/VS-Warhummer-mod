@@ -1,0 +1,100 @@
+{
+ "code": "cu_planks",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "empire",
+    "bretonnia",
+    "dwarfs",
+    "kislev",
+    "vampire",
+    "wood_elves",
+    "southern",
+    "orcs",
+    "norsca",
+    "skaven",
+    "chaos"
+   ]
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 3,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "drawtype": "Cube",
+ "replaceable": 200,
+ "lightAbsorption": 99,
+ "texturesByType": {
+  "*-empire": {
+   "all": {
+    "base": "wholdworld:block/culture/empire/planks"
+   }
+  },
+  "*-bretonnia": {
+   "all": {
+    "base": "wholdworld:block/culture/bretonnia/planks"
+   }
+  },
+  "*-dwarfs": {
+   "all": {
+    "base": "wholdworld:block/culture/dwarfs/planks"
+   }
+  },
+  "*-kislev": {
+   "all": {
+    "base": "wholdworld:block/culture/kislev/planks"
+   }
+  },
+  "*-vampire": {
+   "all": {
+    "base": "wholdworld:block/culture/vampire/planks"
+   }
+  },
+  "*-wood_elves": {
+   "all": {
+    "base": "wholdworld:block/culture/wood_elves/planks"
+   }
+  },
+  "*-southern": {
+   "all": {
+    "base": "wholdworld:block/culture/southern/planks"
+   }
+  },
+  "*-orcs": {
+   "all": {
+    "base": "wholdworld:block/culture/orcs/planks"
+   }
+  },
+  "*-norsca": {
+   "all": {
+    "base": "wholdworld:block/culture/norsca/planks"
+   }
+  },
+  "*-skaven": {
+   "all": {
+    "base": "wholdworld:block/culture/skaven/planks"
+   }
+  },
+  "*-chaos": {
+   "all": {
+    "base": "wholdworld:block/culture/chaos/planks"
+   }
+  }
+ }
+}

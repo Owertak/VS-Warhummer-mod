@@ -1,0 +1,130 @@
+{
+ "code": "cu_shrine",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "wood_elves"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-wood_elves-north": {
+   "base": "wholdworld:block/culture/wood_elves/shrine",
+   "rotateY": 0
+  },
+  "*-wood_elves-west": {
+   "base": "wholdworld:block/culture/wood_elves/shrine",
+   "rotateY": 90
+  },
+  "*-wood_elves-south": {
+   "base": "wholdworld:block/culture/wood_elves/shrine",
+   "rotateY": 180
+  },
+  "*-wood_elves-east": {
+   "base": "wholdworld:block/culture/wood_elves/shrine",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-wood_elves-north": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.0625,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.9375
+   }
+  ],
+  "*-wood_elves-west": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.0625,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.9375,
+    "rotateY": 90
+   }
+  ],
+  "*-wood_elves-south": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.0625,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.9375,
+    "rotateY": 180
+   }
+  ],
+  "*-wood_elves-east": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.0625,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.9375,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-wood_elves-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.656,
+    "z": 0.5
+   },
+   "scale": 0.76
+  }
+ }
+}

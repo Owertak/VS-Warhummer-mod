@@ -1,0 +1,79 @@
+{
+ "code": "cu_candelabra",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "vampire"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "shapeByType": {
+  "*-vampire": {
+   "base": "wholdworld:block/culture/vampire/candelabra"
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-vampire": [
+   {
+    "x1": 0.0938,
+    "y1": 0.0,
+    "z1": 0.0938,
+    "x2": 0.9062,
+    "y2": 1.0,
+    "z2": 0.9062
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-vampire*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.844,
+    "z": 0.5
+   },
+   "scale": 0.59
+  }
+ },
+ "lightHsvByType": {
+  "*-vampire*": [
+   5,
+   4,
+   13
+  ]
+ }
+}

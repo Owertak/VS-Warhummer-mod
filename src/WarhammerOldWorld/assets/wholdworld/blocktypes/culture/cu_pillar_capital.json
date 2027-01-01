@@ -1,0 +1,392 @@
+{
+ "code": "cu_pillar_capital",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "empire",
+    "bretonnia",
+    "dwarfs",
+    "kislev",
+    "vampire",
+    "wood_elves",
+    "southern",
+    "orcs",
+    "norsca",
+    "skaven",
+    "chaos"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "shapeByType": {
+  "*-empire": {
+   "base": "wholdworld:block/culture/empire/pillar_capital"
+  },
+  "*-bretonnia": {
+   "base": "wholdworld:block/culture/bretonnia/pillar_capital"
+  },
+  "*-dwarfs": {
+   "base": "wholdworld:block/culture/dwarfs/pillar_capital"
+  },
+  "*-kislev": {
+   "base": "wholdworld:block/culture/kislev/pillar_capital"
+  },
+  "*-vampire": {
+   "base": "wholdworld:block/culture/vampire/pillar_capital"
+  },
+  "*-wood_elves": {
+   "base": "wholdworld:block/culture/wood_elves/pillar_capital"
+  },
+  "*-southern": {
+   "base": "wholdworld:block/culture/southern/pillar_capital"
+  },
+  "*-orcs": {
+   "base": "wholdworld:block/culture/orcs/pillar_capital"
+  },
+  "*-norsca": {
+   "base": "wholdworld:block/culture/norsca/pillar_capital"
+  },
+  "*-skaven": {
+   "base": "wholdworld:block/culture/skaven/pillar_capital"
+  },
+  "*-chaos": {
+   "base": "wholdworld:block/culture/chaos/pillar_capital"
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-empire": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-bretonnia": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-dwarfs": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-kislev": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-vampire": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-wood_elves": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-southern": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-orcs": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-norsca": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-skaven": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-chaos": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-empire*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.497
+   },
+   "scale": 1.0
+  },
+  "*-bretonnia*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "scale": 1.0
+  },
+  "*-dwarfs*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "scale": 1.0
+  },
+  "*-kislev*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "scale": 1.0
+  },
+  "*-vampire*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "scale": 1.0
+  },
+  "*-wood_elves*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "scale": 1.0
+  },
+  "*-southern*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "scale": 0.98
+  },
+  "*-orcs*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.481
+   },
+   "scale": 0.98
+  },
+  "*-norsca*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "scale": 0.85
+  },
+  "*-skaven*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "scale": 1.0
+  },
+  "*-chaos*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "scale": 0.99
+  }
+ }
+}

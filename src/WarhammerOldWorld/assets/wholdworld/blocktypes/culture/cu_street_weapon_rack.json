@@ -1,0 +1,125 @@
+{
+ "code": "cu_street_weapon_rack",
+ "variantgroups": [
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-north": {
+   "base": "wholdworld:block/culture/shared/weapon_rack",
+   "rotateY": 0
+  },
+  "*-west": {
+   "base": "wholdworld:block/culture/shared/weapon_rack",
+   "rotateY": 90
+  },
+  "*-south": {
+   "base": "wholdworld:block/culture/shared/weapon_rack",
+   "rotateY": 180
+  },
+  "*-east": {
+   "base": "wholdworld:block/culture/shared/weapon_rack",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-north": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.3875
+   }
+  ],
+  "*-west": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.3875,
+    "rotateY": 90
+   }
+  ],
+  "*-south": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.3875,
+    "rotateY": 180
+   }
+  ],
+  "*-east": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.3875,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.812,
+   "z": 0.256
+  },
+  "scale": 0.62
+ }
+}

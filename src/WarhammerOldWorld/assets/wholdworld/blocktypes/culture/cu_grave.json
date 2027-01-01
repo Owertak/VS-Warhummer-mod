@@ -1,0 +1,130 @@
+{
+ "code": "cu_grave",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "vampire"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-vampire-north": {
+   "base": "wholdworld:block/culture/vampire/grave",
+   "rotateY": 0
+  },
+  "*-vampire-west": {
+   "base": "wholdworld:block/culture/vampire/grave",
+   "rotateY": 90
+  },
+  "*-vampire-south": {
+   "base": "wholdworld:block/culture/vampire/grave",
+   "rotateY": 180
+  },
+  "*-vampire-east": {
+   "base": "wholdworld:block/culture/vampire/grave",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-vampire-north": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.3125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-vampire-west": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.3125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 90
+   }
+  ],
+  "*-vampire-south": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.3125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 180
+   }
+  ],
+  "*-vampire-east": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.3125,
+    "x2": 0.875,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-vampire-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.719,
+    "z": 0.656
+   },
+   "scale": 0.7
+  }
+ }
+}

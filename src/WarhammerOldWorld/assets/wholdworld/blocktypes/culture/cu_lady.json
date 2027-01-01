@@ -1,0 +1,130 @@
+{
+ "code": "cu_lady",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "bretonnia"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-bretonnia-north": {
+   "base": "wholdworld:block/culture/bretonnia/lady",
+   "rotateY": 0
+  },
+  "*-bretonnia-west": {
+   "base": "wholdworld:block/culture/bretonnia/lady",
+   "rotateY": 90
+  },
+  "*-bretonnia-south": {
+   "base": "wholdworld:block/culture/bretonnia/lady",
+   "rotateY": 180
+  },
+  "*-bretonnia-east": {
+   "base": "wholdworld:block/culture/bretonnia/lady",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-bretonnia-north": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.3187,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.7562
+   }
+  ],
+  "*-bretonnia-west": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.3187,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.7562,
+    "rotateY": 90
+   }
+  ],
+  "*-bretonnia-south": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.3187,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.7562,
+    "rotateY": 180
+   }
+  ],
+  "*-bretonnia-east": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.3187,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.7562,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-bretonnia-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.725,
+    "z": 0.538
+   },
+   "scale": 0.69
+  }
+ }
+}

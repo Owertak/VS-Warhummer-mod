@@ -1,0 +1,130 @@
+{
+ "code": "cu_pipes",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "skaven"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-skaven-north": {
+   "base": "wholdworld:block/culture/skaven/pipes",
+   "rotateY": 0
+  },
+  "*-skaven-west": {
+   "base": "wholdworld:block/culture/skaven/pipes",
+   "rotateY": 90
+  },
+  "*-skaven-south": {
+   "base": "wholdworld:block/culture/skaven/pipes",
+   "rotateY": 180
+  },
+  "*-skaven-east": {
+   "base": "wholdworld:block/culture/skaven/pipes",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-skaven-north": [
+   {
+    "x1": 0.0813,
+    "y1": 0.0,
+    "z1": 0.175,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-skaven-west": [
+   {
+    "x1": 0.0813,
+    "y1": 0.0,
+    "z1": 0.175,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 90
+   }
+  ],
+  "*-skaven-south": [
+   {
+    "x1": 0.0813,
+    "y1": 0.0,
+    "z1": 0.175,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 180
+   }
+  ],
+  "*-skaven-east": [
+   {
+    "x1": 0.0813,
+    "y1": 0.0,
+    "z1": 0.175,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-skaven-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.572,
+    "y": 0.537,
+    "z": 0.619
+   },
+   "scale": 0.93
+  }
+ }
+}

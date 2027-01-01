@@ -1,0 +1,1155 @@
+{
+ "code": "cu_loot",
+ "variantgroups": [
+  {
+   "code": "kind",
+   "states": [
+    "crate",
+    "crate_tall",
+    "barrel",
+    "powder_keg",
+    "sack",
+    "grain_sacks",
+    "wine_rack",
+    "fruit_basket",
+    "strongbox",
+    "treasure",
+    "ammo_box",
+    "urn"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 2.5,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "class": "BlockGenericTypedContainer",
+ "entityClass": "GenericTypedContainer",
+ "behaviors": [
+  {
+   "name": "Lockable"
+  },
+  {
+   "name": "Container"
+  }
+ ],
+ "entityBehaviors": [
+  {
+   "name": "Animatable"
+  }
+ ],
+ "creativeinventory": {},
+ "creativeinventoryStacksByType": {
+  "*-crate-east": [
+   {
+    "tabs": [
+     "general",
+     "decorative",
+     "wholdworld"
+    ],
+    "stacks": [
+     {
+      "type": "block",
+      "code": "wholdworld:cu_loot-crate-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_loot-crate_tall-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_loot-barrel-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_loot-powder_keg-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_loot-sack-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_loot-grain_sacks-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_loot-wine_rack-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_loot-fruit_basket-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_loot-strongbox-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_loot-treasure-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_loot-ammo_box-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_loot-urn-east",
+      "attributes": {
+       "type": "cu"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "attributesByType": {
+  "*-crate-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/shared/crate"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "kind"
+  },
+  "*-crate_tall-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/shared/crate_tall"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "kind"
+  },
+  "*-barrel-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/shared/barrel"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "kind"
+  },
+  "*-powder_keg-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 8
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/shared/powder_keg"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "kind"
+  },
+  "*-sack-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 8
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/shared/sack"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "kind"
+  },
+  "*-grain_sacks-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/shared/grain_sacks"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "kind"
+  },
+  "*-wine_rack-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 12
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/shared/wine_rack"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "kind"
+  },
+  "*-fruit_basket-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 8
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/shared/fruit_basket"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "kind"
+  },
+  "*-strongbox-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 12
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/shared/strongbox"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "kind"
+  },
+  "*-treasure-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 20
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/shared/treasure"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "kind"
+  },
+  "*-ammo_box-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 8
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/shared/ammo_box"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "kind"
+  },
+  "*-urn-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 8
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/shared/urn"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "kind"
+  }
+ },
+ "shapeByType": {
+  "*-crate-*": {
+   "base": "wholdworld:block/culture/shared/crate"
+  },
+  "*-crate_tall-*": {
+   "base": "wholdworld:block/culture/shared/crate_tall"
+  },
+  "*-barrel-*": {
+   "base": "wholdworld:block/culture/shared/barrel"
+  },
+  "*-powder_keg-*": {
+   "base": "wholdworld:block/culture/shared/powder_keg"
+  },
+  "*-sack-*": {
+   "base": "wholdworld:block/culture/shared/sack"
+  },
+  "*-grain_sacks-*": {
+   "base": "wholdworld:block/culture/shared/grain_sacks"
+  },
+  "*-wine_rack-*": {
+   "base": "wholdworld:block/culture/shared/wine_rack"
+  },
+  "*-fruit_basket-*": {
+   "base": "wholdworld:block/culture/shared/fruit_basket"
+  },
+  "*-strongbox-*": {
+   "base": "wholdworld:block/culture/shared/strongbox"
+  },
+  "*-treasure-*": {
+   "base": "wholdworld:block/culture/shared/treasure"
+  },
+  "*-ammo_box-*": {
+   "base": "wholdworld:block/culture/shared/ammo_box"
+  },
+  "*-urn-*": {
+   "base": "wholdworld:block/culture/shared/urn"
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-crate-*": [
+   {
+    "x1": 0.075,
+    "y1": 0.0,
+    "z1": 0.075,
+    "x2": 0.925,
+    "y2": 0.775,
+    "z2": 0.9313
+   }
+  ],
+  "*-crate_tall-*": [
+   {
+    "x1": 0.1,
+    "y1": 0.0,
+    "z1": 0.1,
+    "x2": 0.9,
+    "y2": 1.0,
+    "z2": 0.9062
+   }
+  ],
+  "*-barrel-*": [
+   {
+    "x1": 0.0563,
+    "y1": 0.0,
+    "z1": 0.3187,
+    "x2": 0.9437,
+    "y2": 0.9625,
+    "z2": 0.6813
+   }
+  ],
+  "*-powder_keg-*": [
+   {
+    "x1": 0.1812,
+    "y1": 0.0,
+    "z1": 0.3688,
+    "x2": 0.8187,
+    "y2": 0.7812,
+    "z2": 0.8063
+   }
+  ],
+  "*-sack-*": [
+   {
+    "x1": 0.1875,
+    "y1": 0.0,
+    "z1": 0.2188,
+    "x2": 0.8125,
+    "y2": 0.85,
+    "z2": 0.7812
+   }
+  ],
+  "*-grain_sacks-*": [
+   {
+    "x1": 0.0312,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 0.9688,
+    "y2": 0.6875,
+    "z2": 0.9375
+   }
+  ],
+  "*-wine_rack-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.125,
+    "x2": 1.0,
+    "y2": 0.9375,
+    "z2": 0.9375
+   }
+  ],
+  "*-fruit_basket-*": [
+   {
+    "x1": 0.0938,
+    "y1": 0.0,
+    "z1": 0.3312,
+    "x2": 0.9062,
+    "y2": 0.725,
+    "z2": 0.6687
+   }
+  ],
+  "*-strongbox-*": [
+   {
+    "x1": 0.1562,
+    "y1": 0.0,
+    "z1": 0.2375,
+    "x2": 0.8438,
+    "y2": 0.5125,
+    "z2": 0.8
+   }
+  ],
+  "*-treasure-*": [
+   {
+    "x1": 0.1125,
+    "y1": 0.0,
+    "z1": 0.0563,
+    "x2": 0.8875,
+    "y2": 0.8125,
+    "z2": 0.75
+   }
+  ],
+  "*-ammo_box-*": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.1875,
+    "x2": 0.9375,
+    "y2": 0.575,
+    "z2": 0.8125
+   }
+  ],
+  "*-urn-*": [
+   {
+    "x1": 0.1875,
+    "y1": 0.0,
+    "z1": 0.3688,
+    "x2": 0.8125,
+    "y2": 0.8875,
+    "z2": 0.6312
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-crate-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.388,
+    "z": 0.503
+   },
+   "scale": 1.17
+  },
+  "*-crate_tall-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.503
+   },
+   "scale": 1.0
+  },
+  "*-barrel-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.481,
+    "z": 0.5
+   },
+   "scale": 1.04
+  },
+  "*-powder_keg-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.391,
+    "z": 0.587
+   },
+   "scale": 1.28
+  },
+  "*-sack-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.425,
+    "z": 0.5
+   },
+   "scale": 1.18
+  },
+  "*-grain_sacks-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.344,
+    "z": 0.531
+   },
+   "scale": 1.14
+  },
+  "*-wine_rack-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.469,
+    "z": 0.531
+   },
+   "scale": 1.07
+  },
+  "*-fruit_basket-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.362,
+    "z": 0.5
+   },
+   "scale": 1.38
+  },
+  "*-strongbox-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.256,
+    "z": 0.519
+   },
+   "scale": 1.6
+  },
+  "*-treasure-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.406,
+    "z": 0.403
+   },
+   "scale": 1.23
+  },
+  "*-ammo_box-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.287,
+    "z": 0.5
+   },
+   "scale": 1.33
+  },
+  "*-urn-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.444,
+    "z": 0.5
+   },
+   "scale": 1.13
+  }
+ },
+ "texturesByType": {
+  "*-crate-*": {
+   "planks": {
+    "base": "wholdworld:block/culture/empire/planks"
+   },
+   "cu-planks": {
+    "base": "wholdworld:block/culture/empire/planks"
+   },
+   "wood": {
+    "base": "wholdworld:block/culture/empire/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/empire/wood"
+   }
+  },
+  "*-crate_tall-*": {
+   "planks": {
+    "base": "wholdworld:block/culture/norsca/planks"
+   },
+   "cu-planks": {
+    "base": "wholdworld:block/culture/norsca/planks"
+   },
+   "wood": {
+    "base": "wholdworld:block/culture/norsca/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/norsca/wood"
+   },
+   "crest": {
+    "base": "wholdworld:block/culture/norsca/crest"
+   },
+   "cu-crest": {
+    "base": "wholdworld:block/culture/norsca/crest"
+   }
+  },
+  "*-barrel-*": {
+   "planks": {
+    "base": "wholdworld:block/culture/bretonnia/planks"
+   },
+   "cu-planks": {
+    "base": "wholdworld:block/culture/bretonnia/planks"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/bretonnia/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/bretonnia/metal"
+   }
+  },
+  "*-powder_keg-*": {
+   "wood": {
+    "base": "wholdworld:block/culture/empire/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/empire/wood"
+   },
+   "crest": {
+    "base": "wholdworld:block/culture/empire/crest"
+   },
+   "cu-crest": {
+    "base": "wholdworld:block/culture/empire/crest"
+   },
+   "iron": {
+    "base": "wholdworld:block/material/black_iron"
+   },
+   "cu-iron": {
+    "base": "wholdworld:block/material/black_iron"
+   },
+   "hide": {
+    "base": "wholdworld:block/material/hide"
+   },
+   "cu-hide": {
+    "base": "wholdworld:block/material/hide"
+   }
+  },
+  "*-sack-*": {
+   "straw": {
+    "base": "wholdworld:block/material/straw"
+   },
+   "cu-straw": {
+    "base": "wholdworld:block/material/straw"
+   },
+   "hide": {
+    "base": "wholdworld:block/material/hide"
+   },
+   "cu-hide": {
+    "base": "wholdworld:block/material/hide"
+   }
+  },
+  "*-grain_sacks-*": {
+   "straw": {
+    "base": "wholdworld:block/material/straw"
+   },
+   "cu-straw": {
+    "base": "wholdworld:block/material/straw"
+   },
+   "hide": {
+    "base": "wholdworld:block/material/hide"
+   },
+   "cu-hide": {
+    "base": "wholdworld:block/material/hide"
+   }
+  },
+  "*-wine_rack-*": {
+   "planks": {
+    "base": "wholdworld:block/culture/southern/planks"
+   },
+   "cu-planks": {
+    "base": "wholdworld:block/culture/southern/planks"
+   },
+   "wood": {
+    "base": "wholdworld:block/culture/southern/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/southern/wood"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "leaf": {
+    "base": "wholdworld:block/material/elf_moss"
+   },
+   "cu-leaf": {
+    "base": "wholdworld:block/material/elf_moss"
+   }
+  },
+  "*-fruit_basket-*": {
+   "leaf": {
+    "base": "wholdworld:block/material/elf_moss"
+   },
+   "cu-leaf": {
+    "base": "wholdworld:block/material/elf_moss"
+   },
+   "straw": {
+    "base": "wholdworld:block/material/straw"
+   },
+   "cu-straw": {
+    "base": "wholdworld:block/material/straw"
+   },
+   "blood": {
+    "base": "wholdworld:block/material/blood_stone"
+   },
+   "cu-blood": {
+    "base": "wholdworld:block/material/blood_stone"
+   }
+  },
+  "*-strongbox-*": {
+   "metal": {
+    "base": "wholdworld:block/culture/dwarfs/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/dwarfs/metal"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "iron": {
+    "base": "wholdworld:block/material/black_iron"
+   },
+   "cu-iron": {
+    "base": "wholdworld:block/material/black_iron"
+   }
+  },
+  "*-treasure-*": {
+   "wood": {
+    "base": "wholdworld:block/culture/dwarfs/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/dwarfs/wood"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/dwarfs/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/dwarfs/metal"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   }
+  },
+  "*-ammo_box-*": {
+   "wood": {
+    "base": "wholdworld:block/culture/empire/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/empire/wood"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/empire/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/empire/metal"
+   },
+   "iron": {
+    "base": "wholdworld:block/material/black_iron"
+   },
+   "cu-iron": {
+    "base": "wholdworld:block/material/black_iron"
+   }
+  },
+  "*-urn-*": {
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "white": {
+    "base": "wholdworld:block/material/white_marble"
+   },
+   "cu-white": {
+    "base": "wholdworld:block/material/white_marble"
+   }
+  }
+ }
+}

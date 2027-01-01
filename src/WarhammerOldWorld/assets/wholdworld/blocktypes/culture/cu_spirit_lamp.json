@@ -1,0 +1,137 @@
+{
+ "code": "cu_spirit_lamp",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "wood_elves"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-wood_elves-north": {
+   "base": "wholdworld:block/culture/wood_elves/spirit_lamp",
+   "rotateY": 0
+  },
+  "*-wood_elves-west": {
+   "base": "wholdworld:block/culture/wood_elves/spirit_lamp",
+   "rotateY": 90
+  },
+  "*-wood_elves-south": {
+   "base": "wholdworld:block/culture/wood_elves/spirit_lamp",
+   "rotateY": 180
+  },
+  "*-wood_elves-east": {
+   "base": "wholdworld:block/culture/wood_elves/spirit_lamp",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-wood_elves-north": [
+   {
+    "x1": 0.3438,
+    "y1": 0.0,
+    "z1": 0.3438,
+    "x2": 0.9,
+    "y2": 1.0,
+    "z2": 0.6562
+   }
+  ],
+  "*-wood_elves-west": [
+   {
+    "x1": 0.3438,
+    "y1": 0.0,
+    "z1": 0.3438,
+    "x2": 0.9,
+    "y2": 1.0,
+    "z2": 0.6562,
+    "rotateY": 90
+   }
+  ],
+  "*-wood_elves-south": [
+   {
+    "x1": 0.3438,
+    "y1": 0.0,
+    "z1": 0.3438,
+    "x2": 0.9,
+    "y2": 1.0,
+    "z2": 0.6562,
+    "rotateY": 180
+   }
+  ],
+  "*-wood_elves-east": [
+   {
+    "x1": 0.3438,
+    "y1": 0.0,
+    "z1": 0.3438,
+    "x2": 0.9,
+    "y2": 1.0,
+    "z2": 0.6562,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-wood_elves-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.622,
+    "y": 0.7,
+    "z": 0.5
+   },
+   "scale": 0.71
+  }
+ },
+ "lightHsvByType": {
+  "*-wood_elves*": [
+   27,
+   4,
+   14
+  ]
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "code": "cu_totem",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "orcs"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-orcs-north": {
+   "base": "wholdworld:block/culture/orcs/totem",
+   "rotateY": 0
+  },
+  "*-orcs-west": {
+   "base": "wholdworld:block/culture/orcs/totem",
+   "rotateY": 90
+  },
+  "*-orcs-south": {
+   "base": "wholdworld:block/culture/orcs/totem",
+   "rotateY": 180
+  },
+  "*-orcs-east": {
+   "base": "wholdworld:block/culture/orcs/totem",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-orcs-north": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.375,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.725
+   }
+  ],
+  "*-orcs-west": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.375,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.725,
+    "rotateY": 90
+   }
+  ],
+  "*-orcs-south": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.375,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.725,
+    "rotateY": 180
+   }
+  ],
+  "*-orcs-east": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.375,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 0.725,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-orcs-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 1.062,
+    "z": 0.55
+   },
+   "scale": 0.47
+  }
+ }
+}

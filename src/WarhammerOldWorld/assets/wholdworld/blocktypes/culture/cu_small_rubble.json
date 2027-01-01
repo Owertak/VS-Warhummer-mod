@@ -1,0 +1,61 @@
+{
+ "code": "cu_small_rubble",
+ "blockmaterial": "Wood",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "wholdworld:block/culture/shared/rubble"
+ },
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.0813,
+   "y1": 0.0,
+   "z1": 0.15,
+   "x2": 0.9062,
+   "y2": 0.225,
+   "z2": 0.8375
+  }
+ ],
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.494,
+   "y": 0.113,
+   "z": 0.492
+  },
+  "scale": 1.32
+ }
+}

@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 import settlement_blocks
 from generate_oldworld_maps import river_line
+from settlement_blocks import texture_owner
 from shape_render import Scene
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -76,11 +77,9 @@ def palette() -> dict[str, list[int]]:
     """Колір блока для ізометрії: середній колір його текстури, решта з PreviewExport/colors.json."""
     def average(path: str) -> list[int]:
         picture = ASSETS / "textures" / "block" / f"{path}.png"
-        if path.startswith("city/") and not picture.exists():
-            # Мале місто позичає пересічні картинки в сусіда.
+        if path.startswith("city/"):
             _, town, part = path.split("/")
-            donor = json.loads((WORLDGEN / "oldworld" / "cities" / f"{town}.json").read_text(encoding="utf-8"))["textures"]["donor"]
-            picture = ASSETS / "textures" / "block" / "city" / donor / f"{part}.png"
+            picture = ASSETS / "textures" / "block" / "city" / texture_owner(part, town) / f"{part}.png"
         pixels = np.asarray(Image.open(picture).convert("RGBA")).reshape(-1, 4)
         return [int(v) for v in pixels[pixels[:, 3] > 0][:, :3].mean(axis=0)]
 

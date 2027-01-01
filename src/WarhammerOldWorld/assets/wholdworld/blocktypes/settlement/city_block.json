@@ -185,9 +185,6 @@
      },
      {
       "base": "block/city/akendorf/paving_2"
-     },
-     {
-      "base": "block/city/akendorf/paving_3"
      }
     ]
    }
@@ -247,9 +244,6 @@
      },
      {
       "base": "block/city/akendorf/roof_2"
-     },
-     {
-      "base": "block/city/akendorf/roof_3"
      }
     ]
    }
@@ -266,17 +260,41 @@
   },
   "*-paving-alexandronov": {
    "all": {
-    "base": "block/city/praag/paving"
+    "base": "block/city/praag/paving",
+    "alternates": [
+     {
+      "base": "block/city/praag/paving_1"
+     },
+     {
+      "base": "block/city/praag/paving_2"
+     }
+    ]
    }
   },
   "*-lane-alexandronov": {
    "all": {
-    "base": "block/city/praag/lane"
+    "base": "block/city/erengrad/lane",
+    "alternates": [
+     {
+      "base": "block/city/erengrad/lane_1"
+     },
+     {
+      "base": "block/city/erengrad/lane_2"
+     }
+    ]
    }
   },
   "*-facade-alexandronov": {
    "all": {
-    "base": "block/city/praag/facade"
+    "base": "block/city/praag/facade",
+    "alternates": [
+     {
+      "base": "block/city/praag/facade_1"
+     },
+     {
+      "base": "block/city/praag/facade_2"
+     }
+    ]
    }
   },
   "*-frame-alexandronov": {
@@ -286,12 +304,12 @@
   },
   "*-base-alexandronov": {
    "all": {
-    "base": "block/city/praag/base"
+    "base": "block/city/erengrad/base"
    }
   },
   "*-floor-alexandronov": {
    "all": {
-    "base": "block/city/praag/floor"
+    "base": "block/city/erengrad/floor"
    }
   },
   "*-loophole-alexandronov": {
@@ -334,9 +352,6 @@
      },
      {
       "base": "block/city/altar_of_crimson_harvest/paving_2"
-     },
-     {
-      "base": "block/city/altar_of_crimson_harvest/paving_3"
      }
     ]
    }
@@ -396,9 +411,6 @@
      },
      {
       "base": "block/city/altar_of_crimson_harvest/roof_2"
-     },
-     {
-      "base": "block/city/altar_of_crimson_harvest/roof_3"
      }
     ]
    }
@@ -433,9 +445,6 @@
      },
      {
       "base": "block/city/altdorf/paving_2"
-     },
-     {
-      "base": "block/city/altdorf/paving_3"
      }
     ]
    }
@@ -495,9 +504,6 @@
      },
      {
       "base": "block/city/altdorf/roof_2"
-     },
-     {
-      "base": "block/city/altdorf/roof_3"
      }
     ]
    }
@@ -532,9 +538,6 @@
      },
      {
       "base": "block/city/averheim/paving_2"
-     },
-     {
-      "base": "block/city/averheim/paving_3"
      }
     ]
    }
@@ -594,9 +597,6 @@
      },
      {
       "base": "block/city/averheim/roof_2"
-     },
-     {
-      "base": "block/city/averheim/roof_3"
      }
     ]
    }
@@ -631,9 +631,6 @@
      },
      {
       "base": "block/city/barak_varr/paving_2"
-     },
-     {
-      "base": "block/city/barak_varr/paving_3"
      }
     ]
    }
@@ -693,9 +690,6 @@
      },
      {
       "base": "block/city/barak_varr/roof_2"
-     },
-     {
-      "base": "block/city/barak_varr/roof_3"
      }
     ]
    }
@@ -712,17 +706,41 @@
   },
   "*-paving-bastonne": {
    "all": {
-    "base": "block/city/carcassonne/paving"
+    "base": "block/city/carcassonne/paving",
+    "alternates": [
+     {
+      "base": "block/city/carcassonne/paving_1"
+     },
+     {
+      "base": "block/city/carcassonne/paving_2"
+     }
+    ]
    }
   },
   "*-lane-bastonne": {
    "all": {
-    "base": "block/city/carcassonne/lane"
+    "base": "block/city/bordeleaux/lane",
+    "alternates": [
+     {
+      "base": "block/city/bordeleaux/lane_1"
+     },
+     {
+      "base": "block/city/bordeleaux/lane_2"
+     }
+    ]
    }
   },
   "*-facade-bastonne": {
    "all": {
-    "base": "block/city/carcassonne/facade"
+    "base": "block/city/carcassonne/facade",
+    "alternates": [
+     {
+      "base": "block/city/carcassonne/facade_1"
+     },
+     {
+      "base": "block/city/carcassonne/facade_2"
+     }
+    ]
    }
   },
   "*-frame-bastonne": {
@@ -732,12 +750,12 @@
   },
   "*-base-bastonne": {
    "all": {
-    "base": "block/city/carcassonne/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-floor-bastonne": {
    "all": {
-    "base": "block/city/carcassonne/floor"
+    "base": "block/city/bordeleaux/floor"
    }
   },
   "*-loophole-bastonne": {
@@ -780,22 +798,19 @@
      },
      {
       "base": "block/city/bay_of_blades/paving_2"
-     },
-     {
-      "base": "block/city/bay_of_blades/paving_3"
      }
     ]
    }
   },
   "*-lane-bay_of_blades": {
    "all": {
-    "base": "block/city/bay_of_blades/lane",
+    "base": "block/city/altar_of_crimson_harvest/lane",
     "alternates": [
      {
-      "base": "block/city/bay_of_blades/lane_1"
+      "base": "block/city/altar_of_crimson_harvest/lane_1"
      },
      {
-      "base": "block/city/bay_of_blades/lane_2"
+      "base": "block/city/altar_of_crimson_harvest/lane_2"
      }
     ]
    }
@@ -820,12 +835,12 @@
   },
   "*-base-bay_of_blades": {
    "all": {
-    "base": "block/city/bay_of_blades/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-floor-bay_of_blades": {
    "all": {
-    "base": "block/city/bay_of_blades/floor"
+    "base": "block/city/altar_of_crimson_harvest/floor"
    }
   },
   "*-loophole-bay_of_blades": {
@@ -842,9 +857,6 @@
      },
      {
       "base": "block/city/bay_of_blades/roof_2"
-     },
-     {
-      "base": "block/city/bay_of_blades/roof_3"
      }
     ]
    }
@@ -879,9 +891,6 @@
      },
      {
       "base": "block/city/bechafen/paving_2"
-     },
-     {
-      "base": "block/city/bechafen/paving_3"
      }
     ]
    }
@@ -941,9 +950,6 @@
      },
      {
       "base": "block/city/bechafen/roof_2"
-     },
-     {
-      "base": "block/city/bechafen/roof_3"
      }
     ]
    }
@@ -960,17 +966,41 @@
   },
   "*-paving-bilbali": {
    "all": {
-    "base": "block/city/akendorf/paving"
+    "base": "block/city/akendorf/paving",
+    "alternates": [
+     {
+      "base": "block/city/akendorf/paving_1"
+     },
+     {
+      "base": "block/city/akendorf/paving_2"
+     }
+    ]
    }
   },
   "*-lane-bilbali": {
    "all": {
-    "base": "block/city/akendorf/lane"
+    "base": "block/city/akendorf/lane",
+    "alternates": [
+     {
+      "base": "block/city/akendorf/lane_1"
+     },
+     {
+      "base": "block/city/akendorf/lane_2"
+     }
+    ]
    }
   },
   "*-facade-bilbali": {
    "all": {
-    "base": "block/city/akendorf/facade"
+    "base": "block/city/akendorf/facade",
+    "alternates": [
+     {
+      "base": "block/city/akendorf/facade_1"
+     },
+     {
+      "base": "block/city/akendorf/facade_2"
+     }
+    ]
    }
   },
   "*-frame-bilbali": {
@@ -1028,9 +1058,6 @@
      },
      {
       "base": "block/city/black_crag/paving_2"
-     },
-     {
-      "base": "block/city/black_crag/paving_3"
      }
     ]
    }
@@ -1090,9 +1117,6 @@
      },
      {
       "base": "block/city/black_crag/roof_2"
-     },
-     {
-      "base": "block/city/black_crag/roof_3"
      }
     ]
    }
@@ -1109,17 +1133,41 @@
   },
   "*-paving-black_iron": {
    "all": {
-    "base": "block/city/black_crag/paving"
+    "base": "block/city/black_crag/paving",
+    "alternates": [
+     {
+      "base": "block/city/black_crag/paving_1"
+     },
+     {
+      "base": "block/city/black_crag/paving_2"
+     }
+    ]
    }
   },
   "*-lane-black_iron": {
    "all": {
-    "base": "block/city/black_crag/lane"
+    "base": "block/city/black_crag/lane",
+    "alternates": [
+     {
+      "base": "block/city/black_crag/lane_1"
+     },
+     {
+      "base": "block/city/black_crag/lane_2"
+     }
+    ]
    }
   },
   "*-facade-black_iron": {
    "all": {
-    "base": "block/city/black_crag/facade"
+    "base": "block/city/black_crag/facade",
+    "alternates": [
+     {
+      "base": "block/city/black_crag/facade_1"
+     },
+     {
+      "base": "block/city/black_crag/facade_2"
+     }
+    ]
    }
   },
   "*-frame-black_iron": {
@@ -1177,9 +1225,6 @@
      },
      {
       "base": "block/city/bordeleaux/paving_2"
-     },
-     {
-      "base": "block/city/bordeleaux/paving_3"
      }
     ]
    }
@@ -1239,9 +1284,6 @@
      },
      {
       "base": "block/city/bordeleaux/roof_2"
-     },
-     {
-      "base": "block/city/bordeleaux/roof_3"
      }
     ]
    }
@@ -1276,9 +1318,6 @@
      },
      {
       "base": "block/city/brass_keep/paving_2"
-     },
-     {
-      "base": "block/city/brass_keep/paving_3"
      }
     ]
    }
@@ -1338,9 +1377,6 @@
      },
      {
       "base": "block/city/brass_keep/roof_2"
-     },
-     {
-      "base": "block/city/brass_keep/roof_3"
      }
     ]
    }
@@ -1357,17 +1393,41 @@
   },
   "*-paving-brionne": {
    "all": {
-    "base": "block/city/parravon/paving"
+    "base": "block/city/parravon/paving",
+    "alternates": [
+     {
+      "base": "block/city/parravon/paving_1"
+     },
+     {
+      "base": "block/city/parravon/paving_2"
+     }
+    ]
    }
   },
   "*-lane-brionne": {
    "all": {
-    "base": "block/city/parravon/lane"
+    "base": "block/city/bordeleaux/lane",
+    "alternates": [
+     {
+      "base": "block/city/bordeleaux/lane_1"
+     },
+     {
+      "base": "block/city/bordeleaux/lane_2"
+     }
+    ]
    }
   },
   "*-facade-brionne": {
    "all": {
-    "base": "block/city/parravon/facade"
+    "base": "block/city/parravon/facade",
+    "alternates": [
+     {
+      "base": "block/city/parravon/facade_1"
+     },
+     {
+      "base": "block/city/parravon/facade_2"
+     }
+    ]
    }
   },
   "*-frame-brionne": {
@@ -1377,12 +1437,12 @@
   },
   "*-base-brionne": {
    "all": {
-    "base": "block/city/parravon/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-floor-brionne": {
    "all": {
-    "base": "block/city/parravon/floor"
+    "base": "block/city/bordeleaux/floor"
    }
   },
   "*-loophole-brionne": {
@@ -1425,22 +1485,19 @@
      },
      {
       "base": "block/city/carcassonne/paving_2"
-     },
-     {
-      "base": "block/city/carcassonne/paving_3"
      }
     ]
    }
   },
   "*-lane-carcassonne": {
    "all": {
-    "base": "block/city/carcassonne/lane",
+    "base": "block/city/bordeleaux/lane",
     "alternates": [
      {
-      "base": "block/city/carcassonne/lane_1"
+      "base": "block/city/bordeleaux/lane_1"
      },
      {
-      "base": "block/city/carcassonne/lane_2"
+      "base": "block/city/bordeleaux/lane_2"
      }
     ]
    }
@@ -1465,12 +1522,12 @@
   },
   "*-base-carcassonne": {
    "all": {
-    "base": "block/city/carcassonne/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-floor-carcassonne": {
    "all": {
-    "base": "block/city/carcassonne/floor"
+    "base": "block/city/bordeleaux/floor"
    }
   },
   "*-loophole-carcassonne": {
@@ -1487,9 +1544,6 @@
      },
      {
       "base": "block/city/carcassonne/roof_2"
-     },
-     {
-      "base": "block/city/carcassonne/roof_3"
      }
     ]
    }
@@ -1524,22 +1578,19 @@
      },
      {
       "base": "block/city/carroburg/paving_2"
-     },
-     {
-      "base": "block/city/carroburg/paving_3"
      }
     ]
    }
   },
   "*-lane-carroburg": {
    "all": {
-    "base": "block/city/carroburg/lane",
+    "base": "block/city/bechafen/lane",
     "alternates": [
      {
-      "base": "block/city/carroburg/lane_1"
+      "base": "block/city/bechafen/lane_1"
      },
      {
-      "base": "block/city/carroburg/lane_2"
+      "base": "block/city/bechafen/lane_2"
      }
     ]
    }
@@ -1564,12 +1615,12 @@
   },
   "*-base-carroburg": {
    "all": {
-    "base": "block/city/carroburg/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-floor-carroburg": {
    "all": {
-    "base": "block/city/carroburg/floor"
+    "base": "block/city/bechafen/floor"
    }
   },
   "*-loophole-carroburg": {
@@ -1586,9 +1637,6 @@
      },
      {
       "base": "block/city/carroburg/roof_2"
-     },
-     {
-      "base": "block/city/carroburg/roof_3"
      }
     ]
    }
@@ -1623,22 +1671,19 @@
      },
      {
       "base": "block/city/couronne/paving_2"
-     },
-     {
-      "base": "block/city/couronne/paving_3"
      }
     ]
    }
   },
   "*-lane-couronne": {
    "all": {
-    "base": "block/city/couronne/lane",
+    "base": "block/city/bordeleaux/lane",
     "alternates": [
      {
-      "base": "block/city/couronne/lane_1"
+      "base": "block/city/bordeleaux/lane_1"
      },
      {
-      "base": "block/city/couronne/lane_2"
+      "base": "block/city/bordeleaux/lane_2"
      }
     ]
    }
@@ -1663,12 +1708,12 @@
   },
   "*-base-couronne": {
    "all": {
-    "base": "block/city/couronne/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-floor-couronne": {
    "all": {
-    "base": "block/city/couronne/floor"
+    "base": "block/city/bordeleaux/floor"
    }
   },
   "*-loophole-couronne": {
@@ -1685,9 +1730,6 @@
      },
      {
       "base": "block/city/couronne/roof_2"
-     },
-     {
-      "base": "block/city/couronne/roof_3"
      }
     ]
    }
@@ -1722,9 +1764,6 @@
      },
      {
       "base": "block/city/drakenhof/paving_2"
-     },
-     {
-      "base": "block/city/drakenhof/paving_3"
      }
     ]
    }
@@ -1784,9 +1823,6 @@
      },
      {
       "base": "block/city/drakenhof/roof_2"
-     },
-     {
-      "base": "block/city/drakenhof/roof_3"
      }
     ]
    }
@@ -1803,17 +1839,41 @@
   },
   "*-paving-ekrund": {
    "all": {
-    "base": "block/city/karak_kadrin/paving"
+    "base": "block/city/karak_kadrin/paving",
+    "alternates": [
+     {
+      "base": "block/city/karak_kadrin/paving_1"
+     },
+     {
+      "base": "block/city/karak_kadrin/paving_2"
+     }
+    ]
    }
   },
   "*-lane-ekrund": {
    "all": {
-    "base": "block/city/karak_kadrin/lane"
+    "base": "block/city/barak_varr/lane",
+    "alternates": [
+     {
+      "base": "block/city/barak_varr/lane_1"
+     },
+     {
+      "base": "block/city/barak_varr/lane_2"
+     }
+    ]
    }
   },
   "*-facade-ekrund": {
    "all": {
-    "base": "block/city/karak_kadrin/facade"
+    "base": "block/city/karak_kadrin/facade",
+    "alternates": [
+     {
+      "base": "block/city/karak_kadrin/facade_1"
+     },
+     {
+      "base": "block/city/karak_kadrin/facade_2"
+     }
+    ]
    }
   },
   "*-frame-ekrund": {
@@ -1823,12 +1883,12 @@
   },
   "*-base-ekrund": {
    "all": {
-    "base": "block/city/karak_kadrin/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-floor-ekrund": {
    "all": {
-    "base": "block/city/karak_kadrin/floor"
+    "base": "block/city/barak_varr/floor"
    }
   },
   "*-loophole-ekrund": {
@@ -1871,9 +1931,6 @@
      },
      {
       "base": "block/city/eldertholl/paving_2"
-     },
-     {
-      "base": "block/city/eldertholl/paving_3"
      }
     ]
    }
@@ -1933,9 +1990,6 @@
      },
      {
       "base": "block/city/eldertholl/roof_2"
-     },
-     {
-      "base": "block/city/eldertholl/roof_3"
      }
     ]
    }
@@ -1970,9 +2024,6 @@
      },
      {
       "base": "block/city/erengrad/paving_2"
-     },
-     {
-      "base": "block/city/erengrad/paving_3"
      }
     ]
    }
@@ -2032,9 +2083,6 @@
      },
      {
       "base": "block/city/erengrad/roof_2"
-     },
-     {
-      "base": "block/city/erengrad/roof_3"
      }
     ]
    }
@@ -2069,22 +2117,19 @@
      },
      {
       "base": "block/city/eschen/paving_2"
-     },
-     {
-      "base": "block/city/eschen/paving_3"
      }
     ]
    }
   },
   "*-lane-eschen": {
    "all": {
-    "base": "block/city/eschen/lane",
+    "base": "block/city/drakenhof/lane",
     "alternates": [
      {
-      "base": "block/city/eschen/lane_1"
+      "base": "block/city/drakenhof/lane_1"
      },
      {
-      "base": "block/city/eschen/lane_2"
+      "base": "block/city/drakenhof/lane_2"
      }
     ]
    }
@@ -2109,12 +2154,12 @@
   },
   "*-base-eschen": {
    "all": {
-    "base": "block/city/eschen/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-floor-eschen": {
    "all": {
-    "base": "block/city/eschen/floor"
+    "base": "block/city/drakenhof/floor"
    }
   },
   "*-loophole-eschen": {
@@ -2131,9 +2176,6 @@
      },
      {
       "base": "block/city/eschen/roof_2"
-     },
-     {
-      "base": "block/city/eschen/roof_3"
      }
     ]
    }
@@ -2150,17 +2192,41 @@
   },
   "*-paving-fort_jakova": {
    "all": {
-    "base": "block/city/erengrad/paving"
+    "base": "block/city/erengrad/paving",
+    "alternates": [
+     {
+      "base": "block/city/erengrad/paving_1"
+     },
+     {
+      "base": "block/city/erengrad/paving_2"
+     }
+    ]
    }
   },
   "*-lane-fort_jakova": {
    "all": {
-    "base": "block/city/erengrad/lane"
+    "base": "block/city/erengrad/lane",
+    "alternates": [
+     {
+      "base": "block/city/erengrad/lane_1"
+     },
+     {
+      "base": "block/city/erengrad/lane_2"
+     }
+    ]
    }
   },
   "*-facade-fort_jakova": {
    "all": {
-    "base": "block/city/erengrad/facade"
+    "base": "block/city/erengrad/facade",
+    "alternates": [
+     {
+      "base": "block/city/erengrad/facade_1"
+     },
+     {
+      "base": "block/city/erengrad/facade_2"
+     }
+    ]
    }
   },
   "*-frame-fort_jakova": {
@@ -2200,17 +2266,41 @@
   },
   "*-paving-fort_soll": {
    "all": {
-    "base": "block/city/wissenburg/paving"
+    "base": "block/city/wissenburg/paving",
+    "alternates": [
+     {
+      "base": "block/city/wissenburg/paving_1"
+     },
+     {
+      "base": "block/city/wissenburg/paving_2"
+     }
+    ]
    }
   },
   "*-lane-fort_soll": {
    "all": {
-    "base": "block/city/wissenburg/lane"
+    "base": "block/city/averheim/lane",
+    "alternates": [
+     {
+      "base": "block/city/averheim/lane_1"
+     },
+     {
+      "base": "block/city/averheim/lane_2"
+     }
+    ]
    }
   },
   "*-facade-fort_soll": {
    "all": {
-    "base": "block/city/wissenburg/facade"
+    "base": "block/city/wissenburg/facade",
+    "alternates": [
+     {
+      "base": "block/city/wissenburg/facade_1"
+     },
+     {
+      "base": "block/city/wissenburg/facade_2"
+     }
+    ]
    }
   },
   "*-frame-fort_soll": {
@@ -2220,12 +2310,12 @@
   },
   "*-base-fort_soll": {
    "all": {
-    "base": "block/city/wissenburg/base"
+    "base": "block/city/averheim/base"
    }
   },
   "*-floor-fort_soll": {
    "all": {
-    "base": "block/city/wissenburg/floor"
+    "base": "block/city/averheim/floor"
    }
   },
   "*-loophole-fort_soll": {
@@ -2250,17 +2340,41 @@
   },
   "*-paving-galbaraz": {
    "all": {
-    "base": "block/city/black_crag/paving"
+    "base": "block/city/black_crag/paving",
+    "alternates": [
+     {
+      "base": "block/city/black_crag/paving_1"
+     },
+     {
+      "base": "block/city/black_crag/paving_2"
+     }
+    ]
    }
   },
   "*-lane-galbaraz": {
    "all": {
-    "base": "block/city/black_crag/lane"
+    "base": "block/city/black_crag/lane",
+    "alternates": [
+     {
+      "base": "block/city/black_crag/lane_1"
+     },
+     {
+      "base": "block/city/black_crag/lane_2"
+     }
+    ]
    }
   },
   "*-facade-galbaraz": {
    "all": {
-    "base": "block/city/black_crag/facade"
+    "base": "block/city/black_crag/facade",
+    "alternates": [
+     {
+      "base": "block/city/black_crag/facade_1"
+     },
+     {
+      "base": "block/city/black_crag/facade_2"
+     }
+    ]
    }
   },
   "*-frame-galbaraz": {
@@ -2318,22 +2432,19 @@
      },
      {
       "base": "block/city/grunburg/paving_2"
-     },
-     {
-      "base": "block/city/grunburg/paving_3"
      }
     ]
    }
   },
   "*-lane-grunburg": {
    "all": {
-    "base": "block/city/grunburg/lane",
+    "base": "block/city/altdorf/lane",
     "alternates": [
      {
-      "base": "block/city/grunburg/lane_1"
+      "base": "block/city/altdorf/lane_1"
      },
      {
-      "base": "block/city/grunburg/lane_2"
+      "base": "block/city/altdorf/lane_2"
      }
     ]
    }
@@ -2358,12 +2469,12 @@
   },
   "*-base-grunburg": {
    "all": {
-    "base": "block/city/grunburg/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-floor-grunburg": {
    "all": {
-    "base": "block/city/grunburg/floor"
+    "base": "block/city/altdorf/floor"
    }
   },
   "*-loophole-grunburg": {
@@ -2380,9 +2491,6 @@
      },
      {
       "base": "block/city/grunburg/roof_2"
-     },
-     {
-      "base": "block/city/grunburg/roof_3"
      }
     ]
    }
@@ -2417,9 +2525,6 @@
      },
      {
       "base": "block/city/hell_pit/paving_2"
-     },
-     {
-      "base": "block/city/hell_pit/paving_3"
      }
     ]
    }
@@ -2479,9 +2584,6 @@
      },
      {
       "base": "block/city/hell_pit/roof_2"
-     },
-     {
-      "base": "block/city/hell_pit/roof_3"
      }
     ]
    }
@@ -2516,22 +2618,19 @@
      },
      {
       "base": "block/city/helmgart/paving_2"
-     },
-     {
-      "base": "block/city/helmgart/paving_3"
      }
     ]
    }
   },
   "*-lane-helmgart": {
    "all": {
-    "base": "block/city/helmgart/lane",
+    "base": "block/city/altdorf/lane",
     "alternates": [
      {
-      "base": "block/city/helmgart/lane_1"
+      "base": "block/city/altdorf/lane_1"
      },
      {
-      "base": "block/city/helmgart/lane_2"
+      "base": "block/city/altdorf/lane_2"
      }
     ]
    }
@@ -2556,12 +2655,12 @@
   },
   "*-base-helmgart": {
    "all": {
-    "base": "block/city/helmgart/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-floor-helmgart": {
    "all": {
-    "base": "block/city/helmgart/floor"
+    "base": "block/city/altdorf/floor"
    }
   },
   "*-loophole-helmgart": {
@@ -2578,9 +2677,6 @@
      },
      {
       "base": "block/city/helmgart/roof_2"
-     },
-     {
-      "base": "block/city/helmgart/roof_3"
      }
     ]
    }
@@ -2615,22 +2711,19 @@
      },
      {
       "base": "block/city/hergig/paving_2"
-     },
-     {
-      "base": "block/city/hergig/paving_3"
      }
     ]
    }
   },
   "*-lane-hergig": {
    "all": {
-    "base": "block/city/hergig/lane",
+    "base": "block/city/bechafen/lane",
     "alternates": [
      {
-      "base": "block/city/hergig/lane_1"
+      "base": "block/city/bechafen/lane_1"
      },
      {
-      "base": "block/city/hergig/lane_2"
+      "base": "block/city/bechafen/lane_2"
      }
     ]
    }
@@ -2655,12 +2748,12 @@
   },
   "*-base-hergig": {
    "all": {
-    "base": "block/city/hergig/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-floor-hergig": {
    "all": {
-    "base": "block/city/hergig/floor"
+    "base": "block/city/bechafen/floor"
    }
   },
   "*-loophole-hergig": {
@@ -2677,9 +2770,6 @@
      },
      {
       "base": "block/city/hergig/roof_2"
-     },
-     {
-      "base": "block/city/hergig/roof_3"
      }
     ]
    }
@@ -2714,22 +2804,19 @@
      },
      {
       "base": "block/city/inevitable_city/paving_2"
-     },
-     {
-      "base": "block/city/inevitable_city/paving_3"
      }
     ]
    }
   },
   "*-lane-inevitable_city": {
    "all": {
-    "base": "block/city/inevitable_city/lane",
+    "base": "block/city/altar_of_crimson_harvest/lane",
     "alternates": [
      {
-      "base": "block/city/inevitable_city/lane_1"
+      "base": "block/city/altar_of_crimson_harvest/lane_1"
      },
      {
-      "base": "block/city/inevitable_city/lane_2"
+      "base": "block/city/altar_of_crimson_harvest/lane_2"
      }
     ]
    }
@@ -2754,12 +2841,12 @@
   },
   "*-base-inevitable_city": {
    "all": {
-    "base": "block/city/inevitable_city/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-floor-inevitable_city": {
    "all": {
-    "base": "block/city/inevitable_city/floor"
+    "base": "block/city/altar_of_crimson_harvest/floor"
    }
   },
   "*-loophole-inevitable_city": {
@@ -2776,9 +2863,6 @@
      },
      {
       "base": "block/city/inevitable_city/roof_2"
-     },
-     {
-      "base": "block/city/inevitable_city/roof_3"
      }
     ]
    }
@@ -2795,17 +2879,41 @@
   },
   "*-paving-iron_rock": {
    "all": {
-    "base": "block/city/black_crag/paving"
+    "base": "block/city/black_crag/paving",
+    "alternates": [
+     {
+      "base": "block/city/black_crag/paving_1"
+     },
+     {
+      "base": "block/city/black_crag/paving_2"
+     }
+    ]
    }
   },
   "*-lane-iron_rock": {
    "all": {
-    "base": "block/city/black_crag/lane"
+    "base": "block/city/black_crag/lane",
+    "alternates": [
+     {
+      "base": "block/city/black_crag/lane_1"
+     },
+     {
+      "base": "block/city/black_crag/lane_2"
+     }
+    ]
    }
   },
   "*-facade-iron_rock": {
    "all": {
-    "base": "block/city/black_crag/facade"
+    "base": "block/city/black_crag/facade",
+    "alternates": [
+     {
+      "base": "block/city/black_crag/facade_1"
+     },
+     {
+      "base": "block/city/black_crag/facade_2"
+     }
+    ]
    }
   },
   "*-frame-iron_rock": {
@@ -2845,17 +2953,41 @@
   },
   "*-paving-karak_azgal": {
    "all": {
-    "base": "block/city/karak_hirn/paving"
+    "base": "block/city/karak_hirn/paving",
+    "alternates": [
+     {
+      "base": "block/city/karak_hirn/paving_1"
+     },
+     {
+      "base": "block/city/karak_hirn/paving_2"
+     }
+    ]
    }
   },
   "*-lane-karak_azgal": {
    "all": {
-    "base": "block/city/karak_hirn/lane"
+    "base": "block/city/barak_varr/lane",
+    "alternates": [
+     {
+      "base": "block/city/barak_varr/lane_1"
+     },
+     {
+      "base": "block/city/barak_varr/lane_2"
+     }
+    ]
    }
   },
   "*-facade-karak_azgal": {
    "all": {
-    "base": "block/city/karak_hirn/facade"
+    "base": "block/city/karak_hirn/facade",
+    "alternates": [
+     {
+      "base": "block/city/karak_hirn/facade_1"
+     },
+     {
+      "base": "block/city/karak_hirn/facade_2"
+     }
+    ]
    }
   },
   "*-frame-karak_azgal": {
@@ -2865,12 +2997,12 @@
   },
   "*-base-karak_azgal": {
    "all": {
-    "base": "block/city/karak_hirn/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-floor-karak_azgal": {
    "all": {
-    "base": "block/city/karak_hirn/floor"
+    "base": "block/city/barak_varr/floor"
    }
   },
   "*-loophole-karak_azgal": {
@@ -2913,22 +3045,19 @@
      },
      {
       "base": "block/city/karak_eight_peaks/paving_2"
-     },
-     {
-      "base": "block/city/karak_eight_peaks/paving_3"
      }
     ]
    }
   },
   "*-lane-karak_eight_peaks": {
    "all": {
-    "base": "block/city/karak_eight_peaks/lane",
+    "base": "block/city/barak_varr/lane",
     "alternates": [
      {
-      "base": "block/city/karak_eight_peaks/lane_1"
+      "base": "block/city/barak_varr/lane_1"
      },
      {
-      "base": "block/city/karak_eight_peaks/lane_2"
+      "base": "block/city/barak_varr/lane_2"
      }
     ]
    }
@@ -2953,12 +3082,12 @@
   },
   "*-base-karak_eight_peaks": {
    "all": {
-    "base": "block/city/karak_eight_peaks/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-floor-karak_eight_peaks": {
    "all": {
-    "base": "block/city/karak_eight_peaks/floor"
+    "base": "block/city/barak_varr/floor"
    }
   },
   "*-loophole-karak_eight_peaks": {
@@ -2975,9 +3104,6 @@
      },
      {
       "base": "block/city/karak_eight_peaks/roof_2"
-     },
-     {
-      "base": "block/city/karak_eight_peaks/roof_3"
      }
     ]
    }
@@ -3012,22 +3138,19 @@
      },
      {
       "base": "block/city/karak_hirn/paving_2"
-     },
-     {
-      "base": "block/city/karak_hirn/paving_3"
      }
     ]
    }
   },
   "*-lane-karak_hirn": {
    "all": {
-    "base": "block/city/karak_hirn/lane",
+    "base": "block/city/barak_varr/lane",
     "alternates": [
      {
-      "base": "block/city/karak_hirn/lane_1"
+      "base": "block/city/barak_varr/lane_1"
      },
      {
-      "base": "block/city/karak_hirn/lane_2"
+      "base": "block/city/barak_varr/lane_2"
      }
     ]
    }
@@ -3052,12 +3175,12 @@
   },
   "*-base-karak_hirn": {
    "all": {
-    "base": "block/city/karak_hirn/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-floor-karak_hirn": {
    "all": {
-    "base": "block/city/karak_hirn/floor"
+    "base": "block/city/barak_varr/floor"
    }
   },
   "*-loophole-karak_hirn": {
@@ -3074,9 +3197,6 @@
      },
      {
       "base": "block/city/karak_hirn/roof_2"
-     },
-     {
-      "base": "block/city/karak_hirn/roof_3"
      }
     ]
    }
@@ -3111,22 +3231,19 @@
      },
      {
       "base": "block/city/karak_izor/paving_2"
-     },
-     {
-      "base": "block/city/karak_izor/paving_3"
      }
     ]
    }
   },
   "*-lane-karak_izor": {
    "all": {
-    "base": "block/city/karak_izor/lane",
+    "base": "block/city/barak_varr/lane",
     "alternates": [
      {
-      "base": "block/city/karak_izor/lane_1"
+      "base": "block/city/barak_varr/lane_1"
      },
      {
-      "base": "block/city/karak_izor/lane_2"
+      "base": "block/city/barak_varr/lane_2"
      }
     ]
    }
@@ -3151,12 +3268,12 @@
   },
   "*-base-karak_izor": {
    "all": {
-    "base": "block/city/karak_izor/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-floor-karak_izor": {
    "all": {
-    "base": "block/city/karak_izor/floor"
+    "base": "block/city/barak_varr/floor"
    }
   },
   "*-loophole-karak_izor": {
@@ -3173,9 +3290,6 @@
      },
      {
       "base": "block/city/karak_izor/roof_2"
-     },
-     {
-      "base": "block/city/karak_izor/roof_3"
      }
     ]
    }
@@ -3210,22 +3324,19 @@
      },
      {
       "base": "block/city/karak_kadrin/paving_2"
-     },
-     {
-      "base": "block/city/karak_kadrin/paving_3"
      }
     ]
    }
   },
   "*-lane-karak_kadrin": {
    "all": {
-    "base": "block/city/karak_kadrin/lane",
+    "base": "block/city/barak_varr/lane",
     "alternates": [
      {
-      "base": "block/city/karak_kadrin/lane_1"
+      "base": "block/city/barak_varr/lane_1"
      },
      {
-      "base": "block/city/karak_kadrin/lane_2"
+      "base": "block/city/barak_varr/lane_2"
      }
     ]
    }
@@ -3250,12 +3361,12 @@
   },
   "*-base-karak_kadrin": {
    "all": {
-    "base": "block/city/karak_kadrin/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-floor-karak_kadrin": {
    "all": {
-    "base": "block/city/karak_kadrin/floor"
+    "base": "block/city/barak_varr/floor"
    }
   },
   "*-loophole-karak_kadrin": {
@@ -3272,9 +3383,6 @@
      },
      {
       "base": "block/city/karak_kadrin/roof_2"
-     },
-     {
-      "base": "block/city/karak_kadrin/roof_3"
      }
     ]
    }
@@ -3309,22 +3417,19 @@
      },
      {
       "base": "block/city/karak_norn/paving_2"
-     },
-     {
-      "base": "block/city/karak_norn/paving_3"
      }
     ]
    }
   },
   "*-lane-karak_norn": {
    "all": {
-    "base": "block/city/karak_norn/lane",
+    "base": "block/city/barak_varr/lane",
     "alternates": [
      {
-      "base": "block/city/karak_norn/lane_1"
+      "base": "block/city/barak_varr/lane_1"
      },
      {
-      "base": "block/city/karak_norn/lane_2"
+      "base": "block/city/barak_varr/lane_2"
      }
     ]
    }
@@ -3349,12 +3454,12 @@
   },
   "*-base-karak_norn": {
    "all": {
-    "base": "block/city/karak_norn/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-floor-karak_norn": {
    "all": {
-    "base": "block/city/karak_norn/floor"
+    "base": "block/city/barak_varr/floor"
    }
   },
   "*-loophole-karak_norn": {
@@ -3371,9 +3476,6 @@
      },
      {
       "base": "block/city/karak_norn/roof_2"
-     },
-     {
-      "base": "block/city/karak_norn/roof_3"
      }
     ]
    }
@@ -3390,17 +3492,41 @@
   },
   "*-paving-karak_ungor": {
    "all": {
-    "base": "block/city/karak_norn/paving"
+    "base": "block/city/karak_norn/paving",
+    "alternates": [
+     {
+      "base": "block/city/karak_norn/paving_1"
+     },
+     {
+      "base": "block/city/karak_norn/paving_2"
+     }
+    ]
    }
   },
   "*-lane-karak_ungor": {
    "all": {
-    "base": "block/city/karak_norn/lane"
+    "base": "block/city/barak_varr/lane",
+    "alternates": [
+     {
+      "base": "block/city/barak_varr/lane_1"
+     },
+     {
+      "base": "block/city/barak_varr/lane_2"
+     }
+    ]
    }
   },
   "*-facade-karak_ungor": {
    "all": {
-    "base": "block/city/karak_norn/facade"
+    "base": "block/city/karak_norn/facade",
+    "alternates": [
+     {
+      "base": "block/city/karak_norn/facade_1"
+     },
+     {
+      "base": "block/city/karak_norn/facade_2"
+     }
+    ]
    }
   },
   "*-frame-karak_ungor": {
@@ -3410,12 +3536,12 @@
   },
   "*-base-karak_ungor": {
    "all": {
-    "base": "block/city/karak_norn/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-floor-karak_ungor": {
    "all": {
-    "base": "block/city/karak_norn/floor"
+    "base": "block/city/barak_varr/floor"
    }
   },
   "*-loophole-karak_ungor": {
@@ -3458,22 +3584,19 @@
      },
      {
       "base": "block/city/karak_ziflin/paving_2"
-     },
-     {
-      "base": "block/city/karak_ziflin/paving_3"
      }
     ]
    }
   },
   "*-lane-karak_ziflin": {
    "all": {
-    "base": "block/city/karak_ziflin/lane",
+    "base": "block/city/barak_varr/lane",
     "alternates": [
      {
-      "base": "block/city/karak_ziflin/lane_1"
+      "base": "block/city/barak_varr/lane_1"
      },
      {
-      "base": "block/city/karak_ziflin/lane_2"
+      "base": "block/city/barak_varr/lane_2"
      }
     ]
    }
@@ -3498,12 +3621,12 @@
   },
   "*-base-karak_ziflin": {
    "all": {
-    "base": "block/city/karak_ziflin/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-floor-karak_ziflin": {
    "all": {
-    "base": "block/city/karak_ziflin/floor"
+    "base": "block/city/barak_varr/floor"
    }
   },
   "*-loophole-karak_ziflin": {
@@ -3520,9 +3643,6 @@
      },
      {
       "base": "block/city/karak_ziflin/roof_2"
-     },
-     {
-      "base": "block/city/karak_ziflin/roof_3"
      }
     ]
    }
@@ -3557,22 +3677,19 @@
      },
      {
       "base": "block/city/karaz_a_karak/paving_2"
-     },
-     {
-      "base": "block/city/karaz_a_karak/paving_3"
      }
     ]
    }
   },
   "*-lane-karaz_a_karak": {
    "all": {
-    "base": "block/city/karaz_a_karak/lane",
+    "base": "block/city/barak_varr/lane",
     "alternates": [
      {
-      "base": "block/city/karaz_a_karak/lane_1"
+      "base": "block/city/barak_varr/lane_1"
      },
      {
-      "base": "block/city/karaz_a_karak/lane_2"
+      "base": "block/city/barak_varr/lane_2"
      }
     ]
    }
@@ -3597,12 +3714,12 @@
   },
   "*-base-karaz_a_karak": {
    "all": {
-    "base": "block/city/karaz_a_karak/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-floor-karaz_a_karak": {
    "all": {
-    "base": "block/city/karaz_a_karak/floor"
+    "base": "block/city/barak_varr/floor"
    }
   },
   "*-loophole-karaz_a_karak": {
@@ -3619,9 +3736,6 @@
      },
      {
       "base": "block/city/karaz_a_karak/roof_2"
-     },
-     {
-      "base": "block/city/karaz_a_karak/roof_3"
      }
     ]
    }
@@ -3638,17 +3752,41 @@
   },
   "*-paving-kemperbad": {
    "all": {
-    "base": "block/city/wurtbad/paving"
+    "base": "block/city/wurtbad/paving",
+    "alternates": [
+     {
+      "base": "block/city/wurtbad/paving_1"
+     },
+     {
+      "base": "block/city/wurtbad/paving_2"
+     }
+    ]
    }
   },
   "*-lane-kemperbad": {
    "all": {
-    "base": "block/city/wurtbad/lane"
+    "base": "block/city/altdorf/lane",
+    "alternates": [
+     {
+      "base": "block/city/altdorf/lane_1"
+     },
+     {
+      "base": "block/city/altdorf/lane_2"
+     }
+    ]
    }
   },
   "*-facade-kemperbad": {
    "all": {
-    "base": "block/city/wurtbad/facade"
+    "base": "block/city/wurtbad/facade",
+    "alternates": [
+     {
+      "base": "block/city/wurtbad/facade_1"
+     },
+     {
+      "base": "block/city/wurtbad/facade_2"
+     }
+    ]
    }
   },
   "*-frame-kemperbad": {
@@ -3658,12 +3796,12 @@
   },
   "*-base-kemperbad": {
    "all": {
-    "base": "block/city/wurtbad/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-floor-kemperbad": {
    "all": {
-    "base": "block/city/wurtbad/floor"
+    "base": "block/city/altdorf/floor"
    }
   },
   "*-loophole-kemperbad": {
@@ -3706,9 +3844,6 @@
      },
      {
       "base": "block/city/kings_glade/paving_2"
-     },
-     {
-      "base": "block/city/kings_glade/paving_3"
      }
     ]
    }
@@ -3768,9 +3903,6 @@
      },
      {
       "base": "block/city/kings_glade/roof_2"
-     },
-     {
-      "base": "block/city/kings_glade/roof_3"
      }
     ]
    }
@@ -3805,22 +3937,19 @@
      },
      {
       "base": "block/city/kislev/paving_2"
-     },
-     {
-      "base": "block/city/kislev/paving_3"
      }
     ]
    }
   },
   "*-lane-kislev": {
    "all": {
-    "base": "block/city/kislev/lane",
+    "base": "block/city/erengrad/lane",
     "alternates": [
      {
-      "base": "block/city/kislev/lane_1"
+      "base": "block/city/erengrad/lane_1"
      },
      {
-      "base": "block/city/kislev/lane_2"
+      "base": "block/city/erengrad/lane_2"
      }
     ]
    }
@@ -3845,12 +3974,12 @@
   },
   "*-base-kislev": {
    "all": {
-    "base": "block/city/kislev/base"
+    "base": "block/city/erengrad/base"
    }
   },
   "*-floor-kislev": {
    "all": {
-    "base": "block/city/kislev/floor"
+    "base": "block/city/erengrad/floor"
    }
   },
   "*-loophole-kislev": {
@@ -3867,9 +3996,6 @@
      },
      {
       "base": "block/city/kislev/roof_2"
-     },
-     {
-      "base": "block/city/kislev/roof_3"
      }
     ]
    }
@@ -3904,22 +4030,19 @@
      },
      {
       "base": "block/city/kraka_drak/paving_2"
-     },
-     {
-      "base": "block/city/kraka_drak/paving_3"
      }
     ]
    }
   },
   "*-lane-kraka_drak": {
    "all": {
-    "base": "block/city/kraka_drak/lane",
+    "base": "block/city/barak_varr/lane",
     "alternates": [
      {
-      "base": "block/city/kraka_drak/lane_1"
+      "base": "block/city/barak_varr/lane_1"
      },
      {
-      "base": "block/city/kraka_drak/lane_2"
+      "base": "block/city/barak_varr/lane_2"
      }
     ]
    }
@@ -3944,12 +4067,12 @@
   },
   "*-base-kraka_drak": {
    "all": {
-    "base": "block/city/kraka_drak/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-floor-kraka_drak": {
    "all": {
-    "base": "block/city/kraka_drak/floor"
+    "base": "block/city/barak_varr/floor"
    }
   },
   "*-loophole-kraka_drak": {
@@ -3966,9 +4089,6 @@
      },
      {
       "base": "block/city/kraka_drak/roof_2"
-     },
-     {
-      "base": "block/city/kraka_drak/roof_3"
      }
     ]
    }
@@ -3985,17 +4105,41 @@
   },
   "*-paving-l_anguille": {
    "all": {
-    "base": "block/city/bordeleaux/paving"
+    "base": "block/city/bordeleaux/paving",
+    "alternates": [
+     {
+      "base": "block/city/bordeleaux/paving_1"
+     },
+     {
+      "base": "block/city/bordeleaux/paving_2"
+     }
+    ]
    }
   },
   "*-lane-l_anguille": {
    "all": {
-    "base": "block/city/bordeleaux/lane"
+    "base": "block/city/bordeleaux/lane",
+    "alternates": [
+     {
+      "base": "block/city/bordeleaux/lane_1"
+     },
+     {
+      "base": "block/city/bordeleaux/lane_2"
+     }
+    ]
    }
   },
   "*-facade-l_anguille": {
    "all": {
-    "base": "block/city/bordeleaux/facade"
+    "base": "block/city/bordeleaux/facade",
+    "alternates": [
+     {
+      "base": "block/city/bordeleaux/facade_1"
+     },
+     {
+      "base": "block/city/bordeleaux/facade_2"
+     }
+    ]
    }
   },
   "*-frame-l_anguille": {
@@ -4053,22 +4197,19 @@
      },
      {
       "base": "block/city/la_maisontaal/paving_2"
-     },
-     {
-      "base": "block/city/la_maisontaal/paving_3"
      }
     ]
    }
   },
   "*-lane-la_maisontaal": {
    "all": {
-    "base": "block/city/la_maisontaal/lane",
+    "base": "block/city/bordeleaux/lane",
     "alternates": [
      {
-      "base": "block/city/la_maisontaal/lane_1"
+      "base": "block/city/bordeleaux/lane_1"
      },
      {
-      "base": "block/city/la_maisontaal/lane_2"
+      "base": "block/city/bordeleaux/lane_2"
      }
     ]
    }
@@ -4093,12 +4234,12 @@
   },
   "*-base-la_maisontaal": {
    "all": {
-    "base": "block/city/la_maisontaal/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-floor-la_maisontaal": {
    "all": {
-    "base": "block/city/la_maisontaal/floor"
+    "base": "block/city/bordeleaux/floor"
    }
   },
   "*-loophole-la_maisontaal": {
@@ -4115,9 +4256,6 @@
      },
      {
       "base": "block/city/la_maisontaal/roof_2"
-     },
-     {
-      "base": "block/city/la_maisontaal/roof_3"
      }
     ]
    }
@@ -4152,22 +4290,19 @@
      },
      {
       "base": "block/city/longship_graveyard/paving_2"
-     },
-     {
-      "base": "block/city/longship_graveyard/paving_3"
      }
     ]
    }
   },
   "*-lane-longship_graveyard": {
    "all": {
-    "base": "block/city/longship_graveyard/lane",
+    "base": "block/city/altar_of_crimson_harvest/lane",
     "alternates": [
      {
-      "base": "block/city/longship_graveyard/lane_1"
+      "base": "block/city/altar_of_crimson_harvest/lane_1"
      },
      {
-      "base": "block/city/longship_graveyard/lane_2"
+      "base": "block/city/altar_of_crimson_harvest/lane_2"
      }
     ]
    }
@@ -4192,12 +4327,12 @@
   },
   "*-base-longship_graveyard": {
    "all": {
-    "base": "block/city/longship_graveyard/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-floor-longship_graveyard": {
    "all": {
-    "base": "block/city/longship_graveyard/floor"
+    "base": "block/city/altar_of_crimson_harvest/floor"
    }
   },
   "*-loophole-longship_graveyard": {
@@ -4214,9 +4349,6 @@
      },
      {
       "base": "block/city/longship_graveyard/roof_2"
-     },
-     {
-      "base": "block/city/longship_graveyard/roof_3"
      }
     ]
    }
@@ -4233,17 +4365,41 @@
   },
   "*-paving-luccini": {
    "all": {
-    "base": "block/city/myrmidens/paving"
+    "base": "block/city/myrmidens/paving",
+    "alternates": [
+     {
+      "base": "block/city/myrmidens/paving_1"
+     },
+     {
+      "base": "block/city/myrmidens/paving_2"
+     }
+    ]
    }
   },
   "*-lane-luccini": {
    "all": {
-    "base": "block/city/myrmidens/lane"
+    "base": "block/city/akendorf/lane",
+    "alternates": [
+     {
+      "base": "block/city/akendorf/lane_1"
+     },
+     {
+      "base": "block/city/akendorf/lane_2"
+     }
+    ]
    }
   },
   "*-facade-luccini": {
    "all": {
-    "base": "block/city/myrmidens/facade"
+    "base": "block/city/myrmidens/facade",
+    "alternates": [
+     {
+      "base": "block/city/myrmidens/facade_1"
+     },
+     {
+      "base": "block/city/myrmidens/facade_2"
+     }
+    ]
    }
   },
   "*-frame-luccini": {
@@ -4253,12 +4409,12 @@
   },
   "*-base-luccini": {
    "all": {
-    "base": "block/city/myrmidens/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-floor-luccini": {
    "all": {
-    "base": "block/city/myrmidens/floor"
+    "base": "block/city/akendorf/floor"
    }
   },
   "*-loophole-luccini": {
@@ -4283,17 +4439,41 @@
   },
   "*-paving-lyonesse": {
    "all": {
-    "base": "block/city/parravon/paving"
+    "base": "block/city/parravon/paving",
+    "alternates": [
+     {
+      "base": "block/city/parravon/paving_1"
+     },
+     {
+      "base": "block/city/parravon/paving_2"
+     }
+    ]
    }
   },
   "*-lane-lyonesse": {
    "all": {
-    "base": "block/city/parravon/lane"
+    "base": "block/city/bordeleaux/lane",
+    "alternates": [
+     {
+      "base": "block/city/bordeleaux/lane_1"
+     },
+     {
+      "base": "block/city/bordeleaux/lane_2"
+     }
+    ]
    }
   },
   "*-facade-lyonesse": {
    "all": {
-    "base": "block/city/parravon/facade"
+    "base": "block/city/parravon/facade",
+    "alternates": [
+     {
+      "base": "block/city/parravon/facade_1"
+     },
+     {
+      "base": "block/city/parravon/facade_2"
+     }
+    ]
    }
   },
   "*-frame-lyonesse": {
@@ -4303,12 +4483,12 @@
   },
   "*-base-lyonesse": {
    "all": {
-    "base": "block/city/parravon/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-floor-lyonesse": {
    "all": {
-    "base": "block/city/parravon/floor"
+    "base": "block/city/bordeleaux/floor"
    }
   },
   "*-loophole-lyonesse": {
@@ -4351,22 +4531,19 @@
      },
      {
       "base": "block/city/magritta/paving_2"
-     },
-     {
-      "base": "block/city/magritta/paving_3"
      }
     ]
    }
   },
   "*-lane-magritta": {
    "all": {
-    "base": "block/city/magritta/lane",
+    "base": "block/city/akendorf/lane",
     "alternates": [
      {
-      "base": "block/city/magritta/lane_1"
+      "base": "block/city/akendorf/lane_1"
      },
      {
-      "base": "block/city/magritta/lane_2"
+      "base": "block/city/akendorf/lane_2"
      }
     ]
    }
@@ -4391,12 +4568,12 @@
   },
   "*-base-magritta": {
    "all": {
-    "base": "block/city/magritta/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-floor-magritta": {
    "all": {
-    "base": "block/city/magritta/floor"
+    "base": "block/city/akendorf/floor"
    }
   },
   "*-loophole-magritta": {
@@ -4413,9 +4590,6 @@
      },
      {
       "base": "block/city/magritta/roof_2"
-     },
-     {
-      "base": "block/city/magritta/roof_3"
      }
     ]
    }
@@ -4450,22 +4624,19 @@
      },
      {
       "base": "block/city/marienburg/paving_2"
-     },
-     {
-      "base": "block/city/marienburg/paving_3"
      }
     ]
    }
   },
   "*-lane-marienburg": {
    "all": {
-    "base": "block/city/marienburg/lane",
+    "base": "block/city/altdorf/lane",
     "alternates": [
      {
-      "base": "block/city/marienburg/lane_1"
+      "base": "block/city/altdorf/lane_1"
      },
      {
-      "base": "block/city/marienburg/lane_2"
+      "base": "block/city/altdorf/lane_2"
      }
     ]
    }
@@ -4490,12 +4661,12 @@
   },
   "*-base-marienburg": {
    "all": {
-    "base": "block/city/marienburg/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-floor-marienburg": {
    "all": {
-    "base": "block/city/marienburg/floor"
+    "base": "block/city/altdorf/floor"
    }
   },
   "*-loophole-marienburg": {
@@ -4512,9 +4683,6 @@
      },
      {
       "base": "block/city/marienburg/roof_2"
-     },
-     {
-      "base": "block/city/marienburg/roof_3"
      }
     ]
    }
@@ -4531,17 +4699,41 @@
   },
   "*-paving-matorca": {
    "all": {
-    "base": "block/city/myrmidens/paving"
+    "base": "block/city/myrmidens/paving",
+    "alternates": [
+     {
+      "base": "block/city/myrmidens/paving_1"
+     },
+     {
+      "base": "block/city/myrmidens/paving_2"
+     }
+    ]
    }
   },
   "*-lane-matorca": {
    "all": {
-    "base": "block/city/myrmidens/lane"
+    "base": "block/city/akendorf/lane",
+    "alternates": [
+     {
+      "base": "block/city/akendorf/lane_1"
+     },
+     {
+      "base": "block/city/akendorf/lane_2"
+     }
+    ]
    }
   },
   "*-facade-matorca": {
    "all": {
-    "base": "block/city/myrmidens/facade"
+    "base": "block/city/myrmidens/facade",
+    "alternates": [
+     {
+      "base": "block/city/myrmidens/facade_1"
+     },
+     {
+      "base": "block/city/myrmidens/facade_2"
+     }
+    ]
    }
   },
   "*-frame-matorca": {
@@ -4551,12 +4743,12 @@
   },
   "*-base-matorca": {
    "all": {
-    "base": "block/city/myrmidens/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-floor-matorca": {
    "all": {
-    "base": "block/city/myrmidens/floor"
+    "base": "block/city/akendorf/floor"
    }
   },
   "*-loophole-matorca": {
@@ -4599,22 +4791,19 @@
      },
      {
       "base": "block/city/middenheim/paving_2"
-     },
-     {
-      "base": "block/city/middenheim/paving_3"
      }
     ]
    }
   },
   "*-lane-middenheim": {
    "all": {
-    "base": "block/city/middenheim/lane",
+    "base": "block/city/bechafen/lane",
     "alternates": [
      {
-      "base": "block/city/middenheim/lane_1"
+      "base": "block/city/bechafen/lane_1"
      },
      {
-      "base": "block/city/middenheim/lane_2"
+      "base": "block/city/bechafen/lane_2"
      }
     ]
    }
@@ -4639,12 +4828,12 @@
   },
   "*-base-middenheim": {
    "all": {
-    "base": "block/city/middenheim/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-floor-middenheim": {
    "all": {
-    "base": "block/city/middenheim/floor"
+    "base": "block/city/bechafen/floor"
    }
   },
   "*-loophole-middenheim": {
@@ -4661,9 +4850,6 @@
      },
      {
       "base": "block/city/middenheim/roof_2"
-     },
-     {
-      "base": "block/city/middenheim/roof_3"
      }
     ]
    }
@@ -4698,22 +4884,19 @@
      },
      {
       "base": "block/city/miragliano/paving_2"
-     },
-     {
-      "base": "block/city/miragliano/paving_3"
      }
     ]
    }
   },
   "*-lane-miragliano": {
    "all": {
-    "base": "block/city/miragliano/lane",
+    "base": "block/city/akendorf/lane",
     "alternates": [
      {
-      "base": "block/city/miragliano/lane_1"
+      "base": "block/city/akendorf/lane_1"
      },
      {
-      "base": "block/city/miragliano/lane_2"
+      "base": "block/city/akendorf/lane_2"
      }
     ]
    }
@@ -4738,12 +4921,12 @@
   },
   "*-base-miragliano": {
    "all": {
-    "base": "block/city/miragliano/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-floor-miragliano": {
    "all": {
-    "base": "block/city/miragliano/floor"
+    "base": "block/city/akendorf/floor"
    }
   },
   "*-loophole-miragliano": {
@@ -4760,9 +4943,6 @@
      },
      {
       "base": "block/city/miragliano/roof_2"
-     },
-     {
-      "base": "block/city/miragliano/roof_3"
      }
     ]
    }
@@ -4779,17 +4959,41 @@
   },
   "*-paving-montfort": {
    "all": {
-    "base": "block/city/couronne/paving"
+    "base": "block/city/couronne/paving",
+    "alternates": [
+     {
+      "base": "block/city/couronne/paving_1"
+     },
+     {
+      "base": "block/city/couronne/paving_2"
+     }
+    ]
    }
   },
   "*-lane-montfort": {
    "all": {
-    "base": "block/city/couronne/lane"
+    "base": "block/city/bordeleaux/lane",
+    "alternates": [
+     {
+      "base": "block/city/bordeleaux/lane_1"
+     },
+     {
+      "base": "block/city/bordeleaux/lane_2"
+     }
+    ]
    }
   },
   "*-facade-montfort": {
    "all": {
-    "base": "block/city/couronne/facade"
+    "base": "block/city/couronne/facade",
+    "alternates": [
+     {
+      "base": "block/city/couronne/facade_1"
+     },
+     {
+      "base": "block/city/couronne/facade_2"
+     }
+    ]
    }
   },
   "*-frame-montfort": {
@@ -4799,12 +5003,12 @@
   },
   "*-base-montfort": {
    "all": {
-    "base": "block/city/couronne/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-floor-montfort": {
    "all": {
-    "base": "block/city/couronne/floor"
+    "base": "block/city/bordeleaux/floor"
    }
   },
   "*-loophole-montfort": {
@@ -4847,9 +5051,6 @@
      },
      {
       "base": "block/city/mousillon/paving_2"
-     },
-     {
-      "base": "block/city/mousillon/paving_3"
      }
     ]
    }
@@ -4909,9 +5110,6 @@
      },
      {
       "base": "block/city/mousillon/roof_2"
-     },
-     {
-      "base": "block/city/mousillon/roof_3"
      }
     ]
    }
@@ -4946,22 +5144,19 @@
      },
      {
       "base": "block/city/myrmidens/paving_2"
-     },
-     {
-      "base": "block/city/myrmidens/paving_3"
      }
     ]
    }
   },
   "*-lane-myrmidens": {
    "all": {
-    "base": "block/city/myrmidens/lane",
+    "base": "block/city/akendorf/lane",
     "alternates": [
      {
-      "base": "block/city/myrmidens/lane_1"
+      "base": "block/city/akendorf/lane_1"
      },
      {
-      "base": "block/city/myrmidens/lane_2"
+      "base": "block/city/akendorf/lane_2"
      }
     ]
    }
@@ -4986,12 +5181,12 @@
   },
   "*-base-myrmidens": {
    "all": {
-    "base": "block/city/myrmidens/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-floor-myrmidens": {
    "all": {
-    "base": "block/city/myrmidens/floor"
+    "base": "block/city/akendorf/floor"
    }
   },
   "*-loophole-myrmidens": {
@@ -5008,9 +5203,6 @@
      },
      {
       "base": "block/city/myrmidens/roof_2"
-     },
-     {
-      "base": "block/city/myrmidens/roof_3"
      }
     ]
    }
@@ -5045,22 +5237,19 @@
      },
      {
       "base": "block/city/nuln/paving_2"
-     },
-     {
-      "base": "block/city/nuln/paving_3"
      }
     ]
    }
   },
   "*-lane-nuln": {
    "all": {
-    "base": "block/city/nuln/lane",
+    "base": "block/city/averheim/lane",
     "alternates": [
      {
-      "base": "block/city/nuln/lane_1"
+      "base": "block/city/averheim/lane_1"
      },
      {
-      "base": "block/city/nuln/lane_2"
+      "base": "block/city/averheim/lane_2"
      }
     ]
    }
@@ -5085,12 +5274,12 @@
   },
   "*-base-nuln": {
    "all": {
-    "base": "block/city/nuln/base"
+    "base": "block/city/averheim/base"
    }
   },
   "*-floor-nuln": {
    "all": {
-    "base": "block/city/nuln/floor"
+    "base": "block/city/averheim/floor"
    }
   },
   "*-loophole-nuln": {
@@ -5107,9 +5296,6 @@
      },
      {
       "base": "block/city/nuln/roof_2"
-     },
-     {
-      "base": "block/city/nuln/roof_3"
      }
     ]
    }
@@ -5144,22 +5330,19 @@
      },
      {
       "base": "block/city/oak_of_ages/paving_2"
-     },
-     {
-      "base": "block/city/oak_of_ages/paving_3"
      }
     ]
    }
   },
   "*-lane-oak_of_ages": {
    "all": {
-    "base": "block/city/oak_of_ages/lane",
+    "base": "block/city/kings_glade/lane",
     "alternates": [
      {
-      "base": "block/city/oak_of_ages/lane_1"
+      "base": "block/city/kings_glade/lane_1"
      },
      {
-      "base": "block/city/oak_of_ages/lane_2"
+      "base": "block/city/kings_glade/lane_2"
      }
     ]
    }
@@ -5184,12 +5367,12 @@
   },
   "*-base-oak_of_ages": {
    "all": {
-    "base": "block/city/oak_of_ages/base"
+    "base": "block/city/kings_glade/base"
    }
   },
   "*-floor-oak_of_ages": {
    "all": {
-    "base": "block/city/oak_of_ages/floor"
+    "base": "block/city/kings_glade/floor"
    }
   },
   "*-loophole-oak_of_ages": {
@@ -5206,9 +5389,6 @@
      },
      {
       "base": "block/city/oak_of_ages/roof_2"
-     },
-     {
-      "base": "block/city/oak_of_ages/roof_3"
      }
     ]
    }
@@ -5243,22 +5423,19 @@
      },
      {
       "base": "block/city/parravon/paving_2"
-     },
-     {
-      "base": "block/city/parravon/paving_3"
      }
     ]
    }
   },
   "*-lane-parravon": {
    "all": {
-    "base": "block/city/parravon/lane",
+    "base": "block/city/bordeleaux/lane",
     "alternates": [
      {
-      "base": "block/city/parravon/lane_1"
+      "base": "block/city/bordeleaux/lane_1"
      },
      {
-      "base": "block/city/parravon/lane_2"
+      "base": "block/city/bordeleaux/lane_2"
      }
     ]
    }
@@ -5283,12 +5460,12 @@
   },
   "*-base-parravon": {
    "all": {
-    "base": "block/city/parravon/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-floor-parravon": {
    "all": {
-    "base": "block/city/parravon/floor"
+    "base": "block/city/bordeleaux/floor"
    }
   },
   "*-loophole-parravon": {
@@ -5305,9 +5482,6 @@
      },
      {
       "base": "block/city/parravon/roof_2"
-     },
-     {
-      "base": "block/city/parravon/roof_3"
      }
     ]
    }
@@ -5342,22 +5516,19 @@
      },
      {
       "base": "block/city/pfeildorf/paving_2"
-     },
-     {
-      "base": "block/city/pfeildorf/paving_3"
      }
     ]
    }
   },
   "*-lane-pfeildorf": {
    "all": {
-    "base": "block/city/pfeildorf/lane",
+    "base": "block/city/averheim/lane",
     "alternates": [
      {
-      "base": "block/city/pfeildorf/lane_1"
+      "base": "block/city/averheim/lane_1"
      },
      {
-      "base": "block/city/pfeildorf/lane_2"
+      "base": "block/city/averheim/lane_2"
      }
     ]
    }
@@ -5382,12 +5553,12 @@
   },
   "*-base-pfeildorf": {
    "all": {
-    "base": "block/city/pfeildorf/base"
+    "base": "block/city/averheim/base"
    }
   },
   "*-floor-pfeildorf": {
    "all": {
-    "base": "block/city/pfeildorf/floor"
+    "base": "block/city/averheim/floor"
    }
   },
   "*-loophole-pfeildorf": {
@@ -5404,9 +5575,6 @@
      },
      {
       "base": "block/city/pfeildorf/roof_2"
-     },
-     {
-      "base": "block/city/pfeildorf/roof_3"
      }
     ]
    }
@@ -5441,22 +5609,19 @@
      },
      {
       "base": "block/city/praag/paving_2"
-     },
-     {
-      "base": "block/city/praag/paving_3"
      }
     ]
    }
   },
   "*-lane-praag": {
    "all": {
-    "base": "block/city/praag/lane",
+    "base": "block/city/erengrad/lane",
     "alternates": [
      {
-      "base": "block/city/praag/lane_1"
+      "base": "block/city/erengrad/lane_1"
      },
      {
-      "base": "block/city/praag/lane_2"
+      "base": "block/city/erengrad/lane_2"
      }
     ]
    }
@@ -5481,12 +5646,12 @@
   },
   "*-base-praag": {
    "all": {
-    "base": "block/city/praag/base"
+    "base": "block/city/erengrad/base"
    }
   },
   "*-floor-praag": {
    "all": {
-    "base": "block/city/praag/floor"
+    "base": "block/city/erengrad/floor"
    }
   },
   "*-loophole-praag": {
@@ -5503,9 +5668,6 @@
      },
      {
       "base": "block/city/praag/roof_2"
-     },
-     {
-      "base": "block/city/praag/roof_3"
      }
     ]
    }
@@ -5522,17 +5684,41 @@
   },
   "*-paving-remas": {
    "all": {
-    "base": "block/city/myrmidens/paving"
+    "base": "block/city/myrmidens/paving",
+    "alternates": [
+     {
+      "base": "block/city/myrmidens/paving_1"
+     },
+     {
+      "base": "block/city/myrmidens/paving_2"
+     }
+    ]
    }
   },
   "*-lane-remas": {
    "all": {
-    "base": "block/city/myrmidens/lane"
+    "base": "block/city/akendorf/lane",
+    "alternates": [
+     {
+      "base": "block/city/akendorf/lane_1"
+     },
+     {
+      "base": "block/city/akendorf/lane_2"
+     }
+    ]
    }
   },
   "*-facade-remas": {
    "all": {
-    "base": "block/city/myrmidens/facade"
+    "base": "block/city/myrmidens/facade",
+    "alternates": [
+     {
+      "base": "block/city/myrmidens/facade_1"
+     },
+     {
+      "base": "block/city/myrmidens/facade_2"
+     }
+    ]
    }
   },
   "*-frame-remas": {
@@ -5542,12 +5728,12 @@
   },
   "*-base-remas": {
    "all": {
-    "base": "block/city/myrmidens/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-floor-remas": {
    "all": {
-    "base": "block/city/myrmidens/floor"
+    "base": "block/city/akendorf/floor"
    }
   },
   "*-loophole-remas": {
@@ -5590,22 +5776,19 @@
      },
      {
       "base": "block/city/salzenmund/paving_2"
-     },
-     {
-      "base": "block/city/salzenmund/paving_3"
      }
     ]
    }
   },
   "*-lane-salzenmund": {
    "all": {
-    "base": "block/city/salzenmund/lane",
+    "base": "block/city/bechafen/lane",
     "alternates": [
      {
-      "base": "block/city/salzenmund/lane_1"
+      "base": "block/city/bechafen/lane_1"
      },
      {
-      "base": "block/city/salzenmund/lane_2"
+      "base": "block/city/bechafen/lane_2"
      }
     ]
    }
@@ -5630,12 +5813,12 @@
   },
   "*-base-salzenmund": {
    "all": {
-    "base": "block/city/salzenmund/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-floor-salzenmund": {
    "all": {
-    "base": "block/city/salzenmund/floor"
+    "base": "block/city/bechafen/floor"
    }
   },
   "*-loophole-salzenmund": {
@@ -5652,9 +5835,6 @@
      },
      {
       "base": "block/city/salzenmund/roof_2"
-     },
-     {
-      "base": "block/city/salzenmund/roof_3"
      }
     ]
    }
@@ -5689,22 +5869,19 @@
      },
      {
       "base": "block/city/sartosa/paving_2"
-     },
-     {
-      "base": "block/city/sartosa/paving_3"
      }
     ]
    }
   },
   "*-lane-sartosa": {
    "all": {
-    "base": "block/city/sartosa/lane",
+    "base": "block/city/akendorf/lane",
     "alternates": [
      {
-      "base": "block/city/sartosa/lane_1"
+      "base": "block/city/akendorf/lane_1"
      },
      {
-      "base": "block/city/sartosa/lane_2"
+      "base": "block/city/akendorf/lane_2"
      }
     ]
    }
@@ -5729,12 +5906,12 @@
   },
   "*-base-sartosa": {
    "all": {
-    "base": "block/city/sartosa/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-floor-sartosa": {
    "all": {
-    "base": "block/city/sartosa/floor"
+    "base": "block/city/akendorf/floor"
    }
   },
   "*-loophole-sartosa": {
@@ -5751,9 +5928,6 @@
      },
      {
       "base": "block/city/sartosa/roof_2"
-     },
-     {
-      "base": "block/city/sartosa/roof_3"
      }
     ]
    }
@@ -5770,17 +5944,41 @@
   },
   "*-paving-schwartzhafen": {
    "all": {
-    "base": "block/city/templehof/paving"
+    "base": "block/city/templehof/paving",
+    "alternates": [
+     {
+      "base": "block/city/templehof/paving_1"
+     },
+     {
+      "base": "block/city/templehof/paving_2"
+     }
+    ]
    }
   },
   "*-lane-schwartzhafen": {
    "all": {
-    "base": "block/city/templehof/lane"
+    "base": "block/city/drakenhof/lane",
+    "alternates": [
+     {
+      "base": "block/city/drakenhof/lane_1"
+     },
+     {
+      "base": "block/city/drakenhof/lane_2"
+     }
+    ]
    }
   },
   "*-facade-schwartzhafen": {
    "all": {
-    "base": "block/city/templehof/facade"
+    "base": "block/city/templehof/facade",
+    "alternates": [
+     {
+      "base": "block/city/templehof/facade_1"
+     },
+     {
+      "base": "block/city/templehof/facade_2"
+     }
+    ]
    }
   },
   "*-frame-schwartzhafen": {
@@ -5790,12 +5988,12 @@
   },
   "*-base-schwartzhafen": {
    "all": {
-    "base": "block/city/templehof/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-floor-schwartzhafen": {
    "all": {
-    "base": "block/city/templehof/floor"
+    "base": "block/city/drakenhof/floor"
    }
   },
   "*-loophole-schwartzhafen": {
@@ -5838,22 +6036,19 @@
      },
      {
       "base": "block/city/silver_pinnacle/paving_2"
-     },
-     {
-      "base": "block/city/silver_pinnacle/paving_3"
      }
     ]
    }
   },
   "*-lane-silver_pinnacle": {
    "all": {
-    "base": "block/city/silver_pinnacle/lane",
+    "base": "block/city/drakenhof/lane",
     "alternates": [
      {
-      "base": "block/city/silver_pinnacle/lane_1"
+      "base": "block/city/drakenhof/lane_1"
      },
      {
-      "base": "block/city/silver_pinnacle/lane_2"
+      "base": "block/city/drakenhof/lane_2"
      }
     ]
    }
@@ -5878,12 +6073,12 @@
   },
   "*-base-silver_pinnacle": {
    "all": {
-    "base": "block/city/silver_pinnacle/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-floor-silver_pinnacle": {
    "all": {
-    "base": "block/city/silver_pinnacle/floor"
+    "base": "block/city/drakenhof/floor"
    }
   },
   "*-loophole-silver_pinnacle": {
@@ -5900,9 +6095,6 @@
      },
      {
       "base": "block/city/silver_pinnacle/roof_2"
-     },
-     {
-      "base": "block/city/silver_pinnacle/roof_3"
      }
     ]
    }
@@ -5937,22 +6129,19 @@
      },
      {
       "base": "block/city/skavenblight/paving_2"
-     },
-     {
-      "base": "block/city/skavenblight/paving_3"
      }
     ]
    }
   },
   "*-lane-skavenblight": {
    "all": {
-    "base": "block/city/skavenblight/lane",
+    "base": "block/city/hell_pit/lane",
     "alternates": [
      {
-      "base": "block/city/skavenblight/lane_1"
+      "base": "block/city/hell_pit/lane_1"
      },
      {
-      "base": "block/city/skavenblight/lane_2"
+      "base": "block/city/hell_pit/lane_2"
      }
     ]
    }
@@ -5977,12 +6166,12 @@
   },
   "*-base-skavenblight": {
    "all": {
-    "base": "block/city/skavenblight/base"
+    "base": "block/city/hell_pit/base"
    }
   },
   "*-floor-skavenblight": {
    "all": {
-    "base": "block/city/skavenblight/floor"
+    "base": "block/city/hell_pit/floor"
    }
   },
   "*-loophole-skavenblight": {
@@ -5999,9 +6188,6 @@
      },
      {
       "base": "block/city/skavenblight/roof_2"
-     },
-     {
-      "base": "block/city/skavenblight/roof_3"
      }
     ]
    }
@@ -6036,22 +6222,19 @@
      },
      {
       "base": "block/city/talabheim/paving_2"
-     },
-     {
-      "base": "block/city/talabheim/paving_3"
      }
     ]
    }
   },
   "*-lane-talabheim": {
    "all": {
-    "base": "block/city/talabheim/lane",
+    "base": "block/city/altdorf/lane",
     "alternates": [
      {
-      "base": "block/city/talabheim/lane_1"
+      "base": "block/city/altdorf/lane_1"
      },
      {
-      "base": "block/city/talabheim/lane_2"
+      "base": "block/city/altdorf/lane_2"
      }
     ]
    }
@@ -6076,12 +6259,12 @@
   },
   "*-base-talabheim": {
    "all": {
-    "base": "block/city/talabheim/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-floor-talabheim": {
    "all": {
-    "base": "block/city/talabheim/floor"
+    "base": "block/city/altdorf/floor"
    }
   },
   "*-loophole-talabheim": {
@@ -6098,9 +6281,6 @@
      },
      {
       "base": "block/city/talabheim/roof_2"
-     },
-     {
-      "base": "block/city/talabheim/roof_3"
      }
     ]
    }
@@ -6135,22 +6315,19 @@
      },
      {
       "base": "block/city/templehof/paving_2"
-     },
-     {
-      "base": "block/city/templehof/paving_3"
      }
     ]
    }
   },
   "*-lane-templehof": {
    "all": {
-    "base": "block/city/templehof/lane",
+    "base": "block/city/drakenhof/lane",
     "alternates": [
      {
-      "base": "block/city/templehof/lane_1"
+      "base": "block/city/drakenhof/lane_1"
      },
      {
-      "base": "block/city/templehof/lane_2"
+      "base": "block/city/drakenhof/lane_2"
      }
     ]
    }
@@ -6175,12 +6352,12 @@
   },
   "*-base-templehof": {
    "all": {
-    "base": "block/city/templehof/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-floor-templehof": {
    "all": {
-    "base": "block/city/templehof/floor"
+    "base": "block/city/drakenhof/floor"
    }
   },
   "*-loophole-templehof": {
@@ -6197,9 +6374,6 @@
      },
      {
       "base": "block/city/templehof/roof_2"
-     },
-     {
-      "base": "block/city/templehof/roof_3"
      }
     ]
    }
@@ -6216,17 +6390,41 @@
   },
   "*-paving-tobaro": {
    "all": {
-    "base": "block/city/akendorf/paving"
+    "base": "block/city/akendorf/paving",
+    "alternates": [
+     {
+      "base": "block/city/akendorf/paving_1"
+     },
+     {
+      "base": "block/city/akendorf/paving_2"
+     }
+    ]
    }
   },
   "*-lane-tobaro": {
    "all": {
-    "base": "block/city/akendorf/lane"
+    "base": "block/city/akendorf/lane",
+    "alternates": [
+     {
+      "base": "block/city/akendorf/lane_1"
+     },
+     {
+      "base": "block/city/akendorf/lane_2"
+     }
+    ]
    }
   },
   "*-facade-tobaro": {
    "all": {
-    "base": "block/city/akendorf/facade"
+    "base": "block/city/akendorf/facade",
+    "alternates": [
+     {
+      "base": "block/city/akendorf/facade_1"
+     },
+     {
+      "base": "block/city/akendorf/facade_2"
+     }
+    ]
    }
   },
   "*-frame-tobaro": {
@@ -6284,9 +6482,6 @@
      },
      {
       "base": "block/city/tor_lithanel/paving_2"
-     },
-     {
-      "base": "block/city/tor_lithanel/paving_3"
      }
     ]
    }
@@ -6346,9 +6541,6 @@
      },
      {
       "base": "block/city/tor_lithanel/roof_2"
-     },
-     {
-      "base": "block/city/tor_lithanel/roof_3"
      }
     ]
    }
@@ -6383,22 +6575,19 @@
      },
      {
       "base": "block/city/tower_of_khrakk/paving_2"
-     },
-     {
-      "base": "block/city/tower_of_khrakk/paving_3"
      }
     ]
    }
   },
   "*-lane-tower_of_khrakk": {
    "all": {
-    "base": "block/city/tower_of_khrakk/lane",
+    "base": "block/city/altar_of_crimson_harvest/lane",
     "alternates": [
      {
-      "base": "block/city/tower_of_khrakk/lane_1"
+      "base": "block/city/altar_of_crimson_harvest/lane_1"
      },
      {
-      "base": "block/city/tower_of_khrakk/lane_2"
+      "base": "block/city/altar_of_crimson_harvest/lane_2"
      }
     ]
    }
@@ -6423,12 +6612,12 @@
   },
   "*-base-tower_of_khrakk": {
    "all": {
-    "base": "block/city/tower_of_khrakk/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-floor-tower_of_khrakk": {
    "all": {
-    "base": "block/city/tower_of_khrakk/floor"
+    "base": "block/city/altar_of_crimson_harvest/floor"
    }
   },
   "*-loophole-tower_of_khrakk": {
@@ -6445,9 +6634,6 @@
      },
      {
       "base": "block/city/tower_of_khrakk/roof_2"
-     },
-     {
-      "base": "block/city/tower_of_khrakk/roof_3"
      }
     ]
    }
@@ -6482,22 +6668,19 @@
      },
      {
       "base": "block/city/ubersreik/paving_2"
-     },
-     {
-      "base": "block/city/ubersreik/paving_3"
      }
     ]
    }
   },
   "*-lane-ubersreik": {
    "all": {
-    "base": "block/city/ubersreik/lane",
+    "base": "block/city/altdorf/lane",
     "alternates": [
      {
-      "base": "block/city/ubersreik/lane_1"
+      "base": "block/city/altdorf/lane_1"
      },
      {
-      "base": "block/city/ubersreik/lane_2"
+      "base": "block/city/altdorf/lane_2"
      }
     ]
    }
@@ -6522,12 +6705,12 @@
   },
   "*-base-ubersreik": {
    "all": {
-    "base": "block/city/ubersreik/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-floor-ubersreik": {
    "all": {
-    "base": "block/city/ubersreik/floor"
+    "base": "block/city/altdorf/floor"
    }
   },
   "*-loophole-ubersreik": {
@@ -6544,9 +6727,6 @@
      },
      {
       "base": "block/city/ubersreik/roof_2"
-     },
-     {
-      "base": "block/city/ubersreik/roof_3"
      }
     ]
    }
@@ -6581,22 +6761,19 @@
      },
      {
       "base": "block/city/vauls_anvil_athel/paving_2"
-     },
-     {
-      "base": "block/city/vauls_anvil_athel/paving_3"
      }
     ]
    }
   },
   "*-lane-vauls_anvil_athel": {
    "all": {
-    "base": "block/city/vauls_anvil_athel/lane",
+    "base": "block/city/kings_glade/lane",
     "alternates": [
      {
-      "base": "block/city/vauls_anvil_athel/lane_1"
+      "base": "block/city/kings_glade/lane_1"
      },
      {
-      "base": "block/city/vauls_anvil_athel/lane_2"
+      "base": "block/city/kings_glade/lane_2"
      }
     ]
    }
@@ -6621,12 +6798,12 @@
   },
   "*-base-vauls_anvil_athel": {
    "all": {
-    "base": "block/city/vauls_anvil_athel/base"
+    "base": "block/city/kings_glade/base"
    }
   },
   "*-floor-vauls_anvil_athel": {
    "all": {
-    "base": "block/city/vauls_anvil_athel/floor"
+    "base": "block/city/kings_glade/floor"
    }
   },
   "*-loophole-vauls_anvil_athel": {
@@ -6643,9 +6820,6 @@
      },
      {
       "base": "block/city/vauls_anvil_athel/roof_2"
-     },
-     {
-      "base": "block/city/vauls_anvil_athel/roof_3"
      }
     ]
    }
@@ -6680,22 +6854,19 @@
      },
      {
       "base": "block/city/waldenhof/paving_2"
-     },
-     {
-      "base": "block/city/waldenhof/paving_3"
      }
     ]
    }
   },
   "*-lane-waldenhof": {
    "all": {
-    "base": "block/city/waldenhof/lane",
+    "base": "block/city/drakenhof/lane",
     "alternates": [
      {
-      "base": "block/city/waldenhof/lane_1"
+      "base": "block/city/drakenhof/lane_1"
      },
      {
-      "base": "block/city/waldenhof/lane_2"
+      "base": "block/city/drakenhof/lane_2"
      }
     ]
    }
@@ -6720,12 +6891,12 @@
   },
   "*-base-waldenhof": {
    "all": {
-    "base": "block/city/waldenhof/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-floor-waldenhof": {
    "all": {
-    "base": "block/city/waldenhof/floor"
+    "base": "block/city/drakenhof/floor"
    }
   },
   "*-loophole-waldenhof": {
@@ -6742,9 +6913,6 @@
      },
      {
       "base": "block/city/waldenhof/roof_2"
-     },
-     {
-      "base": "block/city/waldenhof/roof_3"
      }
     ]
    }
@@ -6779,22 +6947,19 @@
      },
      {
       "base": "block/city/waterfall_palace/paving_2"
-     },
-     {
-      "base": "block/city/waterfall_palace/paving_3"
      }
     ]
    }
   },
   "*-lane-waterfall_palace": {
    "all": {
-    "base": "block/city/waterfall_palace/lane",
+    "base": "block/city/kings_glade/lane",
     "alternates": [
      {
-      "base": "block/city/waterfall_palace/lane_1"
+      "base": "block/city/kings_glade/lane_1"
      },
      {
-      "base": "block/city/waterfall_palace/lane_2"
+      "base": "block/city/kings_glade/lane_2"
      }
     ]
    }
@@ -6819,12 +6984,12 @@
   },
   "*-base-waterfall_palace": {
    "all": {
-    "base": "block/city/waterfall_palace/base"
+    "base": "block/city/kings_glade/base"
    }
   },
   "*-floor-waterfall_palace": {
    "all": {
-    "base": "block/city/waterfall_palace/floor"
+    "base": "block/city/kings_glade/floor"
    }
   },
   "*-loophole-waterfall_palace": {
@@ -6841,9 +7006,6 @@
      },
      {
       "base": "block/city/waterfall_palace/roof_2"
-     },
-     {
-      "base": "block/city/waterfall_palace/roof_3"
      }
     ]
    }
@@ -6878,22 +7040,19 @@
      },
      {
       "base": "block/city/winter_pyre/paving_2"
-     },
-     {
-      "base": "block/city/winter_pyre/paving_3"
      }
     ]
    }
   },
   "*-lane-winter_pyre": {
    "all": {
-    "base": "block/city/winter_pyre/lane",
+    "base": "block/city/altar_of_crimson_harvest/lane",
     "alternates": [
      {
-      "base": "block/city/winter_pyre/lane_1"
+      "base": "block/city/altar_of_crimson_harvest/lane_1"
      },
      {
-      "base": "block/city/winter_pyre/lane_2"
+      "base": "block/city/altar_of_crimson_harvest/lane_2"
      }
     ]
    }
@@ -6918,12 +7077,12 @@
   },
   "*-base-winter_pyre": {
    "all": {
-    "base": "block/city/winter_pyre/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-floor-winter_pyre": {
    "all": {
-    "base": "block/city/winter_pyre/floor"
+    "base": "block/city/altar_of_crimson_harvest/floor"
    }
   },
   "*-loophole-winter_pyre": {
@@ -6940,9 +7099,6 @@
      },
      {
       "base": "block/city/winter_pyre/roof_2"
-     },
-     {
-      "base": "block/city/winter_pyre/roof_3"
      }
     ]
    }
@@ -6977,22 +7133,19 @@
      },
      {
       "base": "block/city/wissenburg/paving_2"
-     },
-     {
-      "base": "block/city/wissenburg/paving_3"
      }
     ]
    }
   },
   "*-lane-wissenburg": {
    "all": {
-    "base": "block/city/wissenburg/lane",
+    "base": "block/city/averheim/lane",
     "alternates": [
      {
-      "base": "block/city/wissenburg/lane_1"
+      "base": "block/city/averheim/lane_1"
      },
      {
-      "base": "block/city/wissenburg/lane_2"
+      "base": "block/city/averheim/lane_2"
      }
     ]
    }
@@ -7017,12 +7170,12 @@
   },
   "*-base-wissenburg": {
    "all": {
-    "base": "block/city/wissenburg/base"
+    "base": "block/city/averheim/base"
    }
   },
   "*-floor-wissenburg": {
    "all": {
-    "base": "block/city/wissenburg/floor"
+    "base": "block/city/averheim/floor"
    }
   },
   "*-loophole-wissenburg": {
@@ -7039,9 +7192,6 @@
      },
      {
       "base": "block/city/wissenburg/roof_2"
-     },
-     {
-      "base": "block/city/wissenburg/roof_3"
      }
     ]
    }
@@ -7076,22 +7226,19 @@
      },
      {
       "base": "block/city/wolfenburg/paving_2"
-     },
-     {
-      "base": "block/city/wolfenburg/paving_3"
      }
     ]
    }
   },
   "*-lane-wolfenburg": {
    "all": {
-    "base": "block/city/wolfenburg/lane",
+    "base": "block/city/bechafen/lane",
     "alternates": [
      {
-      "base": "block/city/wolfenburg/lane_1"
+      "base": "block/city/bechafen/lane_1"
      },
      {
-      "base": "block/city/wolfenburg/lane_2"
+      "base": "block/city/bechafen/lane_2"
      }
     ]
    }
@@ -7116,12 +7263,12 @@
   },
   "*-base-wolfenburg": {
    "all": {
-    "base": "block/city/wolfenburg/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-floor-wolfenburg": {
    "all": {
-    "base": "block/city/wolfenburg/floor"
+    "base": "block/city/bechafen/floor"
    }
   },
   "*-loophole-wolfenburg": {
@@ -7138,9 +7285,6 @@
      },
      {
       "base": "block/city/wolfenburg/roof_2"
-     },
-     {
-      "base": "block/city/wolfenburg/roof_3"
      }
     ]
    }
@@ -7175,22 +7319,19 @@
      },
      {
       "base": "block/city/wurtbad/paving_2"
-     },
-     {
-      "base": "block/city/wurtbad/paving_3"
      }
     ]
    }
   },
   "*-lane-wurtbad": {
    "all": {
-    "base": "block/city/wurtbad/lane",
+    "base": "block/city/altdorf/lane",
     "alternates": [
      {
-      "base": "block/city/wurtbad/lane_1"
+      "base": "block/city/altdorf/lane_1"
      },
      {
-      "base": "block/city/wurtbad/lane_2"
+      "base": "block/city/altdorf/lane_2"
      }
     ]
    }
@@ -7215,12 +7356,12 @@
   },
   "*-base-wurtbad": {
    "all": {
-    "base": "block/city/wurtbad/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-floor-wurtbad": {
    "all": {
-    "base": "block/city/wurtbad/floor"
+    "base": "block/city/altdorf/floor"
    }
   },
   "*-loophole-wurtbad": {
@@ -7237,9 +7378,6 @@
      },
      {
       "base": "block/city/wurtbad/roof_2"
-     },
-     {
-      "base": "block/city/wurtbad/roof_3"
      }
     ]
    }
@@ -7274,22 +7412,19 @@
      },
      {
       "base": "block/city/zhufbar/paving_2"
-     },
-     {
-      "base": "block/city/zhufbar/paving_3"
      }
     ]
    }
   },
   "*-lane-zhufbar": {
    "all": {
-    "base": "block/city/zhufbar/lane",
+    "base": "block/city/barak_varr/lane",
     "alternates": [
      {
-      "base": "block/city/zhufbar/lane_1"
+      "base": "block/city/barak_varr/lane_1"
      },
      {
-      "base": "block/city/zhufbar/lane_2"
+      "base": "block/city/barak_varr/lane_2"
      }
     ]
    }
@@ -7314,12 +7449,12 @@
   },
   "*-base-zhufbar": {
    "all": {
-    "base": "block/city/zhufbar/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-floor-zhufbar": {
    "all": {
-    "base": "block/city/zhufbar/floor"
+    "base": "block/city/barak_varr/floor"
    }
   },
   "*-loophole-zhufbar": {
@@ -7336,9 +7471,6 @@
      },
      {
       "base": "block/city/zhufbar/roof_2"
-     },
-     {
-      "base": "block/city/zhufbar/roof_3"
      }
     ]
    }

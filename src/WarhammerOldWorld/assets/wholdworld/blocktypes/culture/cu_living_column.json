@@ -1,0 +1,72 @@
+{
+ "code": "cu_living_column",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "wood_elves"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "shapeByType": {
+  "*-wood_elves": {
+   "base": "wholdworld:block/culture/wood_elves/living_column"
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-wood_elves": [
+   {
+    "x1": 0.125,
+    "y1": 0.0,
+    "z1": 0.0938,
+    "x2": 0.9062,
+    "y2": 1.0,
+    "z2": 0.875
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-wood_elves*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.516,
+    "y": 1.044,
+    "z": 0.484
+   },
+   "scale": 0.48
+  }
+ }
+}

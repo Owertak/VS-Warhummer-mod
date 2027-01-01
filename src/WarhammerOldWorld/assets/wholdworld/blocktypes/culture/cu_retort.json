@@ -1,0 +1,79 @@
+{
+ "code": "cu_retort",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "skaven"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "shapeByType": {
+  "*-skaven": {
+   "base": "wholdworld:block/culture/skaven/retort"
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-skaven": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.25,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.75
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-skaven*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.544,
+    "z": 0.5
+   },
+   "scale": 0.92
+  }
+ },
+ "lightHsvByType": {
+  "*-skaven*": [
+   20,
+   6,
+   8
+  ]
+ }
+}

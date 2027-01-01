@@ -1,0 +1,220 @@
+{
+ "code": "cu_cot",
+ "variantgroups": [
+  {
+   "code": "kind",
+   "states": [
+    "peasant",
+    "barracks",
+    "noble"
+   ]
+  },
+  {
+   "code": "part",
+   "states": [
+    "head",
+    "feet"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "class": "BlockBed",
+ "entityClassByType": {
+  "*-head-*": "Bed"
+ },
+ "creativeinventory": {
+  "general": [
+   "*-head-north"
+  ],
+  "decorative": [
+   "*-head-north"
+  ],
+  "wholdworld": [
+   "*-head-north"
+  ]
+ },
+ "attributes": {
+  "sleepEfficiency": 0.6
+ },
+ "shapeByType": {
+  "*-peasant-head-north": {
+   "base": "wholdworld:block/culture/shared/bed_peasant_head",
+   "rotateY": 90
+  },
+  "*-peasant-head-east": {
+   "base": "wholdworld:block/culture/shared/bed_peasant_head",
+   "rotateY": 0
+  },
+  "*-peasant-head-south": {
+   "base": "wholdworld:block/culture/shared/bed_peasant_head",
+   "rotateY": 270
+  },
+  "*-peasant-head-west": {
+   "base": "wholdworld:block/culture/shared/bed_peasant_head",
+   "rotateY": 180
+  },
+  "*-peasant-feet-north": {
+   "base": "wholdworld:block/culture/shared/bed_peasant_feet",
+   "rotateY": 90
+  },
+  "*-peasant-feet-east": {
+   "base": "wholdworld:block/culture/shared/bed_peasant_feet",
+   "rotateY": 0
+  },
+  "*-peasant-feet-south": {
+   "base": "wholdworld:block/culture/shared/bed_peasant_feet",
+   "rotateY": 270
+  },
+  "*-peasant-feet-west": {
+   "base": "wholdworld:block/culture/shared/bed_peasant_feet",
+   "rotateY": 180
+  },
+  "*-barracks-head-north": {
+   "base": "wholdworld:block/culture/shared/bed_barracks_head",
+   "rotateY": 90
+  },
+  "*-barracks-head-east": {
+   "base": "wholdworld:block/culture/shared/bed_barracks_head",
+   "rotateY": 0
+  },
+  "*-barracks-head-south": {
+   "base": "wholdworld:block/culture/shared/bed_barracks_head",
+   "rotateY": 270
+  },
+  "*-barracks-head-west": {
+   "base": "wholdworld:block/culture/shared/bed_barracks_head",
+   "rotateY": 180
+  },
+  "*-barracks-feet-north": {
+   "base": "wholdworld:block/culture/shared/bed_barracks_feet",
+   "rotateY": 90
+  },
+  "*-barracks-feet-east": {
+   "base": "wholdworld:block/culture/shared/bed_barracks_feet",
+   "rotateY": 0
+  },
+  "*-barracks-feet-south": {
+   "base": "wholdworld:block/culture/shared/bed_barracks_feet",
+   "rotateY": 270
+  },
+  "*-barracks-feet-west": {
+   "base": "wholdworld:block/culture/shared/bed_barracks_feet",
+   "rotateY": 180
+  },
+  "*-noble-head-north": {
+   "base": "wholdworld:block/culture/shared/bed_noble_head",
+   "rotateY": 90
+  },
+  "*-noble-head-east": {
+   "base": "wholdworld:block/culture/shared/bed_noble_head",
+   "rotateY": 0
+  },
+  "*-noble-head-south": {
+   "base": "wholdworld:block/culture/shared/bed_noble_head",
+   "rotateY": 270
+  },
+  "*-noble-head-west": {
+   "base": "wholdworld:block/culture/shared/bed_noble_head",
+   "rotateY": 180
+  },
+  "*-noble-feet-north": {
+   "base": "wholdworld:block/culture/shared/bed_noble_feet",
+   "rotateY": 90
+  },
+  "*-noble-feet-east": {
+   "base": "wholdworld:block/culture/shared/bed_noble_feet",
+   "rotateY": 0
+  },
+  "*-noble-feet-south": {
+   "base": "wholdworld:block/culture/shared/bed_noble_feet",
+   "rotateY": 270
+  },
+  "*-noble-feet-west": {
+   "base": "wholdworld:block/culture/shared/bed_noble_feet",
+   "rotateY": 180
+  }
+ },
+ "collisionSelectionBox": {
+  "x1": 0,
+  "y1": 0,
+  "z1": 0,
+  "x2": 1,
+  "y2": 0.55,
+  "z2": 1
+ },
+ "guiTransformByType": {
+  "*-peasant-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.531,
+    "y": 0.216,
+    "z": 0.5
+   },
+   "scale": 1.14
+  },
+  "*-barracks-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.519,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "scale": 1.0
+  },
+  "*-noble-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.969,
+    "z": 0.5
+   },
+   "scale": 0.52
+  }
+ }
+}

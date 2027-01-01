@@ -1,0 +1,1225 @@
+{
+ "code": "cu_chest",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "empire",
+    "bretonnia",
+    "dwarfs",
+    "kislev",
+    "vampire",
+    "wood_elves",
+    "southern",
+    "orcs",
+    "norsca",
+    "skaven",
+    "chaos"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Wood",
+ "resistance": 2.5,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "class": "BlockGenericTypedContainer",
+ "entityClass": "GenericTypedContainer",
+ "behaviors": [
+  {
+   "name": "Lockable"
+  },
+  {
+   "name": "Container"
+  }
+ ],
+ "entityBehaviors": [
+  {
+   "name": "Animatable"
+  }
+ ],
+ "creativeinventory": {},
+ "creativeinventoryStacksByType": {
+  "*-empire-east": [
+   {
+    "tabs": [
+     "general",
+     "decorative",
+     "wholdworld"
+    ],
+    "stacks": [
+     {
+      "type": "block",
+      "code": "wholdworld:cu_chest-empire-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_chest-bretonnia-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_chest-dwarfs-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_chest-kislev-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_chest-vampire-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_chest-wood_elves-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_chest-southern-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_chest-orcs-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_chest-norsca-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_chest-skaven-east",
+      "attributes": {
+       "type": "cu"
+      }
+     },
+     {
+      "type": "block",
+      "code": "wholdworld:cu_chest-chaos-east",
+      "attributes": {
+       "type": "cu"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "attributesByType": {
+  "*-empire-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/empire/chest"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "culture"
+  },
+  "*-bretonnia-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/bretonnia/chest"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "culture"
+  },
+  "*-dwarfs-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/dwarfs/chest"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "culture"
+  },
+  "*-kislev-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/kislev/chest"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "culture"
+  },
+  "*-vampire-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/vampire/chest"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "culture"
+  },
+  "*-wood_elves-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/wood_elves/chest"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "culture"
+  },
+  "*-southern-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/southern/chest"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "culture"
+  },
+  "*-orcs-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/orcs/chest"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "culture"
+  },
+  "*-norsca-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/norsca/chest"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "culture"
+  },
+  "*-skaven-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/skaven/chest"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "culture"
+  },
+  "*-chaos-*": {
+   "inventoryClassName": "chest",
+   "defaultType": "cu",
+   "types": [
+    "cu"
+   ],
+   "quantitySlots": {
+    "cu": 16
+   },
+   "quantityColumns": {
+    "cu": 4
+   },
+   "dialogTitleLangCode": {
+    "cu": "wholdworld:cu-container-title"
+   },
+   "storageType": {
+    "cu": 189
+   },
+   "drop": {
+    "cu": true
+   },
+   "retrieveOnly": {
+    "cu": false
+   },
+   "rotatatableInterval": {
+    "cu": "22.5degnot45deg"
+   },
+   "shape": {
+    "cu": "wholdworld:block/culture/chaos/chest"
+   },
+   "variantByGroup": "side",
+   "variantByGroupInventory": "culture"
+  }
+ },
+ "shapeByType": {
+  "*-empire-*": {
+   "base": "wholdworld:block/culture/empire/chest"
+  },
+  "*-bretonnia-*": {
+   "base": "wholdworld:block/culture/bretonnia/chest"
+  },
+  "*-dwarfs-*": {
+   "base": "wholdworld:block/culture/dwarfs/chest"
+  },
+  "*-kislev-*": {
+   "base": "wholdworld:block/culture/kislev/chest"
+  },
+  "*-vampire-*": {
+   "base": "wholdworld:block/culture/vampire/chest"
+  },
+  "*-wood_elves-*": {
+   "base": "wholdworld:block/culture/wood_elves/chest"
+  },
+  "*-southern-*": {
+   "base": "wholdworld:block/culture/southern/chest"
+  },
+  "*-orcs-*": {
+   "base": "wholdworld:block/culture/orcs/chest"
+  },
+  "*-norsca-*": {
+   "base": "wholdworld:block/culture/norsca/chest"
+  },
+  "*-skaven-*": {
+   "base": "wholdworld:block/culture/skaven/chest"
+  },
+  "*-chaos-*": {
+   "base": "wholdworld:block/culture/chaos/chest"
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-empire-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.925,
+    "y2": 0.5625,
+    "z2": 0.8063
+   }
+  ],
+  "*-bretonnia-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.925,
+    "y2": 0.5625,
+    "z2": 0.8063
+   }
+  ],
+  "*-dwarfs-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.9375,
+    "y2": 0.5625,
+    "z2": 0.8125
+   }
+  ],
+  "*-kislev-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.9313,
+    "y2": 0.5625,
+    "z2": 0.8063
+   }
+  ],
+  "*-vampire-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.925,
+    "y2": 0.5625,
+    "z2": 0.8063
+   }
+  ],
+  "*-wood_elves-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.925,
+    "y2": 0.5625,
+    "z2": 0.8063
+   }
+  ],
+  "*-southern-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.925,
+    "y2": 0.5625,
+    "z2": 0.8063
+   }
+  ],
+  "*-orcs-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.9313,
+    "y2": 0.5625,
+    "z2": 0.8063
+   }
+  ],
+  "*-norsca-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.925,
+    "y2": 0.5625,
+    "z2": 0.8063
+   }
+  ],
+  "*-skaven-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.925,
+    "y2": 0.5625,
+    "z2": 0.8063
+   }
+  ],
+  "*-chaos-*": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 0.9625,
+    "y2": 0.5625,
+    "z2": 0.8063
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-empire-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.463,
+    "y": 0.281,
+    "z": 0.403
+   },
+   "scale": 1.16
+  },
+  "*-bretonnia-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.463,
+    "y": 0.281,
+    "z": 0.403
+   },
+   "scale": 1.16
+  },
+  "*-dwarfs-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.469,
+    "y": 0.281,
+    "z": 0.406
+   },
+   "scale": 1.14
+  },
+  "*-kislev-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.466,
+    "y": 0.281,
+    "z": 0.403
+   },
+   "scale": 1.15
+  },
+  "*-vampire-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.463,
+    "y": 0.281,
+    "z": 0.403
+   },
+   "scale": 1.16
+  },
+  "*-wood_elves-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.463,
+    "y": 0.281,
+    "z": 0.403
+   },
+   "scale": 1.16
+  },
+  "*-southern-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.463,
+    "y": 0.281,
+    "z": 0.403
+   },
+   "scale": 1.16
+  },
+  "*-orcs-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.466,
+    "y": 0.281,
+    "z": 0.403
+   },
+   "scale": 1.15
+  },
+  "*-norsca-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.463,
+    "y": 0.275,
+    "z": 0.403
+   },
+   "scale": 1.16
+  },
+  "*-skaven-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.463,
+    "y": 0.281,
+    "z": 0.403
+   },
+   "scale": 1.16
+  },
+  "*-chaos-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.481,
+    "y": 0.281,
+    "z": 0.403
+   },
+   "scale": 1.13
+  }
+ },
+ "texturesByType": {
+  "*-empire-*": {
+   "wood": {
+    "base": "wholdworld:block/culture/empire/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/empire/wood"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/empire/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/empire/metal"
+   },
+   "carved": {
+    "base": "wholdworld:block/culture/empire/carved"
+   },
+   "cu-carved": {
+    "base": "wholdworld:block/culture/empire/carved"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   }
+  },
+  "*-bretonnia-*": {
+   "wood": {
+    "base": "wholdworld:block/culture/bretonnia/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/bretonnia/wood"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/bretonnia/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/bretonnia/metal"
+   },
+   "carved": {
+    "base": "wholdworld:block/culture/bretonnia/carved"
+   },
+   "cu-carved": {
+    "base": "wholdworld:block/culture/bretonnia/carved"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   }
+  },
+  "*-dwarfs-*": {
+   "plinth": {
+    "base": "wholdworld:block/culture/dwarfs/plinth"
+   },
+   "cu-plinth": {
+    "base": "wholdworld:block/culture/dwarfs/plinth"
+   },
+   "wood": {
+    "base": "wholdworld:block/culture/dwarfs/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/dwarfs/wood"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/dwarfs/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/dwarfs/metal"
+   },
+   "carved": {
+    "base": "wholdworld:block/culture/dwarfs/carved"
+   },
+   "cu-carved": {
+    "base": "wholdworld:block/culture/dwarfs/carved"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   }
+  },
+  "*-kislev-*": {
+   "wood": {
+    "base": "wholdworld:block/culture/kislev/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/kislev/wood"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/kislev/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/kislev/metal"
+   },
+   "carved": {
+    "base": "wholdworld:block/culture/kislev/carved"
+   },
+   "cu-carved": {
+    "base": "wholdworld:block/culture/kislev/carved"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   }
+  },
+  "*-vampire-*": {
+   "wood": {
+    "base": "wholdworld:block/culture/vampire/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/vampire/wood"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/vampire/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/vampire/metal"
+   },
+   "carved": {
+    "base": "wholdworld:block/culture/vampire/carved"
+   },
+   "cu-carved": {
+    "base": "wholdworld:block/culture/vampire/carved"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "iron": {
+    "base": "wholdworld:block/material/black_iron"
+   },
+   "cu-iron": {
+    "base": "wholdworld:block/material/black_iron"
+   }
+  },
+  "*-wood_elves-*": {
+   "wood": {
+    "base": "wholdworld:block/culture/wood_elves/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/wood_elves/wood"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/wood_elves/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/wood_elves/metal"
+   },
+   "carved": {
+    "base": "wholdworld:block/culture/wood_elves/carved"
+   },
+   "cu-carved": {
+    "base": "wholdworld:block/culture/wood_elves/carved"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "leaf": {
+    "base": "wholdworld:block/material/elf_moss"
+   },
+   "cu-leaf": {
+    "base": "wholdworld:block/material/elf_moss"
+   }
+  },
+  "*-southern-*": {
+   "wood": {
+    "base": "wholdworld:block/culture/southern/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/southern/wood"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/southern/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/southern/metal"
+   },
+   "carved": {
+    "base": "wholdworld:block/culture/southern/carved"
+   },
+   "cu-carved": {
+    "base": "wholdworld:block/culture/southern/carved"
+   },
+   "roof": {
+    "base": "wholdworld:block/culture/southern/roof"
+   },
+   "cu-roof": {
+    "base": "wholdworld:block/culture/southern/roof"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "white": {
+    "base": "wholdworld:block/material/white_marble"
+   },
+   "cu-white": {
+    "base": "wholdworld:block/material/white_marble"
+   }
+  },
+  "*-orcs-*": {
+   "wood": {
+    "base": "wholdworld:block/culture/orcs/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/orcs/wood"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/orcs/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/orcs/metal"
+   },
+   "carved": {
+    "base": "wholdworld:block/culture/orcs/carved"
+   },
+   "cu-carved": {
+    "base": "wholdworld:block/culture/orcs/carved"
+   },
+   "bone": {
+    "base": "wholdworld:block/material/bleached_bone"
+   },
+   "cu-bone": {
+    "base": "wholdworld:block/material/bleached_bone"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "iron": {
+    "base": "wholdworld:block/material/black_iron"
+   },
+   "cu-iron": {
+    "base": "wholdworld:block/material/black_iron"
+   }
+  },
+  "*-norsca-*": {
+   "wood": {
+    "base": "wholdworld:block/culture/norsca/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/norsca/wood"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/norsca/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/norsca/metal"
+   },
+   "carved": {
+    "base": "wholdworld:block/culture/norsca/carved"
+   },
+   "cu-carved": {
+    "base": "wholdworld:block/culture/norsca/carved"
+   },
+   "bone": {
+    "base": "wholdworld:block/material/bleached_bone"
+   },
+   "cu-bone": {
+    "base": "wholdworld:block/material/bleached_bone"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   }
+  },
+  "*-skaven-*": {
+   "wood": {
+    "base": "wholdworld:block/culture/skaven/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/skaven/wood"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/skaven/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/skaven/metal"
+   },
+   "carved": {
+    "base": "wholdworld:block/culture/skaven/carved"
+   },
+   "cu-carved": {
+    "base": "wholdworld:block/culture/skaven/carved"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "iron": {
+    "base": "wholdworld:block/material/black_iron"
+   },
+   "cu-iron": {
+    "base": "wholdworld:block/material/black_iron"
+   },
+   "glow": {
+    "base": "wholdworld:block/material/warp_glow"
+   },
+   "cu-glow": {
+    "base": "wholdworld:block/material/warp_glow"
+   }
+  },
+  "*-chaos-*": {
+   "plinth": {
+    "base": "wholdworld:block/culture/chaos/plinth"
+   },
+   "cu-plinth": {
+    "base": "wholdworld:block/culture/chaos/plinth"
+   },
+   "wood": {
+    "base": "wholdworld:block/culture/chaos/wood"
+   },
+   "cu-wood": {
+    "base": "wholdworld:block/culture/chaos/wood"
+   },
+   "metal": {
+    "base": "wholdworld:block/culture/chaos/metal"
+   },
+   "cu-metal": {
+    "base": "wholdworld:block/culture/chaos/metal"
+   },
+   "carved": {
+    "base": "wholdworld:block/culture/chaos/carved"
+   },
+   "cu-carved": {
+    "base": "wholdworld:block/culture/chaos/carved"
+   },
+   "gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "cu-gold": {
+    "base": "wholdworld:block/material/gold_plate"
+   },
+   "iron": {
+    "base": "wholdworld:block/material/black_iron"
+   },
+   "cu-iron": {
+    "base": "wholdworld:block/material/black_iron"
+   },
+   "glow": {
+    "base": "wholdworld:block/material/fire"
+   },
+   "cu-glow": {
+    "base": "wholdworld:block/material/fire"
+   }
+  }
+ }
+}

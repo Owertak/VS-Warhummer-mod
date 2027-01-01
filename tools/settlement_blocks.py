@@ -5,6 +5,7 @@
 
 Усі моделі дивляться на південь. Настінні притулені до площини z = 0, схили й сходи підіймаються на північ.
 """
+import functools
 import json
 import math
 from pathlib import Path
@@ -17,10 +18,12 @@ GUN_KINDS = ["great_cannon", "empire_mortar", "helblaster", "helstorm_battery"]
 FACING = {"north": 180, "east": 90, "south": 0, "west": 270}
 RISING = {"north": 0, "west": 90, "south": 180, "east": 270}
 # Скільки варіантів є в кожної масової частини міста, крім основи.
-ALTERNATES = {"wall": 3, "roof": 3, "paving": 3, "facade": 2, "lane": 2}
+ALTERNATES = {"wall": 3, "roof": 2, "paving": 2, "facade": 2, "lane": 2}
 WORLDGEN = Path(__file__).resolve().parent.parent / "src/WarhammerOldWorld/assets/wholdworld/worldgen"
 # Що лишається власним у міста з позиченими картинками: саме це видно здалеку.
 OWN_PARTS = ("wall", "roof", "banner")
+# Вулиці, підлоги й цоколі в містах однієї культури спільні: атлас блоків потрібен під культурні набори.
+SHARED_PARTS = ("lane", "floor", "base")
 WALL_PARTS = ("wall", "trim", "paving", "lane", "facade", "frame", "base", "floor", "loophole", "roof")
 WOODEN = ("facade", "frame", "floor")
 MATERIALS = {
@@ -916,23 +919,43 @@ def closed_sides(turn: dict[str, int], suffix: str) -> dict:
     return {"sideSolidOpaqueAoByType": {f"*-{side}{suffix}": {"all": False, "down": True, side: True} for side in turn}, "sidesolid": None, "sideopaque": None, "lightAbsorption": 99}
 
 
-def donors() -> dict[str, str]:
-    """Малі міста й форти, що позичають пересічні картинки в сусіда своєї країни: атлас блоків не гумовий."""
-    out = {}
+@functools.cache
+def city_owners() -> tuple[dict[str, str], dict[str, str]]:
+    """Донори малих міст і місто кожної культури, чиї вулиці, підлоги й цоколі малюються для всіх."""
+    styles, borrowed, first = {}, {}, {}
+    atlas = {}
+    for path in sorted(WORLDGEN.glob("*/atlas.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        atlas |= {c["id"]: c["styleId"] for c in data.get("cities", [])}
     for path in sorted([*WORLDGEN.glob("*/cities/*.json"), *WORLDGEN.glob("*/sites/*.json")]):
         city = json.loads(path.read_text(encoding="utf-8"))
-        if city.get("textures", {}).get("donor"):
-            out[city["id"]] = city["textures"]["donor"]
-    return out
+        if "textures" not in city:
+            continue
+        style = atlas.get(city["id"])
+        styles[city["id"]] = style
+        if city["textures"].get("donor"):
+            borrowed[city["id"]] = city["textures"]["donor"]
+        elif style:
+            first.setdefault(style, city["id"])
+    return borrowed, {town: first[style] for town, style in styles.items() if style in first}
+
+
+def texture_owner(part: str, town: str) -> str:
+    """Чия картинка показує цю частину міста. Той самий вибір роблять генератор блоків, текстур і прев'ю."""
+    borrowed, shared = city_owners()
+    if town in borrowed and part not in OWN_PARTS:
+        return texture_owner(part, borrowed[town])
+    return shared.get(town, town) if part in SHARED_PARTS else town
 
 
 def city_texture(part: str, town: str) -> dict:
     """Масова частина міста має варіанти: довга стіна чи дах не повторює одну картинку."""
-    donor = donors().get(town)
-    if donor:
-        return {"base": f"block/city/{town if part in OWN_PARTS else donor}/{part}"}
-    path = f"block/city/{town}/{part}"
-    spare = [{"base": f"{path}_{i}"} for i in range(1, ALTERNATES.get(part, 0) + 1)]
+    owner = texture_owner(part, town)
+    path = f"block/city/{owner}/{part}"
+    borrowed, _ = city_owners()
+    # Мале місто не має власних варіантів своїх частин.
+    count = 0 if owner in borrowed else ALTERNATES.get(part, 0)
+    spare = [{"base": f"{path}_{i}"} for i in range(1, count + 1)]
     return {"base": path} | ({"alternates": spare} if spare else {})
 
 

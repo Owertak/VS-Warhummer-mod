@@ -1,0 +1,279 @@
+{
+ "code": "cu_forge",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "dwarfs"
+   ]
+  },
+  {
+   "code": "side",
+   "loadFromProperties": "game:abstract/horizontalorientation"
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*-north"
+  ],
+  "decorative": [
+   "*-north"
+  ],
+  "wholdworld": [
+   "*-north"
+  ]
+ },
+ "behaviors": [
+  {
+   "name": "HorizontalOrientable",
+   "properties": {
+    "dropBlockFace": "north"
+   }
+  }
+ ],
+ "shapeByType": {
+  "*-dwarfs-north": {
+   "base": "wholdworld:block/culture/dwarfs/forge",
+   "rotateY": 0
+  },
+  "*-dwarfs-west": {
+   "base": "wholdworld:block/culture/dwarfs/forge",
+   "rotateY": 90
+  },
+  "*-dwarfs-south": {
+   "base": "wholdworld:block/culture/dwarfs/forge",
+   "rotateY": 180
+  },
+  "*-dwarfs-east": {
+   "base": "wholdworld:block/culture/dwarfs/forge",
+   "rotateY": 270
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-dwarfs-north": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0
+   }
+  ],
+  "*-dwarfs-west": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 90
+   }
+  ],
+  "*-dwarfs-south": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 180
+   }
+  ],
+  "*-dwarfs-east": [
+   {
+    "x1": 0.0,
+    "y1": 0.0,
+    "z1": 0.0,
+    "x2": 1.0,
+    "y2": 1.0,
+    "z2": 1.0,
+    "rotateY": 270
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-dwarfs-*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.75,
+    "z": 0.5
+   },
+   "scale": 0.67
+  }
+ },
+ "lightHsvByType": {
+  "*-dwarfs*": [
+   4,
+   5,
+   19
+  ]
+ },
+ "particleProperties": [
+  {
+   "hsvaColor": [
+    {
+     "avg": 20,
+     "var": 15
+    },
+    {
+     "avg": 255,
+     "var": 40
+    },
+    {
+     "avg": 255,
+     "var": 40
+    },
+    {
+     "avg": 255,
+     "var": 0
+    }
+   ],
+   "gravityEffect": {
+    "avg": -0.06,
+    "var": 0.2
+   },
+   "posOffset": [
+    {
+     "avg": 0,
+     "var": 0.18
+    },
+    {
+     "avg": 0.45,
+     "var": 0
+    },
+    {
+     "avg": 0,
+     "var": 0.18
+    }
+   ],
+   "velocity": [
+    {
+     "avg": 0,
+     "var": 0.15
+    },
+    {
+     "avg": 0.5,
+     "var": 0.15
+    },
+    {
+     "avg": 0,
+     "var": 0.15
+    }
+   ],
+   "quantity": {
+    "avg": 0.05
+   },
+   "size": {
+    "avg": 0.4,
+    "var": 0
+   },
+   "sizeEvolve": {
+    "transform": "quadratic",
+    "factor": -0.7
+   },
+   "lifeLength": {
+    "avg": 1.5
+   },
+   "vertexFlags": 128,
+   "windAffectednes": 0.2
+  },
+  {
+   "hsvaColor": [
+    {
+     "avg": 0,
+     "var": 0
+    },
+    {
+     "avg": 0,
+     "var": 0
+    },
+    {
+     "avg": 60,
+     "var": 25
+    },
+    {
+     "avg": 150,
+     "var": 30
+    }
+   ],
+   "opacityEvolve": {
+    "transform": "quadratic",
+    "factor": -16
+   },
+   "gravityEffect": {
+    "avg": -0.02,
+    "var": 0
+   },
+   "posOffset": [
+    {
+     "avg": 0,
+     "var": 0.12
+    },
+    {
+     "avg": 0.45,
+     "var": 0
+    },
+    {
+     "avg": 0,
+     "var": 0.12
+    }
+   ],
+   "velocity": [
+    {
+     "avg": 0,
+     "var": 0.05
+    },
+    {
+     "avg": 0.35,
+     "var": 0.1
+    },
+    {
+     "avg": 0,
+     "var": 0.05
+    }
+   ],
+   "quantity": {
+    "avg": 0.05
+   },
+   "size": {
+    "avg": 0.6,
+    "var": 0.2
+   },
+   "sizeEvolve": {
+    "transform": "linear",
+    "factor": 1.4
+   },
+   "lifeLength": {
+    "avg": 4
+   },
+   "particleModel": "Quad",
+   "windAffectednes": 0.8
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "code": "cu_rune_column",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "dwarfs"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 4,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "shapeByType": {
+  "*-dwarfs": {
+   "base": "wholdworld:block/culture/dwarfs/rune_column"
+  }
+ },
+ "collisionSelectionBoxesByType": {
+  "*-dwarfs": [
+   {
+    "x1": 0.0625,
+    "y1": 0.0,
+    "z1": 0.0625,
+    "x2": 0.9375,
+    "y2": 1.0,
+    "z2": 0.9375
+   }
+  ]
+ },
+ "guiTransformByType": {
+  "*-dwarfs*": {
+   "translation": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "rotation": {
+    "x": -22.6,
+    "y": -45.3,
+    "z": 0
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0.875,
+    "z": 0.5
+   },
+   "scale": 0.57
+  }
+ }
+}

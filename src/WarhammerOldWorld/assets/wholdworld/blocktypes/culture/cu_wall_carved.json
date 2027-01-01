@@ -1,0 +1,97 @@
+{
+ "code": "cu_wall_carved",
+ "variantgroups": [
+  {
+   "code": "culture",
+   "states": [
+    "empire",
+    "bretonnia",
+    "dwarfs",
+    "kislev",
+    "vampire",
+    "wood_elves",
+    "southern",
+    "orcs",
+    "norsca",
+    "skaven",
+    "chaos"
+   ]
+  }
+ ],
+ "blockmaterial": "Stone",
+ "resistance": 5,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "drawtype": "Cube",
+ "replaceable": 200,
+ "lightAbsorption": 99,
+ "texturesByType": {
+  "*-empire": {
+   "all": {
+    "base": "wholdworld:block/culture/empire/wall_carved"
+   }
+  },
+  "*-bretonnia": {
+   "all": {
+    "base": "wholdworld:block/culture/bretonnia/wall_carved"
+   }
+  },
+  "*-dwarfs": {
+   "all": {
+    "base": "wholdworld:block/culture/dwarfs/wall_carved"
+   }
+  },
+  "*-kislev": {
+   "all": {
+    "base": "wholdworld:block/culture/kislev/wall_carved"
+   }
+  },
+  "*-vampire": {
+   "all": {
+    "base": "wholdworld:block/culture/vampire/wall_carved"
+   }
+  },
+  "*-wood_elves": {
+   "all": {
+    "base": "wholdworld:block/culture/wood_elves/wall_carved"
+   }
+  },
+  "*-southern": {
+   "all": {
+    "base": "wholdworld:block/culture/southern/wall_carved"
+   }
+  },
+  "*-orcs": {
+   "all": {
+    "base": "wholdworld:block/culture/orcs/wall_carved"
+   }
+  },
+  "*-norsca": {
+   "all": {
+    "base": "wholdworld:block/culture/norsca/wall_carved"
+   }
+  },
+  "*-skaven": {
+   "all": {
+    "base": "wholdworld:block/culture/skaven/wall_carved"
+   }
+  },
+  "*-chaos": {
+   "all": {
+    "base": "wholdworld:block/culture/chaos/wall_carved"
+   }
+  }
+ }
+}

@@ -120,7 +120,7 @@
     "base": "block/city/praag/trim"
    },
    "base": {
-    "base": "block/city/praag/base"
+    "base": "block/city/erengrad/base"
    }
   },
   "*-altar_of_crimson_harvest": {
@@ -160,7 +160,7 @@
     "base": "block/city/carcassonne/trim"
    },
    "base": {
-    "base": "block/city/carcassonne/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-bay_of_blades": {
@@ -168,7 +168,7 @@
     "base": "block/city/bay_of_blades/trim"
    },
    "base": {
-    "base": "block/city/bay_of_blades/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-bechafen": {
@@ -224,7 +224,7 @@
     "base": "block/city/parravon/trim"
    },
    "base": {
-    "base": "block/city/parravon/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-carcassonne": {
@@ -232,7 +232,7 @@
     "base": "block/city/carcassonne/trim"
    },
    "base": {
-    "base": "block/city/carcassonne/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-carroburg": {
@@ -240,7 +240,7 @@
     "base": "block/city/carroburg/trim"
    },
    "base": {
-    "base": "block/city/carroburg/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-couronne": {
@@ -248,7 +248,7 @@
     "base": "block/city/couronne/trim"
    },
    "base": {
-    "base": "block/city/couronne/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-drakenhof": {
@@ -264,7 +264,7 @@
     "base": "block/city/karak_kadrin/trim"
    },
    "base": {
-    "base": "block/city/karak_kadrin/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-eldertholl": {
@@ -288,7 +288,7 @@
     "base": "block/city/eschen/trim"
    },
    "base": {
-    "base": "block/city/eschen/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-fort_jakova": {
@@ -304,7 +304,7 @@
     "base": "block/city/wissenburg/trim"
    },
    "base": {
-    "base": "block/city/wissenburg/base"
+    "base": "block/city/averheim/base"
    }
   },
   "*-galbaraz": {
@@ -320,7 +320,7 @@
     "base": "block/city/grunburg/trim"
    },
    "base": {
-    "base": "block/city/grunburg/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-hell_pit": {
@@ -336,7 +336,7 @@
     "base": "block/city/helmgart/trim"
    },
    "base": {
-    "base": "block/city/helmgart/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-hergig": {
@@ -344,7 +344,7 @@
     "base": "block/city/hergig/trim"
    },
    "base": {
-    "base": "block/city/hergig/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-inevitable_city": {
@@ -352,7 +352,7 @@
     "base": "block/city/inevitable_city/trim"
    },
    "base": {
-    "base": "block/city/inevitable_city/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-iron_rock": {
@@ -368,7 +368,7 @@
     "base": "block/city/karak_hirn/trim"
    },
    "base": {
-    "base": "block/city/karak_hirn/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_eight_peaks": {
@@ -376,7 +376,7 @@
     "base": "block/city/karak_eight_peaks/trim"
    },
    "base": {
-    "base": "block/city/karak_eight_peaks/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_hirn": {
@@ -384,7 +384,7 @@
     "base": "block/city/karak_hirn/trim"
    },
    "base": {
-    "base": "block/city/karak_hirn/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_izor": {
@@ -392,7 +392,7 @@
     "base": "block/city/karak_izor/trim"
    },
    "base": {
-    "base": "block/city/karak_izor/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_kadrin": {
@@ -400,7 +400,7 @@
     "base": "block/city/karak_kadrin/trim"
    },
    "base": {
-    "base": "block/city/karak_kadrin/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_norn": {
@@ -408,7 +408,7 @@
     "base": "block/city/karak_norn/trim"
    },
    "base": {
-    "base": "block/city/karak_norn/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_ungor": {
@@ -416,7 +416,7 @@
     "base": "block/city/karak_norn/trim"
    },
    "base": {
-    "base": "block/city/karak_norn/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karak_ziflin": {
@@ -424,7 +424,7 @@
     "base": "block/city/karak_ziflin/trim"
    },
    "base": {
-    "base": "block/city/karak_ziflin/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-karaz_a_karak": {
@@ -432,7 +432,7 @@
     "base": "block/city/karaz_a_karak/trim"
    },
    "base": {
-    "base": "block/city/karaz_a_karak/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-kemperbad": {
@@ -440,7 +440,7 @@
     "base": "block/city/wurtbad/trim"
    },
    "base": {
-    "base": "block/city/wurtbad/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-kings_glade": {
@@ -456,7 +456,7 @@
     "base": "block/city/kislev/trim"
    },
    "base": {
-    "base": "block/city/kislev/base"
+    "base": "block/city/erengrad/base"
    }
   },
   "*-kraka_drak": {
@@ -464,7 +464,7 @@
     "base": "block/city/kraka_drak/trim"
    },
    "base": {
-    "base": "block/city/kraka_drak/base"
+    "base": "block/city/barak_varr/base"
    }
   },
   "*-l_anguille": {
@@ -480,7 +480,7 @@
     "base": "block/city/la_maisontaal/trim"
    },
    "base": {
-    "base": "block/city/la_maisontaal/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-longship_graveyard": {
@@ -488,7 +488,7 @@
     "base": "block/city/longship_graveyard/trim"
    },
    "base": {
-    "base": "block/city/longship_graveyard/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-luccini": {
@@ -496,7 +496,7 @@
     "base": "block/city/myrmidens/trim"
    },
    "base": {
-    "base": "block/city/myrmidens/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-lyonesse": {
@@ -504,7 +504,7 @@
     "base": "block/city/parravon/trim"
    },
    "base": {
-    "base": "block/city/parravon/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-magritta": {
@@ -512,7 +512,7 @@
     "base": "block/city/magritta/trim"
    },
    "base": {
-    "base": "block/city/magritta/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-marienburg": {
@@ -520,7 +520,7 @@
     "base": "block/city/marienburg/trim"
    },
    "base": {
-    "base": "block/city/marienburg/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-matorca": {
@@ -528,7 +528,7 @@
     "base": "block/city/myrmidens/trim"
    },
    "base": {
-    "base": "block/city/myrmidens/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-middenheim": {
@@ -536,7 +536,7 @@
     "base": "block/city/middenheim/trim"
    },
    "base": {
-    "base": "block/city/middenheim/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-miragliano": {
@@ -544,7 +544,7 @@
     "base": "block/city/miragliano/trim"
    },
    "base": {
-    "base": "block/city/miragliano/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-montfort": {
@@ -552,7 +552,7 @@
     "base": "block/city/couronne/trim"
    },
    "base": {
-    "base": "block/city/couronne/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-mousillon": {
@@ -568,7 +568,7 @@
     "base": "block/city/myrmidens/trim"
    },
    "base": {
-    "base": "block/city/myrmidens/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-nuln": {
@@ -576,7 +576,7 @@
     "base": "block/city/nuln/trim"
    },
    "base": {
-    "base": "block/city/nuln/base"
+    "base": "block/city/averheim/base"
    }
   },
   "*-oak_of_ages": {
@@ -584,7 +584,7 @@
     "base": "block/city/oak_of_ages/trim"
    },
    "base": {
-    "base": "block/city/oak_of_ages/base"
+    "base": "block/city/kings_glade/base"
    }
   },
   "*-parravon": {
@@ -592,7 +592,7 @@
     "base": "block/city/parravon/trim"
    },
    "base": {
-    "base": "block/city/parravon/base"
+    "base": "block/city/bordeleaux/base"
    }
   },
   "*-pfeildorf": {
@@ -600,7 +600,7 @@
     "base": "block/city/pfeildorf/trim"
    },
    "base": {
-    "base": "block/city/pfeildorf/base"
+    "base": "block/city/averheim/base"
    }
   },
   "*-praag": {
@@ -608,7 +608,7 @@
     "base": "block/city/praag/trim"
    },
    "base": {
-    "base": "block/city/praag/base"
+    "base": "block/city/erengrad/base"
    }
   },
   "*-remas": {
@@ -616,7 +616,7 @@
     "base": "block/city/myrmidens/trim"
    },
    "base": {
-    "base": "block/city/myrmidens/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-salzenmund": {
@@ -624,7 +624,7 @@
     "base": "block/city/salzenmund/trim"
    },
    "base": {
-    "base": "block/city/salzenmund/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-sartosa": {
@@ -632,7 +632,7 @@
     "base": "block/city/sartosa/trim"
    },
    "base": {
-    "base": "block/city/sartosa/base"
+    "base": "block/city/akendorf/base"
    }
   },
   "*-schwartzhafen": {
@@ -640,7 +640,7 @@
     "base": "block/city/templehof/trim"
    },
    "base": {
-    "base": "block/city/templehof/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-silver_pinnacle": {
@@ -648,7 +648,7 @@
     "base": "block/city/silver_pinnacle/trim"
    },
    "base": {
-    "base": "block/city/silver_pinnacle/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-skavenblight": {
@@ -656,7 +656,7 @@
     "base": "block/city/skavenblight/trim"
    },
    "base": {
-    "base": "block/city/skavenblight/base"
+    "base": "block/city/hell_pit/base"
    }
   },
   "*-talabheim": {
@@ -664,7 +664,7 @@
     "base": "block/city/talabheim/trim"
    },
    "base": {
-    "base": "block/city/talabheim/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-templehof": {
@@ -672,7 +672,7 @@
     "base": "block/city/templehof/trim"
    },
    "base": {
-    "base": "block/city/templehof/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-tobaro": {
@@ -696,7 +696,7 @@
     "base": "block/city/tower_of_khrakk/trim"
    },
    "base": {
-    "base": "block/city/tower_of_khrakk/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-ubersreik": {
@@ -704,7 +704,7 @@
     "base": "block/city/ubersreik/trim"
    },
    "base": {
-    "base": "block/city/ubersreik/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-vauls_anvil_athel": {
@@ -712,7 +712,7 @@
     "base": "block/city/vauls_anvil_athel/trim"
    },
    "base": {
-    "base": "block/city/vauls_anvil_athel/base"
+    "base": "block/city/kings_glade/base"
    }
   },
   "*-waldenhof": {
@@ -720,7 +720,7 @@
     "base": "block/city/waldenhof/trim"
    },
    "base": {
-    "base": "block/city/waldenhof/base"
+    "base": "block/city/drakenhof/base"
    }
   },
   "*-waterfall_palace": {
@@ -728,7 +728,7 @@
     "base": "block/city/waterfall_palace/trim"
    },
    "base": {
-    "base": "block/city/waterfall_palace/base"
+    "base": "block/city/kings_glade/base"
    }
   },
   "*-winter_pyre": {
@@ -736,7 +736,7 @@
     "base": "block/city/winter_pyre/trim"
    },
    "base": {
-    "base": "block/city/winter_pyre/base"
+    "base": "block/city/altar_of_crimson_harvest/base"
    }
   },
   "*-wissenburg": {
@@ -744,7 +744,7 @@
     "base": "block/city/wissenburg/trim"
    },
    "base": {
-    "base": "block/city/wissenburg/base"
+    "base": "block/city/averheim/base"
    }
   },
   "*-wolfenburg": {
@@ -752,7 +752,7 @@
     "base": "block/city/wolfenburg/trim"
    },
    "base": {
-    "base": "block/city/wolfenburg/base"
+    "base": "block/city/bechafen/base"
    }
   },
   "*-wurtbad": {
@@ -760,7 +760,7 @@
     "base": "block/city/wurtbad/trim"
    },
    "base": {
-    "base": "block/city/wurtbad/base"
+    "base": "block/city/altdorf/base"
    }
   },
   "*-zhufbar": {
@@ -768,7 +768,7 @@
     "base": "block/city/zhufbar/trim"
    },
    "base": {
-    "base": "block/city/zhufbar/base"
+    "base": "block/city/barak_varr/base"
    }
   }
  },

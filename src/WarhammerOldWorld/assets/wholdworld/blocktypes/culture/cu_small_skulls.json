@@ -1,0 +1,61 @@
+{
+ "code": "cu_small_skulls",
+ "blockmaterial": "Wood",
+ "resistance": 2,
+ "sounds": {
+  "place": "game:block/planks",
+  "break": "game:block/planks",
+  "hit": "game:block/planks",
+  "walk": "game:walk/wood"
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "lightAbsorption": 0,
+ "faceCullMode": "NeverCull",
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "decorative": [
+   "*"
+  ],
+  "wholdworld": [
+   "*"
+  ]
+ },
+ "shape": {
+  "base": "wholdworld:block/culture/shared/skulls"
+ },
+ "collisionSelectionBoxes": [
+  {
+   "x1": 0.1562,
+   "y1": 0.0,
+   "z1": 0.2625,
+   "x2": 0.8438,
+   "y2": 0.5687,
+   "z2": 0.8313
+  }
+ ],
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": -22.6,
+   "y": -45.3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.284,
+   "z": 0.547
+  },
+  "scale": 1.59
+ }
+}

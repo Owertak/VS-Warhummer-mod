@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from settlement_blocks import ALTERNATES, OWN_PARTS
+from settlement_blocks import ALTERNATES, OWN_PARTS, texture_owner
 
 SIZE = 64  # сторона картинки в пікселях
 FIELD = 32  # сторона в одиницях малюнка: візерунки описано в них, а піксель це пів одиниці
@@ -659,7 +659,8 @@ def textures() -> dict[str, np.ndarray]:
     for path in sorted([*WORLDGEN.glob("*/cities/*.json"), *WORLDGEN.glob("*/sites/*.json")]):
         city = json.loads(path.read_text(encoding="utf-8"))
         if "textures" in city:
-            out |= {f"block/city/{city['id']}/{part}": image for part, image in city_textures(city).items()}
+            out |= {f"block/city/{city['id']}/{part}": image for part, image in city_textures(city).items()
+                    if texture_owner(part.rsplit("_", 1)[0] if part[-1].isdigit() else part, city["id"]) == city["id"]}
     return out
 
 
