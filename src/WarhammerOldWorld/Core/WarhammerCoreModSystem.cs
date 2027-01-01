@@ -2,6 +2,9 @@ using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Server;
 using WarhammerOldWorld.Core.Animations.Systems;
+using WarhammerOldWorld.Core.Audio.Client;
+using WarhammerOldWorld.Core.Audio.Network;
+using WarhammerOldWorld.Core.Audio.Systems;
 using WarhammerOldWorld.Core.Commands;
 using WarhammerOldWorld.Core.Diagnostics;
 using WarhammerOldWorld.Core.Domain.Corruption;
@@ -40,6 +43,12 @@ public sealed class WarhammerCoreModSystem : ModSystem
     /// <summary>Стратегічний шар: каравани, події, Хроніка. Лише на сервері.</summary>
     public StrategicSystem? Strategy { get; private set; }
 
+    /// <summary>Музика й звуки місцевості. Лише на сервері.</summary>
+    public SoundscapeSystem? Soundscape { get; private set; }
+
+    /// <summary>Режисер музики. Лише на клієнті.</summary>
+    public WarhammerAudioDirector? Audio { get; private set; }
+
     /// <summary>Карта на K. Лише на клієнті.</summary>
     public StrategicMapClient? StrategicMap { get; private set; }
 
@@ -69,6 +78,9 @@ public sealed class WarhammerCoreModSystem : ModSystem
             .RegisterMessageType<MapAtlasPacket>()
             .RegisterMessageType<MapStatePacket>()
             .RegisterMessageType<PamphletPacket>();
+        api.Network.RegisterChannel(AudioChannel.Name)
+            .RegisterMessageType<SoundscapePacket>()
+            .RegisterMessageType<CannonShotPacket>();
         api.Network.RegisterChannel(WarhammerChannel.Name)
             .RegisterMessageType<CorruptionTierPacket>()
             .RegisterMessageType<ReputationPacket>();
@@ -85,8 +97,10 @@ public sealed class WarhammerCoreModSystem : ModSystem
 
         OldWorldWorldgen.Start(api, Map);
         Strategy = new StrategicSystem(api, Map);
+        Soundscape = new SoundscapeSystem(api, Map, Strategy);
         SelfTests.AddRange(new AtlasSelfTest(api, Map).Checks);
         SelfTests.AddRange(new StrategicSelfTest(api, Map, Strategy).Checks);
+        SelfTests.Add(("soundscape", () => AudioSelfTest.Check(api, Map, Soundscape.Config)));
 
         var selfTest = new SelfTest(api, Mod.Logger, Map, Factions, Config, SelfTests);
         new AtlasCommands(api, Map, new SettlementSpawner(api, Map)).Register();
@@ -98,6 +112,7 @@ public sealed class WarhammerCoreModSystem : ModSystem
     {
         Client = new ClientSync(api, Factions);
         StrategicMap = new StrategicMapClient(api);
+        Audio = new WarhammerAudioDirector(api);
     }
 
     private WarhammerCoreConfig LoadConfig(ICoreServerAPI api)

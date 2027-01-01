@@ -25,6 +25,16 @@ public static class GameData
         return Parse<T>(stream);
     }
 
+    /// <summary>Один об'єкт, вбудований у DLL.</summary>
+    public static T LoadObject<T>(string fileName) where T : class
+    {
+        using Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(fileName)
+                              ?? throw new InvalidOperationException($"Embedded table '{fileName}' is missing.");
+        using var memory = new MemoryStream();
+        stream.CopyTo(memory);
+        return ParseObject<T>(memory.ToArray());
+    }
+
     /// <summary>Читає один об'єкт, наприклад атлас або план міста, з тими самими суворими правилами.</summary>
     public static T ParseObject<T>(ReadOnlySpan<byte> json) where T : class
     {

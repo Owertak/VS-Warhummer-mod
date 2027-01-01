@@ -426,6 +426,34 @@ def check_table_codes(documents, codes: set[str], domains, report: Report) -> No
             walk(path, document)
 
 
+def ogg_channels(path: Path) -> int:
+    """Число каналів із заголовка Vorbis, 0 якщо це не він."""
+    with path.open("rb") as file:
+        head = file.read(128)
+    at = head.find(b"\x01vorbis")
+    return head[at + 11] if at >= 0 else 0
+
+
+def check_soundscapes(documents, report: Report) -> int:
+    checked = 0
+    for path, document in documents.items():
+        if path.name != "soundscapes.json":
+            continue
+        positional = [(f, True) for call in document["calls"] for f in call["files"] if call["range"] > 0] + [(loop["file"], True) for loop in document["loops"] if loop["range"] > 0]
+        plain = [f for state in document["states"] for theme in state["themes"].values() for f in theme] + [f for files in document["signals"].values() for f in files]
+        for name, needs_mono in {**{f: False for f in plain}, **dict(positional)}.items():
+            checked += 1
+            file = path.parents[1] / f"{name}.ogg"
+            if not file.is_file():
+                report.error(path, f"немає файла {name}.ogg, запустіть tools/generate_sounds.py")
+            elif not (channels := ogg_channels(file)):
+                report.error(file, "це не Ogg Vorbis")
+            elif needs_mono and channels != 1:
+                # OpenAL не вміє ставити стерео в точку світу: звук грав би просто у вухах.
+                report.error(file, "звук із місцем у світі має бути моно")
+    return checked
+
+
 def validate(root: Path, game: Path | None = None) -> tuple[list[str], str]:
     report = Report(root)
     documents = load_json(root, report)
@@ -439,6 +467,7 @@ def validate(root: Path, game: Path | None = None) -> tuple[list[str], str]:
     references, codes = check_types(documents, domains, index, report)
     shapes = check_shapes(documents, index, report)
     recipes = check_recipes(documents, codes, domains, report)
+    sounds = check_soundscapes(documents, report)
     world_checks = sum(validate_world(index.folders[name], documents, codes, tables, report)
                        for name, tables in domains.items() if name in index.folders)
     check_table_codes(documents, codes, domains, report)
@@ -446,7 +475,7 @@ def validate(root: Path, game: Path | None = None) -> tuple[list[str], str]:
     return report.errors, (
         f"JSON: {len(documents)}, ключів локалізації: {lines}, з них у C#: {keys}, у таблицях: {data_keys}, "
         f"у playstyle: {playstyles}\n"
-        f"предметів і блоків: {len(codes)}, моделей: {shapes}, рецептів: {recipes}, посилань на асети: {references}, "
+        f"предметів і блоків: {len(codes)}, моделей: {shapes}, рецептів: {recipes}, звуків: {sounds}, посилань на асети: {references}, "
         f"асети гри {'звірено' if index.game else 'не звірялися'}\n"
         f"видів перевірок: {len(ASSET_CHECKS) + world_checks}\n"
         f"{localization_defects} localization defects")

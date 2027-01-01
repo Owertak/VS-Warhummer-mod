@@ -23,3 +23,6 @@ VSSurvivalMod.dll
 VSEssentials.dll
 VSCreativeMod.dll
 vs_server_*.tar.gz
+
+# Початкові файли приватної музики; у мод іде лише стиснута копія
+/_audio_import/

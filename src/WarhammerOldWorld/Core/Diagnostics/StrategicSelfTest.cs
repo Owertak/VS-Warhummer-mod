@@ -43,7 +43,7 @@ public sealed class StrategicSelfTest(ICoreAPI api, OldWorldMapSystem map, Strat
         foreach (SpecialWorldSite site in engine.Catalog.SpecialSites)
         {
             if (engine.Find(site.Id) is not { } built) errors.Add("not placed " + site.Id);
-            else errors.AddRange(engine.Blueprint(built).Canvas.Palette.Where(p => resolver.Resolve(p) is null).Select(p => $"{site.Id}: {p}"));
+            else errors.AddRange(engine.Blueprint(built).Canvas.Palette.Where(p => p.Length > 0 && resolver.Resolve(p) is null).Select(p => $"{site.Id}: {p}"));
             if (!Lang.HasTranslation(site.LoreKey, false, false)) errors.Add("no lore " + site.Id);
         }
 

@@ -14,6 +14,7 @@ internal static class ArtilleryEffects
     public static void Muzzle(IWorldAccessor world, Vec3d muzzle, Vec3d direction, bool big)
     {
         world.PlaySoundAt(big ? MediumBlast : SmallBlast, muzzle.X, muzzle.Y, muzzle.Z, null, big ? 0.9f : 1.3f, 128, 1);
+        Boom(world, muzzle, big ? 1 : 0.6);
         Vec3f push = direction.ToVec3f();
         world.SpawnParticles(Fire(muzzle, push.Clone().Mul(6), 1.2f, big ? 40 : 14));
         world.SpawnParticles(Smoke(muzzle, push.Clone().Mul(4), 0.8f, big ? 60 : 18, 4));
@@ -22,6 +23,7 @@ internal static class ArtilleryEffects
     public static void Explosion(IWorldAccessor world, Vec3d at, float radius)
     {
         world.PlaySoundAt(radius >= 4 ? MediumBlast : SmallBlast, at.X, at.Y, at.Z, null, true, 128);
+        Boom(world, at, Math.Min(1.3, 0.5 + radius * 0.12));
         world.SpawnParticles(Fire(at, new Vec3f(0, 1, 0), radius * 1.6f, (int)(radius * 16)));
         world.SpawnParticles(Smoke(at, new Vec3f(0, 1, 0), radius * 0.5f, (int)(radius * 12), 3));
     }
@@ -34,6 +36,10 @@ internal static class ArtilleryEffects
     public static void Work(IWorldAccessor world, Vec3d at) => world.PlaySoundAt(WorkSound, at.X, at.Y, at.Z, null, true, 16);
 
     public static void Fuse(IWorldAccessor world, Vec3d at) => world.PlaySoundAt(FuseSound, at.X, at.Y, at.Z, null, true, 24);
+
+    // Звук гри обривається на 128 блоках. Далекий гуркіт окремо, бо за пагорбом постріл глухий і запізнюється.
+    private static void Boom(IWorldAccessor world, Vec3d at, double power)
+        => world.Api.ModLoader.GetModSystem<Core.WarhammerCoreModSystem>()?.Soundscape?.CannonShot(at, power);
 
     private static SimpleParticleProperties Fire(Vec3d at, Vec3f push, float spread, int quantity) => new(
         quantity, quantity * 1.3f, ColorUtil.ToRgba(255, 255, 180, 90),

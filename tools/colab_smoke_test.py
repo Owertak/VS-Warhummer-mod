@@ -36,7 +36,7 @@ DOTNET_INSTALL_URL = "https://dot.net/v1/dotnet-install.sh"
 PASS_MARKER = "[WH_SELFTEST_PASS]"
 FAIL_MARKER = "[WH_SELFTEST_FAIL]"
 TAVERN_STATES = {"reikland": "empire_reikland", "nuln": "empire_nuln", "middenland": "empire_middenland"}
-MAP_SIZES = ("compact", "campaign", "grand", "off")
+MAP_SIZES = ("compact", "grandoldworld", "off")
 SETTLEMENT = "averheim"
 SETTLEMENT_MARKER = f"[WH_SETTLEMENT] id={SETTLEMENT} "
 READY_TEXT = "Dedicated Server now running"
@@ -141,7 +141,8 @@ def tavern_marker(name: str) -> str:
 def run_server(dotnet: str, server: Path, data: Path, timeout: int, map_size: str) -> None:
     """Запускає сервер, чекає готовності, виконує самоперевірку та зупиняє його."""
     environment = {**os.environ, "DOTNET_ROOT": str(Path(dotnet).resolve().parent)}
-    config = {"WorldConfig": {"WorldConfiguration": {"wholdworldMapSize": map_size, "loreContent": "false" if map_size != "off" else "true"}}}
+    # Розміри з playstyle: сервер без нього створив би світ на мільйон блоків.
+    config = {"WorldConfig": {"MapSizeX": 1600000, "MapSizeZ": 1200000, "WorldConfiguration": {"wholdworldMapSize": map_size, "loreContent": "false" if map_size != "off" else "true"}}}
     process = subprocess.Popen(
         [dotnet, str(server / "VintagestoryServer.dll"), "--dataPath", str(data), "--withconfig", json.dumps(config)],
         cwd=server, env=environment, text=True, encoding="utf-8", errors="replace",
@@ -181,10 +182,17 @@ def run_server(dotnet: str, server: Path, data: Path, timeout: int, map_size: st
         wait(ready, "старту сервера")
         # Консоль сервера склеює рядки, що надійшли разом, тому чекаємо на результат кожної команди.
         for name, event in built.items():
-            send(f"/wh_spawn_tavern {name}")
+            # Земля біля спавну на великій карті з'являється не одразу, і до того команда просить спробувати згодом.
+            for _ in range(timeout // 5):
+                send(f"/wh_spawn_tavern {name}")
+                if event.wait(5):
+                    break
             wait(event, f"таверни {name}")
         send(f"/wh_spawn_settlement {SETTLEMENT} tier1")
         wait(settled, f"поселення {SETTLEMENT}")
+        for command in ("/wh_event trigger Vermintide nuln", "/wh_site_info mordheim"):
+            send(command)
+            time.sleep(2)  # відповідь іде лише в консоль, без маркера
         send("/wh_selftest")
         wait(tested, "результату /wh_selftest")
         send("/stop")
@@ -218,7 +226,7 @@ def run_smoke_test() -> int:
     parser.add_argument("--mods", type=Path, default=ROOT / "dist" / "Mods", help="папка зі зібраними модами")
     parser.add_argument("--work", type=Path, default=Path.home() / ".cache" / "wh-smoke", help="кеш сервера")
     parser.add_argument("--timeout", type=int, default=300, help="ліміт очікування кожного кроку, с")
-    parser.add_argument("--map", choices=MAP_SIZES, default="compact", help="розмір карти Старого Світу")
+    parser.add_argument("--map", choices=MAP_SIZES, default="grandoldworld", help="розмір карти Старого Світу")
     args = parser.parse_args()
 
     require_cpu_high_ram()

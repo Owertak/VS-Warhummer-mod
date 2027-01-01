@@ -150,6 +150,9 @@ public sealed class OldWorldMapSystem
         (double worldX, double worldZ) = ToWorldCoordinates(x, z);
         int y = api.World.SeaLevel + (int)Math.Round(World.HeightAt(x, z)) + 1;
         save.DefaultSpawn = new PlayerSpawnPos((int)worldX, y, (int)worldZ);
+        // Гра вже вирішила тримати завантаженою середину світу. Нове місце спавну просимо самі, інакше перший гравець чекав би на землю.
+        (int chunkX, int chunkZ) = ((int)worldX / ChunkSize, (int)worldZ / ChunkSize);
+        WhenReady(() => api.WorldManager.LoadChunkColumnPriority(chunkX - 1, chunkZ - 1, chunkX + 1, chunkZ + 1, new ChunkLoadOptions { KeepLoaded = true }));
     }
 
     // Центр запам'ятовується у збереженні: якщо адміністратор перенесе спавн, провінції залишаться на місці.

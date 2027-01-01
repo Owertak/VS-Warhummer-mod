@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "states": [
+    {"state": "FieldAndVillage", "crossfade": 6, "hold": 6, "pauseMin": 60, "pauseMax": 180, "volume": 0.55, "themes": {
+      "default": ["music/wh_field_1", "music/wh_field_2"],
+      "southern_realms": ["music/wh_field_south", "music/wh_field_2"],
+      "greenskins": ["music/wh_field_south"],
+      "norsca_chaos": ["music/wh_field_north"],
+      "kislev": ["music/wh_field_north", "music/wh_field_1"],
+      "dwarfs_karaz_ankor": ["music/wh_field_north", "music/wh_field_2"],
+      "sylvania_von_carstein": ["music/wh_field_dark"],
+      "mousillon": ["music/wh_field_dark"],
+      "wood_elves": ["music/wh_field_elves"],
+      "bretonnia": ["music/wh_field_1", "music/wh_field_elves"],
+      "albion": ["music/wh_field_elves", "music/wh_field_dark"]
+    }},
+    {"state": "FactionCapital", "crossfade": 5, "hold": 6, "pauseMin": 20, "pauseMax": 70, "volume": 0.6, "themes": {
+      "default": ["music/wh_capital_empire_reikland"],
+      "empire_reikland": ["music/wh_capital_empire_reikland"],
+      "empire_nuln": ["music/wh_capital_empire_nuln"],
+      "empire_middenland": ["music/wh_capital_empire_middenland"],
+      "sylvania_von_carstein": ["music/wh_capital_sylvania_von_carstein"],
+      "dwarfs_karaz_ankor": ["music/wh_capital_dwarfs_karaz_ankor"],
+      "skaven_underempire": ["music/wh_capital_skaven_underempire"],
+      "kislev": ["music/wh_capital_kislev"],
+      "bretonnia": ["music/wh_capital_bretonnia"],
+      "mousillon": ["music/wh_capital_mousillon"],
+      "mootland": ["music/wh_capital_mootland"],
+      "norsca_chaos": ["music/wh_capital_norsca_chaos"],
+      "greenskins": ["music/wh_capital_greenskins"],
+      "wood_elves": ["music/wh_capital_wood_elves"],
+      "southern_realms": ["music/wh_capital_southern_realms"],
+      "albion": ["music/wh_capital_albion"]
+    }},
+    {"state": "DungeonAndCorruption", "crossfade": 6, "hold": 8, "pauseMin": 20, "pauseMax": 60, "volume": 0.6, "themes": {
+      "default": ["music/wh_dungeon_1", "music/wh_dungeon_2"]
+    }},
+    {"state": "Skirmish", "crossfade": 3, "hold": 10, "pauseMin": 0, "pauseMax": 1, "volume": 0.7, "themes": {
+      "default": ["music/wh_skirmish_1", "music/wh_skirmish_2"]
+    }},
+    {"state": "EpicBattleAndSiege", "crossfade": 3, "hold": 20, "pauseMin": 0, "pauseMax": 2, "volume": 0.8, "themes": {
+      "default": ["music/wh_battle_1", "music/wh_battle_2"]
+    }},
+    {"state": "BossPhase1", "crossfade": 3, "hold": 5, "pauseMin": 0, "pauseMax": 0, "volume": 0.8, "themes": {
+      "default": ["music/wh_boss_1"]
+    }},
+    {"state": "BossPhase2", "crossfade": 3, "hold": 5, "pauseMin": 0, "pauseMax": 0, "volume": 0.9, "themes": {
+      "default": ["music/wh_boss_2"]
+    }}
+  ],
+  "loops": [
+    {"kind": "Market", "file": "sounds/ambient/market", "volume": 0.8, "range": 90, "from": 7, "to": 19},
+    {"kind": "Forge", "file": "sounds/ambient/forge", "volume": 0.8, "range": 110, "from": 6, "to": 20},
+    {"kind": "Harbour", "file": "sounds/ambient/harbour", "volume": 0.8, "range": 110},
+    {"kind": "Tavern", "file": "sounds/ambient/tavern", "volume": 0.8, "range": 42, "from": 17, "to": 2},
+    {"kind": "Chant", "file": "sounds/ambient/chant", "volume": 0.7, "range": 90, "from": 18, "to": 5},
+    {"kind": "Village", "file": "sounds/ambient/village", "volume": 0.6, "range": 70, "from": 6, "to": 20},
+    {"kind": "Mill", "file": "sounds/ambient/mill", "volume": 0.7, "range": 45},
+    {"kind": "Warp", "file": "sounds/ambient/warp", "volume": 0.8, "range": 90},
+    {"kind": "Spirits", "file": "sounds/ambient/spirits", "volume": 0.7, "range": 110},
+    {"kind": "Blizzard", "file": "sounds/ambient/blizzard", "volume": 0.9, "range": 0},
+    {"kind": "Swamp", "file": "sounds/ambient/swamp", "volume": 0.7, "range": 0},
+    {"kind": "NightField", "file": "sounds/ambient/crickets", "volume": 0.45, "range": 0, "from": 20, "to": 5},
+    {"kind": "Gloom", "file": "sounds/ambient/gloom", "volume": 0.5, "range": 0}
+  ],
+  "calls": [
+    {"kind": "Bells", "files": ["sounds/call/bell_1", "sounds/call/bell_2"], "volume": 0.9, "range": 260, "hours": [0, 6, 12, 18, 21], "from": 0, "to": 24, "everySeconds": 0},
+    {"kind": "Patrol", "files": ["sounds/call/patrol"], "volume": 0.7, "range": 45, "hours": [], "from": 20, "to": 6, "everySeconds": 45},
+    {"kind": "Wolves", "files": ["sounds/call/wolf_1", "sounds/call/wolf_2", "sounds/call/wolf_3"], "volume": 0.5, "range": 0, "hours": [], "from": 21, "to": 5, "everySeconds": 90},
+    {"kind": "Gloom", "files": ["sounds/call/crow", "sounds/call/whisper"], "volume": 0.5, "range": 0, "hours": [], "from": 0, "to": 24, "everySeconds": 50}
+  ],
+  "signals": {
+    "default": ["sounds/signal/empire_reikland_1", "sounds/signal/empire_reikland_2", "sounds/signal/empire_reikland_3", "sounds/signal/empire_reikland_4"],
+    "empire_reikland": ["sounds/signal/empire_reikland_1", "sounds/signal/empire_reikland_2", "sounds/signal/empire_reikland_3", "sounds/signal/empire_reikland_4"],
+    "empire_nuln": ["sounds/signal/empire_nuln_1", "sounds/signal/empire_nuln_2", "sounds/signal/empire_nuln_3", "sounds/signal/empire_nuln_4"],
+    "empire_middenland": ["sounds/signal/empire_middenland_1", "sounds/signal/empire_middenland_2", "sounds/signal/empire_middenland_3", "sounds/signal/empire_middenland_4"],
+    "sylvania_von_carstein": ["sounds/signal/sylvania_von_carstein_1", "sounds/signal/sylvania_von_carstein_2", "sounds/signal/sylvania_von_carstein_3", "sounds/signal/sylvania_von_carstein_4"],
+    "dwarfs_karaz_ankor": ["sounds/signal/dwarfs_karaz_ankor_1", "sounds/signal/dwarfs_karaz_ankor_2", "sounds/signal/dwarfs_karaz_ankor_3", "sounds/signal/dwarfs_karaz_ankor_4"],
+    "skaven_underempire": ["sounds/signal/skaven_underempire_1", "sounds/signal/skaven_underempire_2", "sounds/signal/skaven_underempire_3", "sounds/signal/skaven_underempire_4"],
+    "kislev": ["sounds/signal/kislev_1", "sounds/signal/kislev_2", "sounds/signal/kislev_3", "sounds/signal/kislev_4"],
+    "bretonnia": ["sounds/signal/bretonnia_1", "sounds/signal/bretonnia_2", "sounds/signal/bretonnia_3", "sounds/signal/bretonnia_4"],
+    "mousillon": ["sounds/signal/mousillon_1", "sounds/signal/mousillon_2", "sounds/signal/mousillon_3", "sounds/signal/mousillon_4"],
+    "mootland": ["sounds/signal/mootland_1", "sounds/signal/mootland_2", "sounds/signal/mootland_3", "sounds/signal/mootland_4"],
+    "norsca_chaos": ["sounds/signal/norsca_chaos_1", "sounds/signal/norsca_chaos_2", "sounds/signal/norsca_chaos_3", "sounds/signal/norsca_chaos_4"],
+    "greenskins": ["sounds/signal/greenskins_1", "sounds/signal/greenskins_2", "sounds/signal/greenskins_3", "sounds/signal/greenskins_4"],
+    "wood_elves": ["sounds/signal/wood_elves_1", "sounds/signal/wood_elves_2", "sounds/signal/wood_elves_3", "sounds/signal/wood_elves_4"],
+    "southern_realms": ["sounds/signal/southern_realms_1", "sounds/signal/southern_realms_2", "sounds/signal/southern_realms_3", "sounds/signal/southern_realms_4"],
+    "albion": ["sounds/signal/albion_1", "sounds/signal/albion_2", "sounds/signal/albion_3", "sounds/signal/albion_4"]
+  }
+}

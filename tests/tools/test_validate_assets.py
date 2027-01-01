@@ -46,6 +46,22 @@ class ValidatorTest(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content if isinstance(content, str) else json.dumps(content), encoding="utf-8")
 
+    def soundscape(self, channels):
+        self.write(self.assets / "music" / "soundscapes.json", {
+            "version": 1, "states": [], "calls": [], "signals": {},
+            "loops": [{"kind": "Market", "file": "sounds/market", "volume": 1, "range": 50}]})
+        if channels:
+            (self.assets / "sounds").mkdir(exist_ok=True)
+            (self.assets / "sounds" / "market.ogg").write_bytes(b"OggS" + b"\0" * 24 + b"\x01vorbis" + b"\0" * 4 + bytes([channels]) + b"\0" * 20)
+
+    def test_missing_sound(self):
+        self.soundscape(0)
+        self.assert_error("немає файла sounds/market.ogg")
+
+    def test_stereo_sound_with_a_place_in_the_world(self):
+        self.soundscape(2)
+        self.assert_error("має бути моно")
+
     def assert_error(self, fragment):
         errors, _ = validate_assets.validate(self.root)
         self.assertTrue(any(fragment in e for e in errors), f"немає '{fragment}' серед {errors}")

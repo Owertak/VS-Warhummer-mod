@@ -1775,5 +1775,20 @@
   "site-info-all": "Особливі місця: {0}",
   "site-info": "{0}. Небезпека: {1} з 5",
   "site-info-way": "Звідси {0} блоків, {1}.",
-  "site-info-rumour": "Кажуть, це десь за {0} блоків, {1}."
+  "site-info-rumour": "Кажуть, це десь за {0} блоків, {1}.",
+  "command-music": "Показати або примусово ввімкнути музичний настрій. auto повертає звичну поведінку.",
+  "command-signal": "Послухати сигнал наказу 1–4 голосом держави",
+  "music-now": "Настрій: {0}. Грає: {1}",
+  "music-silence": "тиша",
+  "music-state-fieldandvillage": "поля й села",
+  "music-state-factioncapital": "столиця",
+  "music-state-dungeonandcorruption": "підземелля і Порча",
+  "music-state-skirmish": "сутичка",
+  "music-state-epicbattleandsiege": "велика битва",
+  "music-state-bossphase1": "бос, перша фаза",
+  "music-state-bossphase2": "бос, друга фаза",
+  "signal-1": "Сигнал: тримати стрій!",
+  "signal-2": "Сигнал: уперед!",
+  "signal-3": "Сигнал: вогонь!",
+  "signal-4": "Сигнал: відступ!"
 }

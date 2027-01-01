@@ -1775,5 +1775,20 @@
   "site-info-all": "Special sites: {0}",
   "site-info": "{0}. Danger: {1} of 5",
   "site-info-way": "{0} blocks from here, {1}.",
-  "site-info-rumour": "They say it is about {0} blocks away, {1}."
+  "site-info-rumour": "They say it is about {0} blocks away, {1}.",
+  "command-music": "Show the current music mood or force one. auto restores normal behaviour.",
+  "command-signal": "Listen to order signal 1–4 in a nation's voice",
+  "music-now": "Mood: {0}. Playing: {1}",
+  "music-silence": "silence",
+  "music-state-fieldandvillage": "fields and villages",
+  "music-state-factioncapital": "capital",
+  "music-state-dungeonandcorruption": "dungeon and Corruption",
+  "music-state-skirmish": "skirmish",
+  "music-state-epicbattleandsiege": "great battle",
+  "music-state-bossphase1": "boss, first phase",
+  "music-state-bossphase2": "boss, second phase",
+  "signal-1": "Signal: hold the line!",
+  "signal-2": "Signal: advance!",
+  "signal-3": "Signal: fire!",
+  "signal-4": "Signal: fall back!"
 }
