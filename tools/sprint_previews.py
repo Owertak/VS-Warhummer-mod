@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from generate_previews import ASSETS, CITIES, EXPORTER, GOLD, INK, MUTED, NAMES, PANEL, WORLDGEN, Labels, fit, font, halo, name, pictures, sheet
+from generate_previews import ASSETS, ATLAS, CITIES, EXPORTER, GOLD, INK, MUTED, NAMES, PANEL, WORLDGEN, Labels, fit, font, halo, name, pictures, sheet
 
 GUI = ASSETS / "textures" / "gui"
 PARCHMENT = GUI / "oldworld_strategic_map.png"
@@ -70,6 +70,7 @@ def clean_map(_: Path) -> Image.Image:
     pen = ImageDraw.Draw(chart)
     special = json.loads((WORLDGEN / "oldworld" / "special_world_sites.json").read_text(encoding="utf-8"))["sites"]
     signs = [(c["at"], f"crest-{c['id']}", name(c["nameKey"]), 40) for c in CITIES.values() if c["flagship"]] + [(s["at"], f"site-{s['icon']}", name(s["nameKey"]), 32) for s in special]
+    signs += [(w["at"], "wood", name(w["nameKey"]), 32) for w in ATLAS["woods"]]
     labels = Labels(pen, side)
     for (u, v), icon, _, size in signs:
         x, y = round(u * side), round(v * side)
@@ -98,7 +99,7 @@ def ui_map(folder: Path) -> Image.Image:
     draw.text((left + 14, up + 17), NAMES["map-title"], INK, font(18, True), anchor="lm")
     draw.text((left + width - 20, up + 17), "×", INK, font(24), anchor="mm")
     map_width, map_height = width - side - 3 * gap, height - top - gap
-    picture, scene = map_picture(folder, "nuln", 1.6, map_width, map_height)
+    picture, scene = map_picture(folder, "tor_lithanel", 1.6, map_width, map_height)
     image.paste(picture, (left + gap, up + top))
     x, y, half = left + map_width + 2 * gap, up + top, (side - gap) // 2
     for i, key in enumerate(("map-button-me", "map-button-all", "map-button-corruption", "map-button-clear")):

@@ -207,7 +207,7 @@ INSTRUMENTS = {
 
 MODES = {
     "major": (0, 2, 4, 5, 7, 9, 11), "minor": (0, 2, 3, 5, 7, 8, 10), "dorian": (0, 2, 3, 5, 7, 9, 10), "harmonic": (0, 2, 3, 5, 7, 8, 11),
-    "phrygian": (0, 1, 3, 5, 7, 8, 10), "mixolydian": (0, 2, 4, 5, 7, 9, 10), "locrian": (0, 1, 3, 5, 6, 8, 10), "hijaz": (0, 1, 4, 5, 7, 8, 11),
+    "phrygian": (0, 1, 3, 5, 7, 8, 10), "mixolydian": (0, 2, 4, 5, 7, 9, 10), "locrian": (0, 1, 3, 5, 6, 8, 10), "lydian": (0, 2, 4, 6, 7, 9, 11), "hijaz": (0, 1, 4, 5, 7, 8, 11),
 }
 
 # tonic: нота MIDI, chords: ступені ладу по такту, drums: рисунок на чверті (b глухий, s дрібний, m метал, . тиша).
@@ -231,6 +231,7 @@ SONGS = {
     "wh_capital_norsca_chaos": dict(tonic=45, mode="phrygian", bpm=70, lead="horn", chord="monks", pad="monks", chords=(1, 1, 2, 1, 7, 6, 2, 1), drums="b.bb"),
     "wh_capital_greenskins": dict(tonic=48, mode="locrian", bpm=112, lead="horn", chord="horn", pad=None, chords=(1, 1, 2, 1, 1, 5, 2, 1), drums="bbsb"),
     "wh_capital_wood_elves": dict(tonic=69, mode="dorian", bpm=74, lead="choir", chord="harp", pad="strings", chords=(1, 7, 3, 4, 6, 7, 4, 1)),
+    "wh_capital_eonir_laurelorn": dict(tonic=64, mode="lydian", bpm=82, lead="harp", chord="strings", pad="choir", chords=(1, 2, 5, 1, 6, 2, 3, 1), drums="b..."),
     "wh_capital_southern_realms": dict(tonic=64, mode="major", bpm=104, lead="lute", chord="lute", pad="strings", chords=(1, 4, 5, 1, 2, 5, 4, 1), drums="b.ss"),
     "wh_capital_albion": dict(tonic=62, mode="dorian", bpm=68, lead="flute", chord="harp", pad="monks", chords=(1, 7, 1, 4, 3, 7, 4, 1), drums="b..."),
     "wh_dungeon_1": dict(tonic=48, mode="phrygian", bpm=48, lead="whisper", chord=None, pad="monks", chords=(1, 2, 1, 6, 1, 2, 7, 1), drums="b..."),
@@ -553,7 +554,7 @@ SIGNALS = {
     "empire_reikland": ("horn", 62, True), "empire_nuln": ("horn", 60, True), "empire_middenland": ("horn", 53, True),
     "sylvania_von_carstein": ("bell", 55, False), "dwarfs_karaz_ankor": ("horn", 45, True), "skaven_underempire": ("bell", 66, True),
     "kislev": ("horn", 57, True), "bretonnia": ("horn", 65, False), "mousillon": ("monks", 52, False), "mootland": ("flute", 74, True),
-    "norsca_chaos": ("horn", 40, True), "greenskins": ("drum", 43, True), "wood_elves": ("flute", 69, False),
+    "norsca_chaos": ("horn", 40, True), "greenskins": ("drum", 43, True), "wood_elves": ("flute", 69, False), "eonir_laurelorn": ("harp", 76, True),
     "southern_realms": ("horn", 64, True), "albion": ("monks", 50, True),
 }
 

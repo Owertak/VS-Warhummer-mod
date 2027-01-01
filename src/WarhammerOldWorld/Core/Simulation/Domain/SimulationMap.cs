@@ -49,8 +49,11 @@ public sealed class SimulationMap
 
     public SimulationPlace? NeighbourOf(string id, Random random)
     {
-        string[] near = [.. RoadsOf(id).Select(r => r.From == id ? r.To : r.From).Where(n => byId[n].IsCity)];
+        // Тракт із-за кордону може кінчатися у факторії на узліссі: тоді сусіди міста ті, хто за нею.
+        string[] near = [.. EndsOf(id).SelectMany(n => byId[n].IsCity ? [n] : EndsOf(n).Where(beyond => beyond != id && byId[beyond].IsCity))];
         return near.Length == 0 ? null : byId[near[random.Next(near.Length)]];
+
+        IEnumerable<string> EndsOf(string place) => RoadsOf(place).Select(r => r.From == place ? r.To : r.From);
     }
 
     /// <summary>Найкоротша дорога трактами або null, якщо місця розділяє море.</summary>

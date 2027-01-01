@@ -18,9 +18,12 @@ public sealed record StrategicAtlas(IReadOnlyList<MapPlace> Places, IReadOnlyLis
     /// <summary>На стільки блоків лінія може відступити від справжньої: на найбільшому наближенні це п'ять пікселів.</summary>
     private const double RoadTolerance = 10, RiverTolerance = 12;
 
+    /// <summary>Великий ліс зі своїм ім'ям. Підпис видно на будь-якому наближенні, як у міст.</summary>
+    public const string WoodIcon = "wood";
+
     /// <summary>Знаки, яких немає в таблицях подій, загонів і особливих місць.</summary>
     public static readonly IReadOnlyList<string> FixedIcons =
-        ["village", "castle", "ruin", "camp", "inn", "tower", "shrine", "hatch", "bridge", "wild", "skull", "sword", "unknown", "player", "waypoint", "scroll"];
+        ["village", "castle", "ruin", "camp", "inn", "tower", "shrine", "hatch", "bridge", "wild", WoodIcon, "skull", "sword", "unknown", "player", "waypoint", "scroll"];
 
     private const double WorstCorruption = 1.5;
 
@@ -33,6 +36,12 @@ public sealed record StrategicAtlas(IReadOnlyList<MapPlace> Places, IReadOnlyLis
             places.Add(site.IsCity
                 ? new MapPlace(site.NameKey, "crest-" + site.Id, site.X, site.Z, site.Tier >= 3 ? MapDetail.Realm : MapDetail.Roads, site.Tier)
                 : new MapPlace(site.NameKey, "village", site.X, site.Z, MapDetail.Roads));
+        }
+
+        foreach (AtlasWood wood in realm.Atlas.Woods)
+        {
+            (double x, double z) = realm.Terrain.Projection.ToBlocks(wood.At[0], wood.At[1]);
+            places.Add(new MapPlace(wood.NameKey, WoodIcon, (int)x, (int)z, MapDetail.Realm));
         }
 
         // Дикі місця (нори, печери, кургани) сюди не потрапляють: їх карта показує лише тому, хто там був.

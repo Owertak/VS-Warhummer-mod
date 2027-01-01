@@ -14,7 +14,7 @@ public sealed record OldWorldAtlas(
     int Version, double[] Origin, double UnitsAtScaleOne, IReadOnlyDictionary<MapSize, int> Sizes,
     IReadOnlyList<AtlasRegion> Regions, IReadOnlyList<AtlasProvince> Provinces, IReadOnlyList<AtlasCity> Cities,
     IReadOnlyList<AtlasVillage> Villages, IReadOnlyList<AtlasRange> Mountains,
-    IReadOnlyList<AtlasPass> Passes, IReadOnlyList<AtlasWetland> Wetlands, IReadOnlyList<AtlasLake> Lakes, IReadOnlyList<AtlasSea> Seas,
+    IReadOnlyList<AtlasPass> Passes, IReadOnlyList<AtlasWetland> Wetlands, IReadOnlyList<AtlasLake> Lakes, IReadOnlyList<AtlasSea> Seas, IReadOnlyList<AtlasWood> Woods,
     IReadOnlyList<AtlasRoad> Roads, IReadOnlyList<AtlasTunnel> Tunnels, IReadOnlyList<AtlasPlace> Places, IReadOnlyList<AtlasZone> Zones)
 {
     /// <summary>Річки лежать окремо: їхні осі це тисячі точок, а решту атласу правлять руками.</summary>
@@ -72,7 +72,7 @@ public sealed record OldWorldAtlas(
     /// <summary>Зламані посилання й дублікати. Порожньо, якщо атлас цілий.</summary>
     public IEnumerable<string> FindErrors()
     {
-        HashSet<string> regions = [.. Regions.Select(r => r.Id)], provinces = [.. Provinces.Select(p => p.Id)], cities = [.. Cities.Select(c => c.Id)];
+        HashSet<string> regions = [.. Regions.Select(r => r.Id)], provinces = [.. Provinces.Select(p => p.Id)], cities = [.. Cities.Select(c => c.Id)], ends = [.. cities, .. Villages.Select(v => v.Id)];
         foreach (IGrouping<string, string> twin in Cities.Select(c => c.Id).Concat(Villages.Select(v => v.Id)).GroupBy(id => id).Where(g => g.Count() > 1))
         {
             yield return $"settlement '{twin.Key}' is listed twice";
@@ -82,7 +82,7 @@ public sealed record OldWorldAtlas(
         foreach (AtlasProvince p in Provinces.Where(p => p.Seeds.Count == 0 || p.Strata.Count == 0)) yield return $"province '{p.Id}' has no seeds or strata";
         foreach (AtlasCity c in Cities.Where(c => !provinces.Contains(c.Province))) yield return $"city '{c.Id}' has unknown province '{c.Province}'";
         foreach (AtlasVillage v in Villages.Where(v => !cities.Contains(v.Parent))) yield return $"village '{v.Id}' has unknown parent '{v.Parent}'";
-        foreach (AtlasRoad r in Roads.Where(r => !cities.Contains(r.From) || !cities.Contains(r.To))) yield return $"road {r.From}-{r.To} leads nowhere";
+        foreach (AtlasRoad r in Roads.Where(r => !ends.Contains(r.From) || !ends.Contains(r.To))) yield return $"road {r.From}-{r.To} leads nowhere";
         foreach (string point in Tunnels.SelectMany(t => t.Points).Where(p => !cities.Contains(p))) yield return $"tunnel point '{point}' is unknown";
         foreach (AtlasRiver river in Rivers)
         {

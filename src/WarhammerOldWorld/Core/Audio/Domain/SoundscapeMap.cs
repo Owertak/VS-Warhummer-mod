@@ -8,6 +8,8 @@ public static class SoundscapeMap
     /// <summary>Мешканці цих країв торгують і моляться інакше: замість дзвонів там співи й барабани.</summary>
     private static readonly HashSet<string> Chanting = ["norsca_chaos", "greenskins", "skaven_underempire", "sylvania_von_carstein", "dwarfs_karaz_ankor"];
 
+    private static readonly HashSet<string> Elven = ["wood_elves", "eonir_laurelorn"];
+
     private static readonly HashSet<string> MarketLess = ["skaven_underempire", "norsca_chaos"];
 
     /// <param name="ground">Висота землі в точці карти, блоків над морем.</param>
@@ -17,7 +19,7 @@ public static class SoundscapeMap
         SettlementPlan plan = site.Plan;
         if (site.Kind == SiteKind.Special)
         {
-            sources.Add(At(site.StyleId == "wood_elves" ? SoundKind.Spirits : SoundKind.Warp, 0, 0));
+            sources.Add(At(Elven.Contains(site.StyleId) ? SoundKind.Spirits : SoundKind.Warp, 0, 0));
             return sources;
         }
 
@@ -39,7 +41,7 @@ public static class SoundscapeMap
             SoundKind? kind = anchor.Type switch
             {
                 "FoundryMultiblockAnchor" => SoundKind.Forge,
-                "RitualAltarAnchor" => Chanting.Contains(site.StyleId) ? SoundKind.Chant : site.StyleId == "wood_elves" ? SoundKind.Spirits : SoundKind.Bells,
+                "RitualAltarAnchor" => Chanting.Contains(site.StyleId) ? SoundKind.Chant : Elven.Contains(site.StyleId) ? SoundKind.Spirits : SoundKind.Bells,
                 "StagecoachStationAnchor" when !site.IsCity => SoundKind.Tavern,
                 _ => null
             };

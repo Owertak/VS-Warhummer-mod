@@ -19,7 +19,10 @@ public enum ProvinceId
     Albion,
 
     /// <summary>Підземний шар під усіма іншими провінціями.</summary>
-    UnderEmpire
+    UnderEmpire,
+
+    /// <summary>Ліс Еоніру всередині Імперії.</summary>
+    Laurelorn
 }
 
 /// <summary>Канонічні столиці та замки, що служать якорями макро-карти.</summary>
@@ -60,7 +63,8 @@ public enum LandmarkId
     Eldertholl,
     SilverPinnacle,
     LaMaisontaal,
-    OghamStones
+    OghamStones,
+    TorLithanel
 }
 
 /// <summary>Зони дослідження: місця з власним іменем і небезпекою, вищою за небезпеку провінції.</summary>

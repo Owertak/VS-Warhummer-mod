@@ -404,8 +404,10 @@ def main() -> int:
         for key in wanted:
             file, make = sheets[key]
             picture = make(folder)
-            # 256 кольорів утричі легші, а на око різниці немає.
-            picture.quantize(256, dither=Image.Dither.FLOYDSTEINBERG).save(OUTPUT / file, optimize=True)
+            # 256 кольорів утричі легші, а на око різниці немає. Карті ж палітра губить рідкі барви гербів.
+            if not key.startswith("map"):
+                picture = picture.quantize(256, dither=Image.Dither.FLOYDSTEINBERG)
+            picture.save(OUTPUT / file, optimize=True)
             print(f"docs/previews/{file}: {picture.width}x{picture.height}")
     return 0
 

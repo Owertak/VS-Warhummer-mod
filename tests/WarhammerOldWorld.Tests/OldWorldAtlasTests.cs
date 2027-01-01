@@ -10,13 +10,13 @@ public class OldWorldAtlasTests
     private static readonly OldWorldTerrainEngine Terrain = OldWorld.Natural;
 
     [Fact]
-    public void Atlas_has_thirteen_regions_and_enough_settlements()
+    public void Atlas_has_fourteen_regions_and_enough_settlements()
     {
-        Assert.Equal(13, Atlas.Regions.Count);
+        Assert.Equal(14, Atlas.Regions.Count);
         Assert.Equal(Enum.GetValues<ProvinceId>().Order(), Atlas.Regions.Select(r => r.Province).Order());
         Assert.True(Atlas.Cities.Count >= 38);
         Assert.True(Atlas.Villages.Count >= 50);
-        Assert.Equal(23, Atlas.Cities.Count(c => c.Flagship));
+        Assert.Equal(24, Atlas.Cities.Count(c => c.Flagship));
     }
 
     [Fact]
@@ -146,6 +146,7 @@ public class OldWorldAtlasTests
     [InlineData("kislev", -14, 2, CorruptionType.None)]
     [InlineData("bretonnia", 7, 16, CorruptionType.None)]
     [InlineData("athel_loren", 7, 14, CorruptionType.None)]
+    [InlineData("laurelorn", 5, 12, CorruptionType.None)]
     [InlineData("southern_realms", 12, 20, CorruptionType.None)]
     [InlineData("norsca_chaos", -25, -2, CorruptionType.Chaos)]
     [InlineData("badlands", 18, 35, CorruptionType.None)]

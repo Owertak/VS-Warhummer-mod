@@ -16,18 +16,19 @@
     {"id": "southern_realms", "province": "SouthernRealms", "nameKey": "wholdworld:region-southern-realms", "styleId": "southern_realms", "ownerFactionId": "southern_realms", "corruptionType": "None", "corruptionRate": 0, "dangerTier": 2, "climate": {"temperature": 18, "rainfall": 0.4, "forest": 0.18, "shrubs": 0.3, "fog": 0}, "relief": "Hills"},
     {"id": "norsca_chaos", "province": "ChaosWastes", "nameKey": "wholdworld:region-norsca-chaos", "styleId": "norsca_chaos", "ownerFactionId": "chaos_norsca", "corruptionType": "Chaos", "corruptionRate": 2.0, "dangerTier": 5, "climate": {"temperature": -14, "rainfall": 0.35, "forest": 0.12, "shrubs": 0.1, "fog": 0.5}, "relief": "Broken"},
     {"id": "badlands", "province": "Badlands", "nameKey": "wholdworld:region-badlands", "styleId": "greenskins", "ownerFactionId": "greenskins_black_crag", "corruptionType": "None", "corruptionRate": 0, "dangerTier": 4, "climate": {"temperature": 27, "rainfall": 0.12, "forest": 0.03, "shrubs": 0.15, "fog": 0}, "relief": "Mesa"},
-    {"id": "albion", "province": "Albion", "nameKey": "wholdworld:region-albion", "styleId": "albion", "ownerFactionId": "albion_truthsayers", "corruptionType": "None", "corruptionRate": 0, "dangerTier": 4, "climate": {"temperature": 5, "rainfall": 0.95, "forest": 0.3, "shrubs": 0.5, "fog": 0.9}, "relief": "Hills"}
+    {"id": "albion", "province": "Albion", "nameKey": "wholdworld:region-albion", "styleId": "albion", "ownerFactionId": "albion_truthsayers", "corruptionType": "None", "corruptionRate": 0, "dangerTier": 4, "climate": {"temperature": 5, "rainfall": 0.95, "forest": 0.3, "shrubs": 0.5, "fog": 0.9}, "relief": "Hills"},
+    {"id": "laurelorn", "province": "Laurelorn", "nameKey": "wholdworld:region-laurelorn", "styleId": "eonir_laurelorn", "ownerFactionId": "eonir_tor_lithanel", "corruptionType": "None", "corruptionRate": 0, "dangerTier": 2, "climate": {"temperature": 8, "rainfall": 0.82, "forest": 1, "shrubs": 0.55, "fog": 0.35}, "relief": "Basin"}
   ],
   "provinces": [
     {"id": "reikland", "nameKey": "wholdworld:land-reikland", "region": "reikland", "seeds": [[0.41259, 0.41438], [0.46343, 0.47522], [0.3784, 0.48593], [0.29935, 0.49209], [0.39083, 0.44691], [0.44676, 0.42565], [0.34292, 0.4575], [0.42615, 0.46086], [0.4358, 0.41555]], "strata": [{"rock": "limestone", "thickness": 26}, {"rock": "claystone", "thickness": 18}, {"rock": "sandstone", "thickness": 30}, {"rock": "granite", "thickness": 200}], "climate": {}},
     {"id": "talabecland", "nameKey": "wholdworld:land-talabecland", "region": "reikland", "seeds": [[0.49069, 0.40077], [0.55116, 0.38042], [0.45527, 0.40557], [0.5821, 0.3684]], "strata": [{"rock": "limestone", "thickness": 26}, {"rock": "claystone", "thickness": 18}, {"rock": "sandstone", "thickness": 30}, {"rock": "granite", "thickness": 200}], "climate": {"forest": 0.7}},
     {"id": "stirland", "nameKey": "wholdworld:land-stirland", "region": "reikland", "seeds": [[0.54154, 0.46161], [0.48563, 0.45993], [0.594, 0.44863]], "strata": [{"rock": "limestone", "thickness": 26}, {"rock": "claystone", "thickness": 18}, {"rock": "sandstone", "thickness": 30}, {"rock": "granite", "thickness": 200}], "climate": {}},
-    {"id": "wasteland", "nameKey": "wholdworld:land-wasteland", "region": "reikland", "seeds": [[0.26119, 0.38814], [0.24825, 0.35556], [0.25979, 0.32207]], "strata": [{"rock": "shale", "thickness": 20}, {"rock": "claystone", "thickness": 26}, {"rock": "limestone", "thickness": 30}, {"rock": "granite", "thickness": 200}], "climate": {"forest": 0.1, "rainfall": 0.72, "fog": 0.45}},
+    {"id": "wasteland", "nameKey": "wholdworld:land-wasteland", "region": "reikland", "seeds": [[0.26119, 0.38814], [0.24825, 0.35556], [0.25979, 0.32207], [0.2933, 0.3206], [0.279, 0.31]], "strata": [{"rock": "shale", "thickness": 20}, {"rock": "claystone", "thickness": 26}, {"rock": "limestone", "thickness": 30}, {"rock": "granite", "thickness": 200}], "climate": {"forest": 0.1, "rainfall": 0.72, "fog": 0.45}},
     {"id": "wissenland", "nameKey": "wholdworld:land-wissenland", "region": "wissenland", "seeds": [[0.43186, 0.54795], [0.39515, 0.61822], [0.47906, 0.61165], [0.39377, 0.5296], [0.43232, 0.65212]], "strata": [{"rock": "limestone", "thickness": 26}, {"rock": "claystone", "thickness": 18}, {"rock": "sandstone", "thickness": 30}, {"rock": "granite", "thickness": 200}], "climate": {}},
     {"id": "averland", "nameKey": "wholdworld:land-averland", "region": "wissenland", "seeds": [[0.51063, 0.53892], [0.58013, 0.54664], [0.57735, 0.58685], [0.50402, 0.50787], [0.53397, 0.5696]], "strata": [{"rock": "limestone", "thickness": 26}, {"rock": "claystone", "thickness": 18}, {"rock": "sandstone", "thickness": 30}, {"rock": "granite", "thickness": 200}], "climate": {"forest": 0.12}},
-    {"id": "middenland", "nameKey": "wholdworld:land-middenland", "region": "middenland", "seeds": [[0.37247, 0.34599], [0.33354, 0.42055], [0.31584, 0.36721], [0.42927, 0.35586], [0.36695, 0.3862]], "strata": [{"rock": "sandstone", "thickness": 12}, {"rock": "slate", "thickness": 22}, {"rock": "granite", "thickness": 200}], "climate": {"forest": 0.92}},
+    {"id": "middenland", "nameKey": "wholdworld:land-middenland", "region": "middenland", "seeds": [[0.37247, 0.34599], [0.33354, 0.42055], [0.31584, 0.36721], [0.42927, 0.35586], [0.36695, 0.3862], [0.333, 0.321], [0.313, 0.34]], "strata": [{"rock": "sandstone", "thickness": 12}, {"rock": "slate", "thickness": 22}, {"rock": "granite", "thickness": 200}], "climate": {"forest": 0.92}},
     {"id": "hochland", "nameKey": "wholdworld:land-hochland", "region": "middenland", "seeds": [[0.48382, 0.32178]], "strata": [{"rock": "sandstone", "thickness": 12}, {"rock": "slate", "thickness": 22}, {"rock": "granite", "thickness": 200}], "climate": {}},
-    {"id": "nordland", "nameKey": "wholdworld:land-nordland", "region": "middenland", "seeds": [[0.41392, 0.27841], [0.32166, 0.28997], [0.45347, 0.27125]], "strata": [{"rock": "sandstone", "thickness": 12}, {"rock": "slate", "thickness": 22}, {"rock": "granite", "thickness": 200}], "climate": {}},
+    {"id": "nordland", "nameKey": "wholdworld:land-nordland", "region": "middenland", "seeds": [[0.41392, 0.27841], [0.32166, 0.28997], [0.45347, 0.27125], [0.3, 0.2835], [0.335, 0.3]], "strata": [{"rock": "sandstone", "thickness": 12}, {"rock": "slate", "thickness": 22}, {"rock": "granite", "thickness": 200}], "climate": {}},
     {"id": "ostland", "nameKey": "wholdworld:land-ostland", "region": "middenland", "seeds": [[0.56303, 0.31848], [0.52506, 0.27542], [0.59089, 0.29481]], "strata": [{"rock": "sandstone", "thickness": 12}, {"rock": "slate", "thickness": 22}, {"rock": "granite", "thickness": 200}], "climate": {"forest": 0.9}},
     {"id": "ostermark", "nameKey": "wholdworld:land-ostermark", "region": "middenland", "seeds": [[0.65421, 0.36965], [0.67264, 0.39433], [0.61183, 0.38662], [0.71261, 0.39885]], "strata": [{"rock": "chert", "thickness": 18}, {"rock": "sandstone", "thickness": 26}, {"rock": "granite", "thickness": 200}], "climate": {"forest": 0.5}},
     {"id": "sylvania_west", "nameKey": "wholdworld:land-sylvania-west", "region": "sylvania", "seeds": [[0.63595, 0.58901], [0.62031, 0.45258], [0.61458, 0.52344]], "strata": [{"rock": "basalt", "thickness": 46}, {"rock": "shale", "thickness": 20}, {"rock": "granite", "thickness": 200}], "climate": {}},
@@ -61,7 +62,8 @@
     {"id": "mootland", "nameKey": "wholdworld:land-mootland", "region": "reikland", "seeds": [[0.58874, 0.52531], [0.6087400000000001, 0.51331], [0.57274, 0.50931]], "strata": [{"rock": "limestone", "thickness": 26}, {"rock": "claystone", "thickness": 18}, {"rock": "sandstone", "thickness": 30}, {"rock": "granite", "thickness": 200}], "climate": {"forest": 0.15, "shrubs": 0.6, "temperature": 11}},
     {"id": "mousillon", "nameKey": "wholdworld:land-mousillon", "region": "bretonnia", "seeds": [[0.11177, 0.48629], [0.13977, 0.48229], [0.12176999999999999, 0.46029]], "strata": [{"rock": "limestone", "thickness": 34}, {"rock": "chalk", "thickness": 16}, {"rock": "claystone", "thickness": 14}, {"rock": "granite", "thickness": 200}], "climate": {"forest": 0.55, "fog": 0.95, "rainfall": 0.85, "temperature": 8}},
     {"id": "gryphon_wood", "nameKey": "wholdworld:land-gryphon-wood", "region": "middenland", "seeds": [[0.60738, 0.35927], [0.62338, 0.35327], [0.59538, 0.37127]], "strata": [{"rock": "sandstone", "thickness": 12}, {"rock": "slate", "thickness": 22}, {"rock": "granite", "thickness": 200}], "climate": {"forest": 1, "fog": 0.5}},
-    {"id": "albion", "nameKey": "wholdworld:land-albion", "region": "albion", "seeds": [[0.099, 0.285], [0.072, 0.318], [0.085, 0.3], [0.085, 0.33], [0.09, 0.26], [0.07, 0.28]], "strata": [{"rock": "sandstone", "thickness": 12}, {"rock": "slate", "thickness": 22}, {"rock": "granite", "thickness": 200}], "climate": {}}
+    {"id": "albion", "nameKey": "wholdworld:land-albion", "region": "albion", "seeds": [[0.099, 0.285], [0.072, 0.318], [0.085, 0.3], [0.085, 0.33], [0.09, 0.26], [0.07, 0.28]], "strata": [{"rock": "sandstone", "thickness": 12}, {"rock": "slate", "thickness": 22}, {"rock": "granite", "thickness": 200}], "climate": {}},
+    {"id": "laurelorn", "nameKey": "wholdworld:land-laurelorn", "region": "laurelorn", "seeds": [[0.29656, 0.31378], [0.306, 0.304], [0.312, 0.315], [0.3035, 0.2955], [0.3165, 0.306], [0.3055, 0.3235]], "strata": [{"rock": "limestone", "thickness": 18}, {"rock": "whitemarble", "thickness": 20}, {"rock": "slate", "thickness": 26}, {"rock": "granite", "thickness": 200}], "climate": {}}
   ],
   "cities": [
     {"id": "altdorf", "nameKey": "wholdworld:settlement-altdorf", "province": "reikland", "at": [0.41259, 0.41438], "tier": 3, "styleId": "empire_reikland", "layoutType": "RiverIslands", "flagship": true, "portSide": "West", "landmark": "Altdorf", "portOffset": 147.0},
@@ -123,7 +125,8 @@
     {"id": "mousillon", "nameKey": "wholdworld:settlement-mousillon", "province": "mousillon", "at": [0.11177, 0.48629], "tier": 3, "styleId": "mousillon", "layoutType": "DrownedWhiteCity", "flagship": true, "portSide": "South", "landmark": "Mousillon", "portOffset": 140.0},
     {"id": "eldertholl", "nameKey": "wholdworld:settlement-eldertholl", "province": "mootland", "at": [0.58874, 0.52531], "tier": 3, "styleId": "mootland", "layoutType": "HillBurrows", "flagship": true, "landmark": "Eldertholl", "portSide": null},
     {"id": "silver_pinnacle", "nameKey": "wholdworld:settlement-silver-pinnacle", "province": "worlds_edge", "at": [0.74628, 0.50724], "tier": 2, "styleId": "sylvania_von_carstein", "layoutType": "StolenHold", "flagship": false, "landmark": "SilverPinnacle", "portSide": null},
-    {"id": "la_maisontaal", "nameKey": "wholdworld:settlement-la-maisontaal", "province": "parravon", "at": [0.28966, 0.61499], "tier": 2, "styleId": "bretonnia", "layoutType": "FortifiedAbbey", "flagship": false, "landmark": "LaMaisontaal", "portSide": null}
+    {"id": "la_maisontaal", "nameKey": "wholdworld:settlement-la-maisontaal", "province": "parravon", "at": [0.28966, 0.61499], "tier": 2, "styleId": "bretonnia", "layoutType": "FortifiedAbbey", "flagship": false, "landmark": "LaMaisontaal", "portSide": null},
+    {"id": "tor_lithanel", "nameKey": "wholdworld:settlement-tor-lithanel", "province": "laurelorn", "at": [0.29656, 0.31378], "tier": 3, "styleId": "eonir_laurelorn", "layoutType": "WhiteTerraceCanopy", "flagship": true, "portSide": null, "landmark": "TorLithanel"}
   ],
   "villages": [
     {"id": "waystone_ring", "nameKey": "wholdworld:settlement-waystone-ring", "parent": "oak_of_ages", "archetype": "Waystones", "bearing": 177, "distance": 372, "tier": 2, "styleId": "wood_elves"},
@@ -263,7 +266,11 @@
     {"id": "silver_mine", "nameKey": "wholdworld:settlement-silver-mine", "parent": "silver_pinnacle", "archetype": "Mine", "bearing": 240, "distance": 377, "tier": 1, "styleId": "sylvania_von_carstein"},
     {"id": "maisontaal_vineyard", "nameKey": "wholdworld:settlement-maisontaal-vineyard", "parent": "la_maisontaal", "archetype": "Vineyard", "bearing": 100, "distance": 381, "tier": 1, "styleId": "bretonnia"},
     {"id": "maisontaal_shrine", "nameKey": "wholdworld:settlement-maisontaal-shrine", "parent": "la_maisontaal", "archetype": "Shrine", "bearing": 200, "distance": 367, "tier": 1, "styleId": "bretonnia"},
-    {"id": "maisontaal_farms", "nameKey": "wholdworld:settlement-maisontaal-farms", "parent": "la_maisontaal", "archetype": "Farm", "bearing": 300, "distance": 387, "tier": 2, "styleId": "bretonnia"}
+    {"id": "maisontaal_farms", "nameKey": "wholdworld:settlement-maisontaal-farms", "parent": "la_maisontaal", "archetype": "Farm", "bearing": 300, "distance": 387, "tier": 2, "styleId": "bretonnia"},
+    {"id": "korini_factory", "nameKey": "wholdworld:settlement-korini-factory", "parent": "tor_lithanel", "archetype": "ForestFactory", "bearing": 206, "distance": 790, "tier": 2, "styleId": "eonir_laurelorn"},
+    {"id": "laurelorn_waystones", "nameKey": "wholdworld:settlement-laurelorn-waystones", "parent": "tor_lithanel", "archetype": "Waystones", "bearing": 52, "distance": 430, "tier": 2, "styleId": "eonir_laurelorn"},
+    {"id": "maiden_glade", "nameKey": "wholdworld:settlement-maiden-glade", "parent": "tor_lithanel", "archetype": "ElfGlade", "bearing": 308, "distance": 430, "tier": 2, "styleId": "eonir_laurelorn"},
+    {"id": "schlaghugel_camp", "nameKey": "wholdworld:settlement-schlaghugel-camp", "parent": "tor_lithanel", "archetype": "Sawmill", "bearing": 140, "distance": 780, "tier": 1, "styleId": "empire_middenland"}
   ],
   "mountains": [
     {"id": "worlds_edge", "nameKey": "wholdworld:range-worlds-edge", "line": [[0.81026, 0.25169], [0.80865, 0.31158], [0.79217, 0.36636], [0.78472, 0.42759], [0.78051, 0.5045], [0.78675, 0.58183], [0.80806, 0.64377], [0.78707, 0.6969], [0.77244, 0.75706], [0.7757, 0.8471], [0.77511, 0.96215]], "width": 0.066, "height": 122, "rock": "granite"},
@@ -318,6 +325,10 @@
     {"id": "tilean_sea", "nameKey": "wholdworld:sea-tilean-sea", "at": [0.29701, 0.80794]},
     {"id": "black_gulf", "nameKey": "wholdworld:sea-black-gulf", "at": [0.49985, 0.75026]},
     {"id": "kraken_sea", "nameKey": "wholdworld:sea-kraken-sea", "at": [0.37998, 0.08551]}
+  ],
+  "woods": [
+    {"id": "laurelorn", "nameKey": "wholdworld:region-laurelorn", "at": [0.3122, 0.3035]},
+    {"id": "athel_loren", "nameKey": "wholdworld:region-athel-loren", "at": [0.3405, 0.6839]}
   ],
   "roads": [
     {"from": "altdorf", "to": "grunburg"},
@@ -398,7 +409,8 @@
     {"from": "la_maisontaal", "to": "carcassonne"},
     {"from": "la_maisontaal", "to": "karak_izor"},
     {"from": "helmgart", "to": "karak_norn"},
-    {"from": "nuln", "to": "wissenburg"}
+    {"from": "nuln", "to": "wissenburg"},
+    {"from": "marienburg", "to": "korini_factory"}
   ],
   "tunnels": [
     {"id": "warp_road_reik", "points": ["skavenblight", "ubersreik", "altdorf", "nuln", "averheim", "karaz_a_karak"], "y": 34},

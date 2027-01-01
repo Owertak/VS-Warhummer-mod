@@ -146,7 +146,13 @@ class WorldValidatorTest(unittest.TestCase):
 
     def test_road_to_nowhere(self):
         self.edit(ATLAS)["roads"].append({"from": "altdorf", "to": "rome"})
-        self.assert_found("тракт з'єднує два відомі міста", "altdorf-rome")
+        self.assert_found("тракт з'єднує два відомі поселення, і хоча б одне з них місто", "altdorf-rome")
+
+    def test_road_between_two_villages_is_not_a_highway(self):
+        villages = self.edit(ATLAS)["villages"]
+        ends = villages[0]["id"], villages[-1]["id"]
+        self.edit(ATLAS)["roads"].append({"from": ends[0], "to": ends[1]})
+        self.assert_found("тракт з'єднує два відомі поселення, і хоча б одне з них місто", "-".join(ends))
 
     def test_river_through_a_city_without_port(self):
         self.city("nuln").pop("portSide")

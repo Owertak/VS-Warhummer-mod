@@ -336,5 +336,21 @@
     "prefabs": {
       "gatehouse": "gate_low"
     }
+  },
+  {
+    "id": "eonir_laurelorn",
+    "house": "eonir_house",
+    "blocks": {
+      "lamp": "wholdworld:woodelf_spirit_lantern",
+      "brazier": "wholdworld:woodelf_spirit_lantern",
+      "finial": "wholdworld:woodelf_spirit_lantern",
+      "dome": "wholdworld:material_block-patina_copper",
+      "milestone": "wholdworld:woodelf_waystone",
+      "planks": "wholdworld:material_block-elf_wood",
+      "timber": "wholdworld:material_block-elf_bark"
+    },
+    "prefabs": {
+      "foundry_t3": "eonir_forge"
+    }
   }
 ]

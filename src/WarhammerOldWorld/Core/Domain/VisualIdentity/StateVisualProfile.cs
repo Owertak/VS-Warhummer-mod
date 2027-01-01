@@ -18,7 +18,8 @@ public enum WeaponMotif
     FleurDeLis,
     WoodElfSpiral,
     MyrmidianSun,
-    OghamSpiral
+    OghamSpiral,
+    LeafAndSpear
 }
 
 public enum WallStyle
@@ -37,7 +38,8 @@ public enum WallStyle
     CreamAshlar,
     LivingTrunk,
     SunlitSandstone,
-    DryStone
+    DryStone,
+    WhiteMarbleColonnade
 }
 
 public enum RoofStyle
@@ -56,7 +58,8 @@ public enum RoofStyle
     BlueSlateCones,
     LeafCanopy,
     Terracotta,
-    HeatherThatch
+    HeatherThatch,
+    SeaGreenSlate
 }
 
 public enum DecorStyle
@@ -75,7 +78,8 @@ public enum DecorStyle
     LilyBanners,
     SpiralMenhirs,
     MarbleColumns,
-    OghamStones
+    OghamStones,
+    WaystoneArches
 }
 
 public enum DockStyle
@@ -94,7 +98,8 @@ public enum DockStyle
     CurvedStoneQuay,
     RootLanding,
     MarbleArsenal,
-    PebbleCove
+    PebbleCove,
+    WillowQuay
 }
 
 public enum CraneStyle
@@ -113,7 +118,8 @@ public enum CraneStyle
     CastleWindlass,
     VineHoist,
     ArsenalGantry,
-    HideWinch
+    HideWinch,
+    SwanNeckHoist
 }
 
 public enum LightingStyle
@@ -132,7 +138,8 @@ public enum LightingStyle
     ChapelLamps,
     SpiritLanterns,
     SunLanterns,
-    PeatFires
+    PeatFires,
+    MoonglassLamps
 }
 
 /// <summary>Типи стін, дахів і декору держави. Це різна геометрія та матеріали, а не перефарбована модель.</summary>

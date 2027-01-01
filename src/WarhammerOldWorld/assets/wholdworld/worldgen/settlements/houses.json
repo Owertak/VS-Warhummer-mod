@@ -21,5 +21,6 @@
   {"id": "farmhouse", "width": [7, 8], "depth": [9, 12], "roof": "Gable", "jetty": 0, "pitch": 2, "roofBlock": "hay"},
   {"id": "drowned_house", "width": [6, 8], "depth": [8, 11], "roof": "Gable", "jetty": 1, "pitch": 2, "ruin": 0.3, "baseFloors": 1, "decor": "spike"},
   {"id": "moot_burrow", "width": [7, 9], "depth": [7, 9], "roof": "Dome", "jetty": 0, "floorHeight": 3, "baseFloors": 0, "roofBlock": "dome", "frame": "timber"},
-  {"id": "albion_roundhouse", "width": [7, 9], "depth": [7, 9], "roof": "Cone", "jetty": 0, "floorHeight": 3, "baseFloors": 1, "roofBlock": "hay", "frame": "timber", "chimney": false}
+  {"id": "albion_roundhouse", "width": [7, 9], "depth": [7, 9], "roof": "Cone", "jetty": 0, "floorHeight": 3, "baseFloors": 1, "roofBlock": "hay", "frame": "timber", "chimney": false},
+  {"id": "eonir_house", "width": [8, 10], "depth": [9, 12], "roof": "Hip", "jetty": 0, "pitch": 1, "chimney": false, "floorHeight": 5, "baseFloors": 1, "frame": "column", "decor": "spirit_lamp", "turret": 0.1}
 ]

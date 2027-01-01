@@ -31,6 +31,10 @@
     {"id": "mammoth_bones", "nameKey": "wholdworld:poi-mammoth-bones", "prefab": "whale_ribs", "keep": 14, "radius": 22, "biome": "Open", "danger": 3, "encounter": "trolls", "extras": [{"prefab": "dead_tree", "n": 1}]},
     {"id": "sunken_boat", "nameKey": "wholdworld:poi-sunken-boat", "prefab": "sunken_boat", "keep": 8, "radius": 14, "biome": "Coast", "danger": 2, "encounter": "undead", "extras": []},
     {"id": "abandoned_farm", "nameKey": "wholdworld:poi-abandoned-farm", "prefab": "burnt_house", "keep": 5, "radius": 24, "biome": "Open", "danger": 2, "encounter": "undead", "extras": [{"prefab": "field", "n": 1}, {"prefab": "dead_tree", "n": 3}, {"prefab": "graves", "n": 1}]},
-    {"id": "ladys_shrine", "nameKey": "wholdworld:poi-ladys-shrine", "prefab": "altar_lady", "keep": 10, "radius": 18, "biome": "Any", "danger": 1, "encounter": "none", "extras": [{"prefab": "small_tree", "n": 5}], "ground": [{"shape": "Disc", "mode": "Raise", "height": 1, "radius": 10, "slope": 8, "rough": 2}]}
+    {"id": "ladys_shrine", "nameKey": "wholdworld:poi-ladys-shrine", "prefab": "altar_lady", "keep": 10, "radius": 18, "biome": "Any", "danger": 1, "encounter": "none", "extras": [{"prefab": "small_tree", "n": 5}], "ground": [{"shape": "Disc", "mode": "Raise", "height": 1, "radius": 10, "slope": 8, "rough": 2}]},
+    {"id": "ancient_grove", "nameKey": "wholdworld:poi-ancient-grove", "prefab": "oak", "keep": 11, "radius": 20, "biome": "Forest", "danger": 1, "encounter": "spirits", "extras": [{"prefab": "small_tree", "n": 5}, {"prefab": "elf_marker", "n": 1}]},
+    {"id": "waystone_ring", "nameKey": "wholdworld:poi-waystone-ring", "prefab": "waystones", "keep": 11, "radius": 18, "biome": "Forest", "danger": 1, "encounter": "spirits", "extras": [{"prefab": "small_tree", "n": 3}]},
+    {"id": "logging_feud", "nameKey": "wholdworld:poi-logging-feud", "prefab": "logging_feud", "keep": 14, "radius": 20, "biome": "Forest", "danger": 2, "encounter": "bandits", "extras": [{"prefab": "dead_tree", "n": 3}]},
+    {"id": "eonir_outpost", "nameKey": "wholdworld:poi-eonir-outpost", "prefab": "eonir_watch", "keep": 10, "radius": 18, "biome": "Forest", "danger": 2, "encounter": "none", "extras": [{"prefab": "campfire", "n": 1}, {"prefab": "small_tree", "n": 3}]}
   ]
 }

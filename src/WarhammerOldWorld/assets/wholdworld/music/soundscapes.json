@@ -11,6 +11,7 @@
       "sylvania_von_carstein": ["music/wh_field_dark"],
       "mousillon": ["music/wh_field_dark"],
       "wood_elves": ["music/wh_field_elves"],
+      "eonir_laurelorn": ["music/wh_field_elves", "music/wh_field_1"],
       "bretonnia": ["music/wh_field_1", "music/wh_field_elves"],
       "albion": ["music/wh_field_elves", "music/wh_field_dark"]
     }},
@@ -29,6 +30,7 @@
       "norsca_chaos": ["music/wh_capital_norsca_chaos"],
       "greenskins": ["music/wh_capital_greenskins"],
       "wood_elves": ["music/wh_capital_wood_elves"],
+      "eonir_laurelorn": ["music/wh_capital_eonir_laurelorn"],
       "southern_realms": ["music/wh_capital_southern_realms"],
       "albion": ["music/wh_capital_albion"]
     }},
@@ -83,6 +85,7 @@
     "mootland": ["sounds/signal/mootland_1", "sounds/signal/mootland_2", "sounds/signal/mootland_3", "sounds/signal/mootland_4"],
     "norsca_chaos": ["sounds/signal/norsca_chaos_1", "sounds/signal/norsca_chaos_2", "sounds/signal/norsca_chaos_3", "sounds/signal/norsca_chaos_4"],
     "greenskins": ["sounds/signal/greenskins_1", "sounds/signal/greenskins_2", "sounds/signal/greenskins_3", "sounds/signal/greenskins_4"],
+    "eonir_laurelorn": ["sounds/signal/eonir_laurelorn_1", "sounds/signal/eonir_laurelorn_2", "sounds/signal/eonir_laurelorn_3", "sounds/signal/eonir_laurelorn_4"],
     "wood_elves": ["sounds/signal/wood_elves_1", "sounds/signal/wood_elves_2", "sounds/signal/wood_elves_3", "sounds/signal/wood_elves_4"],
     "southern_realms": ["sounds/signal/southern_realms_1", "sounds/signal/southern_realms_2", "sounds/signal/southern_realms_3", "sounds/signal/southern_realms_4"],
     "albion": ["sounds/signal/albion_1", "sounds/signal/albion_2", "sounds/signal/albion_3", "sounds/signal/albion_4"]

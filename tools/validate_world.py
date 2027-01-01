@@ -227,11 +227,12 @@ def villages_are_near(world):
                 yield c.atlas_path, f"село '{v['id']}' за {v['distance']} блоків від міста, дозволено {VILLAGE_DISTANCE}"
 
 
-@check("тракт з'єднує два відомі міста")
+@check("тракт з'єднує два відомі поселення, і хоча б одне з них місто")
 def roads_lead_somewhere(world):
     for c in world.continents:
         for r in c.atlas.get("roads", []):
-            if r["from"] not in c.cities or r["to"] not in c.cities or r["from"] == r["to"]:
+            ends, villages = (r["from"], r["to"]), {v["id"] for v in c.villages}
+            if any(e not in c.cities and e not in villages for e in ends) or not any(e in c.cities for e in ends) or ends[0] == ends[1]:
                 yield c.atlas_path, f"тракт {r['from']}-{r['to']} веде в нікуди"
 
 

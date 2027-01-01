@@ -48,6 +48,7 @@ GLYPHS = {
     "hatch": "c 16 17 11;-c 16 17 8;l 2 10 13 22 13;l 2 9 18 23 18;l 2 13 9 13 25;l 2 19 9 19 25",
     "bridge": paint.MOTIFS["bridge"],
     "wild": "p 16 5 23 15 20 15 26 23 18 23 18 28 14 28 14 23 6 23 12 15 9 15",
+    "wood": "p 11 5 17 14 14 14 19 22 13 22 13 27 9 27 9 22 3 22 8 14 5 14;p 22 9 27 17 25 17 29 24 24 24 24 28 20 28 20 24 18 24 21 20 18 14",
     "unknown": "l 5 10 11 12 7 17 6 21 9 20 14 16 17 16 20;c 16 26 2.6",
     "player": "c 16 9 5;p 7 27 9 17 13 15 19 15 23 17 25 27",
     "waypoint": "l 3 10 4 10 29;p 11 5 27 9 11 17",
@@ -79,7 +80,7 @@ TONES = {
     "march": ((52, 74, 88), (240, 224, 184)), "friend": ((44, 92, 62), (246, 236, 200)), "site": ((60, 42, 78), (240, 212, 130)),
 }
 ICON_TONES = {
-    **dict.fromkeys(("village", "castle", "inn", "tower", "shrine", "bridge", "wild", "scroll", "monument"), "calm"),
+    **dict.fromkeys(("village", "castle", "inn", "tower", "shrine", "bridge", "wild", "wood", "scroll", "monument"), "calm"),
     **dict.fromkeys(("ruin", "camp", "hatch", "raiders"), "danger"),
     **dict.fromkeys(("caravan", "coach", "pilgrims", "gold", "refugees"), "march"),
     **dict.fromkeys(("player", "waypoint"), "friend"),
@@ -152,7 +153,8 @@ def finish(color: np.ndarray, alpha: np.ndarray) -> Image.Image:
     return Image.fromarray(rgba).convert("RGBa").resize((ICON, ICON), Image.Resampling.LANCZOS).convert("RGBA")
 
 
-def shield(field, mark, name: str, kind: str, gold: bool) -> Image.Image:
+def shield(field, mark, name: str, kind: str, gold: bool, half=None, second=None) -> Image.Image:
+    """half: колір другої половини розтятого щита; second: колір фігури «<motif>_second» поверх головної."""
     body = np.asarray(outline(kind), np.float32) / 255
     inner = ndimage.binary_erosion(body > 0.5, iterations=int(FINE * 3.4)).astype(np.float32)
     side = ICON * FINE
@@ -160,13 +162,15 @@ def shield(field, mark, name: str, kind: str, gold: bool) -> Image.Image:
     grain = paint.noise(f"shield-{name}-{field}", 9)
     grain = np.asarray(Image.fromarray((grain * 255).astype(np.uint8)).resize((side, side), Image.Resampling.BICUBIC), np.float32) / 255
     rim = rgb(GOLD if gold else IRON) * (1.0 + 0.5 * relief(body - inner, 1.3) + 0.12 * (0.5 - y))[..., None]
-    face = rgb(field) * (0.98 + 0.22 * (0.5 - y) + 0.14 * np.sin(x * math.pi) - 0.1 + 0.16 * (grain - 0.5))[..., None]
+    cloth = rgb(field) if half is None else np.where((x > 0.5)[..., None], rgb(half), rgb(field))
+    face = cloth * (0.98 + 0.22 * (0.5 - y) + 0.14 * np.sin(x * math.pi) - 0.1 + 0.16 * (grain - 0.5))[..., None]
     image = rim * (1 - inner[..., None]) + face * inner[..., None]
     image *= (1 - 0.5 * np.clip(ndimage.gaussian_filter(1 - inner, FINE * 1.2) * inner, 0, 1))[..., None]
-    charge = glyph(name).resize((int(side * 0.66), int(side * 0.66)), Image.Resampling.LANCZOS)
-    canvas = Image.new("L", (side, side))
-    canvas.paste(charge, ((side - charge.width) // 2, int(side * (0.13 if kind in ("heater", "kite", "triangle") else 0.17))))
-    image = emboss(image, np.asarray(canvas, np.float32) / 255 * inner, mark)
+    for figure, color in ((name, mark), *([(name + "_second", second)] if second else [])):
+        charge = glyph(figure).resize((int(side * 0.66), int(side * 0.66)), Image.Resampling.LANCZOS)
+        canvas = Image.new("L", (side, side))
+        canvas.paste(charge, ((side - charge.width) // 2, int(side * (0.13 if kind in ("heater", "kite", "triangle") else 0.17))))
+        image = emboss(image, np.asarray(canvas, np.float32) / 255 * inner, color)
     return finish(image, body)
 
 
@@ -196,7 +200,7 @@ def halo() -> Image.Image:
     return Image.fromarray(np.dstack([np.full_like(alpha, 232), 74 + 70 * alpha, 40 * np.ones_like(alpha), alpha * 255]).astype(np.uint8))
 
 
-SHIELDS = {"norsca": "round", "dwarf": "octagon", "skaven": "triangle", "greenskin": "jagged", "orc": "jagged", "wood_elf": "kite", "athel": "kite", "chaos": "round", "kislev": "kite"}
+SHIELDS = {"norsca": "round", "dwarf": "octagon", "skaven": "triangle", "greenskin": "jagged", "orc": "jagged", "wood_elf": "kite", "athel": "kite", "eonir": "kite", "chaos": "round", "kislev": "kite"}
 
 
 def save_icons() -> int:
@@ -207,7 +211,7 @@ def save_icons() -> int:
     for city in atlas["cities"]:
         look = json.loads((WORLD / "cities" / f"{city['id']}.json").read_text(encoding="utf-8"))["textures"]
         kind = next((shape for word, shape in SHIELDS.items() if word in city["styleId"]), "heater")
-        jobs[f"crest-{city['id']}"] = (shield, look["banner"][0], look["banner"][1], look["motif"], kind, city["tier"] >= 3)
+        jobs[f"crest-{city['id']}"] = (shield, look["banner"][0], look["banner"][1], look["motif"], kind, city["tier"] >= 3, *look["banner"][2:])
     data = ROOT / "src" / "WarhammerOldWorld" / "data"
     for event in json.loads((data / "world_events.json").read_text(encoding="utf-8")):
         jobs[event["icon"]] = (token, event["icon"], "event")
@@ -283,6 +287,10 @@ def seas(image: np.ndarray, sea: np.ndarray, away: np.ndarray, height: np.ndarra
     return blend(image, INK, (edges > 0) * sea * 0.13)
 
 
+# Ельфійські ліси на карті зеленіші за імперські: їхню межу видно з першого погляду.
+ENCHANTED = {"athel_loren", "laurelorn"}
+
+
 def lands(image: np.ndarray, land: np.ndarray, strata: np.ndarray, marsh: np.ndarray) -> np.ndarray:
     """Барви провінцій за кліматом: сніг, степ, ліс, пустка, гниле болото."""
     atlas = json.loads((WORLD / "atlas.json").read_text(encoding="utf-8"))
@@ -296,6 +304,8 @@ def lands(image: np.ndarray, land: np.ndarray, strata: np.ndarray, marsh: np.nda
         color += (np.array([206, 166, 104]) - color) * smooth(12, 24, heat) * (1 - 0.5 * rain)
         color += (np.array([158, 172, 118]) - color) * smooth(0.45, 0.95, rain) * (1 - smooth(18, 28, heat)) * 0.8
         color += (np.array([222, 220, 212]) - color) * smooth(3, -9, heat)
+        if region["id"] in ENCHANTED:
+            color += (np.array([104, 158, 112]) - color) * 0.72
         if region["corruptionRate"] > 0:
             color += (np.array([142, 120, 116]) - color) * min(0.75, 0.45 + region["corruptionRate"] * 0.2)
         table[index] = color

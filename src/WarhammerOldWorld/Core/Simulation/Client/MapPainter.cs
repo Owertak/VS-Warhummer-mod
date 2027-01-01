@@ -191,7 +191,7 @@ public sealed class MapPainter(MapPainterText text)
             .Select(i => (i.Icon.ScreenX - i.Half, i.Icon.ScreenY - i.Half, i.Icon.ScreenX + i.Half, i.Icon.ScreenY + i.Half))];
         foreach (MapIcon icon in icons.Where(i => i.Name.Length > 0 && Labelled(i, view.Detail)).OrderByDescending(Importance))
         {
-            bool mark = icon.Kind is not null;
+            bool mark = icon.Kind is not null || icon.Icon == StrategicAtlas.WoodIcon;
             double size = (Importance(icon) >= 30 ? 15 : icon.Kind is null && icon.Size < 26 * scale ? 11.5 : 13) * scale;
             ctx.SelectFontFace(text.Font, mark ? FontSlant.Italic : FontSlant.Normal, FontWeight.Bold);
             ctx.SetFontSize(size);
@@ -221,7 +221,7 @@ public sealed class MapPainter(MapPainterText text)
 
     private static bool Labelled(MapIcon icon, MapDetail detail) => icon.Kind switch
     {
-        null => icon.Icon.StartsWith("crest-", StringComparison.Ordinal) || detail >= MapDetail.Wayside && icon.Icon != "bridge",
+        null => icon.Icon.StartsWith("crest-", StringComparison.Ordinal) || icon.Icon == StrategicAtlas.WoodIcon || detail >= MapDetail.Wayside && icon.Icon != "bridge",
         MarkerKind.Event or MarkerKind.SpecialSite or MarkerKind.Player => true,
         MarkerKind.WildPlace or MarkerKind.Monument => true,
         _ => false
@@ -233,6 +233,7 @@ public sealed class MapPainter(MapPainterText text)
         MarkerKind.Player => 90,
         MarkerKind.SpecialSite => 50,
         null when icon.Icon.StartsWith("crest-", StringComparison.Ordinal) => icon.Size,
+        null when icon.Icon == StrategicAtlas.WoodIcon => 20,
         _ => 1
     };
 

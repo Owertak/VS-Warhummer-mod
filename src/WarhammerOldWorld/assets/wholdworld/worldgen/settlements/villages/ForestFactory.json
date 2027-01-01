@@ -1,0 +1,29 @@
+{
+  "id": "ForestFactory",
+  "layoutType": "Village",
+  "radius": 62,
+  "skirt": 34,
+  "walls": [
+    {"points": [[-46, -40], [46, -40], [50, 40], [-50, 40]], "height": 6, "thick": 2, "every": 30, "towerRadius": 0, "towerRise": 0, "block": "timber", "trim": "timber", "palisade": true}
+  ],
+  "gates": [
+    {"at": [0, 40], "side": "South", "nameKey": "wholdworld:gate-south", "road": [0, 62], "width": 5, "style": "gate_low"},
+    {"at": [0, -40], "side": "North", "nameKey": "wholdworld:gate-north", "road": [0, -62], "width": 4, "style": "gate_elf"}
+  ],
+  "streets": [
+    {"points": [[0, 62], [0, 40], [0, 0], [0, -40], [0, -62]], "width": 5}
+  ],
+  "squares": [
+    {"at": [0, 2], "radius": 8}
+  ],
+  "districts": [
+    {"id": "merchants", "points": [[6, 18], [44, 18], [44, 36], [6, 36]], "pattern": "Organic", "spacing": 17, "minFloors": 1, "maxFloors": 2, "density": 0.7, "house": "half_timbered"}
+  ],
+  "landmarks": [
+    {"id": "korini_market", "at": [-22, -2], "keep": 10, "parts": [{"kind": "Prefab", "id": "korini_pavilion", "at": [0, 0, 0], "foot": false}], "dir": 3},
+    {"id": "embassy", "at": [24, -22], "keep": 12, "parts": [{"kind": "Prefab", "id": "eonir_hall", "at": [0, 0, 0], "foot": false}]},
+    {"id": "factory_station", "at": [-26, 26], "keep": 14, "parts": [{"kind": "Prefab", "id": "coach_station", "at": [0, 0, 0], "foot": false}], "dir": 1},
+    {"id": "factory_warehouse", "at": [28, 4], "keep": 13, "parts": [{"kind": "Prefab", "id": "warehouse_yard", "at": [0, 0, 0], "foot": false}], "dir": 3},
+    {"id": "edge_watch", "at": [-26, -28], "keep": 8, "parts": [{"kind": "Prefab", "id": "eonir_watch", "at": [0, 0, 0], "foot": false}]}
+  ]
+}

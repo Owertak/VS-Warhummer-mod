@@ -378,5 +378,29 @@
       ],
       "requiredRank": "SwornBlade"
     }
+  },
+  {
+    "stateId": "eonir_tor_lithanel",
+    "nameKey": "wholdworld:state-eonir-tor-lithanel",
+    "parentFactionId": "empire",
+    "primaryHex": "#2F7558",
+    "secondaryHex": "#E4E1D2",
+    "metalAccentHex": "#C2A35E",
+    "woodToneHex": "#A08C66",
+    "weaponMotif": "LeafAndSpear",
+    "architecture": {
+      "walls": "WhiteMarbleColonnade",
+      "roof": "SeaGreenSlate",
+      "decor": "WaystoneArches"
+    },
+    "shipyard": {
+      "dock": "WillowQuay",
+      "crane": "SwanNeckHoist",
+      "lighting": "MoonglassLamps",
+      "supportedVesselIds": [
+        "empire_reik_river_barge"
+      ],
+      "requiredRank": "KnightCaptain"
+    }
   }
 ]

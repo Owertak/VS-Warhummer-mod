@@ -69,8 +69,8 @@ UnderwayLayer       Settlements/Domain/WarpTunnels зараз; каналіза�
 
 | Спринт | Куди під'єднатися |
 | --- | --- |
-| 2 | якорі `ContractBoard`, `PamphletBoard`, `StagecoachStationAnchor`, `SewerRatCatcherPostAnchor`, `WarehouseAnchor`; `SiteConditionState` і `SiteHeraldry` місця; `PlayerMapKnowledge` для спільної карти |
-| 3 | `FoundryMultiblockAnchor`, `RitualAltarAnchor`; `StrategicSystem.AddProvider(IMapMarkerProvider)` для армій на карті; `AddBattlefield` після битви; `SoundscapeSystem.SetBattle` і `Signal(місце, держава, 1–4)` для наказів |
+| 2 | якорі `ContractBoard`, `PamphletBoard`, `StagecoachStationAnchor`, `SewerRatCatcherPostAnchor`, `WarehouseAnchor`; `SiteConditionState` і `SiteHeraldry` місця; `PlayerMapKnowledge` для спільної карти; якір `TradePostAnchor` для угод з Еоніром; титули й `Over-Cap` це таблиці `data/*.json` на сім щаблів (`GDD.md`, «Титули») поруч із `CareerRank`, а не замість нього |
+| 3 | `FoundryMultiblockAnchor` (`Level` 2–4 це T2–T4, доступ перевіряє титул), `RitualAltarAnchor`; `ArmyLifecycleEngine` живе у стратегічному шарі поруч із `StrategicSimulationEngine`, армії ходять `SimulationMap.Route`, поповнення йде обозами з сіл; `StrategicSystem.AddProvider(IMapMarkerProvider)` для армій на карті; `AddBattlefield` після битви; `SoundscapeSystem.SetBattle` і `Signal(місце, держава, 1–4)` для наказів |
 | 4 | `ShipyardAnchor` (`SettlementEngine.ShipyardsOf`, `IsAfloat`), судноплавні русла `VectorHydrologySpline`, `IMapMarkerProvider` для кораблів, `TravelTime.Barge` |
 | 5 | `UnderwayEntranceAnchor`, `BossArenaAnchor` і власні якорі особливих місць; `SoundscapeSystem.SetBoss(гравець, фаза)`; `OldWorldMapSystem.GetCorruptionRateAt` |
 
@@ -98,6 +98,7 @@ WarhammerWorld → ContinentRealm (по одному на увімкнений �
 - Місця в `atlas.json` записано частками карти, тому вони однакові на всіх розмірах. Ширина річок, доріг і міст завжди в блоках.
 - **Потокове будування.** `MegaCityPlan` це легкий перелік деталей із межами. `MegaCityDistrictEngine` малює лише ту чверть 64×64, якої торкається чанк, і тримає останні чверті в обмеженому кеші. Ціле місто в пам'ять не кладеться.
 - **Без клонів.** `ModularSiteGrammar` складає місце з ядра, периметра під рельєф, околиць, геральдики, стану історії й спеціалізації. `SiteGenome` сусідів порівнюється, збіг перекидається. Глушина рахується по клітинках на вимогу й забувається.
+- **Тракт може кінчатися селом.** У `roads` один кінець може бути селом, як `korini_factory`: далі до міста веде стежка. `SimulationMap` проводить каравани крізь таке село.
 - **Дороги** з PNG не беруться: `roads_splines.json` пише `PreviewExport roads`. Після зміни міст чи рельєфу прокладіть їх заново.
 - `SettlementBuilder` креслить поселення в `BlockCanvas` з ролями матеріалів. `MaterialSet` перекладає роль на блок: стиль культури, потім місто, потім сторона. `ChunkBlueprintStamper` вирізає з креслення рівно один чанк.
 - Рівні `tier1`–`tier3` це той самий план: деталі з більшим `tier` з'являються пізніше.

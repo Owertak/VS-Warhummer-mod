@@ -88,6 +88,10 @@ public sealed record AtlasLake(string Id, string NameKey, double[] At, double Ra
 
 public sealed record AtlasSea(string Id, string NameKey, double[] At);
 
+/// <summary>Великий ліс зі своїм ім'ям на стратегічній карті.</summary>
+public sealed record AtlasWood(string Id, string NameKey, double[] At);
+
+/// <summary>Великий тракт між містами. Кінцем може бути й село, як-от факторія на узліссі, де закінчується дорога людей.</summary>
 public sealed record AtlasRoad(string From, string To);
 
 /// <param name="Points">Коди міст, які з'єднує тунель.</param>

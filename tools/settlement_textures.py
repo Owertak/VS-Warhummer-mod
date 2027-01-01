@@ -386,6 +386,8 @@ MOTIFS = {
     "horns": "l 4 13 24 6 18 6 5;l 4 19 24 26 18 26 5;c 16 24 5",
     "jollyroger": "c 16 11 7;p 12 15 20 15 19 20 13 20;-c 13 11 1.8;-c 19 11 1.8;-p 16 14 17.5 17 14.5 17;l 3 6 21 26 29;l 3 26 21 6 29",
     "keep": "p 8 5 12 5 12 8 14 8 14 5 18 5 18 8 20 8 20 5 24 5 24 12 22 14 22 27 10 27 10 14 8 12;-p 14 27 14 20 18 20 18 27;-c 16 15 1.5",
+    "leafspear": "p 16 6 21 9 25 14 24 19 20 24 16 27 12 24 8 19 7 14 11 9;-l 4.4 16 6 16 27;l 2 16 2 16 31;p 16 0 19 5 16 9 13 5;-l 1 18 21 23 16;-l 1 14 21 9 16;-l 1 18 15 22 11;-l 1 14 15 10 11",
+    "leafspear_second": "l 2.4 16 4 16 31;p 16 -2 19.6 5 16 9.5 12.4 5",
     "lily": "p 16 3 20 10 18 17 14 17 12 10;p 7 9 13 13 14 19 9 18 5 14;p 25 9 19 13 18 19 23 18 27 14;l 3 9 20 23 20;p 14 21 18 21 19 28 16 25 13 28",
     "lion": "c 11 9 5;p 9 11 18 13 24 12 25 18 22 21 24 27 20 27 17 21 13 21 14 27 10 27;l 2 24 14 28 9 26 5;l 2 12 15 5 17;-c 10 8 1",
     "lionspear": "c 14 11 5;p 11 14 20 15 23 22 21 27 11 27;l 2 26 3 26 29;p 26 2 29 8 23 8;-c 13 10 1",
@@ -545,7 +547,8 @@ def city_textures(city: dict) -> dict[str, np.ndarray]:
     for part, count in ALTERNATES.items():
         out |= {f"{part}_{i}": alternate(out[part], f"{seed(part)}_{i}", rgb(joints[part] if part in joints else look[part][2]), part) for i in range(1, count + 1)}
     out["window"] = window(seed("window"), look["window"][0], look["window"][1])
-    out["banner"] = flag(seed("banner"), look["banner"][0], look["banner"][1], crest)
+    banner = look["banner"]
+    out["banner"] = flag(seed("banner"), banner[0], banner[1], crest, banner[2] if len(banner) > 2 else None)
     return out
 
 
@@ -561,9 +564,10 @@ def window(seed: str, frame, glass) -> np.ndarray:
     return np.where(border[..., None], lit(solid(frame), 1 + rough(seed) * 0.2), image)
 
 
-def flag(seed: str, field, mark, crest: np.ndarray) -> np.ndarray:
+def flag(seed: str, field, mark, crest: np.ndarray, half=None) -> np.ndarray:
+    """half: колір другої половини полотнища, якщо прапор розтятий навпіл."""
     weave = 1 + ((PX + PY) % 2 - 0.5) * 0.05 + rough(seed) * 0.12 + 0.09 * np.sin(X * math.pi / 5.3)
-    image = lit(solid(field), weave)
+    image = lit(solid(field) if half is None else np.where((X > 15.5)[..., None], solid(half), solid(field)), weave)
     border = (X < 2) | (X > 29) | (Y < 2) | (Y > 29)
     image = blend(image, rgb(mark) * weave[..., None], border * 0.9)
     shadow = np.clip(np.roll(np.roll(crest, 1, 0), 1, 1) - crest, 0, 1)

@@ -40,7 +40,7 @@ internal static class MapSheet
             new SimulationMarkers(engine),
             new SpecialSiteMarkers([.. realm.Settlements.Catalog.SpecialSites.Select(s => (s.Id, s.NameKey, "site-" + s.Icon, (double)realm.Settlements.Find(s.Id)!.X, (double)realm.Settlements.Find(s.Id)!.Z))], _ => known)
         ];
-        (double X, double Z) player = (home.X + 900, home.Z - 700);
+        (double X, double Z) player = (home.X + 4200, home.Z + 2600);
         SimulationPlace goal = engine.Map.Find("middenheim")!;
         StrategicAtlas atlas = StrategicAtlas.Build(realm);
         Console.WriteLine($"atlas places={atlas.Places.Count} roads={atlas.Roads.Sum(r => r.Points.Count)} rivers={atlas.Rivers.Sum(r => r.Points.Count)}");
